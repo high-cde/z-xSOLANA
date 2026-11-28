@@ -2,8 +2,8 @@
 # Genera le pagine di vendita statiche. Nessun link a contenuti 18+. © 2026 ZDOS1.3
 import os, html
 OUT = os.environ.get("OUT", "out")
-NAV = [("/servizi/", "Servizi social"), ("/xcloud/prezzi/", "xCLOUD"), ("/legale/rimborsi/", "Rimborsi")]
-def page(path, title, desc, body, current=None, noindex=False):
+NAV = [("/servizi/", "Servizi social"), ("/xcloud/prezzi/", "xCLOUD"), ("/merito/verifica/", "Verifica metodo"), ("/legale/rimborsi/", "Rimborsi")]
+def page(path, title, desc, body, current=None, noindex=False, extra=""):
     nav = "".join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == current else "", t) for h, t in NAV)
     doc = f'''<!doctype html>
 <html lang="it">
@@ -17,11 +17,11 @@ def page(path, title, desc, body, current=None, noindex=False):
 <link rel="canonical" href="https://x-zdos.it{path}">
 <link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/pagamenti/assets/sales.css?v=1">
+<link rel="stylesheet" href="/pagamenti/assets/sales.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
-<header class="top"><div class="wrap"><span class="brand"><i>Z</i><span>ZDOS1.3<small>servizi e software</small></span></span><nav class="main" aria-label="Pagine">{nav}</nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/servizi/"><i>Z</i><span>ZDOS1.3 Servizi</span></a><nav class="main" aria-label="Pagine">{nav}</nav></div></header>
 <main id="main" class="wrap">
 {body}
 </main>
@@ -30,7 +30,8 @@ def page(path, title, desc, body, current=None, noindex=False):
 <div class="l"><a href="/legale/termini/">Termini di servizio</a><a href="/legale/privacy/">Privacy</a><a href="/legale/rimborsi/">Rimborsi e recesso</a></div>
 <p class="small">Informazioni a scopo commerciale e informativo. Nessuna promessa di risultati o di rendimento.</p>
 </div></footer>
-<script src="/pagamenti/assets/sales.js?v=1" defer></script>
+<script src="/pagamenti/assets/sales.js?v=2" defer></script>
+{extra}
 </body>
 </html>
 '''
@@ -164,7 +165,30 @@ ritorno = '''
 <p id="msg" class="notice" role="status">Controllo l’esito…</p>
 <p class="small">Questa verifica <b>non ha addebitato nulla</b>. Segna soltanto l’idoneità del tuo profilo. Non conserviamo né numeri di carta né IBAN.</p>
 <p><button class="btn" id="back" type="button" style="max-width:320px">Torna alla pagina precedente</button></p>
+<p class="small"><a href="/merito/verifica/">Torna alla verifica del metodo di pagamento</a></p>
 </div>
-<script src="/pagamenti/assets/ritorno.js?v=1" defer></script>
+<script src="/pagamenti/assets/ritorno.js?v=2" defer></script>
 '''
 page("/verifica-metodo/", "Verifica del metodo di pagamento", "Esito della verifica del metodo di pagamento. Nessun addebito.", ritorno, noindex=True)
+
+# ---------------- VERIFICA CARTA/IBAN (su x-zdos.it, nessun addebito) ----------------
+verifica = """
+<section class="hero doc"><h1>Verifica carta o IBAN</h1>
+<p>Serve solo a segnare l’idoneità al merito. <b>Nessun addebito</b>, nemmeno simbolico: Stripe controlla che la carta o il conto esistano (per l’IBAN mostra il mandato SEPA da accettare). Non conserviamo numeri di carta né IBAN.</p>
+</section>
+<div class="card" id="vpay-box">
+<p class="notice" id="vpay-msg" role="status">Controllo lo stato…</p>
+<p><button class="btn" id="vpay-btn" type="button" disabled>Verifica carta/IBAN (nessun addebito)</button></p>
+<div id="vpay-login" hidden>
+  <div data-firma-box>
+    <p>Per collegare la verifica al tuo wallet, accedi con una firma di accesso: non è una transazione e non muove fondi.</p>
+    <p><button class="btn" type="button" data-zdos-firma>Accedi con il wallet</button></p>
+    <div data-firma-wallets class="small"></div>
+    <p class="small" data-firma-status role="status"></p>
+  </div>
+</div>
+<p class="small">Salviamo solo l’identificativo cliente Stripe, lo stato «verificato», la data e il tuo wallet. La verifica non attiva pagamenti.</p>
+</div>
+"""
+page("/merito/verifica/", "Verifica del metodo di pagamento", "Verifica carta o IBAN senza addebito, per l’idoneità al merito. Pagina di ZDOS1.3.", verifica, "/merito/verifica/", True,
+     '<script src="/firma/firma.js?v=2" defer></script>\n<script src="/pagamenti/assets/verifica.js?v=2" defer></script>')

@@ -16,10 +16,57 @@
     ["Export CSV della watchlist", ""],
     ["Storico dei brief", ""]
   ];
+  var SALES = [
+    ["https://x-zdos.it/servizi/", "Servizi social"],
+    ["https://x-zdos.it/xcloud/prezzi/", "xCLOUD"],
+    ["https://x-zdos.it/merito/verifica/", "Verifica metodo"],
+    ["https://x-zdos.it/legale/termini/", "Termini"],
+    ["https://x-zdos.it/legale/privacy/", "Privacy"],
+    ["https://x-zdos.it/legale/rimborsi/", "Rimborsi"]
+  ];
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var btns = {};
+  function isHomeOrAdult(href) {
+    var h = (href || "").trim();
+    if (/^https?:\/\/(www\.)?x-zdos\.it\/?$/i.test(h)) return true;
+    if (/ourvelvet\.online|velvethub|velvet\.x-zdos\.it/i.test(h)) return true;
+    return false;
+  }
+  var mo = null;
+  function hideForeign(on) {
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      if (board.contains(a)) return;
+      if (on && isHomeOrAdult(a.getAttribute("href") || a.href || "")) {
+        if (!a.getAttribute("data-zpro-hide")) {
+          a.setAttribute("data-zpro-hide", "1");
+          a.setAttribute("hidden", "hidden");
+        }
+      } else if (a.getAttribute("data-zpro-hide")) {
+        a.removeAttribute("data-zpro-hide");
+        a.removeAttribute("hidden");
+      }
+    });
+  }
+  function setSalesMode(on) {
+    document.documentElement.classList.toggle("zpro-sales", !!on);
+    hideForeign(on);
+    if (on && !mo) {
+      mo = new MutationObserver(function () { hideForeign(true); });
+      mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
+    } else if (!on && mo) { mo.disconnect(); mo = null; }
+  }
   function build() {
     board.textContent = "";
+    var bar = el("div", "pro-salesbar");
+    var brand = el("a", "pro-salesbrand", "ZDOS1.3 Servizi");
+    brand.href = "https://x-zdos.it/servizi/";
+    brand.setAttribute("rel", "noopener noreferrer");
+    bar.appendChild(brand);
+    var nav = el("nav", "pro-salesnav");
+    nav.setAttribute("aria-label", "Pagine di vendita");
+    SALES.forEach(function (x) { var a = el("a", null, x[1]); a.href = x[0]; a.setAttribute("rel", "noopener noreferrer"); nav.appendChild(a); });
+    bar.appendChild(nav);
+    board.appendChild(bar);
     var ban = el("div", "banner info"); var s = el("strong", null, "Il piano gratuito resta com’è. "); ban.appendChild(s);
     ban.appendChild(document.createTextNode("Brief IA in sola lettura, pannello pubblico e questa dashboard continuano a funzionare senza pagare. Il Pro è un’aggiunta facoltativa."));
     board.appendChild(ban);
@@ -38,7 +85,12 @@
     f.appendChild(ul);
     f.appendChild(el("p", "hint", "Stato onesto: queste funzioni sono in preparazione e vengono abilitate man mano; il tuo accesso Pro le include tutte quando escono. L’accesso Pro è attivato a mano da ZDOS1.3 dopo il pagamento, entro 1 giorno lavorativo."));
     board.appendChild(f);
-    board.appendChild(el("p", "hint", "Solo informativo: non è consulenza finanziaria né una promessa di rendimento. Nessun segnale di acquisto o vendita, nessun copy trading. Prezzi IVA inclusa. Pagamento con carta su pagina sicura Stripe; fattura intestata a ZDOS1.3, P.IVA 11040550961. Termini, privacy e rimborsi: x-zdos.it/legale/termini/ · /legale/privacy/ · /legale/rimborsi/."));
+    var legal = el("p", "hint pro-legal", "Solo informativo: non è consulenza finanziaria né una promessa di rendimento. Nessun segnale di acquisto o vendita, nessun copy trading. Prezzi IVA inclusa. Pagamento con carta su pagina sicura Stripe; fattura intestata a ZDOS1.3, P.IVA 11040550961. ");
+    [["https://x-zdos.it/legale/termini/", "Termini"], ["https://x-zdos.it/legale/privacy/", "Privacy"], ["https://x-zdos.it/legale/rimborsi/", "Rimborsi"]].forEach(function (x, i) {
+      if (i) legal.appendChild(document.createTextNode(" · "));
+      var a = el("a", null, x[1]); a.href = x[0]; a.setAttribute("rel", "noopener noreferrer"); legal.appendChild(a);
+    });
+    board.appendChild(legal);
   }
   function setBtn(b, text, href) {
     b.textContent = text;
@@ -56,9 +108,15 @@
   }
   build();
   fetch(API, { cache: "no-store", credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).then(apply).catch(function () { apply(null); });
-  // titolo e apertura diretta da ?tab=pro (app.js non conosce questa scheda)
   var btn = document.querySelector('#tabs button[data-tab="pro"]');
   function title() { setTimeout(function () { var t = document.getElementById("page-title"); if (t) t.textContent = "Pro"; document.title = "Pro · ZDESK · ZDOS"; }, 0); }
+  document.querySelectorAll('#tabs button[data-tab]').forEach(function (b) {
+    b.addEventListener("click", function () {
+      var on = b.getAttribute("data-tab") === "pro";
+      setSalesMode(on);
+      if (on) title();
+    });
+  });
   if (btn) btn.addEventListener("click", title);
-  if (window.ZPRO_START === "pro" && btn) btn.click();
+  if (window.ZPRO_START === "pro" && btn) { btn.click(); setSalesMode(true); title(); }
 })();

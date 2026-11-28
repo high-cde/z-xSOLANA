@@ -12,3 +12,10 @@
 .pro-btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;pointer-events:none}
 .pro-feats{padding:14px;margin:12px 0}.pro-feats ul{margin:6px 0;padding-left:1.1em}
 .pro-soon{color:var(--muted);font-size:.82rem}
+.pro-salesbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:4px 0 12px;padding:8px 0;border-bottom:1px solid var(--line, rgba(255,255,255,.12))}
+.pro-salesbrand{font-weight:700;text-decoration:none;color:inherit}
+.pro-salesnav{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.9rem}
+.pro-salesnav a{color:inherit;opacity:.85;text-decoration:none}
+.pro-salesnav a:hover{opacity:1;text-decoration:underline}
+.pro-legal a{color:inherit}
+html.zpro-sales a[data-zpro-hide]{display:none !important}

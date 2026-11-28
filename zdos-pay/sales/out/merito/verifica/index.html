@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Verifica del metodo di pagamento · ZDOS1.3</title>
+<meta name="description" content="Verifica carta o IBAN senza addebito, per l’idoneità al merito. Pagina di ZDOS1.3.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf9ff">
+<link rel="canonical" href="https://x-zdos.it/merito/verifica/">
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/pagamenti/assets/sales.css?v=2">
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="top"><div class="wrap"><a class="brand" href="/servizi/"><i>Z</i><span>ZDOS1.3 Servizi</span></a><nav class="main" aria-label="Pagine"><a href="/servizi/">Servizi social</a><a href="/xcloud/prezzi/">xCLOUD</a><a href="/merito/verifica/" aria-current="page">Verifica metodo</a><a href="/legale/rimborsi/">Rimborsi</a></nav></div></header>
+<main id="main" class="wrap">
+
+<section class="hero doc"><h1>Verifica carta o IBAN</h1>
+<p>Serve solo a segnare l’idoneità al merito. <b>Nessun addebito</b>, nemmeno simbolico: Stripe controlla che la carta o il conto esistano (per l’IBAN mostra il mandato SEPA da accettare). Non conserviamo numeri di carta né IBAN.</p>
+</section>
+<div class="card" id="vpay-box">
+<p class="notice" id="vpay-msg" role="status">Controllo lo stato…</p>
+<p><button class="btn" id="vpay-btn" type="button" disabled>Verifica carta/IBAN (nessun addebito)</button></p>
+<div id="vpay-login" hidden>
+  <div data-firma-box>
+    <p>Per collegare la verifica al tuo wallet, accedi con una firma di accesso: non è una transazione e non muove fondi.</p>
+    <p><button class="btn" type="button" data-zdos-firma>Accedi con il wallet</button></p>
+    <div data-firma-wallets class="small"></div>
+    <p class="small" data-firma-status role="status"></p>
+  </div>
+</div>
+<p class="small">Salviamo solo l’identificativo cliente Stripe, lo stato «verificato», la data e il tuo wallet. La verifica non attiva pagamenti.</p>
+</div>
+
+</main>
+<footer><div class="wrap">
+<div><b>ZDOS1.3</b> · P.IVA 11040550961 · <span data-contact>contatto: indirizzo email in arrivo</span></div>
+<div class="l"><a href="/legale/termini/">Termini di servizio</a><a href="/legale/privacy/">Privacy</a><a href="/legale/rimborsi/">Rimborsi e recesso</a></div>
+<p class="small">Informazioni a scopo commerciale e informativo. Nessuna promessa di risultati o di rendimento.</p>
+</div></footer>
+<script src="/pagamenti/assets/sales.js?v=2" defer></script>
+<script src="/firma/firma.js?v=2" defer></script>
+<script src="/pagamenti/assets/verifica.js?v=2" defer></script>
+</body>
+</html>

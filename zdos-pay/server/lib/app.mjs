@@ -13,7 +13,7 @@ const LINK_RE = /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_\-]{8,64}$/;
 const EMAIL_RE = /^[^\s@<>"']{1,64}@[A-Za-z0-9.-]{1,120}\.[A-Za-z]{2,24}$/;
 const WALLET_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const CORS_ORIGINS = new Set(["https://x-zdos.it", "https://www.x-zdos.it", "https://zdesk.x-zdos.it", "https://ourvelvet.online"]);
-const POST_ORIGINS = new Set(["https://x-zdos.it", "https://www.x-zdos.it", "https://ourvelvet.online"]);
+const POST_ORIGINS = new Set(["https://x-zdos.it", "https://www.x-zdos.it"]); // Checkout solo da x-zdos.it, mai da ourvelvet.online
 export const RETURN_BASE = "https://x-zdos.it/verifica-metodo/"; // pagina neutra, senza collegamenti a contenuti 18+
 const MAX_WEBHOOK = 256 * 1024;
 
@@ -99,9 +99,9 @@ export function createHandler(deps) {
   // ---- verifica carta/IBAN (Checkout mode=setup, nessun addebito) ----
   async function verifyStart(req, res) {
     const rk = restrictedKey();
-    if (!rk || !webhookSecret()) return send(res, 503, { ok: false, stato: "chiave mancante", errore: "La verifica non è ancora attiva: mancano le chiavi Stripe sul server." });
     const origin = req.headers.origin;
     if (!origin || !POST_ORIGINS.has(origin)) return send(res, 403, { ok: false, errore: "origine non ammessa" });
+    if (!rk || !webhookSecret()) return send(res, 503, { ok: false, stato: "chiave mancante", errore: "La verifica non è ancora attiva: mancano le chiavi Stripe sul server." });
     if (limited("vs:" + ipOf(req), 8, 600000)) return send(res, 429, { ok: false, errore: "troppe richieste, riprova tra qualche minuto" });
     const s = await firmaSession(req);
     if (!s || !s.autenticato || !WALLET_RE.test(String(s.address || ""))) return send(res, 401, { ok: false, errore: "Accedi prima con il wallet (firma di accesso, nessuna spesa)." });

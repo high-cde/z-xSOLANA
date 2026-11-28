@@ -1,0 +1,281 @@
+{
+ "html_grep": {
+  "servizi": "pulito",
+  "xcloud": "pulito",
+  "termini": "pulito",
+  "privacy": "pulito",
+  "rimborsi": "pulito",
+  "ritorno": "pulito",
+  "merito-verifica": "pulito"
+ },
+ "render": {
+  "servizi": {
+   "scrollWidth": 412,
+   "overflow": false,
+   "title": "Servizi social · ZDOS1.3",
+   "scripts": [
+    "https://x-zdos.it/pagamenti/assets/sales.js?v=2"
+   ],
+   "n_links": 10,
+   "bad_visible": [],
+   "bottoni": [
+    {
+     "t": "Pagamenti in attivazione",
+     "href": null,
+     "dis": "true"
+    },
+    {
+     "t": "Pagamenti in attivazione",
+     "href": null,
+     "dis": "true"
+    },
+    {
+     "t": "Pagamenti in attivazione",
+     "href": null,
+     "dis": "true"
+    },
+    {
+     "t": "Pagamenti in attivazione",
+     "href": null,
+     "dis": "true"
+    },
+    {
+     "t": "Pagamenti in attivazione",
+     "href": null,
+     "dis": "true"
+    }
+   ]
+  },
+  "xcloud": {
+   "scrollWidth": 412,
+   "overflow": false,
+   "title": "xCLOUD: prezzi · ZDOS1.3",
+   "scripts": [
+    "https://x-zdos.it/pagamenti/assets/sales.js?v=2"
+   ],
+   "n_links": 10,
+   "bad_visible": [],
+   "bottoni": [
+    {
+     "t": "Pagamenti in attivazione",
+     "href": null,
+     "dis": "true"
+    },
+    {
+     "t": "Pagamenti in attivazione",
+     "href": null,
+     "dis": "true"
+    },
+    {
+     "t": "Pagamenti in attivazione",
+     "href": null,
+     "dis": "true"
+    }
+   ]
+  },
+  "termini": {
+   "scrollWidth": 412,
+   "overflow": false,
+   "title": "Termini di servizio · ZDOS1.3",
+   "scripts": [
+    "https://x-zdos.it/pagamenti/assets/sales.js?v=2"
+   ],
+   "n_links": 11,
+   "bad_visible": [],
+   "bottoni": []
+  },
+  "privacy": {
+   "scrollWidth": 412,
+   "overflow": false,
+   "title": "Privacy · ZDOS1.3",
+   "scripts": [
+    "https://x-zdos.it/pagamenti/assets/sales.js?v=2"
+   ],
+   "n_links": 9,
+   "bad_visible": [],
+   "bottoni": []
+  },
+  "rimborsi": {
+   "scrollWidth": 412,
+   "overflow": false,
+   "title": "Rimborsi, recesso e disdetta · ZDOS1.3",
+   "scripts": [
+    "https://x-zdos.it/pagamenti/assets/sales.js?v=2"
+   ],
+   "n_links": 9,
+   "bad_visible": [],
+   "bottoni": []
+  },
+  "ritorno": {
+   "scrollWidth": 412,
+   "overflow": false,
+   "title": "Verifica del metodo di pagamento · ZDOS1.3",
+   "scripts": [
+    "https://x-zdos.it/pagamenti/assets/ritorno.js?v=2",
+    "https://x-zdos.it/pagamenti/assets/sales.js?v=2"
+   ],
+   "n_links": 10,
+   "bad_visible": [],
+   "bottoni": []
+  },
+  "merito-verifica": {
+   "scrollWidth": 412,
+   "overflow": false,
+   "title": "Verifica del metodo di pagamento · ZDOS1.3",
+   "scripts": [
+    "https://x-zdos.it/pagamenti/assets/sales.js?v=2",
+    "https://x-zdos.it/firma/firma.js?v=2",
+    "https://x-zdos.it/pagamenti/assets/verifica.js?v=2"
+   ],
+   "n_links": 9,
+   "bad_visible": [],
+   "bottoni": [
+    {
+     "t": "Verifica carta/IBAN (nessun addebito)",
+     "href": null,
+     "dis": true
+    }
+   ]
+  },
+  "zdesk-pro": {
+   "scrollWidth": 412,
+   "overflow": false,
+   "title": "Pro · ZDESK · ZDOS",
+   "scripts": [
+    "https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js",
+    "https://zdesk.x-zdos.it/app.js",
+    "https://x-zdos.it/api/monetary/sdk.js",
+    "https://zdesk.x-zdos.it/lsd.js",
+    "https://zdesk.x-zdos.it/phase0.js",
+    "https://zdesk.x-zdos.it/aibrief.js",
+    "https://zdesk.x-zdos.it/pro.js"
+   ],
+   "n_links": 30,
+   "bad_visible": [
+    {
+     "href": "https://x-zdos.it/",
+     "text": "Apri ZDOS Hub ↗",
+     "hidden": false
+    },
+    {
+     "href": "https://velvet.x-zdos.it/",
+     "text": "Apri VelvetHub (18+) ↗",
+     "hidden": false
+    }
+   ],
+   "bottoni": [
+    {
+     "t": "Pagamenti in attivazione",
+     "href": null,
+     "dis": "true"
+    },
+    {
+     "t": "Pagamenti in attivazione",
+     "href": null,
+     "dis": "true"
+    },
+    {
+     "t": "Pagamenti in attivazione",
+     "href": null,
+     "dis": "true"
+    }
+   ]
+  },
+  "ov-merito": {
+   "scrollWidth": 412,
+   "overflow": false,
+   "title": "Miner merito VELVET · OurVelvet 18+",
+   "scripts": [
+    "https://ourvelvet.online/zdos-tag.js",
+    "https://ourvelvet.online/merito/badge-card.js?v=1",
+    "https://ourvelvet.online/merito/merito.js?v=1",
+    "https://ourvelvet.online/portal-assets/velvet-dock.js",
+    "https://ourvelvet.online/ov-agents/ov-ambient.js?v=2"
+   ],
+   "n_links": 21,
+   "bad_visible": [
+    {
+     "href": "https://ourvelvet.online/",
+     "text": "OV♥",
+     "hidden": false
+    },
+    {
+     "href": "https://ourvelvet.online/",
+     "text": "Home",
+     "hidden": false
+    },
+    {
+     "href": "https://ourvelvet.online/radar/",
+     "text": "Radar",
+     "hidden": false
+    },
+    {
+     "href": "https://ourvelvet.online/badge/",
+     "text": "Badge",
+     "hidden": false
+    },
+    {
+     "href": "https://ourvelvet.online/znft/",
+     "text": "zNFT",
+     "hidden": false
+    },
+    {
+     "href": "https://ourvelvet.online/merito/#regole",
+     "text": "Regole",
+     "hidden": false
+    },
+    {
+     "href": "https://ourvelvet.online/merito/#registro",
+     "text": "Registro",
+     "hidden": false
+    },
+    {
+     "href": "https://ourvelvet.online/merito/#ov",
+     "text": "$OV",
+     "hidden": false
+    },
+    {
+     "href": "https://ourvelvet.online/radar/",
+     "text": "Accedi al Radar",
+     "hidden": false
+    },
+    {
+     "href": "https://velvet.x-zdos.it/hub/",
+     "text": "Indice AI/Velvet →",
+     "hidden": false
+    },
+    {
+     "href": "https://velvet.x-zdos.it/magazine/",
+     "text": "📰 Our Velvet Magazine 18+ (25+ Riviste)",
+     "hidden": false
+    },
+    {
+     "href": "https://ourvelvet.online/magazine/",
+     "text": "💋 Velvet AGI Console (18+)",
+     "hidden": false
+    },
+    {
+     "href": "https://velvet.x-zdos.it/ai-directory/",
+     "text": "🤖 AI Directory ZDOS",
+     "hidden": false
+    },
+    {
+     "href": "https://velvet.x-zdos.it/ourvelvet",
+     "text": "🪪 Card Utente & Badge",
+     "hidden": false
+    },
+    {
+     "href": "https://velvet.x-zdos.it/accesso",
+     "text": "👑 Creator / Mistress & Slave",
+     "hidden": false
+    },
+    {
+     "href": "https://velvet.x-zdos.it/live",
+     "text": "📼 Red Velvet Videoteca Reale",
+     "hidden": false
+    }
+   ],
+   "bottoni": []
+  }
+ }
+}

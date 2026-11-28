@@ -84,7 +84,7 @@ async function req(ctx, method, p, { headers = {}, body } = {}) {
   let j = null; try { j = await r.json(); } catch {}
   return { status: r.status, json: j, headers: r.headers };
 }
-const ORIGIN = { Origin: "https://ourvelvet.online" };
+const ORIGIN = { Origin: "https://x-zdos.it" };
 const evt = (type, obj, id = "evt_" + Math.random().toString(36).slice(2)) => JSON.stringify({ id, type, livemode: false, data: { object: obj } });
 const hook = (ctx, body, secret = SECRET, t = T0) => req(ctx, "POST", "/api/pay/stripe/webhook", { headers: { "Stripe-Signature": signForTest(body, secret, t), "Content-Type": "application/json" }, body });
 
@@ -121,6 +121,7 @@ test("verify/start senza chiavi: 503 chiave mancante, nessuna chiamata a Stripe"
 test("verify/start: origine non ammessa, senza sessione wallet", async () => {
   const c = await setup();
   assert.equal((await req(c, "POST", "/api/pay/verify/start", { headers: { Origin: "https://evil.example" } })).status, 403);
+  assert.equal((await req(c, "POST", "/api/pay/verify/start", { headers: { Origin: "https://ourvelvet.online" } })).status, 403);
   assert.equal((await req(c, "POST", "/api/pay/verify/start")).status, 403);
   c.state.session = { autenticato: false };
   assert.equal((await req(c, "POST", "/api/pay/verify/start", { headers: ORIGIN })).status, 401);

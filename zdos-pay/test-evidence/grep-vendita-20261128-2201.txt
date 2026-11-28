@@ -1,0 +1,35 @@
+# Prova grep (28 nov 2026, Europe/Rome) — pagine di vendita su x-zdos.it
+# Nessun ourvelvet, velvet, 18+, ov-ambient/ov-agents, link alla home.
+
+===== https://x-zdos.it/servizi/ =====
+(nessun match)
+
+===== https://x-zdos.it/xcloud/prezzi/ =====
+(nessun match)
+
+===== https://x-zdos.it/legale/termini/ =====
+(nessun match)
+
+===== https://x-zdos.it/legale/privacy/ =====
+(nessun match)
+
+===== https://x-zdos.it/legale/rimborsi/ =====
+(nessun match)
+
+===== https://x-zdos.it/verifica-metodo/ =====
+(nessun match)
+
+===== https://x-zdos.it/merito/verifica/ =====
+(nessun match)
+
+===== ourvelvet.online/merito/ sezione verifica (solo link, niente JS Stripe) =====
+<section id="verifica">
+  <h2>Verifica carta/IBAN</h2>
+  <div class="card">
+    <p>Per risultare idoneo al merito puoi verificare carta o IBAN. <b>Nessun addebito</b>, nemmeno simbolico. La verifica avviene su una pagina di ZDOS1.3, non su questo sito: da qui non parte nessuna richiesta a Stripe.</p>
+    <p><a class="btn" href="https://x-zdos.it/merito/verifica/">Vai alla verifica su x-zdos.it</a></p>
+  </div>
+</section>
+verifica.js False
+vpay-btn False
+/api/pay False

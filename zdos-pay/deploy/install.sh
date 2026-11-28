@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Installa zdos-pay + pagine di vendita + scheda ZDESK Pro + sezione verifica nel merito. Eseguire da root sulla VPS.
+# Installa/aggiorna zdos-pay + pagine di vendita + scheda ZDESK Pro.
+# Verifica carta/IBAN solo su https://x-zdos.it/merito/verifica/; su ourvelvet.online/merito/ resta un link.
 # Uso: install.sh <cartella-staging>
-# Ogni modifica ha backup in /var/backups/zdos-pay/<ts>/ e rollback.sh. Non tocca htpasswd, ACCESS.txt, auth nginx, ne i file protetti di zdesk.
+# Backup in /var/backups/zdos-pay/<ts>/ e rollback.sh. Non tocca htpasswd, ACCESS.txt, auth nginx, né i file protetti di zdesk.
+# Non modifica links.json se già presente (active resta com'è).
 set -euo pipefail
 ST="${1:?cartella staging}"
 TS="$(date +%Y%m%d-%H%M)"
@@ -13,9 +15,20 @@ ZD=/opt/zdesk/public
 MER_CUR=/var/www/merito/current
 MER_OLD="$(readlink -f "$MER_CUR")"
 echo "[1] backup in $BK"
-cp -a "$UNI" "$BK/x-zdos-unified"; cp -a "$OVO" "$BK/ourvelvet.online"; cp -a "$ZD/index.html" "$BK/zdesk-index.html"
+cp -a "$UNI" "$BK/x-zdos-unified"
+cp -a "$OVO" "$BK/ourvelvet.online"
+cp -a "$ZD/index.html" "$BK/zdesk-index.html"
+[ -e "$ZD/pro.js" ] && cp -a "$ZD/pro.js" "$BK/zdesk-pro.js" || true
+[ -e "$ZD/pro.css" ] && cp -a "$ZD/pro.css" "$BK/zdesk-pro.css" || true
 echo "$MER_OLD" > "$BK/merito-release-prima.txt"
 ls /etc/nginx/snippets > "$BK/snippets-prima.txt"
+for f in zdos-pay-api.conf zdos-sales.conf zdos-sales-headers.conf zdos-sales-no-overlay.conf; do
+  [ -e /etc/nginx/snippets/$f ] && cp -a /etc/nginx/snippets/$f "$BK/$f" || true
+done
+if [ -d /var/www/zdos-sales ]; then cp -a /var/www/zdos-sales "$BK/zdos-sales"; fi
+if [ -d /opt/zdos-pay ]; then cp -a /opt/zdos-pay "$BK/opt-zdos-pay"; fi
+# non copiare chiavi; solo i nomi dei file presenti
+ls -l /etc/zdos-pay > "$BK/etc-zdos-pay-ls.txt" 2>/dev/null || true
 
 echo "[2] utente di sistema, cartelle"
 id zdospay >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin zdospay
@@ -37,13 +50,16 @@ install -m 644 "$ST/sales/assets/"* /var/www/zdos-sales/assets/
 chown -R www-data:www-data /var/www/zdos-sales
 
 echo "[4] nginx"
-for f in zdos-pay-api.conf zdos-sales.conf zdos-sales-headers.conf; do install -m 644 "$ST/deploy/$f" /etc/nginx/snippets/$f; done
+for f in zdos-pay-api.conf zdos-sales.conf zdos-sales-headers.conf zdos-sales-no-overlay.conf; do
+  install -m 644 "$ST/deploy/$f" /etc/nginx/snippets/$f
+done
 python3 - "$UNI" "$OVO" <<'PY'
 import sys
 uni, ovo = sys.argv[1], sys.argv[2]
 def add(path, anchor, line):
     t = open(path).read()
-    if line.strip() in t: return
+    key = line.strip().split(";")[0].strip()
+    if any(l.strip().startswith(key) for l in t.split("\n")): return
     out, done = [], False
     for l in t.split("\n"):
         out.append(l)
@@ -56,22 +72,23 @@ add(ovo, "snippets/zdos-legal.conf", "    include /etc/nginx/snippets/zdos-pay-a
 PY
 sed -i "s#/var/backups/zdos-pay/ULTIMO/#/var/backups/zdos-pay/$TS/#" "$UNI" "$OVO"
 
-echo "[5] merito: nuova release con la sezione di verifica"
+echo "[5] merito ourvelvet: solo un link alla verifica su x-zdos.it (niente JS Stripe)"
 REL="/var/www/merito/releases/${TS}-pay"
 rm -rf "$REL"; cp -a "$MER_OLD" "$REL"
-install -m 644 "$ST/merito/verifica.js" "$REL/verifica.js"
+rm -f "$REL/verifica.js"
 python3 - "$REL/index.html" "$ST/merito/section.html" <<'PY'
-import sys
-p, sec = sys.argv[1], open(sys.argv[2]).read()
+import sys, re
+p, sec = sys.argv[1], open(sys.argv[2]).read().rstrip() + "\n"
 t = open(p).read()
-if 'id="verifica"' not in t:
+t = re.sub(r'\n?<script src="/merito/verifica\.js[^"]*"></script>', "", t)
+if re.search(r'<section id="verifica">', t):
+    t, n = re.subn(r'<section id="verifica">[\s\S]*?</section>\s*', sec, t, count=1)
+    if n != 1: raise SystemExit("sezione verifica non sostituita")
+else:
     a = '<section id="classifica">'
-    assert a in t
+    if a not in t: raise SystemExit("ancora classifica non trovata")
     t = t.replace(a, sec + a, 1)
-    b = '<script src="/merito/merito.js?v=1"></script>'
-    assert b in t
-    t = t.replace(b, b + '\n<script src="/merito/verifica.js?v=1"></script>', 1)
-    open(p, "w").write(t)
+open(p, "w").write(t)
 PY
 chown -R www-data:www-data "$REL"
 
@@ -100,17 +117,26 @@ chown zdesk:zdesk "$ZD/index.html"
 echo "[7] rollback"
 cat > "$BK/rollback.sh" <<RB
 #!/usr/bin/env bash
-# Rollback zdos-pay $TS. Ripristina nginx, zdesk index.html e merito; ferma il servizio. I dati in /var/lib/zdos-pay restano.
+# Rollback zdos-pay $TS. Ripristina nginx, pagine di vendita, zdesk overlay, merito e /opt/zdos-pay.
+# Non tocca le chiavi in /etc/zdos-pay né links.json. I dati in /var/lib/zdos-pay restano.
 set -euo pipefail
 cp -a "$BK/x-zdos-unified" "$UNI"
 cp -a "$BK/ourvelvet.online" "$OVO"
 cp -a "$BK/zdesk-index.html" "$ZD/index.html"; chown zdesk:zdesk "$ZD/index.html"
-rm -f "$ZD/pro.js" "$ZD/pro.css"
+if [ -e "$BK/zdesk-pro.js" ]; then cp -a "$BK/zdesk-pro.js" "$ZD/pro.js"; chown zdesk:zdesk "$ZD/pro.js"; else rm -f "$ZD/pro.js"; fi
+if [ -e "$BK/zdesk-pro.css" ]; then cp -a "$BK/zdesk-pro.css" "$ZD/pro.css"; chown zdesk:zdesk "$ZD/pro.css"; else rm -f "$ZD/pro.css"; fi
+if [ -d "$BK/opt-zdos-pay" ]; then rm -rf /opt/zdos-pay; cp -a "$BK/opt-zdos-pay" /opt/zdos-pay; fi
+if [ -d "$BK/zdos-sales" ]; then rm -rf /var/www/zdos-sales; cp -a "$BK/zdos-sales" /var/www/zdos-sales; chown -R www-data:www-data /var/www/zdos-sales; fi
+for f in zdos-pay-api.conf zdos-sales.conf zdos-sales-headers.conf zdos-sales-no-overlay.conf; do
+  if [ -e "$BK/\$f" ]; then cp -a "$BK/\$f" /etc/nginx/snippets/\$f
+  else rm -f /etc/nginx/snippets/\$f
+  fi
+done
 ln -sfn "$MER_OLD" "$MER_CUR.new" && mv -T "$MER_CUR.new" "$MER_CUR"
 nginx -t && systemctl reload nginx
-systemctl disable --now zdos-pay 2>/dev/null || true
-rm -f /etc/nginx/snippets/zdos-pay-api.conf /etc/nginx/snippets/zdos-sales.conf /etc/nginx/snippets/zdos-sales-headers.conf
-echo "rollback completato (pagine in /var/www/zdos-sales e /opt/zdos-pay non cancellate)"
+systemctl daemon-reload
+systemctl restart zdos-pay
+echo "rollback completato: ripristinato lo stato precedente a $TS (backup $BK)"
 RB
 chmod 755 "$BK/rollback.sh"
 
@@ -121,4 +147,11 @@ systemctl enable zdos-pay >/dev/null 2>&1
 systemctl restart zdos-pay
 ln -sfn "$REL" "$MER_CUR.new" && mv -T "$MER_CUR.new" "$MER_CUR"
 systemctl reload nginx
+# conferma che l'interruttore pagamenti non è stato toccato
+python3 - <<'PY'
+import json
+d=json.load(open("/etc/zdos-pay/links.json"))
+assert d.get("active") is False, "active non è false: interrompere"
+print("links.json active=false (invariato)")
+PY
 echo "ok: backup $BK"
