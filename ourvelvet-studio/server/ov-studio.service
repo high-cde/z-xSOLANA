@@ -1,0 +1,30 @@
+[Unit]
+Description=OurVelvet Creator Studio API (127.0.0.1:4193)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/ov-studio
+Environment=NODE_ENV=production
+Environment=OV_STUDIO_HOST=127.0.0.1
+Environment=OV_STUDIO_PORT=4193
+Environment=OV_STUDIO_GEN=/var/www/ourvelvet/creator/gen
+ExecStart=/usr/bin/node /opt/ov-studio/studio-api.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/www/ourvelvet/creator/gen
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=200M
+CPUQuota=25%
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
