@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gioco merito · i personaggi di ZDOS e Velvet</title>
+<meta name="description" content="Parla con i personaggi IA di ZDOS e Velvet Pay, completa le missioni e guadagna punti merito (non sono token).">
+<link rel="stylesheet" href="/ov-agents/gioco.css?v=1">
+<link rel="stylesheet" href="/ov-agents/ov-agents.css?v=3">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<main class="g-wrap" id="ovGame">
+  <header class="g-top">
+    <a class="g-home" id="gHome" href="/">← Home</a>
+    <span class="g-tag">18+ · safeword ROSSO</span>
+  </header>
+  <section class="g-hero">
+    <p class="g-eye">ZDOS × Velvet · gioco merito</p>
+    <h1>I personaggi sono vivi: parlaci e fai le loro missioni</h1>
+    <p>Sei personaggi IA, ognuno con un compito vero. Le missioni insegnano a usare wallet, firme e rete in sicurezza e danno <b>punti merito</b>.</p>
+    <p class="g-warn">Punti merito, non sono token: non valgono denaro e non partono pagamenti.</p>
+  </section>
+  <section class="g-chars" id="gChars" aria-label="Personaggi"></section>
+  <section class="g-card">
+    <h2>Missioni di oggi</h2>
+    <div id="gMis"><p class="ova-note">Carico…</p></div>
+  </section>
+  <section class="g-card">
+    <h2>Classifica</h2>
+    <div class="g-tabs"><button type="button" class="on" data-lb="settimana">Questa settimana</button><button type="button" data-lb="totale">Sempre</button></div>
+    <ol class="g-lb" id="gLb"><li>Carico…</li></ol>
+    <p class="ova-note" id="gLbNote">Solo wallet che hanno fatto l’accesso con firma. Indirizzi abbreviati.</p>
+  </section>
+  <section class="g-card g-rules">
+    <h2>Regole dei punti</h2>
+    <ul>
+      <li>Check-in del giorno con il robottino ZDOS: <b>+5</b> al giorno.</li>
+      <li>Quiz dei 4 personaggi di Velvet Pay (3 domande, tutte giuste): <b>+10</b> ciascuno al giorno, 2 tentativi.</li>
+      <li>«Impara a verificare una firma» con Twin Cuffs: <b>+10</b> al giorno, 1 tentativo.</li>
+      <li>Indovinello del robottino OV: <b>+10</b> al giorno, 3 tentativi.</li>
+      <li>Accesso con la firma del wallet (Sign-In With Solana, non è una transazione): <b>+20</b> una volta.</li>
+      <li>Tetto: <b>60 punti al giorno</b> per giocatore. Le sessioni anonime hanno un tetto per rete; i loro punti passano al wallet al primo accesso con firma.</li>
+      <li>Chattare non dà punti. Ogni giocatore ha <b>15 messaggi IA al giorno</b>.</li>
+      <li>I punti sono registrati nel registro «punti gioco» del merito, separato dai premi: <b>i pagamenti merito sono fermi</b>.</li>
+    </ul>
+  </section>
+  <section class="g-card g-small">
+    <h2>Sicurezza e rispetto</h2>
+    <p>Solo maggiorenni. I personaggi sono oggetti e robot adulti: giocosi, mai espliciti. Scrivi <b>ROSSO</b> o tocca il pulsante rosso per fermare e azzerare la chat. Nessun personaggio ti chiederà mai seed phrase, chiavi private o password. Le risposte sono generate da IA e possono sbagliare: non sono consigli finanziari.</p>
+  </section>
+  <section class="g-card g-small" id="musica">
+    <h2>Musica lofi</h2>
+    <p>Brani di <b>HoliznaCC0</b> dall’album «Public Domain Lofi» su Free Music Archive, rilasciati con licenza <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.it" rel="noopener">CC0 1.0 (dominio pubblico)</a>, ospitati sul nostro server. Elenco e fonti: <a href="/ov-agents/musica/LICENZE.txt">LICENZE.txt</a>.</p>
+  </section>
+  <footer class="g-foot">© 2026 ZDOS1.3 · P.IVA 11040550961</footer>
+</main>
+<script src="/ov-agents/ov-agents.js?v=3" defer></script>
+<script src="/ov-agents/gioco.js?v=1" defer></script>
+</body>
+</html>

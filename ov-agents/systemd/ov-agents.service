@@ -1,0 +1,41 @@
+[Unit]
+Description=OV Agents · personaggi IA Velvet Pay/ZDOS e gioco punti merito (127.0.0.1:4210, nessuna chiave provider, nessun pagamento)
+After=network-online.target zdos-ai-gw.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ovagents
+Group=ovagents
+WorkingDirectory=/opt/ov-agents
+Environment=NODE_ENV=production
+Environment=PORT=4210
+Environment=OVA_GW=http://127.0.0.1:8091
+Environment=OVA_GW_SECRET=/etc/ov-agents/ai-gw.internal
+Environment=OVA_FIRMA=http://127.0.0.1:8905
+ExecStart=/usr/bin/node /opt/ov-agents/server.mjs
+Restart=on-failure
+RestartSec=3
+StateDirectory=ov-agents
+StateDirectoryMode=0750
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+InaccessiblePaths=/etc/zdos-agi-wallets /root /etc/zdos-fondo-merito /etc/zdos-ai-gw
+ReadOnlyPaths=/opt/ov-agents /etc/ov-agents
+MemoryMax=160M
+CPUQuota=25%
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

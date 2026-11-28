@@ -1,0 +1,28 @@
+/* OV Ambient · © 2026 ZDOS1.3 */
+#ovStars{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
+#ovStars.ov-back{z-index:-1}
+#ovStars.ov-front{z-index:0;mix-blend-mode:screen;opacity:.75}
+.ov-fx{position:absolute;z-index:6;pointer-events:none;font-size:13px;line-height:1;transform:translate(-50%,0);animation:ov-fx 2.2s ease-in-out forwards;text-shadow:0 0 6px currentColor}
+@keyframes ov-fx{0%{opacity:0;transform:translate(-50%,0) scale(.6)}15%{opacity:1}50%{transform:translate(calc(-50% + var(--dx,0px)*.5),-26px) scale(1.05)}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-4px) scale(.8)}}
+.ov-say{position:absolute;z-index:6;pointer-events:none;transform:translate(-50%,-100%);font:700 11px/1 system-ui,sans-serif;color:#2a0c1a;background:#fff4e0;border:1.5px solid #f5c36c;border-radius:10px;padding:4px 7px;box-shadow:0 2px 8px rgba(0,0,0,.25);animation:ov-say 2.1s ease forwards;white-space:nowrap}
+@keyframes ov-say{0%{opacity:0;transform:translate(-50%,-80%) scale(.7)}12%{opacity:1;transform:translate(-50%,-100%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-115%)}}
+.toy-card.ov-wave svg{animation:ov-wave 1.2s ease-in-out}
+.toy-card.ov-nod svg{animation:ov-nod 1.1s ease-in-out}
+.toy-card.ov-look-l svg{animation:ov-look-l 1.2s ease-in-out}
+.toy-card.ov-look-r svg{animation:ov-look-r 1.2s ease-in-out}
+@keyframes ov-wave{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+@keyframes ov-nod{0%,100%{transform:translateY(0)}30%{transform:translateY(-5px) scale(1.04)}60%{transform:translateY(1px)}}
+@keyframes ov-look-l{0%,100%{transform:none}35%,70%{transform:translateX(-3px) rotate(-6deg)}}
+@keyframes ov-look-r{0%,100%{transform:none}35%,70%{transform:translateX(3px) rotate(6deg)}}
+.ov-lofi{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(26,8,18,.78);border:1px solid rgba(245,195,108,.45);box-shadow:0 4px 14px rgba(0,0,0,.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:600 11px/1 system-ui,-apple-system,sans-serif;color:#ffe4ef;max-width:46vw}
+.ov-lofi button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;padding:6px 9px;border-radius:999px;color:inherit}
+.ov-lofi button:focus-visible{outline:2px solid #f5c36c;outline-offset:1px}
+.ov-l-i{font-size:9px;width:12px;text-align:center;color:#f5c36c}
+.ov-l-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:28vw}
+.ov-l-n{font-size:10px;opacity:.7;padding:6px 7px!important}
+.ov-lofi.on .ov-l-i{color:#ff6ba9}
+.ov-lofi.on:before{content:"";width:6px;height:6px;border-radius:50%;background:#ff6ba9;margin-left:7px;animation:ov-pulse 1.6s ease-in-out infinite}
+.ov-lofi.wait{border-color:#ff6ba9}
+@keyframes ov-pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.ov-fx,.ov-say{display:none}.toy-card.ov-wave svg,.toy-card.ov-nod svg,.toy-card.ov-look-l svg,.toy-card.ov-look-r svg,.ov-lofi.on:before{animation:none}}
+@media print{#ovStars,.ov-lofi{display:none}}
