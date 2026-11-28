@@ -1,0 +1,23 @@
+{
+  "id": "/app/",
+  "name": "ZDOS · Dom-Coin L$D",
+  "short_name": "ZDOS L$D",
+  "description": "Wallet Phantom in sola lettura, gioco a punti merito, cassa BONK, swap e piani ZDOS. Di ZDOS1.3.",
+  "lang": "it",
+  "start_url": "/app/?src=pwa",
+  "scope": "/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#18131a",
+  "theme_color": "#18131a",
+  "categories": ["finance", "games", "utilities"],
+  "icons": [
+    { "src": "/app/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/app/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/app/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Pay", "url": "/app/#pay", "icons": [{ "src": "/app/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Gioco merito", "url": "/app/#gioco", "icons": [{ "src": "/app/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

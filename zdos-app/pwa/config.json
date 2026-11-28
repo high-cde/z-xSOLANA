@@ -1,0 +1,11 @@
+{
+  "_nota": "Configurazione remota dell'app ZDOS: si cambia qui senza ricompilare l'APK. © 2026 ZDOS1.3",
+  "mascotte4": true,
+  "pagamentiAttivi": false,
+  "bonkWallet": "6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD",
+  "play": {
+    "_nota": "Dentro l'app Google Play: gli abbonamenti digitali (ZDESK Pro, xCLOUD) non hanno link ne prezzi finche non si usa Google Play Billing o il programma offerte esterne SEE.",
+    "abbonamentiDigitaliLink": false,
+    "serviziSocialLink": true
+  }
+}

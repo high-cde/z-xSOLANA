@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "it.xzdos.lsd",
+      "sha256_cert_fingerprints": [
+        "2C:F0:23:62:79:45:C7:95:D4:13:9C:0E:AF:2A:35:60:39:0A:1B:DB:B5:76:95:60:88:52:1C:1E:7F:4E:78:70",
+        "00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00"
+      ]
+    }
+  }
+]

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZDOS · Dom-Coin ¥L$D</title>
+<meta name="description" content="App leggera ZDOS: wallet Phantom in sola lettura, gioco a punti merito, cassa BONK, swap e piani. ZDOS1.3.">
+<meta name="theme-color" content="#18131a">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="/app/manifest.webmanifest">
+<link rel="icon" href="/app/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/app/icons/icon-192.png">
+<link rel="stylesheet" href="/app/app.css?v=2">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="top">
+  <a class="brand" href="#home" aria-label="Home">
+    <img src="/app/icons/coin-96.png" alt="" width="40" height="40">
+    <span><b>DOM-COIN <em>¥L$D</em></b><small>by ZDOS</small></span>
+  </a>
+  <span class="pill" id="modePill">FREE</span>
+</header>
+
+<main id="view" tabindex="-1">
+  <!-- HOME -->
+  <section data-view="home">
+    <div class="card hero">
+      <span class="tag">★ NON-CUSTODIAL · GRATIS ★</span>
+      <h1>Tutto ZDOS in tasca, <span>leggero</span>.</h1>
+      <p>Guarda il tuo wallet, gioca per i punti merito, segui la cassa BONK e apri lo swap. Le chiavi restano sempre in Phantom.</p>
+      <div class="stage" id="stage" aria-label="I personaggi"></div>
+      <p class="hint" id="stageHint">Tocca un personaggio per conoscerlo.</p>
+    </div>
+    <nav class="tiles">
+      <a href="#pay" class="tile t-pink"><i>◎</i><b>Pay</b><small>Wallet e L$D</small></a>
+      <a href="#gioco" class="tile t-gold"><i>★</i><b>Gioco merito</b><small>Missioni e classifica</small></a>
+      <a href="#bonk" class="tile t-orange"><i>◉</i><b>Cassa BONK</b><small>Sola lettura</small></a>
+      <a href="#swap" class="tile t-cyan"><i>⇄</i><b>Swap</b><small>ZSwap</small></a>
+      <a href="#piani" class="tile t-violet"><i>◆</i><b>Piani</b><small>Free e servizi</small></a>
+      <a href="#info" class="tile t-cream"><i>i</i><b>Info</b><small>Privacy e contatti</small></a>
+    </nav>
+  </section>
+
+  <!-- PAY -->
+  <section data-view="pay" hidden>
+    <div class="card">
+      <h2>◎ Pay · il tuo wallet</h2>
+      <p class="muted">Solo lettura: vediamo saldi pubblici, non chiediamo firme né chiavi.</p>
+      <div id="walletBox"></div>
+    </div>
+    <div class="card">
+      <h2>¥L$D in breve</h2>
+      <dl class="facts" id="lsdFacts"><dt>Caricamento…</dt><dd></dd></dl>
+      <p class="muted small">HOLD significa tenere L$D nel proprio wallet. Non è un investimento e non promettiamo rendimenti: il valore può scendere a zero.</p>
+      <div class="row">
+        <a class="btn ghost" target="_blank" rel="noopener" href="https://solscan.io/token/FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP">Vedi su explorer ↗</a>
+        <a class="btn ghost" href="#swap">Vai allo swap</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIOCO -->
+  <section data-view="gioco" hidden>
+    <div class="card">
+      <h2>★ Gioco merito</h2>
+      <p>Missioni, quiz e sfide con i personaggi fanno guadagnare <b>punti merito</b>.</p>
+      <p class="muted small">I punti merito non sono token, non si comprano e non valgono denaro.</p>
+      <div class="stage small-stage" id="stage2"></div>
+      <a class="btn gold" id="gameLink" target="_blank" rel="noopener" href="https://x-zdos.it/gioco/">Gioca le missioni ↗</a>
+    </div>
+    <div class="card">
+      <div class="row between"><h2>Classifica</h2>
+        <div class="seg" role="tablist"><button data-lb="settimana" class="on">Settimana</button><button data-lb="totale">Totale</button></div></div>
+      <ol class="lb" id="lb"><li class="empty">Caricamento…</li></ol>
+      <p class="muted small" id="lbNote"></p>
+    </div>
+  </section>
+
+  <!-- BONK -->
+  <section data-view="bonk" hidden>
+    <div class="card">
+      <h2>◉ Cassa globale BONK</h2>
+      <p class="muted">Statistiche pubbliche della cassa comune, in sola lettura. Il mining non avviene su questo telefono e l'app non usa la CPU per minare.</p>
+      <dl class="facts" id="bonkFacts"><dt>Caricamento…</dt><dd></dd></dl>
+      <p class="muted small" id="bonkNote"></p>
+      <a class="btn ghost" target="_blank" rel="noopener" id="bonkLink" href="#">Apri la pagina pubblica ↗</a>
+    </div>
+  </section>
+
+  <!-- SWAP -->
+  <section data-view="swap" hidden>
+    <div class="card">
+      <h2>⇄ ZSwap</h2>
+      <p>Lo swap si apre sul sito ZSwap, fuori dall'app. Ogni scambio lo confermi tu in Phantom: l'app non tiene fondi e non esegue scambi.</p>
+      <ul class="ticks"><li>Controlla sempre token, importo e commissioni prima di firmare.</li><li>Nessun rendimento garantito.</li></ul>
+      <a class="btn cyan" id="swapLink" target="_blank" rel="noopener" href="https://swap.x-zdos.it/">Apri ZSwap ↗</a>
+    </div>
+  </section>
+
+  <!-- PIANI -->
+  <section data-view="piani" hidden>
+    <div class="card free">
+      <h2>FREE · per sempre</h2>
+      <ul class="ticks"><li>Wallet in sola lettura e info L$D</li><li>Gioco merito e classifica</li><li>Cassa BONK in sola lettura</li><li>Link allo swap</li><li>ZDESK in versione gratuita sul sito</li></ul>
+    </div>
+    <div id="plans"></div>
+  </section>
+
+  <!-- INFO -->
+  <section data-view="info" hidden>
+    <div class="card">
+      <h2>Info</h2>
+      <p>App di <b>ZDOS1.3</b> · P.IVA 11040550961.</p>
+      <ul class="links">
+        <li><a href="/app/privacy/">Privacy dell'app</a></li>
+        <li><a target="_blank" rel="noopener" href="https://x-zdos.it/">Sito x-zdos.it ↗</a></li>
+        <li><a target="_blank" rel="noopener" href="https://discord.gg/4CGZrAAxaq">Supporto su Discord ↗</a></li>
+      </ul>
+      <p class="muted small">Non è consulenza finanziaria. Le cripto-attività sono rischiose e possono perdere tutto il loro valore. Nessuna promessa di guadagno.</p>
+      <p class="muted small" id="ver"></p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Sezioni">
+  <a href="#home" data-t="home"><i>⌂</i>Home</a>
+  <a href="#pay" data-t="pay"><i>◎</i>Pay</a>
+  <a href="#gioco" data-t="gioco"><i>★</i>Gioco</a>
+  <a href="#bonk" data-t="bonk"><i>◉</i>BONK</a>
+  <a href="#piani" data-t="piani"><i>◆</i>Piani</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/app/vendor/nacl-fast.min.js?v=1"></script>
+<script src="/app/app.js?v=2"></script>
+</body>
+</html>
