@@ -10,7 +10,7 @@
 <link rel="manifest" href="/app/manifest.webmanifest">
 <link rel="icon" href="/app/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/app/icons/icon-192.png">
-<link rel="stylesheet" href="/app/app.css?v=3">
+<link rel="stylesheet" href="/app/app.css?v=4">
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
@@ -39,6 +39,8 @@
       <a href="#swap" class="tile t-cyan"><i>⇄</i><b>Swap</b><small>ZSwap</small></a>
       <a href="#piani" class="tile t-violet"><i>◆</i><b>Piani</b><small>Free e servizi</small></a>
       <a href="#info" class="tile t-cream"><i>i</i><b>Info</b><small>Privacy e contatti</small></a>
+      <a href="#quiz" class="tile t-orange"><i>?</i><b>Quiz a temi</b><small>13 temi, +5 punti</small></a>
+      <a href="#profilo" class="tile t-pink"><i>☺</i><b>Profilo</b><small id="tileProfiloSmall">Crea il tuo avatar</small></a>
     </nav>
   </section>
 
@@ -68,6 +70,7 @@
       <p class="muted small">I punti merito non sono token, non si comprano e non valgono denaro.</p>
       <div class="stage small-stage" id="stage2"></div>
       <a class="btn gold" id="gameLink" target="_blank" rel="noopener" href="https://x-zdos.it/gioco/">Gioca le missioni ↗</a>
+      <a class="btn pink" href="#quiz">Quiz a temi: finanza, Solana, storia…</a>
     </div>
     <div class="card">
       <div class="row between"><h2>Classifica</h2>
@@ -107,6 +110,23 @@
     <div id="plans"></div>
   </section>
 
+  <!-- QUIZ A TEMI -->
+  <section data-view="quiz" hidden>
+    <div class="card">
+      <h2>? Quiz a temi</h2>
+      <div id="qzBox"><p class="muted">Carico i temi…</p></div>
+    </div>
+  </section>
+
+  <!-- PROFILO -->
+  <section data-view="profilo" hidden>
+    <div class="card">
+      <h2>☺ Il tuo micro profilo</h2>
+      <p class="muted">Un handle e un avatar generato: robottini e creature. Resta solo sul tuo telefono.</p>
+      <div id="pfBox"></div>
+    </div>
+  </section>
+
   <!-- INFO -->
   <section data-view="info" hidden>
     <div class="card">
@@ -133,5 +153,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/app/vendor/nacl-fast.min.js?v=1"></script>
 <script src="/app/app.js?v=3"></script>
+<script src="/app/app-extra.js?v=1"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /* Service worker ZDOS app: cache della sola interfaccia; i dati (saldi, classifica, BONK) sono sempre letti dalla rete. © 2026 ZDOS1.3 */
-var CACHE = "zdos-app-v3";
-var SHELL = ["/app/", "/app/app.css?v=3", "/app/app.js?v=3", "/app/vendor/nacl-fast.min.js?v=1", "/app/manifest.webmanifest", "/app/icons/coin-96.png", "/app/icons/icon-192.png", "/app/offline.html"];
+var CACHE = "zdos-app-v4";
+var SHELL = ["/app/", "/app/app.css?v=4", "/app/app.js?v=3", "/app/app-extra.js?v=1", "/app/vendor/nacl-fast.min.js?v=1", "/app/manifest.webmanifest", "/app/icons/coin-96.png", "/app/icons/icon-192.png", "/app/offline.html"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n !== CACHE; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener("fetch", function (e) {

@@ -311,6 +311,69 @@ function leaderboard() {
   };
 }
 
+/* ---------------- quiz a temi (aggiunta: temi per tutte le età + tema 18+ solo su ourvelvet.online) ---------------- */
+const QZ = { perTest: 5, pass: 4, pts: 5, attempts: 2 };
+let BANK = { temi: [] };
+try { BANK = JSON.parse(fs.readFileSync(new URL('./quiz-bank.json', import.meta.url), 'utf8')); } catch (e) { log('quiz-bank non caricato', { err: e.message }); }
+const THEMES = new Map((BANK.temi || []).map((t) => [t.id, t]));
+function adultOk(req) { return hostOf(req) === 'ourvelvet.online' && parseCookies(req.headers.cookie).ovr_age === '1'; }
+function themeAllowed(req, t) { return Boolean(t) && (!t.adulti || adultOk(req)); }
+function quizTest(user, t, attempt) {
+  const r = seeded(romeDay() + '|tema|' + t.id + '|' + user);
+  const order = t.q.map((q, i) => ({ i, k: r() })).sort((a, b) => a.k - b.k).map((x) => x.i);
+  const slice = order.slice(attempt * QZ.perTest, attempt * QZ.perTest + QZ.perTest);
+  return slice.map((qi) => {
+    const rq = seeded(romeDay() + '|tq|' + t.id + '|' + user + '|' + qi);
+    const opts = t.q[qi][1].map((text, j) => ({ text, j, k: rq() })).sort((a, b) => a.k - b.k);
+    return { qi, text: t.q[qi][0], options: opts.map((o) => o.text), correct: opts.findIndex((o) => o.j === 0) };
+  });
+}
+function quizThemes(req, id) {
+  roll();
+  return {
+    temi: [...THEMES.values()].filter((t) => themeAllowed(req, t)).map((t) => {
+      const key = id.user + '|tema-' + t.id;
+      return { id: t.id, nome: t.nome, icona: t.icona, adulti: Boolean(t.adulti), domande: t.q.length, fatto: Boolean(st.done[key]), tentativiRimasti: Math.max(0, QZ.attempts - (st.attempts[key] || 0)) };
+    }),
+    punti: QZ.pts, perTest: QZ.perTest, sogliaGiuste: QZ.pass, oggi: todayPts(id.user), tettoGiorno: LIM.pointsPerUserDay,
+    nota: 'Punti merito, non sono token. Tetto di ' + LIM.pointsPerUserDay + ' punti al giorno.',
+  };
+}
+function quizStart(req, res, id, tid) {
+  roll();
+  const t = THEMES.get(String(tid || ''));
+  if (!themeAllowed(req, t)) return send(res, 404, { ok: false, errore: 'tema non disponibile' }, id.hdr);
+  const key = id.user + '|tema-' + t.id; const used = st.attempts[key] || 0;
+  if (st.done[key]) return send(res, 200, { ok: true, chiuso: true, messaggio: 'Tema già superato oggi: torna domani.' }, id.hdr);
+  if (used >= QZ.attempts) return send(res, 200, { ok: true, chiuso: true, messaggio: 'Tentativi finiti per oggi: riprova domani.' }, id.hdr);
+  const qs = quizTest(id.user, t, used);
+  return send(res, 200, { ok: true, tema: { id: t.id, nome: t.nome }, tentativo: used + 1, tentativiMax: QZ.attempts, domande: qs.map((q) => ({ text: q.text, options: q.options })) }, id.hdr);
+}
+function quizAnswer(req, res, id, body) {
+  roll();
+  const t = THEMES.get(String(body.t || ''));
+  if (!themeAllowed(req, t)) return send(res, 404, { ok: false, errore: 'tema non disponibile' }, id.hdr);
+  const key = id.user + '|tema-' + t.id; const used = st.attempts[key] || 0;
+  const fin = (o) => send(res, 200, { ok: true, oggi: todayPts(id.user), totale: (totals.get(id.user) || { total: 0 }).total, ...o }, id.hdr);
+  if (st.done[key]) return fin({ esito: false, messaggio: 'Tema già superato oggi.' });
+  if (used >= QZ.attempts) return fin({ esito: false, messaggio: 'Tentativi finiti per oggi: riprova domani.' });
+  const qs = quizTest(id.user, t, used);
+  const ans = Array.isArray(body.answers) ? body.answers.slice(0, QZ.perTest).map(Number) : [];
+  st.attempts[key] = used + 1;
+  const right = qs.filter((q, i) => ans[i] === q.correct).length;
+  const ok = right >= QZ.pass;
+  const rev = qs.map((q, i) => ({ giusta: q.correct, tua: Number.isInteger(ans[i]) ? ans[i] : null }));
+  save();
+  if (!ok) { const left = QZ.attempts - st.attempts[key]; return fin({ esito: false, giuste: right, su: qs.length, risposte: rev, messaggio: right + ' su ' + qs.length + ' giuste: ne servono ' + QZ.pass + '. ' + (left > 0 ? 'Hai ancora un tentativo, con altre domande.' : 'Tentativi finiti per oggi.') }); }
+  st.done[key] = 1;
+  let pts = QZ.pts;
+  pts = Math.min(pts, Math.max(0, LIM.pointsPerUserDay - todayPts(id.user)));
+  if (!id.wallet) { const usedIp = st.anonIp[id.ipH] || 0; pts = Math.min(pts, Math.max(0, LIM.anonPointsPerIpDay - usedIp)); st.anonIp[id.ipH] = usedIp + pts; }
+  save();
+  if (pts > 0) award(id.user, 'tema-' + t.id, pts);
+  return fin({ esito: true, giuste: right, su: qs.length, risposte: rev, pts, messaggio: 'Tema superato!' + (pts > 0 ? ' +' + pts + ' punti merito.' : ' Tetto di punti di oggi raggiunto.') });
+}
+
 /* ---------------- HTTP ---------------- */
 function send(res, code, body, hdr) { const b = Buffer.from(JSON.stringify(body)); res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': b.length, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...(hdr || {}) }); res.end(b); }
 function readJson(req) { return new Promise((ok, ko) => { let n = 0; const c = []; req.on('data', (d) => { n += d.length; if (n > 8192) { ko(Object.assign(new Error('troppo grande'), { code: 413 })); req.destroy(); } else c.push(d); }); req.on('end', () => { try { ok(c.length ? JSON.parse(Buffer.concat(c).toString('utf8')) : {}); } catch { ko(Object.assign(new Error('JSON non valido'), { code: 400 })); } }); req.on('error', ko); }); }
@@ -326,16 +389,19 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && p === '/leaderboard') return send(res, 200, { ok: true, ...leaderboard() });
     const id = await ident(req, res);
     if (limited(id.ipH, 40)) return send(res, 429, { ok: false, errore: 'troppe richieste, riprova tra un minuto' }, id.hdr);
+    if (req.method === 'GET' && p === '/quiz/temi') return send(res, 200, { ok: true, ...quizThemes(req, id) }, id.hdr);
+    if (req.method === 'GET' && p === '/quiz/start') return quizStart(req, res, id, url.searchParams.get('t'));
     if (req.method === 'GET' && p === '/me') {
       roll();
       const t = totals.get(id.user) || { total: 0 };
       return send(res, 200, { ok: true, wallet: id.wallet ? short(id.wallet) : null, anonimo: !id.wallet, oggi: todayPts(id.user), totale: t.total, tettoGiorno: LIM.pointsPerUserDay, chatRimaste: Math.max(0, LIM.chatPerUserDay - (st.chatUser[id.user] || 0)), chatGiorno: LIM.chatPerUserDay, missions: missionState(id.user, id.wallet), nota: 'Punti merito, non sono token.' }, id.hdr);
     }
-    if (req.method === 'POST' && (p === '/chat' || p === '/mission' || p === '/rosso')) {
+    if (req.method === 'POST' && (p === '/chat' || p === '/mission' || p === '/rosso' || p === '/quiz/answer')) {
       if (!originOk(req)) return send(res, 403, { ok: false, errore: 'origine non ammessa' }, id.hdr);
       let body; try { body = await readJson(req); } catch (e) { return send(res, e.code || 400, { ok: false, errore: e.message }, id.hdr); }
       if (p === '/chat') return chat(req, res, id, body);
       if (p === '/mission') return mission(req, res, id, body);
+      if (p === '/quiz/answer') return quizAnswer(req, res, id, body);
       const ch = String(body.character || ''); for (const k of [...histories.keys()]) if (k.startsWith(id.user + '|') && (!ch || k.endsWith('|' + ch))) histories.delete(k);
       return send(res, 200, { ok: true, rosso: true }, id.hdr);
     }

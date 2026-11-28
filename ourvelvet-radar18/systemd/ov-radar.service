@@ -1,0 +1,26 @@
+[Unit]
+Description=OurVelvet Radar 18+ · profili, swipe, match e chat con consenso reciproco (127.0.0.1:4220, nessun pagamento)
+After=network-online.target zdos-firma.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ovradar
+Group=ovradar
+WorkingDirectory=/opt/ov-radar
+Environment=NODE_ENV=production
+Environment=PORT=4220
+Environment=RADAR_FIRMA=http://127.0.0.1:8905
+ExecStart=/usr/bin/node /opt/ov-radar/server.mjs
+Restart=on-failure
+RestartSec=3
+StateDirectory=ov-radar
+StateDirectoryMode=0750
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
