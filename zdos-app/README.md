@@ -16,7 +16,7 @@ App Android per Google Play di **ZDOS1.3** (P.IVA 11040550961): Trusted Web Acti
 - **Gioco merito**: classifica da `/api/ov-agents/leaderboard`, missioni su `/gioco/` (aperte fuori dall'app).
 - **Cassa BONK**: statistiche pubbliche `api.unmineable.com/v4` in sola lettura + link esterno. Nessun mining sul telefono.
 - **Swap**: link esterno a `https://swap.x-zdos.it/` (non incorporato, così l'app non è un exchange).
-- **Piani**: FREE sempre; servizi social con link a `/servizi/`; ZDESK Pro e xCLOUD con link a `/zdesk-pro/` e `/xcloud/prezzi/` **solo sul web**: nell'app Play niente prezzi né link (vedi policy).
+- **Piani**: FREE sempre; servizi social con link a `/servizi/`; ZDESK Pro e xCLOUD con link a `zdesk.x-zdos.it/?tab=pro` (la pagina /zdesk-pro/ oggi è 404) e `/xcloud/prezzi/` **solo sul web**: nell'app Play niente prezzi né link (vedi policy).
 
 `pwa/config.json` si cambia senza ricompilare l'APK: `mascotte4` (mostra i 4 personaggi Velvet), `pagamentiAttivi`, `play.abbonamentiDigitaliLink`, `play.serviziSocialLink`.
 

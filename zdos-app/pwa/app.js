@@ -184,7 +184,7 @@
   var DEF_PIANI = {
     social: { titolo: "Servizi social (persone vere)", url: "https://x-zdos.it/servizi/", desc: "Gestione profili, contenuti, grafiche e report, fatti dal team ZDOS1.3 fuori dall'app. Niente follower o like comprati.",
       voci: [["Audit social", "149 €"], ["Gestione Base", "290 €/mese"], ["Gestione Plus", "590 €/mese"], ["Gestione Pro", "990 €/mese"], ["10 grafiche", "120 €"]] },
-    zdesk: { titolo: "ZDESK Pro", url: "https://x-zdos.it/zdesk-pro/", desc: "Brief IA e radar completi su ZDESK.", voci: [["7 giorni", "4 €"], ["Mensile", "9 €/mese"], ["Annuale", "79 €/anno"]] },
+    zdesk: { titolo: "ZDESK Pro", url: "https://zdesk.x-zdos.it/?tab=pro", desc: "Brief IA e radar completi su ZDESK.", voci: [["7 giorni", "4 €"], ["Mensile", "9 €/mese"], ["Annuale", "79 €/anno"]] },
     xcloud: { titolo: "xCLOUD per aziende", url: "https://x-zdos.it/xcloud/prezzi/", desc: "Spazio e strumenti cloud per aziende.", voci: [["Starter (prova 14 gg)", "12 €/mese"], ["Pro", "33 €/mese"], ["Business", "79 €/mese"]] }
   };
   function planCard(p, mode) {
