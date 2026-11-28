@@ -1,0 +1,20 @@
+# Da applicare SOLO in /etc/nginx/sites-enabled/x-zdos-unified (server 443 di x-zdos.it).
+# Sostituisce: location ^~ /radar { proxy_pass 127.0.0.1:8878; ... }
+# così /radar18 non finisce più sul vecchio Meat Radar.
+    location ^~ /radar18 {
+        return 301 https://ourvelvet.online/radar18/;
+    }
+    location = /radar {
+        proxy_pass http://127.0.0.1:8878/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        add_header Cache-Control "no-store, no-cache, must-revalidate";
+    }
+    location ^~ /radar/ {
+        proxy_pass http://127.0.0.1:8878/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        add_header Cache-Control "no-store, no-cache, must-revalidate";
+    }

@@ -59,7 +59,7 @@
       '<p class="rv-bio">' + esc(p.bio || "") + "</p>" +
       '<div class="rv-chips">' + p.interests.map(function (t) { return '<span class="rv-chip">' + esc(t) + "</span>"; }).join("") + "</div>" +
       (p.limits.length ? '<p class="rv-lab">Limiti</p><div class="rv-chips">' + p.limits.map(function (t) { return '<span class="rv-chip lim">' + esc(t) + "</span>"; }).join("") + "</div>" : "") +
-      '<p class="rv-safe">Safeword: ROSSO · consenso reciproco, sempre.</p>';
+      '<p class="rv-safe">Safeword: ROSSO</p>';
   }
 
   /* ---------- radar / deck ---------- */

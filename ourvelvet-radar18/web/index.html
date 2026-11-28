@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="/ov-agents/gioco.css?v=1">
 <link rel="stylesheet" href="/ov-agents/ov-agents.css?v=3">
-<link rel="stylesheet" href="/radar18/radar.css?v=1">
+<link rel="stylesheet" href="/radar18/radar.css?v=2">
 <link rel="icon" href="data:,">
 </head>
 <body>
@@ -17,18 +17,17 @@
     <a class="g-home" href="/">← Home</a>
     <span class="g-tag">18+ · safeword ROSSO</span>
   </header>
-  <section class="g-hero">
+  <section class="g-hero rv-hero">
     <p class="g-eye">OurVelvet · Radar 18+</p>
-    <h1>Fai swipe, fai match: la chat si apre solo se lo volete entrambi</h1>
-    <p>Profili per ruolo con avatar ZNFT generati, distanza in km (a livello di città) e tanta ironia. Qui si gioca con le regole: <b>consenso, rispetto, nessun incontro a pagamento</b>.</p>
-    <p class="g-warn">Solo maggiorenni · <a href="/radar18/regole/">Regole</a></p>
+    <h1>Swipe e match, chat solo se lo volete entrambi</h1>
   </section>
 
   <nav class="g-tabs rv-tabs" aria-label="Sezioni del Radar">
-    <button type="button" class="on" data-tab="radar">📡 Radar</button>
-    <button type="button" data-tab="match">💞 Match</button>
-    <button type="button" data-tab="profilo">🎭 Profilo</button>
-    <button type="button" data-tab="quiz">🌹 Quiz 18+</button>
+    <button type="button" class="on" data-tab="radar">Radar</button>
+    <button type="button" data-tab="match">Match</button>
+    <button type="button" data-tab="profilo">Profilo</button>
+    <button type="button" data-tab="quiz">Quiz</button>
+    <a class="rv-tabex" href="https://zx.x-zdos.it/rivista/" target="_blank" rel="noopener noreferrer">ARIA</a>
   </nav>
 
   <section class="rv-pane" id="pane-radar">
@@ -40,10 +39,9 @@
         <select id="fRaggio" class="rv-sel"><option value="50">50 km</option><option value="150">150 km</option><option value="400">400 km</option><option value="2000" selected>Tutta Italia</option></select>
       </div>
       <div class="rv-row" id="fAreaRow">
-        <label class="rv-lab" for="fArea">La tua area</label>
-        <select id="fArea" class="rv-sel"></select>
+        <label class="rv-lab" for="fArea">Area</label>
+        <select id="fArea" class="rv-sel" title="Solo la città, mai la posizione esatta"></select>
       </div>
-      <p class="ova-note">Mostriamo solo la città e una distanza arrotondata a 5 km: mai la posizione esatta.</p>
     </div>
     <div id="deck" class="rv-deck" aria-live="polite"></div>
     <div class="rv-actions" id="deckActions" hidden>
@@ -57,40 +55,53 @@
 
   <section class="rv-pane" id="pane-match" hidden>
     <div class="g-card"><h2>I tuoi match</h2>
-      <p class="ova-note">Il match non apre nessuna chat da solo: uno dei due invia una richiesta e l’altro la deve accettare. Scrivere <b>ROSSO</b> in chat chiude subito tutto.</p>
+      <p class="ova-note">Il match non apre la chat da solo: serve una richiesta accettata. Scrivere <b>ROSSO</b> chiude tutto.</p>
       <div id="matchList"><p class="ova-note">Carico…</p></div>
     </div>
     <div class="g-card" id="chatBox" hidden>
-      <div class="rv-chathead"><b id="chatWho"></b><button type="button" class="rv-mini" id="chatClose">Chiudi chat</button><button type="button" class="rv-mini red" id="chatRosso">ROSSO</button></div>
+      <div class="rv-chathead"><b id="chatWho"></b><button type="button" class="rv-mini" id="chatClose">Chiudi</button><button type="button" class="rv-mini red" id="chatRosso">ROSSO</button></div>
       <div class="rv-log" id="chatLog"></div>
       <form class="ova-form" id="chatForm" autocomplete="off"><input id="chatTxt" maxlength="300" placeholder="Scrivi (niente contatti, link o soldi)"><button type="submit">Invia</button></form>
-      <p class="ova-note">Vietati: numeri, link, altri social, denaro, incontri a pagamento, contenuti espliciti.</p>
     </div>
   </section>
 
   <section class="rv-pane" id="pane-profilo" hidden>
     <div class="g-card" id="loginCard"><h2>Accedi con il wallet</h2>
-      <p>Usiamo la firma del wallet (Sign-In With Solana): <b>non è una transazione</b> e non muove fondi. Serve solo a sapere che il profilo è tuo.</p>
+      <p>Firma del wallet (Sign-In With Solana): <b>non è una transazione</b> e non muove fondi.</p>
       <div id="firmaBox"></div>
     </div>
     <div class="g-card" id="profCard" hidden>
-      <h2 id="profTitle">Crea il tuo micro profilo</h2>
+      <h2 id="profTitle">Il tuo micro profilo</h2>
       <div class="rv-pcard">
         <div class="rv-av" id="pAv"></div>
-        <div class="rv-pmeta"><b id="pHandle">@handle</b><span id="pRole">Ruolo</span><small>Safeword: <b>ROSSO</b></small></div>
+        <div class="rv-pmeta"><b id="pHandle">@handle</b><span id="pRole">Scegli un ruolo</span><small>Safeword: <b>ROSSO</b></small>
+          <button type="button" class="rv-mini" id="pRoll">Nuovo avatar</button>
+        </div>
       </div>
-      <button type="button" class="ova-btn rv-wide" id="pRoll">🎲 Nuovo avatar</button>
-      <label class="rv-lab" for="fHandle">Handle (a-z, 0-9, _ · da 3 a 20)</label>
-      <input id="fHandle" class="rv-in" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="es. velluto_77">
-      <p class="rv-lab">Ruolo</p><div class="rv-chips" id="pRoles"></div>
-      <label class="rv-lab" for="pArea">Area (solo città, mai la posizione esatta)</label>
-      <select id="pArea" class="rv-sel rv-wide"></select>
-      <p class="rv-lab">Interessi (fino a 8)</p><div class="rv-chips" id="pInt"></div>
-      <p class="rv-lab">I miei limiti (fino a 8)</p><div class="rv-chips" id="pLim"></div>
-      <label class="rv-lab" for="pBio">Mini bio (max 160 caratteri)</label>
-      <textarea id="pBio" class="rv-in" rows="3" maxlength="160" placeholder="Una riga simpatica. Niente contatti, link o prezzi."></textarea>
-      <label class="rv-chk"><input type="checkbox" id="cAdult"> Ho 18 anni compiuti.</label>
-      <label class="rv-chk"><input type="checkbox" id="cCons"> Accetto le <a href="/radar18/regole/" target="_blank" rel="noopener">regole</a>: consenso, nessun incontro a pagamento, nessun contatto esterno.</label>
+
+      <details class="rv-acc" open>
+        <summary>Identità</summary>
+        <label class="rv-lab" for="fHandle">Handle (a-z, 0-9, _ · da 3 a 20)</label>
+        <input id="fHandle" class="rv-in" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="es. velluto_77">
+        <p class="rv-lab">Ruolo</p><div class="rv-chips" id="pRoles"></div>
+        <label class="rv-lab" for="pArea">Area (solo città)</label>
+        <select id="pArea" class="rv-sel rv-wide"></select>
+      </details>
+
+      <details class="rv-acc">
+        <summary>Interessi e limiti</summary>
+        <p class="rv-lab">Interessi (fino a 8)</p><div class="rv-chips" id="pInt"></div>
+        <p class="rv-lab">I miei limiti (fino a 8)</p><div class="rv-chips" id="pLim"></div>
+      </details>
+
+      <details class="rv-acc" open>
+        <summary>Bio e dichiarazioni</summary>
+        <label class="rv-lab" for="pBio">Mini bio (max 160 caratteri)</label>
+        <textarea id="pBio" class="rv-in" rows="3" maxlength="160" placeholder="Una riga simpatica. Niente contatti, link o prezzi."></textarea>
+        <label class="rv-chk"><input type="checkbox" id="cAdult"> Ho 18 anni compiuti.</label>
+        <label class="rv-chk"><input type="checkbox" id="cCons"> Accetto le <a href="/radar18/regole/" target="_blank" rel="noopener">regole</a>: consenso, nessun incontro a pagamento, nessun contatto esterno.</label>
+      </details>
+
       <button type="button" class="ova-btn rv-wide" id="pSave">Salva profilo</button>
       <button type="button" class="rv-mini red rv-wide" id="pDel" hidden>Elimina il mio profilo e i miei dati</button>
       <p class="ova-note" id="pMsg"></p>
@@ -98,17 +109,13 @@
   </section>
 
   <section class="rv-pane" id="pane-quiz" hidden>
-    <div class="g-card"><h2>🌹 Consenso e cultura del piacere</h2>
-      <p>Quiz educativo e non esplicito: consenso, limiti, safeword, privacy e sicurezza. 5 domande, servono 4 giuste per <b>+5 punti merito</b> (non sono token). Solo qui, mai nell’app.</p>
+    <div class="g-card"><h2>Consenso e cultura del piacere</h2>
+      <p>Quiz educativo e non esplicito. 5 domande, 4 giuste per <b>+5 punti merito</b> (non sono token). Solo qui, mai nell’app.</p>
       <div id="qBox"><button type="button" class="ova-btn" id="qStart">Inizia il quiz</button></div>
     </div>
   </section>
 
-  <section class="g-card g-small">
-    <h2>Sicurezza e rispetto</h2>
-    <p>Solo adulti, solo consenso. Nessun incontro a pagamento, nessuna escort, nessun prezzo. I profili con etichetta «profilo demo» sono dimostrativi: dietro non c’è nessuno. Puoi <b>segnalare</b> o <b>bloccare</b> chiunque, sempre. Le segnalazioni di minori o di denaro nascondono subito il profilo. Il quiz è educativo. <a href="/radar18/regole/">Leggi le regole</a>.</p>
-  </section>
-  <footer class="g-foot">© 2026 ZDOS1.3 · P.IVA 11040550961</footer>
+  <footer class="g-foot">Solo adulti · niente incontri a pagamento · <a href="/radar18/regole/">Regole</a><br>© 2026 ZDOS1.3 · P.IVA 11040550961</footer>
 </main>
 
 <div class="rv-gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gateT">
@@ -123,7 +130,7 @@
     <p class="ova-note" id="gMsg"></p>
   </div>
 </div>
-<script src="/radar18/radar-avatar.js?v=1" defer></script>
-<script src="/radar18/radar.js?v=1" defer></script>
+<script src="/radar18/radar-avatar.js?v=2" defer></script>
+<script src="/radar18/radar.js?v=2" defer></script>
 </body>
 </html>
