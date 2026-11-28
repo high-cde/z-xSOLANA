@@ -1,0 +1,78 @@
+# /etc/zdos-pay/KEY.FORMAT  -  ZDOS Pay (ZDOS1.3, P.IVA 11040550961)
+# Questo file e solo la specifica. Le chiavi vere le crea doc. Non scriverle mai in chat, in email o in un ticket.
+#
+# ============================================================
+# 1) FILE E PERMESSI  (scelta unica, valida per tutti)
+# ============================================================
+#   /etc/zdos-pay/stripe.restricted   contiene SOLO la chiave ristretta:  rk_live_...   oppure   rk_test_...
+#   /etc/zdos-pay/stripe.webhook      contiene SOLO il segreto webhook:    whsec_...
+#
+#   Permessi: 640, proprietario root, gruppo zdospay   (root scrive, il servizio zdospay legge, nessun altro)
+#   Una sola riga, senza virgolette, senza spazi.
+#
+#   Come crearli (la chiave NON resta nella cronologia del terminale):
+#     sudo install -m 640 -o root -g zdospay /dev/null /etc/zdos-pay/stripe.restricted
+#     read -rsp "Incolla la chiave rk_... e premi Invio: " K; echo
+#     printf '%s' "$K" | sudo tee /etc/zdos-pay/stripe.restricted >/dev/null; unset K
+#
+#     sudo install -m 640 -o root -g zdospay /dev/null /etc/zdos-pay/stripe.webhook
+#     read -rsp "Incolla il segreto whsec_... e premi Invio: " K; echo
+#     printf '%s' "$K" | sudo tee /etc/zdos-pay/stripe.webhook >/dev/null; unset K
+#
+#   Controllo (non stampa le chiavi):
+#     sudo ls -l /etc/zdos-pay/        (devono comparire -rw-r----- root zdospay)
+#     curl -s http://127.0.0.1:8921/api/pay/status     (stato deve diventare "attivo")
+#
+# ============================================================
+# 2) PERMESSI DELLA CHIAVE RISTRETTA (dashboard Stripe > Sviluppatori > Chiavi API > Crea chiave con restrizioni)
+# ============================================================
+#   Checkout Sessions ....... Scrittura (Write)
+#   Customers ............... Scrittura (Write)
+#   SetupIntents ............ Lettura (Read)
+#   Tutto il resto .......... Nessuno (None)
+#   Webhook Endpoints ....... NON serve (il segreto whsec_ si copia dalla pagina del webhook)
+#   Nessun permesso su: Charges, PaymentIntents, Payouts, Balance, Refunds, Connect, Issuing.
+#   Il servizio NON addebita nulla: crea solo sessioni "setup" (verifica del metodo di pagamento).
+#   Se Stripe vi mostra solo la chiave una volta, copiatela subito nel file e poi non conservatela altrove.
+#   Prima si prova con le chiavi di TEST (rk_test_...), poi si sostituiscono con rk_live_... (stessi permessi).
+#
+# ============================================================
+# 3) WEBHOOK DA REGISTRARE NELLA DASHBOARD STRIPE (Sviluppatori > Webhook > Aggiungi endpoint)
+# ============================================================
+#   URL dell'endpoint:   https://x-zdos.it/api/pay/stripe/webhook
+#   Eventi da selezionare (solo questi due):
+#       checkout.session.completed
+#       setup_intent.succeeded
+#   Dopo il salvataggio Stripe mostra il "Segreto di firma" (whsec_...): va nel file stripe.webhook.
+#   Il servizio verifica la firma Stripe-Signature (tolleranza 5 minuti) e ignora gli eventi duplicati.
+#   Gli eventi dei Payment Link (acquisti) arrivano allo stesso endpoint solo se li selezionate: non servono e vengono ignorati.
+#   Modalita test e live hanno segreti diversi: se passate da test a live, registrate un webhook anche in live e cambiate il file.
+#
+# ============================================================
+# 4) RIAVVIO
+# ============================================================
+#   Le chiavi vengono rilette da sole quando il file cambia. Se volete riavviare comunque:
+#     sudo systemctl restart zdos-pay
+#     sudo systemctl status zdos-pay --no-pager
+#   Stato rapido:  curl -s http://127.0.0.1:8921/api/pay/status
+#     "stato":"chiave mancante"  = mancano uno o entrambi i file (o il formato non e rk_.../whsec_...)
+#     "stato":"attivo"           = chiavi lette; la verifica carta/IBAN e disponibile
+#
+# ============================================================
+# 5) LINK DI PAGAMENTO (non segreti)  -  /etc/zdos-pay/links.json
+# ============================================================
+#   {"active": false, "contact_email": "", "links": {"zdesk_pass7": "https://buy.stripe.com/...", ...}}
+#   active = false  ->  tutti i pulsanti di acquisto mostrano "Pagamenti in attivazione" e sono disattivati
+#   active = true   ->  i pulsanti si attivano (un pulsante senza link mostra "In arrivo")
+#   Si cambia con:   sudo zdos-pay-ctl activate | deactivate | set-link <id> <url> | set-email <email> | show
+#   id validi: zdesk_pass7 zdesk_mensile zdesk_annuale xcloud_starter xcloud_pro xcloud_business
+#              social_audit social_base social_plus social_pro social_grafiche
+#
+# ============================================================
+# 6) COSA SI SALVA (SQLite /var/lib/zdos-pay/pay.db)
+# ============================================================
+#   Solo: id cliente Stripe (cus_...), stato (in_attesa / verificato), data e ora, wallet del merito.
+#   Nessun numero di carta, nessun IBAN, nessuna email. La verifica segna solo l'idoneita al merito:
+#   non attiva pagamenti e non cambia STOP ne emissionsLive=false.
+#
+# ROLLBACK:  /var/backups/zdos-pay/<timestamp>/rollback.sh

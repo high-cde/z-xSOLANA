@@ -1,0 +1,17 @@
+{
+  "active": false,
+  "contact_email": "",
+  "links": {
+    "zdesk_pass7": "https://buy.stripe.com/5kQ9ANbYYal4g2G3Fu1gs00",
+    "zdesk_mensile": "https://buy.stripe.com/8x26oBbYYdxgaIm3Fu1gs01",
+    "zdesk_annuale": "https://buy.stripe.com/cNi00d7II50Kg2Gdg41gs02",
+    "xcloud_starter": "https://buy.stripe.com/14A7sFfba64O6s6ek81gs03",
+    "xcloud_pro": "https://buy.stripe.com/3cIfZb1kk9h0aIm5NC1gs04",
+    "xcloud_business": "https://buy.stripe.com/cNidR38MM64O6s64Jy1gs05",
+    "social_audit": "https://buy.stripe.com/aFabIV0gg78S17Mdg41gs06",
+    "social_base": "https://buy.stripe.com/eVqeV78MMfFo3fUgsg1gs08",
+    "social_plus": "https://buy.stripe.com/dRm00d7IIdxg03I6RG1gs07",
+    "social_pro": "https://buy.stripe.com/eVq7sF1kkal42bQ2Bq1gs09",
+    "social_grafiche": "https://buy.stripe.com/9B6dR3aUUdxgdUya3S1gs0a"
+  }
+}

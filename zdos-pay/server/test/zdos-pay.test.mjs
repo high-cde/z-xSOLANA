@@ -1,0 +1,229 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import http from "node:http";
+import { verifySignature, parseHeader, signForTest } from "../lib/stripesig.mjs";
+import { openDb } from "../lib/db.mjs";
+import { createHandler, LINK_IDS } from "../lib/app.mjs";
+
+const SECRET = "whsec_TESTfinto1234567890abcdef"; // segreto finto, solo per i test
+const RK = "rk_test_FINTA1234567890abcdef";
+const WALLET = "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"; // indirizzo pubblico di esempio, solo per forma
+const T0 = 1_800_000_000;
+
+// ---------- firma ----------
+test("firma: valida", () => {
+  const body = '{"id":"evt_1","type":"x"}';
+  const h = signForTest(body, SECRET, T0);
+  assert.equal(verifySignature(body, h, SECRET, { nowS: T0 + 10 }).ok, true);
+});
+test("firma: Buffer e stringa equivalenti", () => {
+  const body = '{"a":"è"}';
+  const h = signForTest(body, SECRET, T0);
+  assert.equal(verifySignature(Buffer.from(body), h, SECRET, { nowS: T0 }).ok, true);
+});
+test("firma: segreto sbagliato", () => {
+  const body = "{}"; const h = signForTest(body, "whsec_ALTRO_segreto_xxxxxxxxxx", T0);
+  assert.deepEqual(verifySignature(body, h, SECRET, { nowS: T0 }), { ok: false, motivo: "firma_non_valida" });
+});
+test("firma: corpo alterato", () => {
+  const h = signForTest('{"a":1}', SECRET, T0);
+  assert.equal(verifySignature('{"a":2}', h, SECRET, { nowS: T0 }).motivo, "firma_non_valida");
+});
+test("firma: timestamp alterato", () => {
+  const h = signForTest("{}", SECRET, T0).replace(`t=${T0}`, `t=${T0 + 1}`);
+  assert.equal(verifySignature("{}", h, SECRET, { nowS: T0 }).motivo, "firma_non_valida");
+});
+test("firma: fuori tolleranza (301 s) e dentro (300 s)", () => {
+  const h = signForTest("{}", SECRET, T0);
+  assert.equal(verifySignature("{}", h, SECRET, { nowS: T0 + 301 }).motivo, "timestamp_fuori_tolleranza");
+  assert.equal(verifySignature("{}", h, SECRET, { nowS: T0 + 300 }).ok, true);
+  assert.equal(verifySignature("{}", h, SECRET, { nowS: T0 - 301 }).motivo, "timestamp_fuori_tolleranza");
+});
+test("firma: tolleranza 0 rifiutata", () => {
+  const h = signForTest("{}", SECRET, T0);
+  assert.equal(verifySignature("{}", h, SECRET, { toleranceS: 0, nowS: T0 }).ok, false);
+});
+test("firma: intestazione mancante o malformata", () => {
+  for (const h of [undefined, "", "t=abc,v1=zz", `t=${T0}`, `v1=${"a".repeat(64)}`]) assert.equal(verifySignature("{}", h, SECRET, { nowS: T0 }).ok, false);
+});
+test("firma: più v1, basta una valida (rotazione segreto)", () => {
+  const good = signForTest("{}", SECRET, T0).split("v1=")[1];
+  const h = `t=${T0},v1=${"0".repeat(64)},v1=${good}`;
+  assert.equal(parseHeader(h).v1.length, 2);
+  assert.equal(verifySignature("{}", h, SECRET, { nowS: T0 }).ok, true);
+});
+test("firma: segreto mancante", () => {
+  assert.equal(verifySignature("{}", signForTest("{}", SECRET, T0), "", { nowS: T0 }).motivo, "segreto_mancante");
+});
+
+// ---------- servizio ----------
+function setup({ keys = true, links } = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "zp-"));
+  if (keys) { fs.writeFileSync(path.join(dir, "stripe.restricted"), RK + "\n"); fs.writeFileSync(path.join(dir, "stripe.webhook"), SECRET + "\n"); }
+  if (links) fs.writeFileSync(path.join(dir, "links.json"), JSON.stringify(links));
+  const db = openDb(":memory:");
+  const calls = [];
+  let n = 0;
+  const stripe = async (key, p, params) => {
+    calls.push({ key, p, params });
+    if (p === "/v1/customers") return { id: "cus_TEST" + (++n), livemode: false };
+    if (p === "/v1/checkout/sessions") return { id: "cs_test_SESSIONE" + (++n) + "abcdefghij", url: "https://checkout.stripe.com/c/pay/cs_test_x" };
+    throw new Error("inatteso");
+  };
+  const state = { session: { autenticato: true, address: WALLET } };
+  const clock = { t: T0 * 1000 };
+  const handler = createHandler({ db, confDir: dir, stripe, firmaSession: async () => state.session, now: () => clock.t, log: () => {} });
+  const srv = http.createServer(handler);
+  return new Promise((resolve) => srv.listen(0, "127.0.0.1", () => resolve({ srv, db, calls, state, clock, dir, port: srv.address().port, close: () => { srv.closeAllConnections(); srv.close(); } })));
+}
+async function req(ctx, method, p, { headers = {}, body } = {}) {
+  const r = await fetch(`http://127.0.0.1:${ctx.port}${p}`, { method, headers, body });
+  let j = null; try { j = await r.json(); } catch {}
+  return { status: r.status, json: j, headers: r.headers };
+}
+const ORIGIN = { Origin: "https://ourvelvet.online" };
+const evt = (type, obj, id = "evt_" + Math.random().toString(36).slice(2)) => JSON.stringify({ id, type, livemode: false, data: { object: obj } });
+const hook = (ctx, body, secret = SECRET, t = T0) => req(ctx, "POST", "/api/pay/stripe/webhook", { headers: { "Stripe-Signature": signForTest(body, secret, t), "Content-Type": "application/json" }, body });
+
+test("stato: senza chiavi = 'chiave mancante'", async () => {
+  const c = await setup({ keys: false });
+  const r = await req(c, "GET", "/api/pay/status");
+  assert.equal(r.status, 200);
+  assert.equal(r.json.stato, "chiave mancante");
+  assert.deepEqual(r.json.chiavi, { restricted: false, webhook: false });
+  assert.equal(r.json.pagamenti_link, "in attivazione");
+  assert.equal(JSON.stringify(r.json).includes("rk_"), false);
+  c.close();
+});
+test("stato: con chiavi = attivo, modalita test, la chiave non compare mai", async () => {
+  const c = await setup();
+  const r = await req(c, "GET", "/api/pay/status");
+  assert.equal(r.json.stato, "attivo"); assert.equal(r.json.modalita, "test");
+  assert.equal(JSON.stringify(r.json).includes(RK), false);
+  c.close();
+});
+test("chiave in formato sbagliato = come mancante", async () => {
+  const c = await setup({ keys: false });
+  fs.writeFileSync(path.join(c.dir, "stripe.restricted"), "sk_live_NONRESTRICTED1234567890\n");
+  fs.writeFileSync(path.join(c.dir, "stripe.webhook"), SECRET);
+  assert.equal((await req(c, "GET", "/api/pay/status")).json.stato, "chiave mancante");
+  c.close();
+});
+test("verify/start senza chiavi: 503 chiave mancante, nessuna chiamata a Stripe", async () => {
+  const c = await setup({ keys: false });
+  const r = await req(c, "POST", "/api/pay/verify/start", { headers: ORIGIN });
+  assert.equal(r.status, 503); assert.equal(r.json.stato, "chiave mancante"); assert.equal(c.calls.length, 0);
+  c.close();
+});
+test("verify/start: origine non ammessa, senza sessione wallet", async () => {
+  const c = await setup();
+  assert.equal((await req(c, "POST", "/api/pay/verify/start", { headers: { Origin: "https://evil.example" } })).status, 403);
+  assert.equal((await req(c, "POST", "/api/pay/verify/start")).status, 403);
+  c.state.session = { autenticato: false };
+  assert.equal((await req(c, "POST", "/api/pay/verify/start", { headers: ORIGIN })).status, 401);
+  assert.equal(c.calls.length, 0);
+  c.close();
+});
+test("verify/start: crea cliente e sessione mode=setup con card+sepa_debit, nessun importo", async () => {
+  const c = await setup();
+  const r = await req(c, "POST", "/api/pay/verify/start", { headers: ORIGIN });
+  assert.equal(r.status, 200); assert.match(r.json.url, /^https:\/\/checkout\.stripe\.com\//);
+  const s = c.calls.find((x) => x.p === "/v1/checkout/sessions").params;
+  assert.equal(s.mode, "setup"); assert.equal(s.currency, "eur");
+  assert.deepEqual(s.payment_method_types, ["card", "sepa_debit"]);
+  assert.equal(s.metadata.wallet, WALLET);
+  assert.ok(s.success_url.startsWith("https://x-zdos.it/verifica-metodo/"));
+  assert.equal("line_items" in s, false); assert.equal("amount" in s, false);
+  assert.equal(c.calls.every((x) => x.key === RK), true);
+  const row = c.db.prepare("SELECT * FROM verifiche WHERE wallet=?").get(WALLET);
+  assert.equal(row.stato, "in_attesa");
+  c.close();
+});
+test("webhook: senza segreto 503; firma sbagliata 400; timestamp vecchio 400", async () => {
+  const c0 = await setup({ keys: false });
+  assert.equal((await hook(c0, evt("x", {}))).status, 503); c0.close();
+  const c = await setup();
+  const b = evt("x", {});
+  assert.equal((await hook(c, b, "whsec_SBAGLIATO_segreto_1234567890")).status, 400);
+  assert.equal((await hook(c, b, SECRET, T0 - 400)).status, 400);
+  assert.equal((await req(c, "POST", "/api/pay/stripe/webhook", { body: b })).status, 400);
+  c.close();
+});
+test("webhook: checkout.session.completed (setup) marca verificato; poi duplicato idempotente", async () => {
+  const c = await setup();
+  const st = await req(c, "POST", "/api/pay/verify/start", { headers: ORIGIN });
+  const sid = c.calls.length && c.db.prepare("SELECT session_id FROM sessioni").get().session_id;
+  const cus = c.db.prepare("SELECT customer_id FROM verifiche").get().customer_id;
+  const b = evt("checkout.session.completed", { id: sid, mode: "setup", status: "complete", customer: cus }, "evt_UNO");
+  const r1 = await hook(c, b); assert.equal(r1.status, 200); assert.equal(r1.json.esito, "verificato");
+  const row = c.db.prepare("SELECT * FROM verifiche WHERE wallet=?").get(WALLET);
+  assert.equal(row.stato, "verificato"); assert.ok(row.verificato_il);
+  const r2 = await hook(c, b); assert.equal(r2.json.duplicato, true);
+  assert.equal(c.db.prepare("SELECT COUNT(*) n FROM eventi_stripe").get().n, 1);
+  // lo stato per la pagina di ritorno non espone il wallet
+  const s = await req(c, "GET", "/api/pay/verify/status?s=" + sid);
+  assert.equal(s.json.stato, "verificato"); assert.equal(JSON.stringify(s.json).includes(WALLET), false);
+  // lo stato del wallet in sessione
+  const m = await req(c, "GET", "/api/pay/verify/status");
+  assert.equal(m.json.verificato, true);
+  c.close();
+});
+test("webhook: setup_intent.succeeded marca verificato", async () => {
+  const c = await setup();
+  await req(c, "POST", "/api/pay/verify/start", { headers: ORIGIN });
+  const cus = c.db.prepare("SELECT customer_id FROM verifiche").get().customer_id;
+  const r = await hook(c, evt("setup_intent.succeeded", { id: "seti_1", customer: cus }));
+  assert.equal(r.json.esito, "verificato");
+  c.close();
+});
+test("webhook: sessione o cliente sconosciuti non verificano nessuno", async () => {
+  const c = await setup();
+  await req(c, "POST", "/api/pay/verify/start", { headers: ORIGIN });
+  const r1 = await hook(c, evt("checkout.session.completed", { id: "cs_test_SCONOSCIUTA1234", mode: "setup", status: "complete", customer: "cus_X" }));
+  assert.equal(r1.json.esito, "sessione_sconosciuta");
+  const r2 = await hook(c, evt("setup_intent.succeeded", { id: "seti_2", customer: "cus_ALTRO" }));
+  assert.equal(r2.json.esito, "cliente_sconosciuto");
+  const sid = c.db.prepare("SELECT session_id FROM sessioni").get().session_id;
+  const r3 = await hook(c, evt("checkout.session.completed", { id: sid, mode: "setup", status: "complete", customer: "cus_DIVERSO" }));
+  assert.equal(r3.json.esito, "cliente_non_corrispondente");
+  assert.equal(c.db.prepare("SELECT stato FROM verifiche").get().stato, "in_attesa");
+  c.close();
+});
+test("webhook: eventi di acquisto (Payment Link) ignorati, 200", async () => {
+  const c = await setup();
+  const r = await hook(c, evt("checkout.session.completed", { id: "cs_live_PAGAMENTO1234", mode: "payment", status: "complete" }));
+  assert.equal(r.status, 200); assert.equal(r.json.esito, "ignorato");
+  c.close();
+});
+test("links: active=false non espone nessun URL", async () => {
+  const links = Object.fromEntries(LINK_IDS.map((id, i) => [id, "https://buy.stripe.com/test" + String(i).padStart(8, "0")]));
+  const c = await setup({ links: { active: false, contact_email: "", links } });
+  const r = await req(c, "GET", "/api/pay/links");
+  assert.equal(r.json.active, false); assert.deepEqual(r.json.links, {});
+  c.close();
+});
+test("links: active=true espone solo URL buy.stripe.com validi", async () => {
+  const c = await setup({ links: { active: true, contact_email: "ciao@example.org", links: { zdesk_pass7: "https://buy.stripe.com/5kQ9ANbYYal4g2G3Fu1gs00", zdesk_pro: "https://evil.example/x", zdesk_mensile: "http://buy.stripe.com/abcdefgh12", social_pro: "https://buy.stripe.com/eVq7sF1kkal42bQ2Bq1gs09" } } });
+  const r = await req(c, "GET", "/api/pay/links", { headers: { Origin: "https://zdesk.x-zdos.it" } });
+  assert.deepEqual(Object.keys(r.json.links).sort(), ["social_pro", "zdesk_pass7"]);
+  assert.equal(r.json.contact_email, "ciao@example.org");
+  assert.equal(r.headers.get("access-control-allow-origin"), "https://zdesk.x-zdos.it");
+  c.close();
+});
+test("links: file mancante o rotto = inattivo", async () => {
+  const c = await setup();
+  assert.equal((await req(c, "GET", "/api/pay/links")).json.active, false);
+  fs.writeFileSync(path.join(c.dir, "links.json"), "{rotto");
+  assert.equal((await req(c, "GET", "/api/pay/links")).json.active, false);
+  c.close();
+});
+test("internal/eligible: 404 se passa da nginx (x-real-ip), ok da localhost", async () => {
+  const c = await setup();
+  assert.equal((await req(c, "GET", "/api/pay/internal/eligible?wallet=" + WALLET, { headers: { "X-Real-IP": "1.2.3.4" } })).status, 404);
+  const r = await req(c, "GET", "/api/pay/internal/eligible?wallet=" + WALLET);
+  assert.equal(r.status, 200); assert.equal(r.json.verificato, false);
+  c.close();
+});

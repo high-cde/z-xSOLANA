@@ -1,0 +1,228 @@
+{
+ "inattivo/servizi": {
+  "scrollWidth": 412,
+  "overflow": false,
+  "bottoni": [
+   [
+    "Pagamenti in attivazione",
+    null,
+    "true"
+   ],
+   [
+    "Pagamenti in attivazione",
+    null,
+    "true"
+   ],
+   [
+    "Pagamenti in attivazione",
+    null,
+    "true"
+   ],
+   [
+    "Pagamenti in attivazione",
+    null,
+    "true"
+   ],
+   [
+    "Pagamenti in attivazione",
+    null,
+    "true"
+   ]
+  ],
+  "link18": [],
+  "title": "Servizi social · ZDOS1.3"
+ },
+ "inattivo/xcloud": {
+  "scrollWidth": 412,
+  "overflow": false,
+  "bottoni": [
+   [
+    "Pagamenti in attivazione",
+    null,
+    "true"
+   ],
+   [
+    "Pagamenti in attivazione",
+    null,
+    "true"
+   ],
+   [
+    "Pagamenti in attivazione",
+    null,
+    "true"
+   ]
+  ],
+  "link18": [],
+  "title": "xCLOUD: prezzi · ZDOS1.3"
+ },
+ "inattivo/rimborsi": {
+  "scrollWidth": 412,
+  "overflow": false,
+  "bottoni": [],
+  "link18": [],
+  "title": "Rimborsi, recesso e disdetta · ZDOS1.3"
+ },
+ "inattivo/ritorno": {
+  "scrollWidth": 412,
+  "overflow": false,
+  "bottoni": [],
+  "link18": [],
+  "title": "Verifica del metodo di pagamento · ZDOS1.3"
+ },
+ "inattivo/zdesk-pro": {
+  "scrollWidth": 412,
+  "overflow": false,
+  "bottoni": [
+   [
+    "Pagamenti in attivazione",
+    null,
+    "true"
+   ],
+   [
+    "Pagamenti in attivazione",
+    null,
+    "true"
+   ],
+   [
+    "Pagamenti in attivazione",
+    null,
+    "true"
+   ]
+  ],
+  "link18": [],
+  "title": "Pro · ZDESK · ZDOS"
+ },
+ "inattivo/merito": {
+  "scrollWidth": 412,
+  "overflow": false,
+  "bottoni": [],
+  "link18": [
+   "https://ourvelvet.online/",
+   "https://ourvelvet.online/",
+   "https://ourvelvet.online/radar/",
+   "https://ourvelvet.online/badge/",
+   "https://ourvelvet.online/znft/",
+   "https://ourvelvet.online/merito/#regole",
+   "https://ourvelvet.online/merito/#registro",
+   "https://ourvelvet.online/merito/#ov",
+   "https://ourvelvet.online/radar/",
+   "https://ourvelvet.online/verifica/",
+   "https://ourvelvet.online/magazine/",
+   "https://velvet.x-zdos.it/ourvelvet"
+  ],
+  "title": "Miner merito VELVET · OurVelvet 18+"
+ },
+ "attivo-simulato/servizi": {
+  "scrollWidth": 412,
+  "overflow": false,
+  "bottoni": [
+   [
+    "Acquista l’audit",
+    "https://buy.stripe.com/TESTsocialaudi",
+    null
+   ],
+   [
+    "Scegli Base",
+    "https://buy.stripe.com/TESTsocialbase",
+    null
+   ],
+   [
+    "Scegli Plus",
+    "https://buy.stripe.com/TESTsocialplus",
+    null
+   ],
+   [
+    "Scegli Pro",
+    "https://buy.stripe.com/TESTsocialprox",
+    null
+   ],
+   [
+    "Acquista le grafiche",
+    "https://buy.stripe.com/TESTsocialgraf",
+    null
+   ]
+  ],
+  "link18": [],
+  "title": "Servizi social · ZDOS1.3"
+ },
+ "attivo-simulato/xcloud": {
+  "scrollWidth": 412,
+  "overflow": false,
+  "bottoni": [
+   [
+    "Prova 14 giorni",
+    "https://buy.stripe.com/TESTxcloudstar",
+    null
+   ],
+   [
+    "Scegli Pro",
+    "https://buy.stripe.com/TESTxcloudprox",
+    null
+   ],
+   [
+    "Scegli Business",
+    "https://buy.stripe.com/TESTxcloudbusi",
+    null
+   ]
+  ],
+  "link18": [],
+  "title": "xCLOUD: prezzi · ZDOS1.3"
+ },
+ "attivo-simulato/rimborsi": {
+  "scrollWidth": 412,
+  "overflow": false,
+  "bottoni": [],
+  "link18": [],
+  "title": "Rimborsi, recesso e disdetta · ZDOS1.3"
+ },
+ "attivo-simulato/ritorno": {
+  "scrollWidth": 412,
+  "overflow": false,
+  "bottoni": [],
+  "link18": [],
+  "title": "Verifica del metodo di pagamento · ZDOS1.3"
+ },
+ "attivo-simulato/zdesk-pro": {
+  "scrollWidth": 412,
+  "overflow": false,
+  "bottoni": [
+   [
+    "Acquista il pass",
+    "https://buy.stripe.com/TESTzdeskpass7",
+    null
+   ],
+   [
+    "Scegli il mensile",
+    "https://buy.stripe.com/TESTzdeskmensi",
+    null
+   ],
+   [
+    "Scegli l’annuale",
+    "https://buy.stripe.com/TESTzdeskannua",
+    null
+   ]
+  ],
+  "link18": [],
+  "title": "Pro · ZDESK · ZDOS"
+ },
+ "attivo-simulato/merito": {
+  "scrollWidth": 412,
+  "overflow": false,
+  "bottoni": [],
+  "link18": [
+   "https://ourvelvet.online/",
+   "https://ourvelvet.online/",
+   "https://ourvelvet.online/radar/",
+   "https://ourvelvet.online/badge/",
+   "https://ourvelvet.online/znft/",
+   "https://ourvelvet.online/merito/#regole",
+   "https://ourvelvet.online/merito/#registro",
+   "https://ourvelvet.online/merito/#ov",
+   "https://ourvelvet.online/radar/",
+   "https://ourvelvet.online/verifica/",
+   "https://ourvelvet.online/magazine/",
+   "https://velvet.x-zdos.it/ourvelvet"
+  ],
+  "title": "Miner merito VELVET · OurVelvet 18+"
+ }
+}
