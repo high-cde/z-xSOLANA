@@ -8,6 +8,9 @@
       { href: HOME + "/#agi-console", label: "zGrok2 Chat" },
       { href: HOME + "/rete/", label: "Rete zDOS", match: "^/rete/" },
       { href: HOME + "/verifica/", label: "Verifica firma", match: "^/verifica/" },
+      { href: HOME + "/servizi/", label: "Servizi", match: "^/servizi/" },
+      { href: HOME + "/merito/verifica/", label: "Verifica metodo", match: "^/merito/verifica/" },
+      { href: HOME + "/legale/termini/", label: "Termini", match: "^/legale/" },
       { href: HOME + "/downloads.html", label: "Download ISO", match: "^/downloads\\.html$" },
       { href: HOME + "/home-completa.html", label: "Home completa (archivio)", match: "^/home-completa\\.html$" }
     ]},
@@ -26,6 +29,7 @@
       { href: "https://swap.x-zdos.it/", label: "ZSwap", ext: true },
       { href: "https://basket.x-zdos.it/", label: "zBASKET", ext: true },
       { href: "https://zdesk.x-zdos.it/", label: "ZDesk", ext: true },
+      { href: "https://zdesk.x-zdos.it/?tab=pro", label: "ZDESK Pro", ext: true },
       { href: "https://quest.x-zdos.it/", label: "ZQuest", ext: true },
       { href: HOME + "/zlang/linguaggio/", label: "ZLang · VM ZLB2 · monete" },
       { href: HOME + "/fomo/", label: "Solana Terminal ($DSN · VELVET)" },

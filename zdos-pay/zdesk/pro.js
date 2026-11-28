@@ -106,6 +106,16 @@
       if (u && /^https:\/\/buy\.stripe\.com\//.test(u)) setBtn(b, p.label, u); else setBtn(b, "In arrivo");
     });
   }
+  function addFreeLinks() {
+    var foot = document.querySelector("footer.foot p");
+    if (!foot || foot.getAttribute("data-zpay-links")) return;
+    foot.setAttribute("data-zpay-links", "1");
+    [["https://x-zdos.it/servizi/", "Servizi"], ["https://x-zdos.it/merito/verifica/", "Verifica metodo"], ["https://x-zdos.it/legale/termini/", "Termini"], ["https://x-zdos.it/legale/privacy/", "Privacy"], ["https://x-zdos.it/legale/rimborsi/", "Rimborsi"]].forEach(function (x) {
+      foot.appendChild(document.createTextNode(" · "));
+      var a = el("a", null, x[1]); a.href = x[0]; a.target = "_blank"; a.setAttribute("rel", "noopener noreferrer"); foot.appendChild(a);
+    });
+  }
+  addFreeLinks();
   build();
   fetch(API, { cache: "no-store", credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).then(apply).catch(function () { apply(null); });
   var btn = document.querySelector('#tabs button[data-tab="pro"]');
