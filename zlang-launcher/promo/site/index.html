@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lancio e promo · ZLang by ZDOS</title>
+<meta name="description" content="Spazio sponsorizzato 24 ore sui siti ZDOS, pagato in SOL. Clic reali, niente traffico finto.">
+<meta name="theme-color" content="#fbf9ff">
+<link rel="canonical" href="https://x-zdos.it/launcher/promo/">
+<link rel="icon" type="image/svg+xml" href="/launcher/assets/zlang-mark.svg">
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/launcher/launcher.css?v=2">
+</head>
+<body>
+<a class="zl-skip" href="#main">Vai al contenuto</a>
+<header class="zl-top">
+  <div class="zl-wrap">
+    <a class="zl-brand" href="/launcher/" aria-label="ZLang by ZDOS, launcher"><img src="/launcher/assets/zlang-mark.svg" alt="" width="34" height="34"><span><b>ZLang</b><small>by ZDOS</small></span></a>
+    <span class="zl-spacer"></span>
+    <button type="button" class="zl-btn ghost sm" id="btnConnect">Collega Phantom</button>
+  </div>
+</header>
+<div class="zl-band" role="note"><div class="zl-wrap"><span class="k">ZLANG // PROMO 24H</span><span class="zl-pill" id="bandNet">MAINNET</span><span>paga in SOL; L$D in arrivo</span></div></div>
+<main id="main">
+<div class="zl-wrap">
+  <section class="zl-hero">
+    <h1>Uno spazio in evidenza per <span>24 ore</span>, sui nostri siti.</h1>
+    <p>Mostriamo una carta contrassegnata «Sponsorizzato» su ZLang Launcher, in home di x-zdos.it e in calce a ZDESK. Il traffico è solo di chi visita davvero le nostre pagine. I clic si contano sul server, una volta al giorno per visitatore, e restano visibili a te. Niente popup, niente reindirizzamenti forzati, niente visiti finti.</p>
+    <ul class="zl-facts">
+      <li><b id="factPrice">0,05 SOL</b> per 24 ore</li>
+      <li><b>Max 3</b> spazi insieme</li>
+      <li><b>Coda</b> se sono pieni</li>
+      <li><b>Phantom</b> per accedere</li>
+    </ul>
+    <p class="zl-note">Prezzo configurabile. L$D (Dom-Coin) è in arrivo come valuta di pagamento: oggi si paga solo in SOL. <a href="/launcher/promo/regole/">Regole promo</a>.</p>
+  </section>
+</div>
+
+<nav class="zl-tabs" aria-label="Sezioni del launcher"><div class="zl-wrap" role="tablist">
+  <a class="zl-tab link" href="/launcher/">Crea token</a>
+  <a class="zl-tab link" href="/launcher/#hub">Hub Solana</a>
+  <a class="zl-tab link" href="/launcher/promo/" aria-current="page">Promo</a>
+  <a class="zl-tab link" href="/launcher/promo/regole/">Regole</a>
+  <a class="zl-tab link" href="/launcher/piano/">Piano ↗</a>
+</div></nav>
+
+<div class="zl-wrap">
+<section class="zl-panel on">
+  <div id="promo-evidenza" data-promo="launcher"></div>
+
+  <div class="zl-grid two">
+    <form class="zl-card" id="frm" novalidate autocomplete="off">
+      <h2>Prenota uno spazio</h2>
+      <p class="zl-sub">Compila i campi, collega Phantom e paga in SOL. Lo spazio va in onda solo dopo la conferma sulla chain.</p>
+      <div class="zl-modebar" role="group" aria-label="Rete di pagamento">
+        <div class="zl-seg">
+          <button type="button" class="zl-segb on" id="netMain" aria-pressed="true">Mainnet</button>
+          <button type="button" class="zl-segb" id="netDev" aria-pressed="false">Devnet</button>
+        </div>
+        <p class="zl-note u-m0" id="netNote">Mainnet: 0,05 SOL reali, dopo la conferma dello spazio.</p>
+      </div>
+      <label class="zl-l" for="fName">Nome del progetto</label>
+      <input class="zl-in" id="fName" type="text" maxlength="40" autocomplete="off">
+      <p class="zl-err" id="eName"></p>
+      <label class="zl-l" for="fUrl">Link (solo https)</label>
+      <input class="zl-in mono" id="fUrl" type="url" inputmode="url" placeholder="https://…" autocomplete="off">
+      <p class="zl-err" id="eUrl"></p>
+      <label class="zl-l" for="fText">Testo breve (massimo 120 caratteri)</label>
+      <input class="zl-in" id="fText" type="text" maxlength="120" autocomplete="off">
+      <p class="zl-note"><span id="txtCount">0</span>/120</p>
+      <p class="zl-err" id="eText"></p>
+      <label class="zl-l" for="fImg">Immagine (https, facoltativa)</label>
+      <input class="zl-in mono" id="fImg" type="url" inputmode="url" placeholder="https://…/logo.png" autocomplete="off">
+      <p class="zl-err" id="eImg"></p>
+      <label class="zl-l" for="fMint">Mint Solana (facoltativo, controllo K.I.R.A.)</label>
+      <input class="zl-in mono" id="fMint" type="text" spellcheck="false" autocomplete="off" placeholder="indirizzo del mint">
+      <p class="zl-note">Se indichi un mint, lo spazio è accettato solo se mint e freeze authority sono revocate.</p>
+      <div class="zl-res" id="kiraRes" role="status"></div>
+      <div class="u-row u-mt12">
+        <button type="button" class="zl-btn ghost" id="btnCheck">Controlla</button>
+        <button type="button" class="zl-btn" id="btnBook">Prenota e paga</button>
+      </div>
+      <p class="zl-note" id="bookNote"></p>
+    </form>
+
+    <div class="zl-card">
+      <h2>Pagamento e stato</h2>
+      <p class="zl-sub">La transazione va al wallet indicato da ZDOS1.3. La verifica è sul server, sulla chain, con un riferimento univoco.</p>
+      <dl class="zl-kv" id="payKv">
+        <dt>Prezzo</dt><dd id="kvPrice">…</dd>
+        <dt>Spazi liberi</dt><dd id="kvFree">…</dd>
+        <dt>Stato</dt><dd id="kvState">In attesa di prenotazione</dd>
+      </dl>
+      <div class="zl-res" id="payRes" role="status" tabindex="-1"></div>
+      <div class="u-row u-mt12">
+        <button type="button" class="zl-btn" id="btnPay" disabled>Paga con Phantom</button>
+        <button type="button" class="zl-btn ghost" id="btnConfirm" disabled>Ho pagato, verifica</button>
+      </div>
+      <p class="zl-note">paga in SOL; L$D in arrivo. Mint L$D: <span class="mono">FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP</span></p>
+      <h3>I tuoi spazi</h3>
+      <ul class="zl-live" id="mineList"></ul>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+<footer class="zl-ft"><div class="zl-wrap">ZLang by ZDOS · ZDOS1.3 · P.IVA 11040550961 · <a href="/launcher/promo/regole/">Regole promo</a> · contatto <a href="mailto:zdos.system@proton.me">zdos.system@proton.me</a>. Nessun consiglio di investimento e nessuna garanzia di risultati.</div></footer>
+<script src="/launcher/promo/promo.js?v=1" type="module"></script>
+<script src="/launcher/promo/widget.js?v=1" defer></script>
+</body>
+</html>
