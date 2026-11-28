@@ -41,7 +41,7 @@ async function rpc(method, params, cluster) {
     try {
       const r = await fetch(u, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params: params || [] }), signal: ctrl.signal, referrerPolicy: 'no-referrer' });
       let j = null; try { j = await r.json(); } catch (e) { /* non json */ }
-      if (j && j.error) { last = new Error(j.error.message || 'errore RPC'); last.code = j.error.code; retry = /block|too many|forbidden|not available|limit|rate/i.test(last.message) || r.status === 429 || r.status === 403; }
+      if (j && j.error) { last = new Error(j.error.message || 'errore RPC'); last.code = j.error.code; retry = /block|too many|forbidden|not available|limit|rate|personal token/i.test(last.message) || r.status === 429 || r.status === 403; if (retry) last = new Error('RPC pubblico: richiesta limitata o rifiutata (serve un RPC dedicato per questa lettura)'); }
       else if (!r.ok || !j) { last = new Error('RPC: risposta ' + r.status); retry = true; }
       else return j.result;
     } catch (e) { last = e.name === 'AbortError' ? new Error('RPC: nessuna risposta') : e; retry = true; }
