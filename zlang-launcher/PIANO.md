@@ -43,7 +43,7 @@ L$D (Dom-Coin) resta la moneta di comunità dell'ecosistema: mint `FSwCz9qgcvfWG
 ### 2.2 Standard del token
 
 - **SPL Token** è il default: massima compatibilità con wallet e aggregatori, metadati in un conto dedicato.
-- **Token-2022** è un'opzione: metadati nel mint, meno conti. Va abilitato solo dopo prove su devnet, perché non tutti i wallet gestiscono ogni estensione. Estensioni pericolose (transfer fee, permanent delegate, freeze di default) **non sono ammesse** dal launcher.
+- **Token-2022** è un'opzione: metadati nel mint, meno conti. Va abilitato solo dopo prove su devnet, perché non tutti i wallet gestiscono ogni estensione. Estensioni pericolose (permanent delegate, freeze di default, hook sui trasferimenti) **non sono offerte** dal launcher. La commissione sui trasferimenti è **opzionale, spenta di default, con avviso**: tetto del 5%, autorità di modifica revocata subito (la percentuale resta fissa) e al massimo il 90% della supply nel pool.
 
 ### 2.3 Liquidità
 
@@ -131,7 +131,7 @@ Il distributore può essere un programma open source standard per Solana, oppure
 ## 7. Sicurezza
 
 - **Default anti-rug:** mint revocato, freeze revocato, LP lock permanente, metadati completi. Chi disattiva qualcosa vede un avviso e il lancio viene marcato come "non standard".
-- **Estensioni vietate** su Token-2022 (transfer fee, permanent delegate, default frozen).
+- **Estensioni su Token-2022:** permanent delegate, default frozen e hook sui trasferimenti non sono offerti. La commissione sui trasferimenti è opzionale e spenta di default: se la attivi vedi un avviso chiaro, il valore è fissato alla creazione e K.I.R.A. la segnala come attenzione.
 - **K.I.R.A.:** ogni token lanciato viene letto con i controlli esistenti (autorità, concentrazione dei holder, blocco LP, metadati). Le soglie non cambiano. Un token con un solo holder iniziale (il pool) sarà giallo sulla concentrazione: è corretto così.
 - **Audit:** programmi nostri (`zdos_fee_router`, eventuale distributore, faucet a programma) solo dopo revisione indipendente; fino ad allora il lancio usa solo istruzioni di sistema, istruzioni standard del token e Memo.
 - **Chiavi:** nessuna chiave del titolare sul server; upgrade authority dei programmi in multisig; chiave del faucet dedicata, con saldo limitato e sostituibile.
@@ -174,7 +174,7 @@ Il wallet pubblico dell'ecosistema oggi ha circa 0,07 SOL: per i passi di fase 2
 | Fase | Contenuto | Costo SOL reale | Serve la firma del titolare? |
 |---|---|---|---|
 | **0 · Demo** (fatta) | pagina `/launcher/` e questo piano, tutto simulato | 0 | no |
-| **1 · Devnet** | costruttore delle transazioni, prove di pool, lock e Memo su devnet con un wallet di prova (non del titolare); verifica Merkle e attestatore su devnet | 0 (SOL devnet gratuiti) | no |
+| **1 · Devnet** (fatta, v. §11) | costruttore delle transazioni, prove di pool, lock e Memo su devnet con un wallet di prova (non del titolare); verifica Merkle e attestatore su devnet | 0 (SOL devnet gratuiti) | no |
 | **2 · Pilota chiuso** | 1–3 lanci di token di prova su mainnet fatti dal titolare, con party pool e tesoreria già creati | circa 0,05 SOL a lancio + liquidità scelta | **sì**: creazione degli indirizzi (meglio multisig), approvazione scritta dei parametri, firma di ogni lancio |
 | **3 · Faucet** | wallet dedicato del faucet con saldo limitato | rent minimo + L$D scelti dal titolare | **sì**: trasferimento di L$D al faucet |
 | **4 · Airdrop a merito** | regole pubbliche, radice di Merkle, conto di distribuzione | circa 1–2 SOL se programma proprio; altrimenti poco | **sì**: deposito dei token e pubblicazione della radice |
@@ -192,6 +192,41 @@ Per il tesoro, il vesting già in attesa (90M L$D, Jupiter Lock, cliff di 12 mes
 - In fase 1 la commissione è applicata dal front-end, non dalla chain: va bene per il pilota, non è una garanzia fino alla fase 5.
 - Un pool sottile è sensibile agli scambi piccoli: il launcher lo mostra, non lo nasconde.
 - Responsabilità legali e fiscali di un lanciatore pubblico (termini d'uso, privacy, avvertenze): da rivedere con consulenza prima della fase 5.
+
+## 11. Fase 1 · risultati su devnet
+
+Il launcher ha ora una modalità **Devnet** accanto alla Demo: costruisce nel browser tre transazioni vere sulla rete di prova di Solana, che firma il wallet di chi lancia. Nessuna chiave sul server, nessun percorso verso mainnet.
+
+1. **Token:** crea il mint (SPL o Token-2022), scrive i metadati, conia la supply sul conto di chi lancia e revoca mint e freeze authority.
+2. **Pool:** crea il pool di liquidità tramite un protocollo Solana standard e, se scelto, blocca la liquidità per sempre nella stessa transazione.
+3. **Commissione e ricevuta:** 0,01 SOL divisi 50/50 tra party pool e servizio (indirizzi solo devnet) e un Memo `ZLANG:LAUNCH:v1:<sha256 della specifica>`.
+
+**Come è stato provato.** Il flusso completo (SPL, Token-2022, con e senza blocco LP, con commissione sui trasferimenti, con metadati bloccati) gira da browser con CSP stretta e Phantom simulato, contro un validator locale con i programmi clonati da devnet. I controlli on-chain confermano autorità revocate, liquidità bloccata e Memo uguale all'hash della specifica. I lanci sulla devnet pubblica partono appena il wallet di prova riceve SOL di prova: il rubinetto pubblico via RPC è chiuso e quelli web richiedono un accesso personale, quindi il saldo va caricato a mano.
+
+**Cosa manca per il pilota su mainnet (fase 2).**
+- Indirizzi veri di party pool e servizio, creati e firmati dal titolare del tesoro (meglio multisig), al posto di quelli di devnet.
+- Prova dei tre passi sulla devnet pubblica, poi un RPC dedicato con chiave lato server per le letture di mainnet, perché gli RPC pubblici limitano alcune chiamate.
+- Parametri del pool da approvare per iscritto (commissione, quota di supply, SOL iniziali) e verifica che su mainnet il protocollo di liquidità accetti le stesse configurazioni di devnet, in particolare con freeze authority attiva.
+- La commissione resta applicata dal front-end, non dalla chain (v. §10).
+- Le firme sono tre e separate: se la seconda o la terza falliscono, il token esiste già. Il launcher lo dice e lascia ripartire da «Prepara».
+- Revisione di termini d'uso e avvertenze prima di aprire al pubblico.
+
+## 12. Hub Solana: i moduli
+
+L'Hub riunisce strumenti per wallet e token. È un registro di moduli (`/launcher/plugins/manifest.json`): ogni modulo è un file JS caricato solo quando lo apri e si può spegnere dalla scheda Hub. Mainnet è in **sola lettura**: la firma si chiede solo per azioni esplicite, con conferma, mai in automatico.
+
+| Modulo | Che cosa fa | Firma |
+|---|---|---|
+| Wallet e token | saldo SOL, conti token SPL e Token-2022, dettagli di ogni conto | no |
+| Chiudi conti vuoti | chiude i conti a saldo zero e recupera il deposito | sì, tua |
+| Storico transazioni | ultime transazioni di un indirizzo, con memo | no |
+| Ispettore | controlli in stile K.I.R.A. su indirizzi e mint: autorità, estensioni, metadati, possessori | no |
+| Verifica firme | firme ed25519, ricevute ZLang, firma di prova | solo messaggio |
+| Airdrop (Merkle) | radice e prove da un elenco | no |
+| Anteprima vesting | calendario di sblocco, solo calcolo | no |
+| Priorità e calcolo | unità di calcolo e prezzo di priorità | no |
+| Opzioni avanzate | commissione Token-2022, metadati bloccati, JSON dei metadati | no |
+| Lancio su devnet | le tre transazioni del §11 | sì, tua (devnet) |
 
 <!--INTERNO-->
 ## Appendice interna A — commissioni reali dei lanciatori (ricerca del 28 novembre 2026)

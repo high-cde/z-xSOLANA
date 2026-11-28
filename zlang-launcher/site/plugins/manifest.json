@@ -1,0 +1,17 @@
+{
+  "name": "ZLang Hub by ZDOS",
+  "version": "1.0.0",
+  "note": "Registro dei moduli: ogni modulo è un file JS caricato solo quando lo apri. Attiva o disattiva dalla scheda Hub Solana.",
+  "plugins": [
+    { "id": "account",  "title": "Wallet e token",       "desc": "Saldo SOL e lista dei token (SPL e Token-2022) di un indirizzo, con i dettagli di ogni conto token.", "slot": "hub", "module": "account.js", "kind": "read", "default": true },
+    { "id": "cleanup",  "title": "Chiudi conti vuoti",   "desc": "Trova i conti token a saldo zero e li chiude per recuperare il deposito (rent). La firma è tua.", "slot": "hub", "module": "cleanup.js", "kind": "sign", "default": true },
+    { "id": "history",  "title": "Storico transazioni",  "desc": "Le ultime transazioni di un indirizzo, con esito, ora e memo, e link all'explorer.", "slot": "hub", "module": "history.js", "kind": "read", "default": true },
+    { "id": "inspector","title": "Ispettore di indirizzi e mint", "desc": "Legge un indirizzo o un mint e applica controlli in stile K.I.R.A.: autorità, freeze, estensioni, metadati, maggiori possessori.", "slot": "hub", "module": "inspector.js", "kind": "read", "default": true },
+    { "id": "verify",   "title": "Verifica firme",       "desc": "Controlla che un messaggio sia stato firmato da un indirizzo (ed25519) e firma un messaggio di prova col tuo wallet. Non è una transazione.", "slot": "hub", "module": "verify.js", "kind": "local", "default": true },
+    { "id": "merkle",   "title": "Costruttore di airdrop (Merkle)", "desc": "Da un elenco indirizzo,importo calcola radice e prove Merkle (SHA-256) e le verifica. Tutto nel browser, non invia nulla.", "slot": "hub", "module": "merkle.js", "kind": "local", "default": true },
+    { "id": "vesting",  "title": "Anteprima vesting",    "desc": "Calendario di sblocco con cliff e rate. È un calcolo di anteprima: non crea nessun blocco on-chain.", "slot": "hub", "module": "vesting.js", "kind": "local", "default": true },
+    { "id": "fees",     "title": "Priorità e unità di calcolo", "desc": "Imposta limite di unità di calcolo e prezzo di priorità usati dalle transazioni del launcher e dell'Hub.", "slot": "hub", "module": "fees.js", "kind": "read", "default": true },
+    { "id": "launch-advanced", "title": "Opzioni avanzate di lancio", "desc": "Token-2022: commissione sui trasferimenti, metadati bloccati, note sull'immagine.", "slot": "crea", "mount": "advMount", "module": "launch-advanced.js", "kind": "local", "default": true },
+    { "id": "launch-devnet", "title": "Lancio su devnet", "desc": "Crea token, pool e ricevuta ZLang sulla rete di prova, con tre firme del tuo wallet.", "slot": "crea", "mount": "devMount", "module": "launch-devnet.js", "kind": "sign", "default": true }
+  ]
+}

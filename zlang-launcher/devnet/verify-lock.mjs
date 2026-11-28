@@ -1,0 +1,10 @@
+import fs from 'fs';
+import { Connection } from '@solana/web3.js';
+import { CpAmm } from '@meteora-ag/cp-amm-sdk';
+const [rpc, file] = process.argv.slice(2);
+const r = JSON.parse(fs.readFileSync(file));
+const cp = new CpAmm(new Connection(rpc,'confirmed'));
+const pool = r.txs.find(t=>t.id==='pool');
+const ps = await cp.fetchPoolState(new (await import('@solana/web3.js')).PublicKey(pool.pool));
+const pos = await cp.fetchPositionState(new (await import('@solana/web3.js')).PublicKey(pool.position));
+console.log('pool liquidity', ps.liquidity.toString(), 'permanentLocked', pos.permanentLockedLiquidity.toString(), 'unlocked', pos.unlockedLiquidity.toString());

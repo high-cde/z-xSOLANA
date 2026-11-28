@@ -1,4 +1,4 @@
-/* ZLang Launcher by ZDOS — DEMO. Tutto gira nel browser: nessuna rete, nessuna firma, nessuna transazione. © ZDOS1.3 */
+/* ZLang Launcher by ZDOS — modalità Demo (nessuna rete, nessuna firma) e Devnet (hub.js, transazioni solo su devnet firmate dal tuo wallet). © ZDOS1.3 */
 (function () {
   'use strict';
   var P = {
@@ -96,18 +96,29 @@
     var d = Math.min(18, Math.max(2, -Math.floor(Math.log10(p)) + 3));
     return p.toFixed(d).replace('.', ',').replace(/0+$/, '') + ' SOL';
   }
-  function specText(s) {
+  var X = {}; // extra della modalità devnet (impostati da hub.js)
+  function specText(s, ov) {
+    var x = ov || X, dev = x.mode === 'devnet';
     var pb = Math.floor(P.zdosFee * P.partyBps / 10000);
     var std = s.rMint && s.rFrz && s.lock;
     var supplyRaw = s.supply ? (s.supply * 10n ** BigInt(s.dec)).toString() : '0';
     var q = function (x) { return '"' + x + '"'; };
     return [
-      '// ZLang Launch Spec · DEMO · simulazione, nessuna transazione reale',
+      dev ? '// ZLang Launch Spec · DEVNET · nessun fondo reale' : '// ZLang Launch Spec · DEMO · simulazione, nessuna transazione reale',
       'launch ZLangLaunch {',
       '  version: "1.0.0"',
-      '  mode: "demo"',
+      '  mode: ' + q(dev ? 'devnet' : 'demo'),
       '  disclaimer: "Nessun rendimento promesso. Informazione tecnica, non è un consiglio di investimento."',
       '',
+      ].concat(dev ? [
+      '  network {',
+      '    cluster: "solana-devnet"',
+      '    creator: ' + q(x.creator || '(wallet collegato)'),
+      '    mint: ' + q(x.mint || '(generato alla preparazione)'),
+      '    party_pool: ' + q(x.partyPool || ''),
+      '    zdos_service: ' + q(x.service || ''),
+      '  }',
+      ''] : []).concat([
       '  token {',
       '    name: ' + q(s.name || '?'),
       '    symbol: ' + q(s.sym || '?'),
@@ -115,6 +126,8 @@
       '    supply_raw: ' + supplyRaw,
       '    standard: ' + q(s.std === 't22' ? 'token-2022' : 'spl'),
       '    image_uri: ' + q(s.img || ''),
+      '    metadata_mutable: ' + !(x.immutableMeta),
+      '    transfer_fee_bps: ' + ((s.std === 't22' && x.transferFeeBps) || 0),
       '  }',
       '  safety {',
       '    revoke_mint: ' + s.rMint,
@@ -142,7 +155,7 @@
       '    emit LaunchReceipt(creator, spec_hash)',
       '  }',
       '}'
-    ].join('\n');
+    ]).join('\n');
   }
   function steps(s, c) {
     var L = [];
@@ -240,7 +253,7 @@
       var std = s.rMint && s.rFrz && s.lock;
       say($('simRes'), std ? '' : 'warn', 'Lancio simulato · nessuna transazione firmata o inviata', [
         { t: 'Token: ' + s.name + ' ($' + s.sym + ') · supply ' + itNum(Number(s.supply)) + ' · ' + (std ? 'profilo standard ZDOS' : 'profilo NON standard') },
-        { t: 'In un lancio reale firmeresti ' + (s.std === 't22' ? '2' : '3') + ' transazioni con il tuo wallet. Costo stimato: ' + solN(c.total) + ' SOL, più i ' + solN(s.seed) + ' SOL di liquidità.' },
+        { t: 'In un lancio reale (modalità Devnet) firmeresti 3 transazioni con il tuo wallet. Costo stimato: ' + solN(c.total) + ' SOL, più i ' + solN(s.seed) + ' SOL di liquidità.' },
         { t: 'Party pool: +' + solN(c.party) + ' SOL (simulato). L\'indirizzo del mint viene generato solo in un lancio reale.' },
         { t: 'Ricevuta ZLang (sha256 della specifica):' }, { t: h, mono: true }
       ]);
@@ -355,4 +368,5 @@
   ppN.addEventListener('input', pp);
   $('btnPpReset').addEventListener('click', function () { store('zl_launches', 0); updLocal(); });
   pp(); updLocal(); render();
+  window.ZLLauncher = { P: P, read: read, costs: costs, specText: specText, render: render, sha256: sha256, X: X, solN: solN, itNum: itNum, short: short, el: el, say: say, store: store, current: function () { return current; }, onConnect: function (a) { $('faAddr').value = a; } };
 })();

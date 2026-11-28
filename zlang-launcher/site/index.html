@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ZLang Launcher by ZDOS · demo</title>
-<meta name="description" content="ZLang Launcher by ZDOS: lancia un token su Solana con sicurezza di default e commissioni chiare. Demo: nessuna transazione reale.">
+<title>ZLang Launcher by ZDOS · demo e devnet</title>
+<meta name="description" content="ZLang Launcher by ZDOS: lancia un token su Solana con sicurezza di default e commissioni chiare. Demo e Devnet: nessun fondo reale.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fbf9ff">
 <link rel="canonical" href="https://x-zdos.it/launcher/">
 <link rel="icon" type="image/svg+xml" href="/launcher/assets/zlang-mark.svg">
 <link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/launcher/launcher.css?v=1">
+<link rel="stylesheet" href="/launcher/launcher.css?v=2">
 <script src="/launcher/boot.js"></script>
 </head>
 <body>
@@ -23,21 +23,21 @@
     <button type="button" class="zl-btn ghost sm" id="btnConnect" aria-describedby="connNote">Collega Phantom</button>
   </div>
 </header>
-<div class="zl-band" role="note"><div class="zl-wrap"><span class="k">ZLANG // SOLANA ANCHOR RECEIPT</span><span class="zl-pill">DEMO</span><span>spec <span class="h" id="bandHash">…</span></span></div></div>
-<p class="zl-demo" role="status">Demo — nessuna transazione reale</p>
+<div class="zl-band" role="note"><div class="zl-wrap"><span class="k">ZLANG // SOLANA ANCHOR RECEIPT</span><span class="zl-pill" id="bandMode">DEMO</span><span>spec <span class="h" id="bandHash">…</span></span></div></div>
+<p class="zl-demo" role="status" id="demoBanner">Demo / Devnet — nessun fondo reale</p>
 
 <main id="main">
 <div class="zl-wrap">
   <section class="zl-hero">
     <h1>Lancia il tuo token su <span>Solana</span>, in modo semplice.</h1>
-    <p>Sicurezza di default, commissioni chiare e visibili, una ricevuta ZLang per ogni lancio. Qui puoi provare tutto in simulazione: non viene firmato né inviato niente.</p>
+    <p>Sicurezza di default, commissioni chiare e visibili, una ricevuta ZLang per ogni lancio. In modalità Demo non viene firmato né inviato niente. In modalità Devnet le transazioni vanno solo sulla rete di prova di Solana, firmate dal tuo wallet.</p>
     <ul class="zl-facts">
       <li><b>Mint e freeze</b> revocati</li>
       <li><b>Liquidità</b> bloccata</li>
       <li><b>0,01 SOL</b> fissi</li>
       <li><b>Party pool</b> alla comunità</li>
     </ul>
-    <p class="zl-note" id="connNote">Phantom è facoltativo: serve solo a mostrare il tuo indirizzo. La demo non chiede firme.</p>
+    <p class="zl-note" id="connNote">Phantom è facoltativo. La Demo non chiede firme; la modalità Devnet e gli strumenti dell'Hub le chiedono solo quando premi tu il pulsante.</p>
   </section>
 </div>
 
@@ -45,6 +45,7 @@
   <button class="zl-tab" role="tab" id="tab-crea" aria-controls="p-crea" aria-selected="true" data-p="crea">Crea token</button>
   <button class="zl-tab" role="tab" id="tab-faucet" aria-controls="p-faucet" aria-selected="false" data-p="faucet">Faucet</button>
   <button class="zl-tab" role="tab" id="tab-airdrop" aria-controls="p-airdrop" aria-selected="false" data-p="airdrop">Airdrop</button>
+  <button class="zl-tab" role="tab" id="tab-hub" aria-controls="p-hub" aria-selected="false" data-p="hub">Hub Solana</button>
   <button class="zl-tab" role="tab" id="tab-party" aria-controls="p-party" aria-selected="false" data-p="party">Party pool</button>
   <a class="zl-tab link" href="/launcher/piano/">Piano ↗</a>
 </div></nav>
@@ -53,6 +54,10 @@
 
 <!-- CREA -->
 <section class="zl-panel on" id="p-crea" role="tabpanel" aria-labelledby="tab-crea">
+<div class="zl-modebar" role="group" aria-label="Modalità del launcher">
+  <div class="zl-seg"><button type="button" class="zl-segb on" id="modeDemo" aria-pressed="true">Demo</button><button type="button" class="zl-segb" id="modeDev" aria-pressed="false">Devnet</button></div>
+  <p class="zl-note u-m0" id="modeNote">Demo: simulazione nel browser, nessuna rete e nessuna firma.</p>
+</div>
 <div class="zl-grid two zl-crea">
     <form class="zl-card c-form" id="frm" novalidate autocomplete="off">
       <h2>1 · Il tuo token</h2>
@@ -111,6 +116,8 @@
       <button type="button" class="u-full u-mt12 zl-btn" id="btnSim">Simula il lancio</button>
       <div class="zl-res" id="simRes" role="status" tabindex="-1"></div>
     </div>
+    <div class="zl-card c-adv" id="advMount" hidden></div>
+    <div class="zl-card c-dev" id="devMount" hidden></div>
     <div class="zl-card c-spec">
       <h2>Specifica ZLang</h2>
       <p class="zl-sub">Il lancio è descritto da questo testo. Il suo hash SHA-256 finisce nella ricevuta.</p>
@@ -177,6 +184,23 @@
 </div>
 </section>
 
+<!-- HUB SOLANA -->
+<section class="zl-panel" id="p-hub" role="tabpanel" aria-labelledby="tab-hub">
+<div class="zl-card zl-hubbar">
+  <div>
+    <h2>Hub Solana</h2>
+    <p class="zl-sub u-m0">Strumenti per il tuo wallet e per i token, a moduli: attivi solo quelli che ti servono e si caricano solo quando li apri.</p>
+  </div>
+  <div class="zl-hubctl">
+    <div class="zl-seg" role="group" aria-label="Rete"><button type="button" class="zl-segb on" id="clDev" aria-pressed="true">Devnet</button><button type="button" class="zl-segb" id="clMain" aria-pressed="false">Mainnet</button></div>
+    <button type="button" class="zl-btn ghost sm" id="hubConnect">Collega Phantom</button>
+  </div>
+  <p class="zl-note u-m0" id="hubNote" role="status"></p>
+</div>
+<div class="zl-grid two zl-hubgrid" id="hubGrid"></div>
+<p class="zl-note" id="hubFoot">I moduli sono elencati in <a href="/launcher/plugins/manifest.json">plugins/manifest.json</a>. Nessuna chiave sul server: ogni firma passa dal tuo wallet.</p>
+</section>
+
 <!-- PARTY POOL -->
 <section class="zl-panel" id="p-party" role="tabpanel" aria-labelledby="tab-party">
 <div class="zl-grid two">
@@ -208,7 +232,8 @@
 
 </div>
 </main>
-<footer class="zl-ft"><div class="zl-wrap">ZLang by ZDOS · ZDOS1.3 · P.IVA 11040550961 · Demo senza transazioni reali, nessun consiglio di investimento.<br>Liquidità su protocollo Solana standard. <a href="/launcher/piano/">Piano del progetto</a></div></footer>
-<script src="/launcher/launcher.js?v=1"></script>
+<footer class="zl-ft"><div class="zl-wrap">ZLang by ZDOS · ZDOS1.3 · P.IVA 11040550961 · Demo e Devnet: nessun fondo reale. Nessun consiglio di investimento.<br>Liquidità su protocollo Solana standard. <a href="/launcher/piano/">Piano del progetto</a></div></footer>
+<script src="/launcher/launcher.js?v=2"></script>
+<script type="module" src="/launcher/hub.js?v=2"></script>
 </body>
 </html>

@@ -1,0 +1,30 @@
+{
+ "cluster": "http://localhost:18899",
+ "mint": "DPCtRuJTQThHgpT9uQkoVhRfmbGef11wgM3h134gbmc4",
+ "std": "spl",
+ "lock": true,
+ "specHash": "d892d0772bc519d81b6cd1fabcad92f2807389fc6f4df324dbce818d426fbbba",
+ "txs": [
+  {
+   "id": "mint",
+   "sig": "S5mCb2VUM5ztjdTjpCH4dL49VTkNSLerz1c4QrtfjW2kUtdgeXf4Sx2ftSZWo3CRdUNfjuspSyF9UUhdori4sX7"
+  },
+  {
+   "id": "pool",
+   "sig": "2A4tqz7EQzcLp7obV6T4zbesBeUTmZHnvExrb3GY1P1eg33UY3Sm7uSdtzBWfBM7BmUnqqN7TF2jdU8qBzncTSDn",
+   "pool": "9TtU7LY4taUj4owvngHKY4MMZMVjcSKYK9RJudEadUcg",
+   "position": "DwiwM6NdZZrmxFfBoBjq7f5sYuiJxe1D8A8iFVundCvF"
+  },
+  {
+   "id": "fee",
+   "sig": "4MQy4s99KASNy9s1x62K3FaUJQP8r2MFU3JuBUhhpV3QPFc9hM5ToZgowfkVmioJhhT4qjsxm5nnw1KkXod8YhUA"
+  }
+ ],
+ "mintInfo": {
+  "decimals": 6,
+  "freezeAuthority": null,
+  "isInitialized": true,
+  "mintAuthority": null,
+  "supply": "1000000000000000"
+ }
+}

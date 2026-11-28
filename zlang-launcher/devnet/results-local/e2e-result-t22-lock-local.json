@@ -1,0 +1,68 @@
+{
+ "cluster": "http://localhost:18899",
+ "mint": "BAoFtbekYLGQ4B43pqAP2VGMiQM98mf4BxTjo9DhRVrH",
+ "std": "t22",
+ "lock": true,
+ "specHash": "cb7cb4fe718eb844005fe45cc6ecca79387c4ebc6410c4602641986c966fc37e",
+ "txs": [
+  {
+   "id": "mint",
+   "sig": "3gzB59WZ1D1gKYm9YzT678r4zAmnFU3JU4P2ufjCb8QtgDcUbLLPjqiyEPk6LhNfBBCubnsMFFRq49m65SbkubNs"
+  },
+  {
+   "id": "pool",
+   "sig": "23Ma9YHGdut7NwLdkyFY142tC91uhm5A8JLuYZaczreuTN5JXp8xHWiVC8iUqWAJvTM5fQK9NkBjgHN5PKUTfHXB",
+   "pool": "CtTAYhaBR67QsYzXswnvxqvZHxwtNa2FnDrtRa2GpE3n",
+   "position": "E6hoZZCzvuFPytJoQvNsW7Q4pxyz5cJvkvdsafKxMTBw"
+  },
+  {
+   "id": "fee",
+   "sig": "2pVh4aZsSFyGAfH9aScC1GP26U9w9MkwWAugLUWKdS3k6q9k5GGwKiPBUj7FLZBDbfKmtoYEqnf75nGmLeXHYtj2"
+  }
+ ],
+ "mintInfo": {
+  "decimals": 6,
+  "extensions": [
+   {
+    "extension": "metadataPointer",
+    "state": {
+     "authority": "41yGDqqqn3fpJdxFZgircV8n5LbeQzoijg56Y15Vzd5Z",
+     "metadataAddress": "BAoFtbekYLGQ4B43pqAP2VGMiQM98mf4BxTjo9DhRVrH"
+    }
+   },
+   {
+    "extension": "transferFeeConfig",
+    "state": {
+     "newerTransferFee": {
+      "epoch": 0,
+      "maximumFee": 1000000000000,
+      "transferFeeBasisPoints": 100
+     },
+     "olderTransferFee": {
+      "epoch": 0,
+      "maximumFee": 1000000000000,
+      "transferFeeBasisPoints": 100
+     },
+     "transferFeeConfigAuthority": null,
+     "withdrawWithheldAuthority": "41yGDqqqn3fpJdxFZgircV8n5LbeQzoijg56Y15Vzd5Z",
+     "withheldAmount": 0
+    }
+   },
+   {
+    "extension": "tokenMetadata",
+    "state": {
+     "additionalMetadata": [],
+     "mint": "BAoFtbekYLGQ4B43pqAP2VGMiQM98mf4BxTjo9DhRVrH",
+     "name": "ZLang E2E",
+     "symbol": "ZLE",
+     "updateAuthority": "41yGDqqqn3fpJdxFZgircV8n5LbeQzoijg56Y15Vzd5Z",
+     "uri": ""
+    }
+   }
+  ],
+  "freezeAuthority": null,
+  "isInitialized": true,
+  "mintAuthority": null,
+  "supply": "1000000000000000"
+ }
+}
