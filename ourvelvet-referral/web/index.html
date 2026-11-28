@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Invita · OurVelvet</title>
+<meta name="description" content="Il tuo codice invito OurVelvet. Chi accede con la firma del wallet usando il tuo link ti fa guadagnare punti merito, non token. Nessun rendimento.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/ov-agents/gioco.css?v=1">
+<link rel="stylesheet" href="/ov-agents/ov-agents.css?v=3">
+<link rel="stylesheet" href="/invita/invita.css?v=2">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<main class="g-wrap">
+  <header class="g-top">
+    <a class="g-home" href="/radar18/">← Radar</a>
+    <span class="g-tag">18+ · safeword ROSSO</span>
+  </header>
+  <section class="g-hero">
+    <p class="g-eye">OurVelvet · Invita</p>
+    <h1>La tua card invito, con i quattro compagni</h1>
+    <p>Accedi con Phantom, copia il codice e condividilo. Se una persona nuova entra con la firma del wallet, ti arrivano <b>4 punti merito</b> — una sola volta per wallet. Non sono token e non c’è nessun rendimento.</p>
+  </section>
+
+  <div id="banner" hidden></div>
+
+  <div class="inv-stage" aria-hidden="true">
+    <div class="inv-char paddle" id="ch-paddle"></div>
+    <div class="inv-char wand" id="ch-wand"></div>
+    <div class="inv-char whip" id="ch-whip"></div>
+    <div class="inv-char cuffs" id="ch-cuffs"></div>
+    <article class="inv-card" aria-hidden="false">
+      <h2>Codice invito</h2>
+      <div class="inv-code ph" id="code">VELVET-••••</div>
+      <p class="inv-note" id="codeNote">Accedi con la firma del wallet per vedere il tuo codice. La firma non muove fondi.</p>
+      <div class="inv-qr" id="qr" hidden></div>
+      <div class="inv-acts" id="acts" hidden>
+        <button type="button" id="bCopy">Copia codice</button>
+        <button type="button" id="bLink" class="ghost">Copia link</button>
+        <button type="button" id="bShare" class="ghost">Condividi</button>
+      </div>
+      <div class="inv-login" id="loginBox" data-firma-box>
+        <button type="button" data-zdos-firma>Accedi con ZDOS</button>
+        <div data-firma-wallets></div>
+        <span class="fm-status" data-firma-status></span>
+      </div>
+      <p class="inv-out" id="outBox" hidden><button type="button" class="ghost" id="bOut" style="all:unset;cursor:pointer;color:var(--gold);font-size:12.5px;text-decoration:underline">Esci</button></p>
+    </article>
+  </div>
+
+  <section class="g-card" id="statsCard" hidden>
+    <h2>I tuoi inviti</h2>
+    <div class="inv-kpis">
+      <div><b id="kInv">0</b><span>persone entrate</span></div>
+      <div><b id="kPts">0</b><span>punti merito</span></div>
+      <div><b id="kToday">0</b><span>oggi / 10</span></div>
+    </div>
+    <p class="inv-note" style="margin-top:10px">Tetto: 10 inviti al giorno e 50 a settimana (ora di Roma). Un wallet conta una sola volta. Auto-invito escluso.</p>
+    <ul class="inv-list" id="recent"></ul>
+  </section>
+
+  <section class="g-card g-rules">
+    <h2>Come funziona</h2>
+    <ul>
+      <li>Il codice è legato al tuo wallet, dopo l’accesso con firma (Sign-In With Solana).</li>
+      <li>Chi apre il tuo link e accede per la prima volta viene associato a te, una sola volta.</li>
+      <li>Ricevi 4 punti merito per ogni persona nuova, entro i tetti. Non sono token VELVET e non c’è nessuna emissione in corso.</li>
+      <li>Niente promesse di guadagno, niente auto-invito, niente inviti ripetuti sullo stesso wallet.</li>
+    </ul>
+  </section>
+
+  <footer class="g-foot">Solo adulti · consenso · safeword <b>ROSSO</b> · punti merito, non token · nessuna promessa di rendimento<br>© 2026 ZDOS1.3 · P.IVA 11040550961 · <a href="/radar18/">Radar</a> · <a href="/merito/">Merito</a></footer>
+</main>
+<script src="/firma/firma.js" defer></script>
+<script src="/invita/invita.js" defer></script>
+</body>
+</html>

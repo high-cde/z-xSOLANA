@@ -1,0 +1,59 @@
+/* Card invito OurVelvet: solo questa pagina. Non modifica ov-agents.css / gioco.css / radar.css. */
+.inv-stage{position:relative;margin:18px auto 18px;max-width:360px;min-height:330px;padding:44px 36px 62px}
+.inv-char{position:absolute;width:56px;height:56px;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));pointer-events:none}
+.inv-char svg{width:56px;height:56px;display:block}
+.inv-char.paddle{top:0;left:6%;animation:inv-d1 3.6s ease-in-out infinite}
+.inv-char.wand{top:2px;right:6%;animation:inv-d2 4s ease-in-out infinite}
+.inv-char.whip{bottom:8px;left:0;animation:inv-d3 3.8s ease-in-out infinite}
+.inv-char.cuffs{bottom:10px;right:0;animation:inv-d4 4.2s ease-in-out infinite}
+.inv-char b{display:block;text-align:center;font-size:9px;color:var(--gold);margin-top:1px;font-weight:800;letter-spacing:.02em;text-shadow:0 1px 2px #14060d}
+
+.inv-card{position:relative;z-index:1;border-radius:22px;padding:22px 16px 16px;text-align:center;background:linear-gradient(180deg,rgba(42,12,26,.94),rgba(20,6,13,.96));box-shadow:0 12px 32px rgba(0,0,0,.35);border:2px solid transparent;background-image:linear-gradient(180deg,rgba(42,12,26,.94),rgba(20,6,13,.96)),linear-gradient(120deg,#f5c36c,#ff6ba9,#67e8f9,#f5c36c,#ff6ba9);background-origin:border-box;background-clip:padding-box,border-box;background-size:100% 100%, 300% 300%;animation:inv-shimmer 7s linear infinite}
+.inv-card h2{margin:0 0 4px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);font-weight:800}
+.inv-code{margin:10px 0 8px;font:800 26px/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--gold);text-shadow:0 0 18px rgba(245,195,108,.45);word-break:break-all}
+.inv-code.ph{opacity:.55;letter-spacing:.16em;font-size:22px}
+.inv-note{margin:0 0 12px;font-size:12.5px;color:var(--muted)}
+.inv-qr{margin:8px auto;width:148px;height:148px;padding:8px;border-radius:16px;background:#fffaf4;box-shadow:0 0 0 1px rgba(245,195,108,.4),0 0 20px rgba(103,232,249,.15)}
+.inv-qr img,.inv-qr svg{width:100%;height:100%;display:block}
+.inv-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.inv-acts button,.inv-acts a{all:unset;cursor:pointer;box-sizing:border-box;font-size:13px;font-weight:800;padding:8px 14px;border-radius:12px;color:#2a0c1a;background:var(--gold);text-align:center}
+.inv-acts button.ghost,.inv-acts a.ghost{color:var(--gold);background:rgba(245,195,108,.12);border:1px solid rgba(245,195,108,.35)}
+.inv-acts button:disabled{opacity:.5;cursor:default}
+
+.inv-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 0}
+.inv-kpis div{padding:10px 6px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(245,195,108,.25);text-align:center}
+.inv-kpis b{display:block;font-size:20px;color:var(--gold);line-height:1.1}
+.inv-kpis span{font-size:10.5px;color:var(--muted)}
+
+.inv-banner{margin:10px 0;padding:10px 12px;border-radius:14px;background:rgba(255,107,169,.12);border:1px solid rgba(255,107,169,.35);font-size:13.5px}
+.inv-banner.ok{background:rgba(103,232,249,.1);border-color:rgba(103,232,249,.4)}
+.inv-banner.ko{background:rgba(252,165,165,.1);border-color:rgba(252,165,165,.4)}
+.inv-list{list-style:none;margin:0;padding:0}
+.inv-list li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px}
+.inv-list b{color:var(--gold);font-family:ui-monospace,Menlo,monospace}
+
+.inv-login{margin-top:8px}
+.inv-login [data-firma-wallets]{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.inv-login [data-firma-wallets] button,.inv-login [data-zdos-firma]{all:unset;cursor:pointer;box-sizing:border-box;font-size:13px;font-weight:800;padding:8px 14px;border-radius:12px;color:#2a0c1a;background:linear-gradient(90deg,#f5c36c,#ff6ba9);margin-top:6px}
+.inv-login [data-firma-wallets] button{background:rgba(245,195,108,.16);color:var(--gold);border:1px solid rgba(245,195,108,.35)}
+.fm-status{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.fm-status.fm-ok{color:#86efac}.fm-status.fm-err{color:#fca5a5}
+.inv-out{margin-top:8px}
+
+@keyframes inv-shimmer{0%{background-position:0 0,0% 50%}100%{background-position:0 0,100% 50%}}
+@keyframes inv-d1{0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(6px,-10px) rotate(8deg)}}
+@keyframes inv-d2{0%,100%{transform:translate(0,0) rotate(8deg)}50%{transform:translate(-8px,-8px) rotate(-10deg)}}
+@keyframes inv-d3{0%,100%{transform:translate(0,4px) rotate(4deg)}50%{transform:translate(8px,-8px) rotate(-12deg)}}
+@keyframes inv-d4{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(-6px,-10px) rotate(10deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  .inv-char,.inv-card{animation:none}
+}
+@media (max-width:419px){
+  .inv-stage{padding:40px 28px 44px}
+  .inv-char{width:48px;height:48px}
+  .inv-char svg{width:48px;height:48px}
+  .inv-code{font-size:22px}
+}
+
+[hidden],.inv-acts[hidden],#statsCard[hidden],#qr[hidden],#loginBox[hidden],#outBox[hidden],#banner[hidden]{display:none!important}

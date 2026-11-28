@@ -1,0 +1,3 @@
+# Aggiungere nella nav di /var/www/merito/current/index.html, senza toccare il CSS:
+# <a href="/invita/">Invita</a>
+# Esempio: dopo <a href="/znft/">zNFT</a>
