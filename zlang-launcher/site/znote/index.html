@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZNOTE · in sviluppo · ZLang by ZDOS</title>
+<meta name="description" content="ZNOTE, moneta leggera in ZLang minabile su hardware vecchio, ancorata a Dom-Coin. In sviluppo: nessun conio, nessun token in vendita.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf9ff">
+<link rel="canonical" href="https://x-zdos.it/launcher/znote/">
+<link rel="icon" type="image/svg+xml" href="/launcher/assets/zcoin-logo.svg">
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/launcher/launcher.css?v=2">
+<link rel="stylesheet" href="/launcher/znote/znote.css?v=1">
+</head>
+<body>
+<a class="zl-skip" href="#main">Vai al contenuto</a>
+<header class="zl-top"><div class="zl-wrap">
+  <a class="zl-brand" href="/launcher/" aria-label="ZLang by ZDOS, launcher"><img src="/launcher/assets/zlang-mark.svg" alt="" width="34" height="34"><span><b>ZLang</b><small>by ZDOS</small></span></a>
+  <span class="zl-spacer"></span>
+  <a class="zl-btn ghost sm" href="/launcher/">Torna al launcher</a>
+</div></header>
+<div class="zl-band"><div class="zl-wrap"><span class="k">ZLANG // ZNOTE</span><span class="zl-pill">IN SVILUPPO</span><span>ZDOS1.3</span></div></div>
+<div class="zl-wrap"><main class="zc-main" id="main">
+
+<section class="zc-hero">
+  <img src="/launcher/assets/zcoin-logo-512.png" alt="Logo ZNOTE: Z verde fluo su sfondo nero" width="132" height="132">
+  <div>
+    <h1>ZNOTE, moneta minabile leggera <span class="zc-g">IN SVILUPPO</span></h1>
+    <p>Moneta in ZLang, ancorata a Dom-Coin (L$D), minabile su hardware vecchio o a bassa potenza come ESP32 e schede tipo NerdMiner. I saldi stanno in un registro ZDOS; un'impronta periodica viene fissata su Solana. Ledger piccolo, senza una chain da GB.</p>
+  </div>
+</section>
+
+<section class="zl-card zc-card zc-stop">
+  <h2>Nessun conio ancora, nessun token in vendita</h2>
+  <p>Questa pagina descrive un progetto di studio. Non esiste ancora nessuna moneta ZNOTE, nessuna chain, nessuna liquidità e nessuna prevendita. Nessun rendimento è promesso.</p>
+</section>
+
+<section class="zl-card zc-card">
+  <h2>Le scelte di questa fase</h2>
+  <ul>
+    <li><b>Registro ZDOS</b>: i saldi stanno da noi, con difficoltà per classe di dispositivo e tetti contro le fattorie di bot. Non è una blockchain indipendente.</li>
+    <li><b>Àncora su Solana</b>: ogni tanto doc firma da Phantom una transazione Memo con l'impronta dei saldi. Nessuna chiave di àncora sul server.</li>
+    <li><b>Indirizzi monouso, opzionali</b>: chi vuole può ricevere su un indirizzo usa-e-getta. I saldi restano visibili al registro. Niente firme ad anello in questa fase.</li>
+    <li><b>Bridge verso Solana</b>: si blocca ZNOTE nel registro e si conia uno SPL wrapped (wZNOTE) 1:1. L'autorità di conio sta sul multisig di doc, che lo crea e lo firma lui. Nessuna chiave sul server.</li>
+    <li><b>Scambio</b> con L$D, $DSN e VELVET in zswap, solo dopo test e un ok esplicito. Nessun prezzo promesso.</li>
+  </ul>
+</section>
+
+<section class="zl-card zc-card">
+  <h2>Regole sul mining</h2>
+  <p>Si mina solo con hardware di proprietà di chi sceglie di farlo. Mai sui server di ZDOS, mai nel browser o sul telefono dei visitatori, mai nell'app.</p>
+</section>
+
+<section class="zl-card zc-card zc-rm">
+  <h2>Roadmap</h2>
+  <ol>
+    <li><b>Fase 0, in corso</b>: specifica, logo e nome ZNOTE. Nessun conio.</li>
+    <li><b>Fase 1</b>: prototipo locale con un ESP32 di prova e indirizzi monouso in bozza, nessun valore.</li>
+    <li><b>Fase 2</b>: àncora Memo su Solana devnet firmata da doc con Phantom, wallet con firma, test senza premi reali.</li>
+    <li><b>Fase 3</b>: token wrapped su devnet e bridge con tetti bassi; ogni conio lo firma doc sul suo multisig.</li>
+    <li><b>Fase 4</b>: eventuale mainnet e scambio in zswap, solo con ok esplicito, numeri di emissione e parere legale.</li>
+  </ol>
+  <p class="zl-note">Le date non ci sono. Restano da decidere i numeri di emissione (supply, premio, curva, eventuale riserva), la cadenza delle àncore e il ruolo di L$D oltre allo scambio.</p>
+</section>
+
+<p class="zl-note">Informazione tecnica di ZDOS1.3, non un consiglio di investimento. Link: <a href="/launcher/">ZLang Launcher</a> · <a href="/launcher/piano/">Piano del progetto</a>.</p>
+</main></div>
+<footer class="zl-ft"><div class="zl-wrap">ZLang by ZDOS · ZDOS1.3 · P.IVA 11040550961 · Progetto in sviluppo: nessun token in vendita.</div></footer>
+</body>
+</html>
