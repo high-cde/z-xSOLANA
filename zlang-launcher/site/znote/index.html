@@ -12,7 +12,7 @@
 <link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/launcher/launcher.css?v=2">
-<link rel="stylesheet" href="/launcher/znote/znote.css?v=2">
+<link rel="stylesheet" href="/launcher/znote/znote.css?v=3">
 </head>
 <body>
 <a class="zl-skip" href="#main">Vai al contenuto</a>
@@ -60,8 +60,14 @@
 </section>
 
 <section class="zl-card zc-card">
-  <h2>Prototipo di prova <span class="zc-g">TESTNET</span></h2>
-  <p>Il registro di prova gira solo in locale sul server, senza accesso pubblico. Il server verifica le share, non mina. Saldi di prova senza alcun valore, azzerabili. Un miner di riferimento e uno schizzo per ESP32 sono nel progetto; non c'è ancora un firmware pubblicato.</p>
+  <h2>Testnet pubblica attiva <span class="zc-g">TESTNET</span></h2>
+  <p>Saldi azzerabili, nessun valore. Il server verifica le share, non mina. Endpoint: <a href="/launcher/znote/api/health"><code>/launcher/znote/api/</code></a> (https). Ci sono limiti per indirizzo IP. Nessun conio e nessun token in vendita.</p>
+  <h2>Miner di riferimento, solo sul tuo hardware</h2>
+  <p>Mai sul server ZDOS, mai nel browser, mai sul telefono dei visitatori, mai nell'app. Sul tuo computer, con <a href="/launcher/znote/miner.mjs">miner.mjs</a> e Node:</p>
+  <pre class="zc-cmd">node miner.mjs --server https://x-zdos.it/launcher/znote/api --wallet INDIRIZZO --device pc --shares 5 --own-hardware</pre>
+  <p>Senza <code>--own-hardware</code> il miner non parte. Per un Raspberry usa <code>--device rpi</code>, per un ESP32 <code>--device esp32</code>.</p>
+  <h2>ESP32</h2>
+  <p>Non c'è ancora un firmware pubblicato, solo uno <a href="/launcher/znote/ESP32.md">schizzo</a>. L'indirizzo da usare è lo stesso, in https: <code>https://x-zdos.it/launcher/znote/api/job?wallet=...&amp;device=esp32</code> e poi <code>POST .../submit</code>. Sul dispositivo va scritto solo l'indirizzo pubblico, nessuna chiave privata.</p>
 </section>
 
 <section class="zl-card zc-card">
@@ -73,12 +79,12 @@
   <h2>Roadmap</h2>
   <ol>
     <li><b>Fase 0, chiusa</b>: specifica, logo, nome ZNOTE e scelte di doc. Nessun conio.</li>
-    <li><b>Fase 1, prototipo pronto</b>: registro di prova (job, verifica share, saldi, radice Merkle, payload d'àncora non firmato) solo su testnet interno. Restano da fare gli indirizzi monouso.</li>
-    <li><b>Fase 2</b>: eventuale endpoint pubblico con limiti, login con firma, àncora Memo su devnet firmata da doc da Phantom, test senza premi reali.</li>
+    <li><b>Fase 1, testnet pubblica attiva</b>: registro di prova con endpoint https e limiti. Saldi azzerabili, nessun valore. Restano da fare gli indirizzi monouso.</li>
+    <li><b>Fase 2</b>: login con firma, àncora Memo su devnet firmata da doc da Phantom, firmware ESP32 di prova, test senza premi reali.</li>
     <li><b>Fase 3</b>: token wrapped su devnet e bridge con tetti bassi; ogni conio lo firma doc sul suo multisig.</li>
     <li><b>Fase 4</b>: eventuale mainnet e scambio in zswap, solo con ok esplicito, parere legale e ricerca marchio.</li>
   </ol>
-  <p class="zl-note">Le date non ci sono. Doc deve ancora confermare i valori di bozza, decidere se aprire un endpoint pubblico e firmare di persona àncore, multisig e mint.</p>
+  <p class="zl-note">Le date non ci sono. Doc deve ancora confermare i valori di bozza e firmare di persona àncore, multisig e mint.</p>
 </section>
 
 <p class="zl-note">Informazione tecnica di ZDOS1.3, non un consiglio di investimento. Link: <a href="/launcher/">ZLang Launcher</a> · <a href="/launcher/piano/">Piano del progetto</a>.</p>

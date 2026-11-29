@@ -1,6 +1,6 @@
 # ZLang · ZNOTE — SPEC (Fase 0 chiusa, Fase 1 prototipo testnet)
 
-Stato: **bozza di studio**; prototipo solo TESTNET (127.0.0.1 sul VPS, nessun accesso pubblico). Nessun conio, nessuna chain, nessuna liquidità, nessun token in vendita.
+Stato: **bozza di studio**; TESTNET pubblica su `https://x-zdos.it/launcher/znote/api/` (il registro resta su 127.0.0.1; nginx fa da proxy con limiti). Saldi azzerabili, nessun valore. Nessun conio, nessuna chain, nessuna liquidità, nessun token in vendita.
 Titolare: ZDOS1.3 (P.IVA 11040550961). Aggiornato: 2026-11-29. Ciò che è marcato **[DECIDE DOC]** resta aperto.
 
 ## Scelte già prese da doc
@@ -89,13 +89,12 @@ Regole fisse: nessuna distribuzione finta, nessun wash trading; soglie K.I.R.A. 
 
 ## 11. Roadmap
 - **Fase 0 (chiusa):** spec, logo, pagina «in sviluppo», nome ZNOTE e scelte di doc. Nessun conio.
-- **Fase 1 (prototipo pronto, solo testnet):** servizio `znote-ledger` (Node + SQLite, systemd) su 127.0.0.1:4241 con job, verifica share SHA-256, saldi di prova, radice Merkle, prova Merkle e payload d'àncora non firmato; miner di riferimento da lanciare **solo su hardware proprio** (provato dal box, non dal VPS); schizzo per ESP32. Nessun accesso pubblico, nessun conio, saldi azzerabili. Resta da fare: indirizzi monouso in bozza.
-- **Fase 2:** endpoint pubblico https con limiti (solo se doc lo decide), login SIWS, àncora Memo su devnet firmata da doc da Phantom, test pubblico senza premi reali, firmware ESP32 di prova.
+- **Fase 1 (testnet pubblica attiva):** servizio `znote-ledger` su 127.0.0.1:4241, esposto con limiti su `https://x-zdos.it/launcher/znote/api/`. Job, verifica share SHA-256, saldi di prova, radice Merkle, prova Merkle e payload d'àncora non firmato. Miner di riferimento **solo su hardware proprio**. Schizzo ESP32 aggiornato all'endpoint https. Nessun conio, saldi azzerabili, nessun valore. Resta da fare: indirizzi monouso in bozza.
+- **Fase 2:** login SIWS, àncora Memo su devnet firmata da doc da Phantom, firmware ESP32 di prova, test senza premi reali.
 - **Fase 3:** mint wrapped (`wZNOTE`) su devnet e bridge lock-and-mint con tetti bassi; ogni conio o bruciatura la firma doc sul suo multisig. Il mint e il multisig li crea doc, non il server.
 - **Fase 4 (solo con ok di doc, parere legale e ricerca marchio):** eventuale mainnet e pool in zswap.
 
 ## 12. Cosa resta a doc
 1. Confermare o cambiare i valori di bozza (§8): supply, riserva ZDOS (importo e vesting), premio, halving, tetto giornaliero.
-2. Decidere se aprire un endpoint pubblico https con limiti (serve per l'ESP32 e per i test degli altri) o restare solo su 127.0.0.1.
-3. Firmare, quando sarà il momento, le àncore Memo da Phantom (prima su devnet) e creare lui multisig e mint wrapped: nulla di ciò avviene senza di lui.
-4. Ricerca marchi e ticker per ZNOTE e parere legale su privacy, VASP e MiCA, prima di qualsiasi uso pubblico o bridge con fondi reali.
+2. Firmare, quando sarà il momento, le àncore Memo da Phantom (prima su devnet) e creare lui multisig e mint wrapped: nulla di ciò avviene senza di lui.
+3. Ricerca marchi e ticker per ZNOTE e parere legale su privacy, VASP e MiCA, prima di qualsiasi uso con fondi reali o del bridge.

@@ -14,3 +14,4 @@
 .zc-g{display:inline-block;padding:0 8px;border-radius:999px;background:#000;color:#39FF14;font:600 .72rem/1.7 var(--mono);letter-spacing:.06em}
 .zc-rm li b{color:var(--ink)}
 .zc-card h2 .zc-g{margin-left:6px;vertical-align:middle;font-size:.62rem}
+.zc-cmd{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:#1d1233;color:#e9e4ff;font:0.78rem/1.45 var(--mono);white-space:pre-wrap;word-break:break-word;overflow-x:auto}
