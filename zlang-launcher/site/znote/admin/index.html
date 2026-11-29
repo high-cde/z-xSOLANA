@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin ZNOTE · ZLang by ZDOS</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#07040f">
+<link rel="icon" type="image/svg+xml" href="/launcher/assets/zcoin-logo.svg">
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/launcher/znote/admin/admin.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/launcher/znote/" aria-label="ZNOTE nel launcher">
+      <img src="/launcher/assets/zcoin-logo.svg" alt="" width="34" height="34">
+      <span><b>ZNOTE</b><small>admin · ZLang by ZDOS</small></span>
+    </a>
+    <span class="pill">TESTNET</span>
+    <button type="button" class="btn ghost" id="btnReload">Aggiorna</button>
+  </div>
+</header>
+<div class="band"><div class="wrap">ZDOS1.3 · pannello riservato · saldi di prova, nessun conio</div></div>
+<main id="main" class="wrap">
+  <p class="err" id="err" hidden></p>
+
+  <section class="card" id="znote">
+    <h1>ZNOTE testnet</h1>
+    <div class="kpis" id="kpis"><p class="muted">Caricamento…</p></div>
+    <div class="row-actions">
+      <button type="button" class="btn" id="btnPause">Pausa mining</button>
+      <button type="button" class="btn" id="btnResume" hidden>Riprendi mining</button>
+      <button type="button" class="btn danger" id="btnReset">Azzera testnet</button>
+    </div>
+    <div class="confirm" id="resetBox" hidden>
+      <p>Azzera tutti i saldi e le share di prova? Non si può annullare. Nessun fondo vero è coinvolto.</p>
+      <button type="button" class="btn danger" id="btnResetOk">Sì, azzera</button>
+      <button type="button" class="btn ghost" id="btnResetNo">Annulla</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Difficoltà e tetto</h2>
+    <div id="diff" class="muted">…</div>
+  </section>
+
+  <section class="card">
+    <h2>Àncora Memo (da firmare tu)</h2>
+    <p class="muted">Nessuna chiave sul server. Firma da Phantom, su <b>devnet</b>, non su mainnet.</p>
+    <pre class="memo" id="memo">…</pre>
+    <div class="row-actions">
+      <button type="button" class="btn" id="btnCopy">Copia il testo</button>
+      <a class="btn ghost" id="btnPay" href="#" rel="noopener">Apri in Phantom</a>
+    </div>
+    <p class="ok" id="copied" hidden>Copiato.</p>
+  </section>
+
+  <section class="card">
+    <h2>Primi wallet</h2>
+    <div class="table-wrap" id="wallets"><p class="muted">…</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Share recenti</h2>
+    <div class="table-wrap" id="shares"><p class="muted">…</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Share scartate</h2>
+    <div id="rej"><p class="muted">…</p></div>
+  </section>
+
+  <section class="card" id="chain">
+    <h1>Tutta la chain</h1>
+    <p class="muted">Solo letture pubbliche. Se una fonte non risponde compare n/d, mai un numero inventato.</p>
+    <div id="chainBody"><p class="muted">Caricamento…</p></div>
+  </section>
+</main>
+<footer class="ft"><div class="wrap">ZLang by ZDOS · ZDOS1.3 · P.IVA 11040550961 · Pannello amministrativo, non un consiglio di investimento.</div></footer>
+<script src="/launcher/znote/admin/admin.js?v=1" defer></script>
+</body>
+</html>

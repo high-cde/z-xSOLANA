@@ -1,0 +1,21 @@
+[Unit]
+Description=znote-admin-status · solo 127.0.0.1:4242, stato servizi e letture on-chain per il pannello admin ZNOTE (nessuna chiave, nessun mining)
+After=network.target znote-ledger.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/znote-admin-status
+Environment=NODE_ENV=production
+Environment=ZNOTE_STATUS_PORT=4242
+EnvironmentFile=/etc/znote-ledger/admin.env
+ExecStart=/usr/bin/node /opt/znote-admin-status/status.mjs
+Restart=on-failure
+RestartSec=5
+MemoryMax=64M
+PrivateTmp=yes
+NoNewPrivileges=yes
+InaccessiblePaths=/etc/zdos-agi-wallets
+
+[Install]
+WantedBy=multi-user.target

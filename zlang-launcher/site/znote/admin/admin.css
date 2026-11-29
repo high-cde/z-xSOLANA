@@ -1,0 +1,59 @@
+/* Pannello admin ZNOTE, stile scuro del launcher/zswap, mobile-first. © 2026 ZDOS1.3 */
+:root{
+  --bg:#07040f;--card:#130b24cc;--t:#e9e4ff;--m:#9b8fc0;--line:#a855f744;
+  --p:#a855f7;--c:#22d3ee;--g:#39FF14;--bad:#ff6b8a;--ok:#4ade80;
+  --sans:"Space Grotesk",Inter,-apple-system,"Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 var(--sans);
+  background:
+    radial-gradient(circle at 20% 0,#2b0f4f,transparent 50%),
+    radial-gradient(circle at 90% 30%,#063b45,transparent 45%),
+    var(--bg);min-height:100vh}
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:8px;top:8px;z-index:40;background:#000;color:#fff;padding:8px}
+.wrap{max-width:880px;margin:0 auto;padding:0 14px}
+.top{position:sticky;top:0;z-index:10;background:rgba(7,4,15,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:56px;padding-top:6px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--t);text-decoration:none;min-width:0}
+.brand img{border-radius:8px;flex:none}
+.brand b{display:block;line-height:1.1}
+.brand small{display:block;color:var(--m);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#000;color:var(--g);border:1px solid #39FF1444;font:600 .72rem/1.6 var(--mono);letter-spacing:.06em}
+.band{border-bottom:1px solid var(--line);background:linear-gradient(90deg,#a855f722,#22d3ee18);color:var(--m);font:.75rem/1.4 var(--mono)}
+.band .wrap{padding:6px 14px}
+main.wrap{padding:16px 14px 40px;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 10px 30px -22px #000}
+.card h1,.card h2{margin:0 0 10px;font-size:1.15rem;line-height:1.25}
+.card h1{font-size:1.35rem}
+.muted{color:var(--m);margin:0 0 8px}
+.err{background:#3a1020;border:1px solid var(--bad);color:#ffd6e0;padding:10px 12px;border-radius:12px}
+.ok{color:var(--ok);margin:8px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:640px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:#0b0618;border:1px solid var(--line);border-radius:12px;padding:10px}
+.kpi b{display:block;font-size:1.05rem;word-break:break-all}
+.kpi span{display:block;color:var(--m);font-size:.75rem}
+.row-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:0;border-radius:12px;font:600 1rem var(--sans);color:#071007;background:var(--g);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--t);border:1px solid var(--line)}
+.btn.danger{background:#c8264f;color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.confirm{margin-top:12px;padding:12px;border-radius:12px;background:#3a1020;border:1px solid var(--bad)}
+.memo{margin:0;padding:10px;border-radius:10px;background:#0b0618;color:var(--c);font:.78rem/1.4 var(--mono);white-space:pre-wrap;word-break:break-all}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--m);font-weight:600}
+td.mono, .mono{font-family:var(--mono);font-size:.78rem;word-break:break-all}
+.list{margin:0;padding:0;list-style:none}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#666}
+.dot.on{background:var(--ok)}
+.dot.off{background:var(--bad)}
+.chain-grid{display:grid;gap:10px}
+@media(min-width:640px){.chain-grid{grid-template-columns:1fr 1fr}}
+.mini{background:#0b0618;border:1px solid var(--line);border-radius:12px;padding:12px}
+.mini h3{margin:0 0 6px;font-size:.95rem}
+.ft{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--m);font-size:.78rem;text-align:center}

@@ -18,3 +18,10 @@ __pycache__/
 venv/
 .zlang-backups/
 distro/build/
+
+# ZNOTE admin secrets (never commit)
+/etc/nginx/znote-admin.htpasswd
+**/znote-admin.htpasswd
+**/admin.token
+**/admin.env
+znote-admin-token.conf

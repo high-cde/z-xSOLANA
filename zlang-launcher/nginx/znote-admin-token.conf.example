@@ -1,0 +1,2 @@
+# Esempio: il file reale /etc/nginx/snippets/znote-admin-token.conf è generato sul server (permessi 600) e non sta in git.
+# set $znote_admin_token "…";

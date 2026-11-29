@@ -10,6 +10,7 @@ WorkingDirectory=/opt/znote-ledger
 Environment=NODE_ENV=production
 Environment=ZNOTE_PORT=4241
 Environment=ZNOTE_DB=/var/lib/znote-ledger/ledger.db
+EnvironmentFile=-/etc/znote-ledger/admin.env
 ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /opt/znote-ledger/server.mjs
 Restart=on-failure
 RestartSec=5
