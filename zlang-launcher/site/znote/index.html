@@ -12,7 +12,7 @@
 <link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/launcher/launcher.css?v=2">
-<link rel="stylesheet" href="/launcher/znote/znote.css?v=1">
+<link rel="stylesheet" href="/launcher/znote/znote.css?v=2">
 </head>
 <body>
 <a class="zl-skip" href="#main">Vai al contenuto</a>
@@ -34,7 +34,7 @@
 
 <section class="zl-card zc-card zc-stop">
   <h2>Nessun conio ancora, nessun token in vendita</h2>
-  <p>Questa pagina descrive un progetto di studio. Non esiste ancora nessuna moneta ZNOTE, nessuna chain, nessuna liquidità e nessuna prevendita. Nessun rendimento è promesso.</p>
+  <p>Questa pagina descrive un progetto di studio. Non esiste ancora nessuna moneta ZNOTE, nessuna chain, nessuna liquidità e nessuna prevendita; i saldi del testnet sono di prova e senza valore. Nessun rendimento è promesso.</p>
 </section>
 
 <section class="zl-card zc-card">
@@ -49,6 +49,22 @@
 </section>
 
 <section class="zl-card zc-card">
+  <h2>Valori di partenza <span class="zc-g">BOZZA, MODIFICABILE DA DOC</span></h2>
+  <ul>
+    <li><b>Supply massima fissa</b>: 10.000.000 ZNOTE. Riserva ZDOS al massimo 5%, bloccata e dichiarata; importo e vesting ancora da decidere. Nessun premine nascosto.</li>
+    <li><b>Premio</b>: 0,05 ZNOTE per share accettata, con halving ogni volta che si emette metà della supply minabile rimasta.</li>
+    <li><b>Anti-farm</b>: difficoltà per classe di dispositivo e tetto di 20 ZNOTE al giorno per wallet. Un tetto per wallet non ferma chi ne crea molti: in produzione serve il login con firma.</li>
+    <li><b>Commissioni</b>: circa zero. <b>Àncora</b>: una volta al giorno, firmata da doc da Phantom.</li>
+    <li><b>L$D</b>: coppia di scambio e, se serve, anti-spam con login SIWS. Nessun rendimento, APY o resa promessi.</li>
+  </ul>
+</section>
+
+<section class="zl-card zc-card">
+  <h2>Prototipo di prova <span class="zc-g">TESTNET</span></h2>
+  <p>Il registro di prova gira solo in locale sul server, senza accesso pubblico. Il server verifica le share, non mina. Saldi di prova senza alcun valore, azzerabili. Un miner di riferimento e uno schizzo per ESP32 sono nel progetto; non c'è ancora un firmware pubblicato.</p>
+</section>
+
+<section class="zl-card zc-card">
   <h2>Regole sul mining</h2>
   <p>Si mina solo con hardware di proprietà di chi sceglie di farlo. Mai sui server di ZDOS, mai nel browser o sul telefono dei visitatori, mai nell'app.</p>
 </section>
@@ -56,13 +72,13 @@
 <section class="zl-card zc-card zc-rm">
   <h2>Roadmap</h2>
   <ol>
-    <li><b>Fase 0, in corso</b>: specifica, logo e nome ZNOTE. Nessun conio.</li>
-    <li><b>Fase 1</b>: prototipo locale con un ESP32 di prova e indirizzi monouso in bozza, nessun valore.</li>
-    <li><b>Fase 2</b>: àncora Memo su Solana devnet firmata da doc con Phantom, wallet con firma, test senza premi reali.</li>
+    <li><b>Fase 0, chiusa</b>: specifica, logo, nome ZNOTE e scelte di doc. Nessun conio.</li>
+    <li><b>Fase 1, prototipo pronto</b>: registro di prova (job, verifica share, saldi, radice Merkle, payload d'àncora non firmato) solo su testnet interno. Restano da fare gli indirizzi monouso.</li>
+    <li><b>Fase 2</b>: eventuale endpoint pubblico con limiti, login con firma, àncora Memo su devnet firmata da doc da Phantom, test senza premi reali.</li>
     <li><b>Fase 3</b>: token wrapped su devnet e bridge con tetti bassi; ogni conio lo firma doc sul suo multisig.</li>
-    <li><b>Fase 4</b>: eventuale mainnet e scambio in zswap, solo con ok esplicito, numeri di emissione e parere legale.</li>
+    <li><b>Fase 4</b>: eventuale mainnet e scambio in zswap, solo con ok esplicito, parere legale e ricerca marchio.</li>
   </ol>
-  <p class="zl-note">Le date non ci sono. Restano da decidere i numeri di emissione (supply, premio, curva, eventuale riserva), la cadenza delle àncore e il ruolo di L$D oltre allo scambio.</p>
+  <p class="zl-note">Le date non ci sono. Doc deve ancora confermare i valori di bozza, decidere se aprire un endpoint pubblico e firmare di persona àncore, multisig e mint.</p>
 </section>
 
 <p class="zl-note">Informazione tecnica di ZDOS1.3, non un consiglio di investimento. Link: <a href="/launcher/">ZLang Launcher</a> · <a href="/launcher/piano/">Piano del progetto</a>.</p>

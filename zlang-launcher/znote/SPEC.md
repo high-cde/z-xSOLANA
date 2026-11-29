@@ -1,6 +1,6 @@
-# ZLang · ZNOTE — SPEC Fase 0 (scelte registrate)
+# ZLang · ZNOTE — SPEC (Fase 0 chiusa, Fase 1 prototipo testnet)
 
-Stato: **bozza di studio**. Nessun conio, nessuna chain, nessuna liquidità, nessun token in vendita.
+Stato: **bozza di studio**; prototipo solo TESTNET (127.0.0.1 sul VPS, nessun accesso pubblico). Nessun conio, nessuna chain, nessuna liquidità, nessun token in vendita.
 Titolare: ZDOS1.3 (P.IVA 11040550961). Aggiornato: 2026-11-29. Ciò che è marcato **[DECIDE DOC]** resta aperto.
 
 ## Scelte già prese da doc
@@ -32,7 +32,7 @@ Scelto da doc il 29 novembre 2026. Omaggio a CryptoNote; evoca anche una nota/ba
 - Compatibilità con i miner Duino esistenti: il protocollo è pubblico (job/nonce via TCP), ma va **verificato sul repo ufficiale** prima di promettere compatibilità; i miner NerdMiner standard cercano Bitcoin e non funzionano su questo server senza un firmware adattato.
 
 **Àncora su Solana, senza chiave sul server (default).**
-Ogni epoca il server calcola la radice Merkle dei saldi e il numero d'epoca, e li rende pubblici (pagina o strumento). Doc firma da Phantom una transazione Memo su Solana che contiene quell'hash. Serve a **provare che il registro non è stato riscritto**, non a renderlo decentralizzato. Se doc non firma per un periodo, il registro continua a funzionare ma la catena pubblica delle àncore si interrompe: è un limite onesto, preferibile a una chiave calda sul VPS. Cadenza (ora, giorno, altro): **[DECIDE DOC]**. Una chiave automatica sul server è esclusa.
+Ogni epoca il server calcola la radice Merkle dei saldi e il numero d'epoca, e li rende pubblici (pagina o strumento). Doc firma da Phantom una transazione Memo su Solana che contiene quell'hash. Serve a **provare che il registro non è stato riscritto**, non a renderlo decentralizzato. Se doc non firma per un periodo, il registro continua a funzionare ma la catena pubblica delle àncore si interrompe: è un limite onesto, preferibile a una chiave calda sul VPS. Cadenza proposta: **giornaliera** (bozza, modificabile da doc). Il server prepara soltanto il payload non firmato (endpoint `/anchor`); la transazione la costruisce e la firma doc da Phantom. Una chiave automatica sul server è esclusa.
 
 **Strada B (accantonata):** una vera chain PoW leggera. Con pochi minatori e hardware debole sarebbe attaccabile al 51%. Si potrà rivalutare solo molto più avanti.
 
@@ -58,15 +58,20 @@ Ogni epoca il server calcola la radice Merkle dei saldi e il numero d'epoca, e l
 - Custodia: l'autorità di conio **non** sta sul server. Sta su un **multisig di doc** (es. Squads). Doc lo crea e firma lui, a mano, ogni operazione di conio o bruciatura. Il bridge è quindi lento ma senza chiavi calde. **Nessun agente crea il multisig o il mint al posto di doc.**
 - I bridge sono tra i bersagli più colpiti nel settore. Partire con tetti piccoli, pausa di emergenza, nessuna liquidità finché il bridge non è provato.
 - Swap: lo SPL wrapped si scambia in zswap con L$D, $DSN, VELVET. Creare una pool richiede capitale di doc e comporta perdita impermanente: **solo dopo ok esplicito**. Nessun prezzo promesso.
-- Ruolo di L$D oltre all'àncora e allo swap (es. saldo minimo anti-spam per accreditare premi): **[DECIDE DOC]**.
+- Ruolo di L$D (bozza, modificabile da doc): coppia di scambio in zswap e, come anti-spam opzionale, wallet con login SIWS (zdos-firma) per accreditare premi. Nessun saldo minimo di L$D obbligatorio.
 
-## 8. Emissione **[DECIDE DOC]**: segnaposto, nessun numero deciso
-- Supply massima: `TBD`
-- Premio per share / per epoca: `TBD`
-- Halving o curva: `TBD`
-- Pre-mine / riserva ZDOS: `TBD` (se c'è, dichiarata e con vesting pubblico)
-- Commissioni: `TBD`
-Regole fisse: nessuna distribuzione finta, nessun wash trading, niente premi gonfiati; soglie K.I.R.A. invariate; emissionsLive=false finché doc non dice altrimenti.
+## 8. Emissione: valori di partenza (**bozza, modificabile da doc**)
+Nessun valore è definitivo e nessuna emissione è attiva (`emissionsLive=false`). Servono solo a far girare il testnet.
+- **Supply massima fissa:** 10.000.000 ZNOTE, 6 decimali.
+- **Riserva ZDOS:** al massimo 5% (≤ 500.000), bloccata e dichiarata in chiaro; importo e vesting **TBD, decide doc**. Nessun premine nascosto. In testnet non viene emessa.
+- **Supply minabile:** il resto (9.500.000 con riserva al 5%).
+- **Premio per share accettata:** 0,05 ZNOTE all'inizio.
+- **Halving:** ogni volta che si emette la metà della supply minabile rimasta (era 0 emette 4.750.000 a 0,05; era 1 emette 2.375.000 a 0,025; e così via). Fine emissione a supply minabile esaurita.
+- **Difficoltà per dispositivo:** classi `esp32`, `rpi`, `pc`, con difficoltà base diversa e adattamento sulla velocità misurata, puntando a circa 8 secondi per share. Un controllo scarta le share troppo veloci per la classe dichiarata.
+- **Tetto giornaliero per wallet (anti-farm, stile «kolka» di Duino):** 20 ZNOTE al giorno (UTC), cioè 400 share nell'era 0.
+- **Commissioni:** circa 0.
+- **Nessun rendimento, APY o resa promessa.** Il tetto per wallet non ferma chi crea molti wallet: per questo il login SIWS è previsto in produzione, e il rischio resta (§10).
+Regole fisse: nessuna distribuzione finta, nessun wash trading; soglie K.I.R.A. invariate.
 
 ## 9. Regole sul mining
 - Si mina **solo con hardware di chi lo sceglie**, con firmware aperto e opt-in.
@@ -82,15 +87,15 @@ Regole fisse: nessuna distribuzione finta, nessun wash trading, niente premi gon
 6. Marchi: il nome ZNOTE e i riferimenti a CryptoNote, Duino, Zcash, Monero.
 7. Tempo: un solo manutentore, risorse limitate; le àncore dipendono dalle firme manuali di doc.
 
-## 11. Roadmap (aggiornata alle scelte)
-- **Fase 0 (qui):** spec, logo, pagina «in sviluppo» con il nome ZNOTE. Nessun conio, nessun token in vendita.
-- **Fase 1:** prototipo locale (server job + miner di prova su ESP32 di doc), indirizzi monouso opzionali in bozza, testnet interna, nessun valore.
-- **Fase 2:** àncora Memo su devnet Solana firmata da doc con Phantom, wallet SIWS, tetti anti-farm, test pubblico senza premi reali.
+## 11. Roadmap
+- **Fase 0 (chiusa):** spec, logo, pagina «in sviluppo», nome ZNOTE e scelte di doc. Nessun conio.
+- **Fase 1 (prototipo pronto, solo testnet):** servizio `znote-ledger` (Node + SQLite, systemd) su 127.0.0.1:4241 con job, verifica share SHA-256, saldi di prova, radice Merkle, prova Merkle e payload d'àncora non firmato; miner di riferimento da lanciare **solo su hardware proprio** (provato dal box, non dal VPS); schizzo per ESP32. Nessun accesso pubblico, nessun conio, saldi azzerabili. Resta da fare: indirizzi monouso in bozza.
+- **Fase 2:** endpoint pubblico https con limiti (solo se doc lo decide), login SIWS, àncora Memo su devnet firmata da doc da Phantom, test pubblico senza premi reali, firmware ESP32 di prova.
 - **Fase 3:** mint wrapped (`wZNOTE`) su devnet e bridge lock-and-mint con tetti bassi; ogni conio o bruciatura la firma doc sul suo multisig. Il mint e il multisig li crea doc, non il server.
-- **Fase 4 (solo con ok di doc, numeri di emissione e parere legale):** eventuale mainnet e pool in zswap.
+- **Fase 4 (solo con ok di doc, parere legale e ricerca marchio):** eventuale mainnet e pool in zswap.
 
-## 12. Decisioni ancora aperte per doc
-1. Numeri di emissione (§8): supply, premio, curva, eventuale riserva, commissioni.
-2. Cadenza delle àncore Memo (ogni ora, ogni giorno, altro) e conferma del default «firma da Phantom, nessuna chiave sul server».
-3. Ruolo di L$D: solo coppia di scambio, o anche identità/anti-spam per i premi.
-4. Ricerca marchi e ticker per ZNOTE, e parere legale su privacy, VASP/MiCA, prima di qualsiasi uso pubblico o bridge verso fondi reali.
+## 12. Cosa resta a doc
+1. Confermare o cambiare i valori di bozza (§8): supply, riserva ZDOS (importo e vesting), premio, halving, tetto giornaliero.
+2. Decidere se aprire un endpoint pubblico https con limiti (serve per l'ESP32 e per i test degli altri) o restare solo su 127.0.0.1.
+3. Firmare, quando sarà il momento, le àncore Memo da Phantom (prima su devnet) e creare lui multisig e mint wrapped: nulla di ciò avviene senza di lui.
+4. Ricerca marchi e ticker per ZNOTE e parere legale su privacy, VASP e MiCA, prima di qualsiasi uso pubblico o bridge con fondi reali.

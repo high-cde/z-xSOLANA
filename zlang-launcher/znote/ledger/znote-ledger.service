@@ -1,0 +1,28 @@
+[Unit]
+Description=znote-ledger · PROTOTIPO TESTNET di ZNOTE (ZLang by ZDOS): verifica share e saldi di prova, solo 127.0.0.1:4241, nessuna chiave, nessun mining sul server
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=znote-ledger
+WorkingDirectory=/opt/znote-ledger
+Environment=NODE_ENV=production
+Environment=ZNOTE_PORT=4241
+Environment=ZNOTE_DB=/var/lib/znote-ledger/ledger.db
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /opt/znote-ledger/server.mjs
+Restart=on-failure
+RestartSec=5
+MemoryMax=128M
+CPUQuota=20%
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+InaccessiblePaths=/etc/zdos-agi-wallets
+
+[Install]
+WantedBy=multi-user.target
