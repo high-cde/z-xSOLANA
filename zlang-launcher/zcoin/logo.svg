@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ZCoin, ZLang by ZDOS">
+<title>ZLang · Z verde fluo su nero</title>
+<defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="512" height="512" rx="96" fill="#000"/>
+<rect x="8" y="8" width="496" height="496" rx="90" fill="none" stroke="#39FF14" stroke-opacity=".35" stroke-width="3"/>
+<polygon filter="url(#glow)" fill="#39FF14" points="112,112 400,112 400,160 196,352 400,352 400,400 112,400 112,352 316,160 112,160"/>
+</svg>

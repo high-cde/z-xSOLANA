@@ -1,0 +1,15 @@
+/* Solo per /launcher/zcoin/. Riusa launcher.css; aggiunge solo carte e logo. © 2026 ZDOS1.3 */
+.zc-main{padding:18px 0 40px;display:grid;gap:14px}
+.zc-hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.zc-hero img{width:132px;height:132px;border-radius:28px;flex:none;box-shadow:0 12px 34px -14px rgba(57,255,20,.55)}
+.zc-hero h1{margin:0 0 6px;font-size:clamp(1.5rem,6vw,2.2rem);line-height:1.15}
+.zc-hero p{margin:0;color:var(--mut);max-width:58ch}
+.zc-card h2{margin:0 0 6px;font-size:1.08rem}
+.zc-card p,.zc-card ul,.zc-card ol{margin:0 0 6px;color:var(--mut)}
+.zc-card ul,.zc-card ol{padding-left:1.2rem}
+.zc-card li{margin:3px 0}
+.zc-stop{border-color:#c8264f55;background:var(--bad-l)}
+.zc-stop h2{color:var(--bad)}
+.zc-stop p{color:var(--ink)}
+.zc-g{display:inline-block;padding:0 8px;border-radius:999px;background:#000;color:#39FF14;font:600 .72rem/1.7 var(--mono);letter-spacing:.06em}
+.zc-rm li b{color:var(--ink)}
