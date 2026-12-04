@@ -228,3 +228,41 @@ test("internal/eligible: 404 se passa da nginx (x-real-ip), ok da localhost", as
   assert.equal(r.status, 200); assert.equal(r.json.verificato, false);
   c.close();
 });
+
+// ---------- ZDESK Pro (Payment Link -> wallet) ----------
+test("pro: checkout.session.completed su link Pro con wallet attiva il Pro; duplicato ignorato; altri link ignorati", async () => {
+  const { PRO_PLANS } = await import("../lib/app.mjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "zp-pro-"));
+  fs.writeFileSync(path.join(dir, "stripe.webhook"), SECRET);
+  const db = openDb(path.join(dir, "pay.db"));
+  let nowMs = T0 * 1000;
+  const h = createHandler({ db, confDir: dir, stripe: async () => ({}), firmaSession: async () => ({ autenticato: true, address: WALLET }), now: () => nowMs, log: () => {} });
+  const srv = http.createServer(h); await new Promise((r) => srv.listen(0, "127.0.0.1", r));
+  const port = srv.address().port;
+  async function post(ev) {
+    const body = JSON.stringify(ev);
+    const r = await fetch(`http://127.0.0.1:${port}/api/pay/stripe/webhook`, { method: "POST", headers: { "stripe-signature": signForTest(body, SECRET, T0), "content-type": "application/json" }, body });
+    return { status: r.status, j: await r.json() };
+  }
+  const plink = Object.keys(PRO_PLANS).find((k) => PRO_PLANS[k].id === "zdesk_mensile");
+  const base = { type: "checkout.session.completed", livemode: false, data: { object: { id: "cs_test_aaaaaaaaaaaa1", mode: "subscription", payment_status: "paid", payment_link: plink, client_reference_id: WALLET, customer: "cus_x", subscription: "sub_x" } } };
+  let r = await post({ ...base, id: "evt_pro1" });
+  assert.equal(r.j.esito, "pro_attivato");
+  r = await post({ ...base, id: "evt_pro1" });
+  assert.equal(r.j.duplicato, true);
+  r = await post({ ...base, id: "evt_pro2", data: { object: { ...base.data.object, id: "cs_test_bbbbbbbbbbbb2", payment_link: "plink_altro" } } });
+  assert.equal(r.j.esito, "ignorato");
+  r = await post({ ...base, id: "evt_pro3", data: { object: { ...base.data.object, id: "cs_test_cccccccccccc3", client_reference_id: null } } });
+  assert.equal(r.j.esito, "pro_senza_wallet");
+  let s = await (await fetch(`http://127.0.0.1:${port}/api/pay/pro/status`)).json();
+  assert.equal(s.pro, true); assert.equal(s.piano, "zdesk_mensile");
+  r = await post({ id: "evt_pro4", type: "customer.subscription.deleted", livemode: false, data: { object: { id: "sub_x", current_period_end: T0 + 10 } } });
+  assert.equal(r.j.esito, "pro_disdetto");
+  nowMs = (T0 + 11) * 1000;
+  s = await (await fetch(`http://127.0.0.1:${port}/api/pay/pro/status`)).json();
+  assert.equal(s.pro, false);
+  // senza firma: 400
+  const bad = await fetch(`http://127.0.0.1:${port}/api/pay/stripe/webhook`, { method: "POST", body: "{}" });
+  assert.equal(bad.status, 400);
+  srv.close();
+});

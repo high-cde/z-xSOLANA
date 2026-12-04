@@ -1,0 +1,31 @@
+# /etc/systemd/system/zdos-pay.service
+[Unit]
+Description=ZDOS Pay - verifica metodo di pagamento (nessun addebito) e webhook Stripe (127.0.0.1:8921)
+After=network-online.target
+
+[Service]
+Type=simple
+User=zdospay
+Group=zdospay
+WorkingDirectory=/opt/zdos-pay
+Environment=PORT=8921
+Environment=ZDOS_PAY_CONF=/etc/zdos-pay
+Environment=FIRMA_URL=http://127.0.0.1:8905
+ExecStart=/opt/node22/bin/node --disable-warning=ExperimentalWarning /opt/zdos-pay/server.mjs
+Restart=on-failure
+RestartSec=5
+StateDirectory=zdos-pay
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryMax=200M
+CPUQuota=25%
+
+[Install]
+WantedBy=multi-user.target

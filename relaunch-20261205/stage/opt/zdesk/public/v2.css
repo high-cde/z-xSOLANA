@@ -1,0 +1,18 @@
+/* ZDESK v2 · stili aggiuntivi (stesse variabili di app.css). © 2026 ZDOS1.3 */
+.v2-login, .v2-feats { padding: 16px; margin-bottom: 14px; }
+.v2-login h2 { margin: 0 0 6px; font-size: 1.1rem; }
+.v2-feats ul { margin: 6px 0 0; padding-left: 18px; }
+.v2-pro-on { color: var(--accent, #14f195); font-weight: 600; }
+.kira-card { padding: 14px; margin-top: 12px; }
+.kira-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between; }
+.kira-verdict { font-weight: 700; letter-spacing: .04em; padding: 2px 10px; border-radius: 999px; border: 1px solid currentColor; }
+.kira-verdict.v-ok { color: #14f195; } .kira-verdict.v-warn { color: #f5c451; } .kira-verdict.v-fail { color: #ff5c7a; } .kira-verdict.v-nd { color: #94a3b8; }
+.kira-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.kira-list li { display: grid; grid-template-columns: 64px 1fr; gap: 8px; font-size: .9rem; }
+.kira-st { font-family: 'IBM Plex Mono', monospace; font-size: .78rem; text-transform: uppercase; }
+.kira-st.ok { color: #14f195; } .kira-st.warn { color: #f5c451; } .kira-st.fail { color: #ff5c7a; } .kira-st.nd { color: #94a3b8; }
+.kira-links a { margin-right: 12px; }
+#kira-form { max-width: 720px; }
+@media (max-width: 520px) { .kira-list li { grid-template-columns: 52px 1fr; } }
+/* desk privato: badge nascosti nella versione pubblica */
+#ninja-badge, #sniff-badge, #wallet-chip, #desk-live, #sniff-home { display: none !important; }

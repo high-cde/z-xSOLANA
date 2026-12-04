@@ -1,0 +1,10 @@
+{
+  "rateLimitPerMinute": 10,
+  "dailyCap": 200,
+  "cacheTtlSeconds": 3600,
+  "maxTokens": 900,
+  "maxPromptTokens": 1500,
+  "reasoningEffort": "low",
+  "maxOutputChars": 3500,
+  "requestTimeoutMs": 20000
+}

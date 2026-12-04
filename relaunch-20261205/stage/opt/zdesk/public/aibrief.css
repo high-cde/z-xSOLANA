@@ -1,0 +1,55 @@
+
+/* ZDESK · Brief IA (fase 0). Stile fascia sottile come la ricevuta ZLANG. */
+.aibrief-wrap { margin: 8px 20px 16px; }
+@media (max-width: 720px) { .aibrief-wrap { margin-left: 12px; margin-right: 12px; } }
+.aibrief-band {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(108,229,255,.10), rgba(18,8,36,.72));
+}
+.aibrief-band-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.aibrief-band strong {
+  color: #6ce5ff;
+  letter-spacing: 0.04em;
+  font: 600 12px var(--mono, "IBM Plex Mono", ui-monospace, monospace);
+}
+.aibrief-meta {
+  margin-top: 6px;
+  font: 12px var(--mono, "IBM Plex Mono", ui-monospace, monospace);
+  line-height: 1.55;
+  color: #cde4f7;
+  word-break: break-word;
+}
+.aibrief-pills { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.aibrief-pill {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(108,229,255,0.14);
+  color: #8ef0ff;
+  letter-spacing: 0.03em;
+  font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace);
+}
+.aibrief-pill.tmpl { background: rgba(243,215,165,0.16); color: #f3d7a5; }
+.aibrief-pill.llm { background: rgba(108,229,255,0.14); color: #8ef0ff; }
+.aibrief-pill.degraded { background: rgba(248,113,113,0.16); color: #fca5a5; }
+.aibrief-pill.muted { background: rgba(168,130,255,0.14); color: var(--muted, #b9a8d6); }
+.aibrief-lead { margin: 0 0 10px; color: var(--muted); font-size: .92rem; }
+.aibrief-body { padding: 14px 16px; }
+.aibrief-body p { margin: 0 0 0.85em; line-height: 1.55; font-size: .95rem; }
+.aibrief-body p:last-child { margin-bottom: 0; }
+.aibrief-disc {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font: 11.5px var(--mono, "IBM Plex Mono", ui-monospace, monospace);
+  line-height: 1.5;
+}
+#admin-aibrief { margin-top: 1rem; }

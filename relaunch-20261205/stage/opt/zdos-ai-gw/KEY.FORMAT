@@ -1,0 +1,32 @@
+# Formato di /etc/zdos-ai-gw/key
+# Questo file è solo la specifica. La chiave vera la crea doc (permessi 600).
+# Non mettere mai la chiave in chat, in email o in un ticket.
+#
+# Consigliato per la fase 0: Groq (piano gratuito/economico, API compatibile OpenAI, adatto a testi brevi).
+# Alternativa allineata al nome grokkino2: xAI (Grok). Gemini è la terza scelta (quota già esaurita in precedenza).
+#
+# Imposta un tetto di spesa mensile nel pannello del provider (es. 5–10 €) prima di usare la chiave.
+#
+# --- Groq (consigliato) ---
+# PROVIDER=groq
+# MODEL=openai/gpt-oss-20b
+# GROQ_API_KEY=gsk_...chiave da console.groq.com...
+# Modelli Groq attuali (verificati 28/11/2026): openai/gpt-oss-20b (consigliato), openai/gpt-oss-120b, qwen/qwen3.8-27b.
+# llama-3.1-8b-instant non è più disponibile.
+#
+# --- xAI ---
+# PROVIDER=xai
+# MODEL=grok-4-fast
+# XAI_API_KEY=xai-...chiave da console.x.ai...
+# (se il modello indicato non fosse più disponibile, usa quello attuale indicato da xAI)
+#
+# --- Gemini ---
+# PROVIDER=gemini
+# MODEL=gemini-2.0-flash
+# GEMINI_API_KEY=...chiave da Google AI Studio...
+#
+# Righe vuote e commenti (#) sono ammessi. Dopo aver salvato il file:
+#   sudo chown root:zdosaigw /etc/zdos-ai-gw/key
+#   sudo chmod 600 /etc/zdos-ai-gw/key
+#   sudo systemctl restart zdos-ai-gw
+# Non creare il file se ancora non hai una chiave: senza file il servizio risponde comunque con model=template.

@@ -11,7 +11,7 @@ WorkingDirectory=/opt/zdos-pay
 Environment=PORT=8921
 Environment=ZDOS_PAY_CONF=/etc/zdos-pay
 Environment=FIRMA_URL=http://127.0.0.1:8905
-ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /opt/zdos-pay/server.mjs
+ExecStart=/opt/node22/bin/node --disable-warning=ExperimentalWarning /opt/zdos-pay/server.mjs
 Restart=on-failure
 RestartSec=5
 StateDirectory=zdos-pay

@@ -1,5 +1,5 @@
 // SQLite (node:sqlite, incluso in Node 22). Si salvano SOLO: id cliente Stripe, stato, timestamp, wallet (identita merito).
-// Nessun dato di carta, nessun IBAN, nessuna email.
+// Nessun dato di carta, nessun IBAN, nessuna email. ZDESK Pro: wallet, piano, scadenza, id Stripe (cs_/cus_/sub_).
 import { DatabaseSync } from "node:sqlite";
 
 export function openDb(file) {
@@ -20,6 +20,26 @@ export function openDb(file) {
       session_id TEXT PRIMARY KEY,
       wallet     TEXT NOT NULL,
       creato_il  TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS pro (
+      wallet      TEXT PRIMARY KEY,
+      piano       TEXT NOT NULL,
+      fino_al     TEXT NOT NULL,
+      customer_id TEXT,
+      subscription_id TEXT,
+      stato       TEXT NOT NULL DEFAULT 'attivo' CHECK (stato IN ('attivo','disdetto')),
+      aggiornato_il TEXT NOT NULL,
+      livemode    INTEGER
+    );
+    CREATE INDEX IF NOT EXISTS pro_sub ON pro(subscription_id) WHERE subscription_id IS NOT NULL;
+    CREATE TABLE IF NOT EXISTS pro_acquisti (
+      session_id  TEXT PRIMARY KEY,
+      piano       TEXT NOT NULL,
+      wallet      TEXT,
+      customer_id TEXT,
+      subscription_id TEXT,
+      creato_il   TEXT NOT NULL,
+      livemode    INTEGER
     );
     CREATE TABLE IF NOT EXISTS eventi_stripe (
       event_id TEXT PRIMARY KEY,

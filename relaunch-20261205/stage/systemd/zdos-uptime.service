@@ -1,0 +1,8 @@
+[Unit]
+Description=ZDOS uptime check (curl degli URL chiave, log in /var/log/zdos-uptime.log)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/zdos-uptime.sh
+Nice=10

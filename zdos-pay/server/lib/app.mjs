@@ -17,6 +17,16 @@ const POST_ORIGINS = new Set(["https://x-zdos.it", "https://www.x-zdos.it"]); //
 export const RETURN_BASE = "https://x-zdos.it/verifica-metodo/"; // pagina neutra, senza collegamenti a contenuti 18+
 const MAX_WEBHOOK = 256 * 1024;
 
+// ZDESK Pro: Payment Link esistenti (live, creati il 28/11) -> piano e durata. Nessun prezzo nuovo.
+// Il wallet arriva come client_reference_id (parametro del Payment Link aggiunto da /api/pay/pro/checkout).
+export const PRO_PLANS = {
+  plink_1UgsOr8vAKyPRZKPAMqCQmmk: { id: "zdesk_pass7", giorni: 7 },
+  plink_1UgsOz8vAKyPRZKPwQjzMR1m: { id: "zdesk_mensile", giorni: 31 },
+  plink_1UgsP08vAKyPRZKP51NLTlzL: { id: "zdesk_annuale", giorni: 366 },
+};
+const PRO_DAYS = Object.fromEntries(Object.values(PRO_PLANS).map((p) => [p.id, p.giorni]));
+const DAY = 86400000;
+
 const iso = (ms) => new Date(ms).toISOString();
 
 export function createHandler(deps) {
@@ -172,7 +182,75 @@ export function createHandler(deps) {
       db.prepare("UPDATE verifiche SET stato='verificato', verificato_il=COALESCE(verificato_il, ?), livemode=? WHERE wallet=?").run(iso(now()), ev.livemode ? 1 : 0, v.wallet);
       return "verificato";
     }
-    return "ignorato"; // altri eventi (es. acquisti da Payment Link) non toccano i dati di merito
+    if (ev.type === "checkout.session.completed" && (obj.mode === "payment" || obj.mode === "subscription")) return proPurchase(ev, obj);
+    if (ev.type === "invoice.paid" && obj.subscription) return proRenew(ev, obj);
+    if (ev.type === "customer.subscription.deleted" && obj.id) return proCancel(obj);
+    return "ignorato"; // altri eventi (es. acquisti xCLOUD/social da Payment Link) non toccano i dati
+  }
+
+  // ---- ZDESK Pro ----
+  function grantPro(wallet, piano, untilMs, extra, livemode) {
+    const row = db.prepare("SELECT fino_al FROM pro WHERE wallet=?").get(wallet);
+    const base = Math.max(now(), row ? Date.parse(row.fino_al) || 0 : 0);
+    const until = untilMs != null ? Math.max(untilMs, base) : base + PRO_DAYS[piano] * DAY;
+    db.prepare(`INSERT INTO pro (wallet, piano, fino_al, customer_id, subscription_id, stato, aggiornato_il, livemode) VALUES (?,?,?,?,?, 'attivo', ?, ?)
+      ON CONFLICT(wallet) DO UPDATE SET piano=excluded.piano, fino_al=excluded.fino_al, customer_id=COALESCE(excluded.customer_id, pro.customer_id),
+      subscription_id=COALESCE(excluded.subscription_id, pro.subscription_id), stato='attivo', aggiornato_il=excluded.aggiornato_il, livemode=excluded.livemode`)
+      .run(wallet, piano, iso(until), extra.customer || null, extra.subscription || null, iso(now()), livemode ? 1 : 0);
+    return iso(until);
+  }
+  function proPurchase(ev, obj) {
+    const plan = PRO_PLANS[obj.payment_link];
+    if (!plan) return "ignorato"; // xCLOUD / social: nessun effetto qui
+    if (obj.payment_status && obj.payment_status !== "paid" && obj.payment_status !== "no_payment_required") return "pro_in_attesa_pagamento";
+    const wallet = WALLET_RE.test(String(obj.client_reference_id || "")) ? obj.client_reference_id : null;
+    const sub = typeof obj.subscription === "string" ? obj.subscription : null;
+    const cus = typeof obj.customer === "string" ? obj.customer : null;
+    db.prepare("INSERT OR IGNORE INTO pro_acquisti (session_id, piano, wallet, customer_id, subscription_id, creato_il, livemode) VALUES (?,?,?,?,?,?,?)")
+      .run(obj.id, plan.id, wallet, cus, sub, iso(now()), ev.livemode ? 1 : 0);
+    if (!wallet) return "pro_senza_wallet"; // abbinamento manuale: zdos-pay-ctl pro-bind <cs_...> <wallet>
+    grantPro(wallet, plan.id, null, { customer: cus, subscription: sub }, ev.livemode);
+    return "pro_attivato";
+  }
+  function proRenew(ev, obj) {
+    const r = db.prepare("SELECT wallet, piano FROM pro WHERE subscription_id=?").get(obj.subscription);
+    if (!r) return "abbonamento_sconosciuto";
+    let end = null;
+    const lines = obj.lines && Array.isArray(obj.lines.data) ? obj.lines.data : [];
+    for (const l of lines) if (l && l.period && Number.isFinite(l.period.end)) end = Math.max(end || 0, l.period.end * 1000);
+    grantPro(r.wallet, r.piano, end != null ? end + 2 * DAY : null, {}, ev.livemode);
+    return "pro_rinnovato";
+  }
+  function proCancel(obj) {
+    const r = db.prepare("SELECT wallet, fino_al FROM pro WHERE subscription_id=?").get(obj.id);
+    if (!r) return "abbonamento_sconosciuto";
+    const end = Number.isFinite(obj.current_period_end) ? obj.current_period_end * 1000 : now();
+    const until = Math.min(end, Date.parse(r.fino_al) || end);
+    db.prepare("UPDATE pro SET stato='disdetto', fino_al=?, aggiornato_il=? WHERE wallet=?").run(iso(until), iso(now()), r.wallet);
+    return "pro_disdetto";
+  }
+  function proOf(wallet) {
+    const r = db.prepare("SELECT piano, fino_al, stato FROM pro WHERE wallet=?").get(wallet);
+    const attivo = Boolean(r && Date.parse(r.fino_al) > now());
+    return { pro: attivo, piano: r ? r.piano : null, fino_al: r ? r.fino_al : null, stato: r ? r.stato : null };
+  }
+  async function proStatus(req, res) {
+    const cors = corsFor(req);
+    if (limited("ps:" + ipOf(req), 90, 60000)) return send(res, 429, { ok: false, errore: "troppe richieste" }, cors);
+    const s = await firmaSession(req);
+    if (!s || !s.autenticato || !WALLET_RE.test(String(s.address || ""))) return send(res, 200, { ok: true, autenticato: false, pro: false }, cors);
+    return send(res, 200, { ok: true, autenticato: true, wallet: s.address, ...proOf(s.address) }, cors);
+  }
+  async function proCheckout(req, res, url) {
+    const cors = corsFor(req);
+    if (limited("pc:" + ipOf(req), 30, 600000)) return send(res, 429, { ok: false, errore: "troppe richieste" }, cors);
+    const plan = url.searchParams.get("piano") || "";
+    if (!PRO_DAYS[plan]) return send(res, 400, { ok: false, errore: "piano non valido" }, cors);
+    const l = loadLinks();
+    if (!l.active || !l.links[plan]) return send(res, 503, { ok: false, errore: "Pagamenti in attivazione." }, cors);
+    const s = await firmaSession(req);
+    if (!s || !s.autenticato || !WALLET_RE.test(String(s.address || ""))) return send(res, 401, { ok: false, errore: "Accedi prima con il wallet: il Pro si lega al wallet che firma (nessuna spesa)." }, cors);
+    return send(res, 200, { ok: true, url: l.links[plan] + "?client_reference_id=" + encodeURIComponent(s.address), wallet: s.address }, cors);
   }
 
   async function webhook(req, res) {
@@ -215,6 +293,14 @@ export function createHandler(deps) {
       if (m === "POST" && p === "/api/pay/verify/start") return await verifyStart(req, res);
       if (m === "GET" && p === "/api/pay/verify/status") return await verifyStatus(req, res, url);
       if (m === "POST" && p === "/api/pay/stripe/webhook") return await webhook(req, res);
+      if (m === "GET" && p === "/api/pay/pro/status") return await proStatus(req, res);
+      if (m === "GET" && p === "/api/pay/pro/checkout") return await proCheckout(req, res, url);
+      if (m === "GET" && p === "/api/pay/internal/pro") { // solo da localhost
+        if (!isInternal(req)) return send(res, 404, { ok: false });
+        const w = url.searchParams.get("wallet") || "";
+        if (!WALLET_RE.test(w)) return send(res, 400, { ok: false });
+        return send(res, 200, { ok: true, wallet: w, ...proOf(w) });
+      }
       if (m === "GET" && p === "/api/pay/internal/eligible") { // solo da localhost (nginx non lo espone)
         if (!isInternal(req)) return send(res, 404, { ok: false });
         const w = url.searchParams.get("wallet") || "";

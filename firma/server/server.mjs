@@ -19,6 +19,7 @@ const MAX_BODY = 8 * 1024;
 const DOMAINS = {
   "x-zdos.it": { brand: "ZDOS", prefix: "ZDOS Firma v1" },
   "zx.x-zdos.it": { brand: "ZDOS", prefix: "ZDOS Firma v1" },
+  "zdesk.x-zdos.it": { brand: "ZDOS", prefix: "ZDOS Firma v1" }, // ZDESK v2 (relaunch 2026-12-05)
   "ourvelvet.online": { brand: "OurVelvet", prefix: "OurVelvet Firma v1" },
 };
 const PREFIXES = ["ZDOS Firma v1", "OurVelvet Firma v1"];

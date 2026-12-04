@@ -1,0 +1,45 @@
+[Unit]
+Description=ZDOS AI gateway (localhost 127.0.0.1:8091, fase 0)
+Documentation=file:/opt/zdos-ai-gw/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=zdosaigw
+Group=zdosaigw
+WorkingDirectory=/opt/zdos-ai-gw
+Environment=NODE_ENV=production
+Environment=ZDOS_AI_HOST=127.0.0.1
+Environment=ZDOS_AI_PORT=8091
+Environment=ZDOS_AI_CONFIG=/etc/zdos-ai-gw/config.json
+Environment=ZDOS_AI_KEY=/etc/zdos-ai-gw/key
+Environment=ZDOS_AI_SECRET=/etc/zdos-ai-gw/internal.secret
+Environment=ZDOS_AI_STATE=/var/lib/zdos-ai-gw
+ExecStart=/usr/bin/node /opt/zdos-ai-gw/server.mjs
+Restart=on-failure
+RestartSec=3
+StateDirectory=zdos-ai-gw
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+InaccessiblePaths=-/etc/zdos-agi-wallets -/root -/etc/zdos-fondo-merito
+ReadOnlyPaths=/opt/zdos-ai-gw /etc/zdos-ai-gw
+MemoryMax=200M
+CPUQuota=25%
+StandardOutput=journal
+StandardError=journal
+# No keys in the unit file. Provider key is read from /etc/zdos-ai-gw/key.
+
+[Install]
+WantedBy=multi-user.target
