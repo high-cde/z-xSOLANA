@@ -1,0 +1,27 @@
+/* L$D trasparenza · stile (estende /firma/firma.css, tema t-zx Dom-Coin). © 2026 ZDOS1.3 */
+.lt-mono{font-family:var(--mono);font-size:.8rem;word-break:break-all}
+.lt-dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:8px 0;font-size:.88rem}
+.lt-dl dt{color:var(--mut)}.lt-dl dd{margin:0;word-break:break-all}
+.lt-ok{color:var(--ok)}.lt-bad{color:var(--bad)}.lt-warn{color:#fbbf24}.lt-mut{color:var(--mut)}
+.lt-tag{display:inline-block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.lt-tag.prop{border-color:#fbbf24;color:#fbbf24}
+.lt-tbl{width:100%;border-collapse:collapse;font-size:.85rem;margin:8px 0}
+.lt-tbl th,.lt-tbl td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.lt-tbl th{color:var(--mut);font-weight:600;font-size:.78rem;letter-spacing:.04em}
+.lt-wrap{overflow-x:auto}
+.lt-big{font-size:1.6rem;font-weight:800;font-family:var(--head)}
+.lt-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:10px 0}
+.lt-kpi{border:1px solid var(--line);border-radius:12px;padding:12px}
+.lt-kpi small{display:block;color:var(--mut);font-size:.76rem}
+.lt-lvl{display:inline-block;padding:4px 14px;border-radius:999px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.lt-lvl.rosso{background:#fb718522;color:#fb7185;border:1px solid #fb7185}
+.lt-lvl.giallo{background:#fbbf2422;color:#fbbf24;border:1px solid #fbbf24}
+.lt-lvl.verde{background:#10b98122;color:#10b981;border:1px solid #10b981}
+.lt-honest{border-color:#fbbf24}.lt-honest h2{color:#fbbf24}
+.lt-warnbox{border-color:#fb7185}.lt-warnbox h2{color:#fb7185}
+.lt-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 14px}
+.lt-form input,.lt-form select{width:100%;font:inherit;background:#00000055;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.lt-sum{white-space:pre-wrap;font-family:var(--mono);font-size:.8rem;background:#00000055;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+ol.lt-steps li{margin-bottom:8px}
+#walletList .fm-wbtn{margin:0 8px 0 0}
+@media (max-width:520px){.lt-dl{grid-template-columns:1fr}}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /launcher/znote/admin/
+Sitemap: https://x-zdos.it/sitemap.xml

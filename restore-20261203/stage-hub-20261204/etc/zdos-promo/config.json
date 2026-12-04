@@ -1,0 +1,14 @@
+{
+  "priceSol": 0.05,
+  "durationHours": 24,
+  "maxLive": 3,
+  "recipient": "5qke6mW7k3uEw4Bk67xSyGAk5zDgsLnpLK8P8J3V7dww",
+  "rpc": "https://solana-rpc.publicnode.com",
+  "lsdMint": "FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP",
+  "note": "Destinatario mainnet: wallet della desk HighKali, indicato da doc il 29/11/2026. Non e un indirizzo personale. L$D e solo in mostra: i pagamenti restano in SOL.",
+  "devnet": {
+    "recipient": "3m2CG92rd2EKng1TMucMcT4so32Gy2eQXRYrMTU4NsWV",
+    "rpc": "https://api.devnet.solana.com",
+    "note": "Destinatario di prova solo devnet, senza chiave sul server."
+  }
+}

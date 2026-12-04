@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dom-Coin ¥L$D · vDeFi · dati on-chain | OurVelvet</title>
+<meta name="description" content="Dati reali on-chain di Dom-Coin (L$D) su Solana e quote vDeFi sul ledger interno vBLOCKCHAIN. Nessuna promessa di rendimento.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#18131a">
+<link rel="canonical" href="https://ourvelvet.online/pay/dom-coin/">
+<style>
+:root{--bg:#18131a;--card:#240c18;--field:#170810;--ink:#0f0409;--crimson:#e11d5a;--pink:#ff6ba9;--gold:#fbbf24;--gold-lt:#fde68a;--violet:#a855f7;--cyan:#22d3ee;--cream:#fff5f8;--muted:#e2b8c9;--ok:#4ade80;--warn:#fb923c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--cream);background:radial-gradient(circle at 18% 8%,rgba(225,29,90,.34),transparent 45%),radial-gradient(circle at 88% 70%,rgba(251,191,36,.18),transparent 45%),var(--bg);min-height:100vh;overflow-x:hidden;line-height:1.45}
+a{color:var(--gold-lt)}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:rgba(24,19,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(251,191,36,.25)}
+.top a.back{font-size:.8rem;font-weight:800;text-decoration:none;color:var(--gold-lt);padding:8px 10px;border-radius:999px;border:1px solid rgba(251,191,36,.35)}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px 60px}
+.card{position:relative;background:linear-gradient(165deg,#2e0d1e 0%,#1d0914 65%,#260b19 100%);border:3px solid var(--gold);border-radius:24px;padding:18px 15px;margin-bottom:16px;box-shadow:0 0 0 4px var(--ink),6px 6px 0 var(--ink),0 18px 40px rgba(0,0,0,.55)}
+.card.alt{border-color:var(--violet)}.card.warnb{border-color:var(--warn)}
+h1{font-size:1.55rem;line-height:1.1;text-shadow:2.5px 2.5px 0 var(--ink)}h1 span{color:var(--gold)}
+h2{font-size:1.05rem;color:var(--gold-lt);margin-bottom:10px;text-shadow:1.5px 1.5px 0 var(--ink);display:flex;align-items:center;gap:8px}
+h2 small{font-size:.62rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:2px 8px;border-radius:999px;text-shadow:none}
+p,li{font-size:.84rem;color:#ffe4ef}.muted{color:var(--muted);font-size:.76rem}
+.head{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.coin{width:84px;height:84px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 2.5px var(--ink),4px 4px 0 var(--ink);overflow:hidden;flex-shrink:0;background:radial-gradient(circle,#7a143a,#2c0716);animation:float 4s ease-in-out infinite}
+.coin img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:.66rem;font-weight:900;letter-spacing:.04em;padding:4px 10px;border-radius:999px;border:2px solid var(--ink);background:var(--gold);color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.chip.k{background:#311224;color:var(--cream)}.chip.w{background:var(--warn)}.chip.g{background:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:#260d1b;border:2px solid var(--ink);border-radius:14px;padding:10px 9px;box-shadow:2px 2px 0 var(--ink);min-width:0}
+.stat span{display:block;font-size:.64rem;color:var(--muted);font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.stat b{display:block;font-size:1rem;margin-top:3px;word-break:break-word}.stat b.sm{font-size:.74rem;font-family:ui-monospace,monospace}
+.stat em{display:block;font-style:normal;font-size:.68rem;color:var(--muted);margin-top:3px;line-height:1.3}
+.stat.warn{border-color:var(--warn)}.stat.ok{border-color:var(--ok)}
+.btn{border:2.5px solid var(--ink);border-radius:14px;padding:11px 14px;font-size:.85rem;font-weight:900;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .1s,box-shadow .1s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn-cyan{background:linear-gradient(135deg,#22d3ee,#06b6d4);color:var(--ink)}.btn-gold{background:linear-gradient(135deg,#fde047,#f59e0b);color:var(--ink)}.btn-dark{background:#311224;color:var(--cream)}.btn-mag{background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+label{display:block;font-size:.74rem;color:var(--gold-lt);font-weight:800;margin:10px 0 4px}
+input,select{width:100%;background:var(--field);border:2.5px solid #4a1c34;border-radius:12px;color:var(--cream);padding:10px 12px;font-size:.88rem;font-family:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bars{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.bar .l{display:flex;justify-content:space-between;gap:8px;font-size:.72rem;margin-bottom:3px}.bar .l span:first-child{min-width:0;overflow-wrap:anywhere}
+.bar .t{height:12px;border-radius:999px;background:#170810;border:2px solid var(--ink);overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--crimson),var(--gold));transition:width 1s cubic-bezier(.2,.8,.2,1);min-width:3px}
+.note{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(251,146,60,.12);border:2px dashed var(--warn);font-size:.78rem;color:#ffe9d6}
+.note.info{background:rgba(34,211,238,.08);border-color:var(--cyan);color:#d7f6fb}
+.blocks{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.blk{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;background:#170810;border:2px solid #4a1c34;border-radius:12px;padding:8px 10px;font-size:.72rem;animation:slide .5s both}
+.blk b{color:var(--gold)}.blk code{font-size:.66rem;color:#a5f3fc;overflow-wrap:anywhere}
+@keyframes slide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.q{margin-top:12px;background:#0a0307;border:2px solid #4a1c34;border-radius:12px;padding:10px 12px;font-family:ui-monospace,monospace;font-size:.76rem;color:#86efac;overflow-wrap:anywhere}
+.q .bad{color:#fca5a5}
+details{margin-top:10px;border:2px solid #4a1c34;border-radius:12px;padding:8px 12px;background:#170810}summary{cursor:pointer;font-weight:800;font-size:.8rem;color:var(--gold-lt)}
+details pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.68rem;color:#cbd5e1;margin-top:8px}
+.guide{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.g{background:rgba(15,4,9,.55);border:2px solid var(--ink);border-radius:12px;padding:6px 3px;text-align:center;font-size:.58rem;font-weight:800;color:var(--gold-lt);text-decoration:none;display:block}.g svg{width:38px;height:38px;display:block;margin:0 auto 2px}
+.skel{display:inline-block;width:70%;height:1em;border-radius:6px;background:linear-gradient(90deg,#3a1428,#5a2140,#3a1428);background-size:200% 100%;animation:sh 1.3s linear infinite;vertical-align:middle}
+@keyframes sh{to{background-position:-200% 0}}
+footer{font-size:.72rem;color:var(--muted);text-align:center;margin-top:8px;line-height:1.5}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@media (min-width:560px){.grid.c3{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="/pay/">← Velvet Pay</a>
+  <div data-ov-blockchain-menu></div>
+</div>
+<main class="wrap">
+
+<section class="card" id="top">
+  <div class="head">
+    <div class="coin"><img src="/assets/dom-coin.jpg?v=2" alt="Dom-Coin ¥L$D" width="84" height="84" onerror="this.style.display='none'"></div>
+    <div>
+      <h1>DOM-COIN <span>¥L$D</span></h1>
+      <div class="muted">vDeFi · dati letti dalla blockchain</div>
+      <div class="chips"><span class="chip">SOLANA MAINNET</span><span class="chip k">18+</span><span class="chip g" id="chipLive">DATI LIVE…</span></div>
+    </div>
+  </div>
+  <p>Questa pagina mostra <b>solo dati veri</b>: li legge dalla blockchain Solana e da fonti pubbliche, e se una fonte non risponde lo scrive. Non contiene promesse di rendimento né prezzi obiettivo, e il sito non invia transazioni senza la tua firma.</p>
+  <div class="guide" style="margin-top:12px" id="guide" aria-label="Personaggi di Velvet Pay"></div>
+</section>
+
+<section class="card" id="onchain">
+  <h2>🔎 Token on-chain <small>sola lettura</small></h2>
+  <div class="grid" id="chainGrid"><div class="stat"><span>Caricamento</span><b><i class="skel"></i></b></div></div>
+  <div class="row"><a class="btn btn-dark" id="lnkSolscan" href="https://solscan.io/token/FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP" target="_blank" rel="noopener">Solscan ↗</a><button class="btn btn-dark" id="btnCopyMint" type="button">Copia mint</button></div>
+  <div class="note info" id="authNote" hidden></div>
+</section>
+
+<section class="card" id="holders">
+  <h2>👥 Holder e distribuzione</h2>
+  <div id="holdSummary" class="muted">Caricamento…</div>
+  <div class="bars" id="holdBars"></div>
+</section>
+
+<section class="card warnb" id="mercato">
+  <h2>📈 Mercato e liquidità <small>reale</small></h2>
+  <div id="mkt"><span class="skel"></span></div>
+</section>
+
+<section class="card alt" id="saldo">
+  <h2>👛 Il tuo saldo Dom-Coin <small>solo lettura</small></h2>
+  <p>Connetti Phantom per leggere il tuo saldo di L$D e di SOL. Non viene richiesta nessuna firma e non parte nessuna transazione.</p>
+  <div class="row"><button class="btn btn-cyan" id="btnConnect" type="button">Connetti Phantom</button><button class="btn btn-dark" id="btnDisc" type="button" hidden>Scollega</button></div>
+  <div class="q" id="walletOut" hidden></div>
+</section>
+
+<section class="card alt" id="vdefi">
+  <h2>⛓ vDeFi · ledger vBLOCKCHAIN</h2>
+  <div class="note"><b>Importante:</b> vBLOCKCHAIN è un registro <b>interno ZDOS</b> (catena «<span id="chainId">zdos-vblockchain</span>»). <b>Non è Solana</b>: i suoi blocchi non sono transazioni Solana e non spostano token sul tuo wallet. Un ancoraggio su Solana esiste solo quando la ricevuta riporta una signature reale (vedi sotto).</div>
+  <div class="grid c3" id="vStats" style="margin-top:12px"><div class="stat"><span>Stato</span><b><i class="skel"></i></b></div></div>
+
+  <h2 style="margin-top:18px">🧮 Simulatore quote <small>nessun fondo mosso</small></h2>
+  <p class="muted" id="simInfo">Calcola commissione e importo netto di una quota sul ledger interno. L'endpoint chiede di firmare con Phantom un <b>messaggio gratuito</b> (non una transazione) per provare che sei tu a chiedere.</p>
+  <div class="two">
+    <div><label for="qFrom">Da</label><select id="qFrom"></select></div>
+    <div><label for="qTo">A</label><select id="qTo"></select></div>
+  </div>
+  <label for="qAmt">Importo</label><input id="qAmt" type="number" inputmode="decimal" step="any" min="0" placeholder="Es. 10">
+  <div class="row"><button class="btn btn-gold" id="btnQuote" type="button" disabled>Firma messaggio e chiedi quota</button></div>
+  <div class="q" id="quoteOut" hidden></div>
+  <details><summary>Cosa viene firmato</summary><pre id="msgPreview">Il messaggio mostrato qui è quello esatto che Phantom ti chiede di firmare.</pre></details>
+  <p class="muted" style="margin-top:8px">Nota: la quota usa solo l'endpoint di sola stima. L'invio di un intent firmato (che scrive un blocco) non è usato in questa pagina.</p>
+</section>
+
+<section class="card" id="registro">
+  <h2>📒 Registro vBLOCKCHAIN <small>ledger interno</small></h2>
+  <div id="blocks" class="blocks"><span class="skel"></span></div>
+  <h2 style="margin-top:16px;font-size:.92rem">⚓ Ultima ricevuta di ancoraggio</h2>
+  <div id="anchor" class="muted">Caricamento…</div>
+  <div class="row"><a class="btn btn-dark" href="https://solscan.io/token/FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP" target="_blank" rel="noopener">Solscan L$D ↗</a><a class="btn btn-dark" href="/merito/">Registro merito</a></div>
+</section>
+
+<section class="card">
+  <h2>🧭 Come leggere questa pagina</h2>
+  <ul style="padding-left:18px;display:grid;gap:6px">
+    <li><b>Authority attive</b>: chi le detiene può creare nuovi L$D o congelare account. Succede in molti token, ma è bene saperlo.</li>
+    <li><b>Liquidità</b>: se è molto bassa, anche un piccolo scambio sposta il prezzo. Il prezzo del pool non è un valore garantito.</li>
+    <li><b>Valore dichiarato</b>: il «€0,0064» che compare in altre parti del sito è un valore dichiarato dal progetto, non un prezzo di mercato.</li>
+    <li>Non è consulenza finanziaria. Contenuti 18+ e consenso: safeword ROSSO.</li>
+  </ul>
+</section>
+<footer>Fonti: RPC Solana · DexScreener · Jupiter Tokens API · vBLOCKCHAIN ZDOS.<br><span id="upd"></span></footer>
+</main>
+
+<script src="https://ourvelvet.online/assets/ov-blockchain-menu.js?v=2" defer></script>
+<script src="/pay/pay-chars.js?v=1" defer></script>
+<script>
+(function(){
+"use strict";
+var MINT="FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP", RPC="https://x-zdos.it/rpc";
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var short=function(a){return a?a.slice(0,4)+"…"+a.slice(-4):"—"};
+var nf=function(n,d){return Number(n).toLocaleString("it-IT",{maximumFractionDigits:d==null?2:d})};
+var usd=function(n){return n==null?"n/d":"$"+Number(n).toLocaleString("it-IT",{maximumFractionDigits:n<1?6:2})};
+var when=function(s){try{return new Date(s).toLocaleString("it-IT",{timeZone:"Europe/Rome",dateStyle:"short",timeStyle:"medium"})+" (ora di Roma)"}catch(e){return s}};
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---- dati on-chain (snapshot server ogni 5 min, letto da RPC + DexScreener + Jupiter) ---- */
+function stat(l,v,em,c,sm){return '<div class="stat '+(c||"")+'"><span>'+l+'</span><b class="'+(sm?"sm":"")+'">'+v+'</b>'+(em?'<em>'+em+'</em>':'')+'</div>'}
+function renderChain(d){
+  var m=d.mint,h="";
+  if(!m){$("chainGrid").innerHTML=stat("Mint","non disponibile","Lettura RPC non riuscita ora","warn");return}
+  var ma=m.mintAuthority,fa=m.freezeAuthority;
+  h+=stat("Supply",nf(m.supply,0)+" L$D","Letto dal mint on-chain");
+  h+=stat("Decimali",m.decimals,"1 L$D = "+Math.pow(10,m.decimals).toLocaleString("it-IT")+" unità minime");
+  h+=stat("Programma token",esc(m.programName),'<span style="font-family:monospace;font-size:.62rem">'+short(m.program)+"</span>");
+  h+=stat("Holder (saldo > 0)",d.holders?d.holders.count:"n/d",d.holders?d.holders.tokenAccounts+" token account totali":"lettura non riuscita",d.holders?"":"warn");
+  h+=stat("Mint authority",ma?"ATTIVA":"revocata",ma?'<span style="font-family:monospace">'+short(ma)+"</span> può creare nuovi L$D":"nessuno può creare nuovi L$D",ma?"warn":"ok",false);
+  h+=stat("Freeze authority",fa?"ATTIVA":"revocata",fa?'<span style="font-family:monospace">'+short(fa)+"</span> può congelare account":"nessuno può congelare account",fa?"warn":"ok",false);
+  $("chainGrid").innerHTML=h;
+  var n=$("authNote");
+  if(ma||fa){n.hidden=false;n.innerHTML="Le authority di questo mint sono ancora attive e fanno capo allo stesso indirizzo. Non è un errore, ma significa che l'offerta può cambiare e che gli account possono essere congelati finché non vengono revocate. Verifica sempre su Solscan."}
+  else n.hidden=true;
+}
+function renderHolders(d){
+  var H=d.holders;if(!H){$("holdSummary").textContent="Lista holder non disponibile ora.";return}
+  var top=H.top||[],topPct=top.length?top[0].pct:null;
+  $("holdSummary").innerHTML="<b>"+H.count+"</b> indirizz"+(H.count===1?"o":"i")+" con saldo maggiore di zero"+(topPct!=null?". Il più grande ne detiene il <b>"+nf(topPct,2)+"%</b> della supply.":".");
+  var bars="";top.forEach(function(t){var w=Math.max(.6,Math.min(100,t.pct||0));
+    bars+='<div class="bar"><div class="l"><span>'+(t.label?esc(t.label)+" · ":"")+'<code>'+short(t.owner)+'</code></span><span>'+nf(t.amount,2)+" · "+nf(t.pct,4)+'%</span></div><div class="t"><i data-w="'+w+'"></i></div></div>'});
+  $("holdBars").innerHTML=bars;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){document.querySelectorAll("#holdBars i").forEach(function(i){i.style.width=i.dataset.w+"%"})})});
+}
+function renderMarket(d){
+  var M=d.market,J=d.jupiter,h="";
+  if(!M){$("mkt").innerHTML='<div class="note">Dati di mercato non disponibili ora (DexScreener non risponde).</div>';return}
+  if(!M.hasPool||!M.pairs.length){$("mkt").innerHTML='<div class="note"><b>Nessun pool con prezzo reale trovato</b> su DexScreener per questo mint. Senza un pool non esiste un prezzo di mercato.</div>';return}
+  M.pairs.forEach(function(p){
+    h+='<div class="grid" style="margin-bottom:8px">'+stat("Pool",esc(p.dex.toUpperCase())+" "+esc((p.labels||[]).join(" ")),"L$D / "+esc(p.quote||"?")+' · <a href="'+esc(p.url)+'" target="_blank" rel="noopener">DexScreener ↗</a>')+
+    stat("Prezzo nel pool",usd(p.priceUsd),"Prezzo istantaneo del pool, non garantito","warn")+
+    stat("Liquidità",usd(p.liquidityUsd),"Valore totale depositato nel pool",(p.liquidityUsd!=null&&p.liquidityUsd<1000)?"warn":"")+
+    stat("Volume 24h",usd(p.volume24hUsd),p.txns24h?p.txns24h.buys+" acquisti · "+p.txns24h.sells+" vendite":"")+"</div>";
+    if(p.createdAt)h+='<p class="muted">Pool creato il '+when(p.createdAt)+'.</p>';
+  });
+  var low=M.pairs.every(function(p){return p.liquidityUsd==null||p.liquidityUsd<1000});
+  if(low)h+='<div class="note"><b>Liquidità molto bassa.</b> Con così poco nel pool, anche un importo minimo cambia il prezzo di molto: il prezzo mostrato non è un riferimento affidabile e non rappresenta un valore di mercato della supply.</div>';
+  if(J&&J.isSus)h+='<div class="note">Jupiter segnala questo token come <b>«sospetto»</b>'+(J.topHoldersPercentage!=null?" (top holder: "+nf(J.topHoldersPercentage,2)+"% della supply)":"")+': succede quando quasi tutta la supply è in un solo indirizzo.</div>';
+  h+='<div class="row"><a class="btn btn-dark" href="https://dexscreener.com/solana/'+MINT+'" target="_blank" rel="noopener">DexScreener ↗</a><a class="btn btn-dark" href="https://jup.ag/swap/SOL-'+MINT+'" target="_blank" rel="noopener">Jupiter ↗</a></div>';
+  $("mkt").innerHTML=h;
+}
+function fresh(d){
+  var age=(Date.now()-new Date(d.fetchedAt).getTime())/1000;
+  var chip=$("chipLive");
+  if(age>1800){chip.textContent="DATI NON AGGIORNATI";chip.className="chip w"}
+  else {chip.textContent="DATI LIVE";chip.className="chip g"}
+  var errs=(d.errors&&d.errors.length)?" · fonti con errore: "+esc(d.errors.map(function(e){return e.split(":")[0]}).join(", ")):"";
+  $("upd").innerHTML="Ultimo aggiornamento: "+when(d.fetchedAt)+(d.slot?" · slot Solana "+d.slot:"")+errs;
+}
+fetch("/pay/dom-coin/data.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){renderChain(d);renderHolders(d);renderMarket(d);fresh(d)}).catch(function(e){
+  $("chainGrid").innerHTML=stat("Dati on-chain","non disponibili","Lo snapshot non risponde ("+esc(e.message)+"). Controlla direttamente su Solscan.","warn");$("holdSummary").textContent="Non disponibile.";$("mkt").innerHTML='<div class="note">Non disponibile.</div>';$("chipLive").textContent="OFFLINE";$("chipLive").className="chip w"});
+$("btnCopyMint").onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(MINT):Promise.reject()).then(function(){b.textContent="✓ Copiato";setTimeout(function(){b.textContent="Copia mint"},1600)},function(){b.textContent=MINT})};
+
+/* ---- Phantom: sola lettura ---- */
+function phantom(){var p=(window.phantom&&window.phantom.solana)||window.solana;return p&&p.isPhantom?p:null}
+async function rpc(m,p){var r=await fetch(RPC,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:m,params:p})});var j=await r.json();if(j.error)throw new Error(j.error.message);return j.result}
+var pk=null;
+function setWallet(a){pk=a;$("btnConnect").hidden=!!a;$("btnDisc").hidden=!a;$("btnQuote").disabled=!(a&&vOnline)}
+async function readBal(){
+  var o=$("walletOut");o.hidden=false;o.textContent="Lettura saldo…";
+  try{
+    var sol=await rpc("getBalance",[pk]);
+    var ta=await rpc("getTokenAccountsByOwner",[pk,{mint:MINT},{encoding:"jsonParsed"}]);
+    var tot=0;ta.value.forEach(function(a){tot+=a.account.data.parsed.info.tokenAmount.uiAmount||0});
+    o.innerHTML="Wallet <b>"+short(pk)+"</b><br>L$D: <b>"+nf(tot,6)+"</b><br>SOL: <b>"+nf(sol.value/1e9,6)+"</b><br><span style=\"color:#e2b8c9\">Lettura on-chain, nessuna firma richiesta.</span>";
+  }catch(e){o.innerHTML='<span class="bad">Lettura non riuscita: '+esc(e.message)+"</span>"}
+}
+$("btnConnect").onclick=async function(){
+  var p=phantom();var o=$("walletOut");
+  if(!p){o.hidden=false;o.innerHTML='<span class="bad">Phantom non rilevato. Apri la pagina nel browser di Phantom oppure installa l\'estensione.</span>';return}
+  try{var r=await p.connect();setWallet(r.publicKey.toString());readBal()}catch(e){o.hidden=false;o.innerHTML='<span class="bad">Connessione annullata.</span>'}
+};
+$("btnDisc").onclick=async function(){try{var p=phantom();if(p)await p.disconnect()}catch(e){}setWallet(null);$("walletOut").hidden=true};
+
+/* ---- vBLOCKCHAIN: stato, registro, ricevuta ---- */
+var vOnline=false,ASSETS={};
+function loadV(){
+  fetch("/api/vchain/status",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(s){
+    vOnline=true;ASSETS=s.assets||{};$("chainId").textContent=s.chainId;
+    var rails=s.rails||{},on=Object.keys(rails).filter(function(k){return rails[k].online}).length;
+    $("vStats").innerHTML=stat("Ledger","ONLINE","altezza #"+s.height,"ok")+stat("Commissione",nf((s.feeRate||0)*100,2)+"%","sulle quote vDeFi")+stat("Rail attivi",on+" / "+Object.keys(rails).length,"servizi collegati");
+    var o="";Object.keys(ASSETS).forEach(function(k){o+='<option value="'+k+'">'+esc(ASSETS[k].symbol)+" · min "+ASSETS[k].minAmount+"</option>"});
+    $("qFrom").innerHTML=o;$("qTo").innerHTML=o;$("qFrom").value=ASSETS.DOM?"DOM":Object.keys(ASSETS)[0];$("qTo").value=ASSETS.DSN?"DSN":Object.keys(ASSETS)[1]||Object.keys(ASSETS)[0];
+    $("btnQuote").disabled=!pk;
+  }).catch(function(e){vOnline=false;$("vStats").innerHTML=stat("Ledger","NON RAGGIUNGIBILE",esc(e.message),"warn");
+    $("simInfo").innerHTML='<b>Simulatore disattivato:</b> l\'endpoint vDeFi non risponde ora, quindi non mostro nessuna quota.';$("btnQuote").disabled=true});
+  fetch("/api/vchain/blocks?limit=5",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+    var b=d.blocks||[];if(!b.length){$("blocks").textContent="Nessun blocco.";return}
+    $("blocks").innerHTML=b.map(function(x,i){var t=x.tx||{};return '<div class="blk" style="animation-delay:'+(reduce?0:i*70)+'ms"><b>#'+x.height+'</b><span>'+esc(t.type||"GENESIS")+(t.from?" · "+esc(t.from)+" → "+esc(t.to)+" · "+nf(t.amount,4):"")+'</span><span></span><code>'+esc(String(x.hash).slice(0,20))+"…</code><span></span><span class=\"muted\">"+when(x.timestamp)+"</span></div>"}).join("");
+  }).catch(function(){$("blocks").textContent="Registro non raggiungibile ora."});
+  fetch("/api/vchain/anchors",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+    var a=d&&d.latest;if(!a){$("anchor").textContent="Nessuna ricevuta disponibile.";return}
+    var sig=a.solanaSig;
+    $("anchor").innerHTML="Altezza <b>#"+esc(a.height)+"</b> · "+(sig&&sig!=="LOCAL_ZLANG_ONLY"?'ancorata su Solana: <a href="https://solscan.io/tx/'+esc(sig)+'" target="_blank" rel="noopener">'+esc(short(sig))+" ↗</a>":"<b>solo ricevuta locale ZLang</b>: <u>non</u> è stata scritta su Solana")+"<br><code style=\"font-size:.66rem;overflow-wrap:anywhere\">"+esc(a.receiptHash||"")+"</code>";
+  }).catch(function(){$("anchor").textContent="Ricevute non raggiungibili ora."});
+}
+loadV();
+
+/* ---- quota: firma messaggio gratuito (nessuna tx) ---- */
+function b64(u8){var s="";u8.forEach(function(b){s+=String.fromCharCode(b)});return btoa(s)}
+function nonce(){var a=new Uint8Array(12);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(b){return b.toString(16).padStart(2,"0")}).join("")}
+$("btnQuote").onclick=async function(){
+  var out=$("quoteOut");out.hidden=false;
+  var from=$("qFrom").value,to=$("qTo").value,amt=Number($("qAmt").value);
+  if(!(amt>0)){out.innerHTML='<span class="bad">Inserisci un importo maggiore di zero.</span>';return}
+  if(from===to){out.innerHTML='<span class="bad">Scegli due asset diversi.</span>';return}
+  var p=phantom();if(!p||!pk){out.innerHTML='<span class="bad">Connetti prima Phantom.</span>';return}
+  var ts=new Date().toISOString(),nn=nonce();
+  var msg=JSON.stringify({app:"ourvelvet.online/pay/dom-coin",action:"vdefi-quote",from:from,to:to,amount:amt,ts:ts,nonce:nn});
+  $("msgPreview").textContent=msg;
+  out.textContent="In attesa della firma in Phantom (nessuna transazione)…";
+  try{
+    var sg=await p.signMessage(new TextEncoder().encode(msg),"utf8");
+    var sig=b64(sg.signature);
+    out.textContent="Richiedo la quota…";
+    var r=await fetch("/api/vdefi/quote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({from:from,to:to,amount:amt,ts:ts,nonce:nn,signer:pk,message:msg,signature:sig})});
+    var j=await r.json();
+    if(!r.ok||!j.ok){out.innerHTML='<span class="bad">Quota non ottenuta: '+esc(j.error||("HTTP "+r.status))+"</span>";return}
+    out.innerHTML=(j.validMin?"":'<span class="bad">Importo sotto il minimo ('+nf(j.minRequired,4)+" "+esc(j.from.symbol)+").</span><br>")+
+      "Importo lordo: <b>"+nf(j.grossAmount,6)+" "+esc(j.from.symbol)+"</b><br>Commissione ("+nf(j.feeRate*100,2)+"%): <b>"+nf(j.fee,6)+"</b><br>Netto: <b>"+nf(j.netAmount,6)+" "+esc(j.to.symbol)+"</b><br>Percorso: "+esc(j.route)+'<br><span style="color:#e2b8c9">Stima sul ledger interno: nessun fondo è stato mosso e nessun blocco è stato scritto. Non è un tasso di mercato.</span>';
+  }catch(e){out.innerHTML='<span class="bad">'+esc(e.message||"Operazione annullata")+"</span>"}
+};
+
+/* ---- guida: i 4 personaggi di Velvet Pay ---- */
+window.addEventListener("load",function(){
+  var C=window.PAY_CHARS;if(!C)return;
+  $("guide").innerHTML=C.map(function(c){return '<a class="g" href="/pay/" title="'+esc(c.role)+'">'+c.svg+esc(c.name)+"<br><span style=\"color:#e2b8c9;font-weight:600\">"+esc(c.role)+"</span></a>"}).join("");
+});
+})();
+</script>
+</body>
+</html>

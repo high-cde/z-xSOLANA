@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="it" class="t-zx">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L$D → Fondo merito · firma da A4JY5 · ZDOS</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07040f">
+<link rel="stylesheet" href="/firma/firma.css?v=1">
+<link rel="stylesheet" href="/lsd-trasparenza/lsdt.css?v=1">
+</head>
+<body>
+<div class="fm-wrap">
+  <header class="fm-top"><a class="fm-brand" href="/">ZDOS</a><nav aria-label="Pagina"><a href="/lsd-trasparenza/">Trasparenza</a><a href="/lsd-trasparenza/vesting/">Vesting</a><a href="#firma">Firma</a></nav></header>
+  <h1>L$D → Fondo merito</h1>
+  <p class="fm-lead">Trasferisce L$D dal wallet A4JY5 al fondo merito di ZDOS, che li paga agli utenti reali (Pool Party / zcomm) solo quando doc riattiva i pagamenti. <span class="lt-tag prop">proposta, da confermare con doc</span></p>
+
+  <section class="fm-card lt-honest">
+    <h2>Da sapere prima</h2>
+    <ul class="fm-list">
+      <li>Il fondo merito <b>è un wallet di progetto</b>: finché i token restano lì sono <b>insider</b> e sono dichiarati come tali su <a href="/lsd-trasparenza/">/lsd-trasparenza/</a>. La concentrazione in K.I.R.A. scende solo quando il fondo li paga davvero a utenti verificati.</li>
+      <li>Alternativa consigliata: mettere la quota merito in <a href="/lsd-trasparenza/vesting/?preset=merito">vesting Jupiter Lock</a> (26 settimane, non cancellabile). Così i token sono visibilmente bloccati e nel wallet operativo arriva solo la rata settimanale.</li>
+      <li>Destinazione fissa, da allowlist dichiarata: <span class="lt-mono">GEntwhyRQASi5n9uWSqYhMRtePGoogDpsbuoZBwCECDd</span>. Il conto L$D del fondo viene creato nella stessa transazione se manca.</li>
+      <li>La pagina non muove niente da sola. Firma solo A4JY5, dal tuo Phantom. Nessuna chiave passa dal sito.</li>
+    </ul>
+  </section>
+
+  <section class="fm-card">
+    <h2>1 · Importo</h2>
+    <div class="lt-form">
+      <div><label class="fm-l" for="amt">L$D da trasferire (proposta: 20.000.000 = 10% della supply)</label><input type="text" id="amt" inputmode="decimal" value="20000000"></div>
+      <div><label class="fm-l">Destinazione (fissa)</label><input type="text" value="Fondo merito · GEntw…CECDd" disabled></div>
+    </div>
+    <div class="fm-row fm-mt"><button type="button" class="fm-btn fm-ghost" id="sim">Simula (non invia nulla)</button></div>
+    <p class="fm-status" id="simStatus" role="status" aria-live="polite"></p>
+    <div class="lt-sum" id="summary" hidden></div>
+  </section>
+
+  <section class="fm-card" id="firma">
+    <h2>2 · Collega A4JY5</h2>
+    <div id="walletList" class="fm-row"></div>
+    <p class="fm-status" id="connStatus" role="status" aria-live="polite"></p>
+    <h2 class="fm-mt">3 · Conferma e firma</h2>
+    <label class="fm-check"><input type="checkbox" id="chk"> <span>Ho letto il riepilogo simulato. Trasferisco L$D al fondo merito (wallet di progetto, resta insider finché non paga utenti reali). Il trasferimento non si annulla.</span></label>
+    <div class="fm-row fm-mt"><button type="button" class="fm-btn" id="go" disabled>Firma e invia</button></div>
+    <p class="fm-status" id="status" role="status" aria-live="polite"></p>
+    <div id="done" hidden><dl class="lt-dl"><dt>Firma</dt><dd class="lt-mono" id="sig"></dd><dt>Solscan</dt><dd><a id="scan" target="_blank" rel="noopener noreferrer">apri ↗</a></dd><dt>Saldo fondo ora</dt><dd id="after">verifica…</dd></dl></div>
+  </section>
+
+  <section class="fm-card"><h2>Cosa viene firmato</h2><pre id="detail" class="lt-sum">La transazione viene costruita alla simulazione.</pre>
+    <ul class="fm-list"><li>Istruzione 1: Associated Token Account <b>CreateIdempotent</b> (conto L$D del fondo; pagato da A4JY5, rent ≈ 0,0015 SOL solo se manca).</li><li>Istruzione 2: SPL Token <b>TransferChecked</b> da A4JY5 al conto del fondo, 6 decimali.</li><li>Nessun'altra istruzione, nessun altro destinatario.</li></ul></section>
+  <p class="fm-foot">ZDOS1.3 · P.IVA 11040550961 · Nessuna chiave transita dal sito. Informazione tecnica, non è un consiglio di investimento.</p>
+</div>
+<script src="/lsd-trasparenza/lsdt-lib.js?v=3"></script>
+<script src="/lsd-trasparenza/lsdt-common.js?v=1"></script>
+<script src="/lsd-trasparenza/merito/merito.js?v=1"></script>
+</body>
+</html>

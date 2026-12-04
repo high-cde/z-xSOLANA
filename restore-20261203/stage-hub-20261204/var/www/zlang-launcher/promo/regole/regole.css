@@ -1,0 +1,96 @@
+/* Stile solo per /launcher/promo/regole/. Palette e carte come ZSwap. © 2026 ZDOS1.3 */
+:root{
+  --bg:#07040f;--card:#130b24cc;--p:#a855f7;--c:#22d3ee;--g:#4ade80;--t:#e9e4ff;--m:#9b8fc0;
+  --line:#a855f744;--box:#0b0618;--gold:#ffc93c;
+}
+html,body{background:transparent}
+body{
+  margin:0;color:var(--t);
+  background:
+    radial-gradient(circle at 20% 0,#2b0f4f,transparent 50%),
+    radial-gradient(circle at 90% 30%,#063b45,transparent 45%),
+    var(--bg);
+  min-height:100vh;
+}
+body .zl-top{
+  background:rgba(7,4,15,.72);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(10px);
+  position:sticky;top:0;z-index:5;
+}
+body .zl-brand b{color:var(--t)}
+body .zl-brand small{color:var(--m)}
+body .zl-band{
+  background:linear-gradient(90deg,#a855f722,#22d3ee18);
+  border-bottom:1px solid var(--line);
+  color:var(--m);
+}
+body .zl-band .k{color:var(--c);letter-spacing:.08em}
+body .zl-pill{
+  background:linear-gradient(90deg,var(--p),var(--c));
+  color:#07040f;border:0;font-weight:700;
+}
+body .zl-btn{
+  background:linear-gradient(90deg,var(--p),var(--c));
+  color:#07040f;border:0;border-radius:16px;font-weight:700;
+  box-shadow:0 0 18px #a855f744;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+body .zl-btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 0 22px #22d3ee55}
+body .zl-btn.ghost{
+  background:#1f1238;color:var(--t);
+  border:1px solid var(--line);box-shadow:none;
+}
+body .zl-btn.ghost:hover{box-shadow:0 0 16px #a855f744}
+body .zl-ft{color:var(--m);border-top:1px solid var(--line);background:transparent}
+body .zl-ft a,body .zl-doc a{color:var(--c)}
+body .zl-note{color:var(--m)}
+
+main.zl-doc{
+  max-width:720px;margin:0 auto;padding:20px 16px 48px;
+  display:grid;gap:16px;
+}
+main.zl-doc h1,main.zl-doc h2,main.zl-doc p,main.zl-doc ul{margin:0}
+main.zl-doc h1{
+  font-size:1.7rem;line-height:1.2;color:var(--t);
+  text-shadow:0 0 18px #a855f766;
+  animation:rg-glow 3.2s ease-in-out infinite alternate;
+}
+main.zl-doc h2{
+  font-size:1.05rem;color:var(--c);
+  text-shadow:0 0 12px #22d3ee55;
+  animation:rg-glow 3.6s ease-in-out infinite alternate;
+  animation-delay:.4s;
+}
+.rg-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:18px 18px 16px;
+  box-shadow:0 0 30px #a855f71a;
+  animation:rg-in .55s ease both;
+}
+.rg-card:nth-child(1){animation-delay:.04s}
+.rg-card:nth-child(2){animation-delay:.10s}
+.rg-card:nth-child(3){animation-delay:.16s}
+.rg-card:nth-child(4){animation-delay:.22s}
+.rg-card:nth-child(5){animation-delay:.28s}
+.rg-card p,.rg-card li{color:var(--t);font-size:.98rem;line-height:1.55}
+.rg-card ul{padding-left:1.15em;display:grid;gap:8px}
+.rg-card li::marker{color:var(--p)}
+.rg-lead{border-color:#22d3ee44;box-shadow:0 0 30px #22d3ee14}
+
+@keyframes rg-in{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:none}
+}
+@keyframes rg-glow{
+  from{text-shadow:0 0 8px #a855f744}
+  to{text-shadow:0 0 22px #22d3ee66}
+}
+
+@media (prefers-reduced-motion:reduce){
+  main.zl-doc h1,main.zl-doc h2,.rg-card{animation:none}
+  body .zl-btn{transition:none}
+  body .zl-btn:hover{transform:none}
+}

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060b12" />
+  <title>X-ZDOS // Sovereign Solana Hub · ZDOS1.3</title>
+  <meta name="description" content="Hub Solana non-custodial di ZDOS1.3: ZSwap, ZBasket, ZDesk, ZX Pay, app Dom-Coin L$D e ZLang Launcher. Firmi sempre tu dal tuo wallet." />
+  <link rel="canonical" href="https://x-zdos.it/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="X-ZDOS" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:title" content="X-ZDOS // Sovereign Solana Hub" />
+  <meta property="og:description" content="Hub Solana non-custodial di ZDOS1.3: swap, panieri, terminale, pagamenti, app Dom-Coin L$D e ZLang Launcher." />
+  <meta property="og:url" content="https://x-zdos.it/" />
+  <meta property="og:image" content="https://x-zdos.it/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@ZDOS_Core" />
+  <meta name="twitter:title" content="X-ZDOS // Sovereign Solana Hub" />
+  <meta name="twitter:description" content="Hub Solana non-custodial di ZDOS1.3." />
+  <meta name="twitter:image" content="https://x-zdos.it/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ZDOS1.3","url":"https://x-zdos.it/","logo":"https://x-zdos.it/apple-touch-icon.png","vatID":"IT11040550961","sameAs":["https://x.com/ZDOS_Core","https://github.com/high-cde","https://discord.gg/4CGZrAAxaq"]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/xz-hub.css?v=20261204" />
+</head>
+<body>
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+  <svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="xzOuterRing" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#8b5cf6" />
+        <stop offset="48%" stop-color="#06b6d4" />
+        <stop offset="100%" stop-color="#10b981" />
+      </linearGradient>
+      <radialGradient id="xzBgCore" cx="50%" cy="42%" r="60%">
+        <stop offset="0%" stop-color="#0d1726" />
+        <stop offset="100%" stop-color="#040811" />
+      </radialGradient>
+      <linearGradient id="solBar1" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#10b981" />
+        <stop offset="100%" stop-color="#34d399" />
+      </linearGradient>
+      <linearGradient id="solBar2" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#06b6d4" />
+        <stop offset="100%" stop-color="#2dd4bf" />
+      </linearGradient>
+      <linearGradient id="solBar3" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#8b5cf6" />
+        <stop offset="100%" stop-color="#a855f7" />
+      </linearGradient>
+
+      <g id="xzsolLogoMark">
+        <circle cx="100" cy="100" r="93" fill="url(#xzBgCore)" stroke="url(#xzOuterRing)" stroke-width="6.5" />
+        <circle cx="100" cy="100" r="82" fill="none" stroke="url(#xzOuterRing)" stroke-width="1.6" opacity="0.72" />
+        <polygon points="73,53 133,53 123,66 63,66" fill="url(#solBar1)" />
+        <polygon points="63,73 123,73 133,86 73,86" fill="url(#solBar2)" />
+        <polygon points="73,93 133,93 123,106 63,106" fill="url(#solBar3)" />
+        <g fill="#19e6c1">
+          <rect x="33" y="119" width="5" height="5"/><rect x="53" y="119" width="5" height="5"/>
+          <rect x="38" y="124" width="5" height="5"/><rect x="48" y="124" width="5" height="5"/>
+          <rect x="43" y="129" width="5" height="5"/>
+          <rect x="38" y="134" width="5" height="5"/><rect x="48" y="134" width="5" height="5"/>
+          <rect x="33" y="139" width="5" height="5"/><rect x="53" y="139" width="5" height="5"/>
+          <rect x="65" y="119" width="22" height="5"/><rect x="78" y="124" width="5" height="5"/>
+          <rect x="73" y="129" width="5" height="5"/><rect x="68" y="134" width="5" height="5"/>
+          <rect x="65" y="139" width="22" height="5"/>
+        </g>
+        <g fill="#f8fafc">
+          <rect x="97" y="119" width="20" height="5"/><rect x="94" y="124" width="5" height="5"/>
+          <rect x="97" y="129" width="17" height="5"/><rect x="113" y="134" width="5" height="5"/>
+          <rect x="94" y="139" width="20" height="5"/>
+          <rect x="126" y="119" width="16" height="5"/><rect x="123" y="124" width="5" height="15"/>
+          <rect x="140" y="124" width="5" height="15"/><rect x="126" y="139" width="16" height="5"/>
+          <rect x="151" y="119" width="5" height="20"/><rect x="151" y="139" width="19" height="5"/>
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+  <aside id="sideDrawer" class="drawer" aria-label="Menu X-ZDOS">
+    <div>
+      <div class="drawer-top">
+        <div class="drawer-title"><span>⛏</span><span>MENU ZDOS</span></div>
+        <button type="button" class="close-drawer" onclick="toggleDrawer(false)" aria-label="Chiudi menu">✕</button>
+      </div>
+      <div class="menu-group-label">Servizi</div>
+      <a href="https://swap.x-zdos.it/" class="jup-item" target="_blank" rel="noopener" onclick="toggleDrawer(false)"><span>⚡ ZSwap DEX</span> <span>↗</span></a>
+      <a href="https://basket.x-zdos.it/" class="jup-item" target="_blank" rel="noopener" onclick="toggleDrawer(false)"><span>🧺 ZBasket</span> <span>↗</span></a>
+      <a href="https://zdesk.x-zdos.it/" class="jup-item" target="_blank" rel="noopener" onclick="toggleDrawer(false)"><span>📊 ZDesk</span> <span>↗</span></a>
+      <a href="https://zx.x-zdos.it/" class="jup-item" target="_blank" rel="noopener" onclick="toggleDrawer(false)"><span>💳 ZX Pay</span> <span>↗</span></a>
+      <div class="menu-group-label">Dom-Coin L$D</div>
+      <a href="/app/" class="jup-item" onclick="toggleDrawer(false)"><span>📱 App Dom-Coin L$D</span> <span>→</span></a>
+      <a href="/launcher/" class="jup-item" onclick="toggleDrawer(false)"><span>🚀 ZLang Launcher</span> <span>→</span></a>
+      <a href="/launcher/promo/" class="jup-item" onclick="toggleDrawer(false)"><span>📣 Promo 24h</span> <span>→</span></a>
+      <a href="/launcher/znote/" class="jup-item" onclick="toggleDrawer(false)"><span>🟩 ZNOTE (testnet)</span> <span>→</span></a>
+      <a href="/lsd-trasparenza/" class="jup-item" onclick="toggleDrawer(false)"><span>🔎 Trasparenza L$D</span> <span>→</span></a>
+      <a href="/lsd-liquidita/" class="jup-item" onclick="toggleDrawer(false)"><span>💧 Liquidità L$D</span> <span>→</span></a>
+      <a href="/ecosistema/" class="jup-item" onclick="toggleDrawer(false)"><span>🧭 Ecosistema</span> <span>→</span></a>
+      <div class="menu-group-label">Account e pagamenti</div>
+      <a href="/verifica/" class="jup-item" onclick="toggleDrawer(false)"><span>✍️ Verifica firma wallet</span> <span>→</span></a>
+      <a href="/merito/verifica/" class="jup-item" onclick="toggleDrawer(false)"><span>✅ Verifica metodo di pagamento</span> <span>→</span></a>
+      <a href="/servizi/" class="jup-item" onclick="toggleDrawer(false)"><span>🧰 Servizi ZDOS1.3</span> <span>→</span></a>
+      <a href="/xcloud/prezzi/" class="jup-item" onclick="toggleDrawer(false)"><span>☁️ xCLOUD prezzi</span> <span>→</span></a>
+      <div class="menu-group-label">Community</div>
+      <a href="https://discord.gg/4CGZrAAxaq" class="jup-item" target="_blank" rel="noopener" onclick="toggleDrawer(false)"><span>💬 Discord</span> <span>↗</span></a>
+      <a href="https://x.com/ZDOS_Core" class="jup-item" target="_blank" rel="noopener" onclick="toggleDrawer(false)"><span>𝕏 @ZDOS_Core</span> <span>↗</span></a>
+      <a href="https://github.com/high-cde" class="jup-item" target="_blank" rel="noopener" onclick="toggleDrawer(false)"><span>🐙 GitHub</span> <span>↗</span></a>
+      <a href="https://ourvelvet.online/" class="jup-item" target="_blank" rel="noopener" onclick="toggleDrawer(false)"><span>♥ OurVelvet · solo 18+</span> <span>↗</span></a>
+      <div class="menu-group-label">Legale</div>
+      <a href="/legale/privacy/" class="jup-item" onclick="toggleDrawer(false)"><span>Privacy</span> <span>→</span></a>
+      <a href="/legale/termini/" class="jup-item" onclick="toggleDrawer(false)"><span>Termini di servizio</span> <span>→</span></a>
+      <a href="/app/privacy/" class="jup-item" onclick="toggleDrawer(false)"><span>Privacy app</span> <span>→</span></a>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="left-cluster">
+        <button type="button" class="pickaxe-btn" onclick="toggleDrawer(true)" aria-label="Apri menu" aria-controls="sideDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5l3 3" /><path d="M9 12l6.5-6.5a6.5 6.5 0 0 1 3.5 9.5l-2.2-2.2" /><path d="M12 9L5.5 2.5a6.5 6.5 0 0 0-3 9.5l2.2-2.2" /><path d="M11 13L3 21" /></svg>
+        </button>
+        <a href="/" class="brand">
+          <svg class="brand-logo-sm" viewBox="0 0 200 200" role="img" aria-label="Logo X-ZDOS"><use href="#xzsolLogoMark"></use></svg>
+          <div class="brand-txt"><strong>X-ZDOS</strong><span>SOLANA SOVEREIGN HUB</span></div>
+        </a>
+      </div>
+      <nav class="top-links" aria-label="Sezioni">
+        <a href="#servizi">Servizi</a><a href="#dom-coin">Dom-Coin L$D</a><a href="#account">Account</a><a href="#token">Token</a><a href="#community">Community</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://swap.x-zdos.it/" class="nav-btn primary">⚡ ZSwap</a>
+        <a href="/app/" class="nav-btn velvet">📱 App</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenuto" class="wrap">
+    <div class="ticker">
+      <div class="status-dot"><span class="dot"></span> ZDOS1.3 · SOLANA MAINNET · NON-CUSTODIAL</div>
+      <button type="button" class="mint-pill" onclick="copyText('E2cdLNMiAyRdZs6zPnMTDtNdVtVmVNHLnsshsnCFWvPB', this)" aria-label="Copia mint $xzSOL"><strong>$xzSOL:</strong> E2cdLN...CFWvPB <span>📋</span></button>
+    </div>
+
+    <section class="hero">
+      <svg class="hero-emblem" viewBox="0 0 200 200" role="img" aria-label="Emblema X-ZDOS"><use href="#xzsolLogoMark"></use></svg>
+      <div class="hero-kicker">✦ BUILD WHAT YOU CAN PROVE // ZDOS SOVEREIGN ECOSYSTEM ✦</div>
+      <h1 class="hero-title">HUB SOLANA SOVRANO DI ZDOS1.3.</h1>
+      <p class="hero-desc">Swap, panieri, terminale, pagamenti con Solana Pay, app Android e launcher ZLang. Tutto <strong>non-custodial</strong>: le chiavi restano nel tuo wallet e ogni operazione la firmi tu.</p>
+      <div class="hero-cta-row">
+        <a href="https://swap.x-zdos.it/" class="cta-btn cta-sol">⚡ Apri ZSwap</a>
+        <a href="/app/" class="cta-btn cta-ghost">📱 App Dom-Coin L$D</a>
+        <a href="#verifica-tx" class="cta-btn cta-ghost">🔍 Verifica una Tx</a>
+      </div>
+    </section>
+
+    <nav class="sec-nav" aria-label="Vai alla sezione">
+      <a href="#servizi">Servizi</a><a href="#dom-coin">Dom-Coin L$D</a><a href="#account">Account e pagamenti</a><a href="#verifica-tx">Verifica Tx</a><a href="#token">Registro token</a><a href="#community">Community</a>
+    </nav>
+
+    <div id="servizi" class="section-head"><h2>SERVIZI</h2><span>6 MODULI</span></div>
+    <section class="hub-grid">
+      <article class="hub-card">
+        <div>
+          <div class="card-top"><span class="tag">DEX · AMM</span><span style="font-family:var(--mono);font-size:0.72rem;color:#94a3b8;">swap.x-zdos.it</span></div>
+          <h3 class="card-title">ZSwap Sovereign DEX</h3>
+          <p class="card-desc">Scambio non-custodial tra SOL, $xzSOL, $DSN (xZDOS), VELVET e Dom-Coin L$D. Firmi tu dal tuo wallet.</p>
+        </div>
+        <a href="https://swap.x-zdos.it/" class="card-link">Apri ZSwap ↗</a>
+      </article>
+      <article class="hub-card purple">
+        <div>
+          <div class="card-top"><span class="tag purple">BASKET · MERITO</span><span style="font-family:var(--mono);font-size:0.72rem;color:#94a3b8;">basket.x-zdos.it</span></div>
+          <h3 class="card-title">ZBasket &amp; Dom-Coin L$D</h3>
+          <p class="card-desc">Panieri on-chain, pool di riserva e distribuzione meritocratica dell'ecosistema ZDOS.</p>
+        </div>
+        <a href="https://basket.x-zdos.it/" class="card-link">Apri ZBasket ↗</a>
+      </article>
+      <article class="hub-card">
+        <div>
+          <div class="card-top"><span class="tag">TERMINALE</span><span style="font-family:var(--mono);font-size:0.72rem;color:#94a3b8;">zdesk.x-zdos.it</span></div>
+          <h3 class="card-title">ZDesk</h3>
+          <p class="card-desc">Terminale operativo Solana: watchlist, telemetria e strumenti di analisi in sola lettura.</p>
+        </div>
+        <a href="https://zdesk.x-zdos.it/" class="card-link">Apri ZDesk ↗</a>
+      </article>
+      <article class="hub-card purple">
+        <div>
+          <div class="card-top"><span class="tag purple">PAGAMENTI</span><span style="font-family:var(--mono);font-size:0.72rem;color:#94a3b8;">zx.x-zdos.it</span></div>
+          <h3 class="card-title">ZX Pay Gateway</h3>
+          <p class="card-desc">Checkout non-custodial con Solana Pay e verifica delle ricevute on-chain.</p>
+        </div>
+        <a href="https://zx.x-zdos.it/" class="card-link">Apri ZX Pay ↗</a>
+      </article>
+      <article class="hub-card">
+        <div>
+          <div class="card-top"><span class="tag">APP · ANDROID</span><span style="font-family:var(--mono);font-size:0.72rem;color:#94a3b8;">x-zdos.it/app</span></div>
+          <h3 class="card-title">App Dom-Coin L$D</h3>
+          <p class="card-desc">Colleghi Phantom, vedi saldo e prezzo, paghi con Solana Pay. Le chiavi restano nel tuo wallet.</p>
+        </div>
+        <a href="/app/" class="card-link">Apri l'app →</a>
+      </article>
+      <article class="hub-card purple">
+        <div>
+          <div class="card-top"><span class="tag purple">ZLANG</span><span style="font-family:var(--mono);font-size:0.72rem;color:#94a3b8;">x-zdos.it/launcher</span></div>
+          <h3 class="card-title">ZLang Launcher by ZDOS</h3>
+          <p class="card-desc">Launcher in modalità demo e devnet, promo 24h e ZNOTE in testnet, senza valore reale.</p>
+        </div>
+        <a href="/launcher/" class="card-link">Apri il Launcher →</a>
+      </article>
+    </section>
+
+    <div id="dom-coin" class="section-head"><h2>DOM-COIN L$D</h2><span>TRASPARENZA ON-CHAIN</span></div>
+    <section class="link-grid">
+<a class="link-tile" href="/lsd-trasparenza/"><b>Trasparenza L$D</b><span>supply, distribuzione e vesting</span></a>
+<a class="link-tile" href="/lsd-liquidita/"><b>Liquidità L$D</b><span>come aggiungere liquidità</span></a>
+<a class="link-tile" href="/lsd-revoca/"><b>Revoca authority</b><span>mint e freeze revocate</span></a>
+<a class="link-tile" href="/lsd-trasparenza/vesting/"><b>Vesting</b><span>quote bloccate</span></a>
+<a class="link-tile" href="/ecosistema/"><b>Ecosistema ZDOS</b><span>servizi live collegati</span></a>
+<a class="link-tile" href="https://ourvelvet.online/mint-lsd/metadata.json"><b>Metadati token</b><span>JSON pubblico</span><span class=ext>ourvelvet.online</span></a>
+    </section>
+    <p class="note-line">Supply fissa 200.000.000 L$D, mint e freeze authority revocate. Nessun rendimento promesso: i dati si verificano on-chain.</p>
+
+    <div id="account" class="section-head"><h2>ACCOUNT E PAGAMENTI</h2><span>ZDOS1.3</span></div>
+    <section class="link-grid">
+<a class="link-tile" href="/verifica/"><b>Verifica firma</b><span>accesso con firma del wallet (SIWS)</span></a>
+<a class="link-tile" href="/merito/verifica/"><b>Verifica metodo</b><span>carta o IBAN per i servizi</span></a>
+<a class="link-tile" href="/servizi/"><b>Servizi ZDOS1.3</b><span>servizi social e digitali</span></a>
+<a class="link-tile" href="/xcloud/prezzi/"><b>xCLOUD</b><span>listino prezzi</span></a>
+    </section>
+
+    <div id="verifica-tx" class="section-head"><h2>VERIFICA SOLANA</h2><span>CLIENT-SIDE · ZERO CUSTODY</span></div>
+    <section class="console-grid">
+      <div class="console-box">
+        <h3 class="console-title">🔍 Verifica Signature / Account</h3>
+        <p class="console-sub">Incolla una firma di transazione o un indirizzo: si apre su Solscan. Nessun dato passa dai nostri server.</p>
+        <div class="field-row" style="grid-template-columns:1fr;">
+          <label class="sr-only" for="solQuery">Firma o indirizzo Solana</label>
+          <input id="solQuery" class="inp" type="text" inputmode="text" autocomplete="off" placeholder="Tx Signature o indirizzo (es. E2cdLNMi...)" />
+        </div>
+        <div id="solResult" class="out-box" aria-live="polite">Pronto.</div>
+        <button type="button" class="action-full" onclick="inspectSol()">Verifica e apri Solscan ↗</button>
+      </div>
+    </section>
+
+    <div id="token" class="section-head"><h2>REGISTRO TOKEN</h2><span>TOCCA PER COPIARE</span></div>
+    <section class="token-list">
+      <div class="token-row">
+        <div><span class="token-sym">$xzSOL</span> · ZDOS Solana Core</div>
+        <div class="token-mint">E2cdLNMiAyRdZs6zPnMTDtNdVtVmVNHLnsshsnCFWvPB</div>
+        <button type="button" class="copy-mini" onclick="copyText('E2cdLNMiAyRdZs6zPnMTDtNdVtVmVNHLnsshsnCFWvPB', this)">Copia mint</button>
+      </div>
+      <div class="token-row">
+        <div><span class="token-sym">Dom-Coin (L$D)</span> · utilità ecosistema</div>
+        <div class="token-mint">FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP</div>
+        <button type="button" class="copy-mini" onclick="copyText('FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP', this)">Copia mint</button>
+      </div>
+      <div class="token-row">
+        <div><span class="token-sym">VELVET</span> · gettone comunità OurVelvet</div>
+        <div class="token-mint">2EN6Y1zM4yyt41gE2muzdJSAgRCAZiXqnmkgpbrspump</div>
+        <button type="button" class="copy-mini" onclick="copyText('2EN6Y1zM4yyt41gE2muzdJSAgRCAZiXqnmkgpbrspump', this)">Copia mint</button>
+      </div>
+      <div class="token-row">
+        <div><span class="token-sym">$DSN (xZDOS)</span> · ecosistema ZDOS</div>
+        <div class="token-mint">Solana SPL · pool su ZSwap</div>
+        <a href="https://swap.x-zdos.it/" class="copy-mini" style="text-decoration:none;">Apri ZSwap ↗</a>
+      </div>
+    </section>
+    <p class="note-line">Verifica sempre il mint prima di scambiare. ZDOS1.3 non chiede mai la tua frase di recupero.</p>
+
+    <div id="community" class="section-head"><h2>COMMUNITY</h2><span>CANALI UFFICIALI</span></div>
+    <section class="link-grid">
+<a class="link-tile" href="https://discord.gg/4CGZrAAxaq"><b>Discord</b><span>server della community</span><span class=ext>discord.gg</span></a>
+<a class="link-tile" href="https://x.com/ZDOS_Core"><b>X @ZDOS_Core</b><span>aggiornamenti ufficiali</span><span class=ext>x.com</span></a>
+<a class="link-tile" href="https://github.com/high-cde"><b>GitHub</b><span>codice e documentazione</span><span class=ext>github.com</span></a>
+    </section>
+
+    <footer>
+      <div class="f-cols">
+        <div><h4>Servizi</h4><a href="https://swap.x-zdos.it/">ZSwap</a><a href="https://basket.x-zdos.it/">ZBasket</a><a href="https://zdesk.x-zdos.it/">ZDesk</a><a href="https://zx.x-zdos.it/">ZX Pay</a></div>
+        <div><h4>Dom-Coin</h4><a href="/app/">App L$D</a><a href="/launcher/">Launcher</a><a href="/lsd-trasparenza/">Trasparenza</a><a href="/ecosistema/">Ecosistema</a></div>
+        <div><h4>Account</h4><a href="/verifica/">Verifica firma</a><a href="/merito/verifica/">Verifica metodo</a><a href="/servizi/">Servizi</a><a href="/xcloud/prezzi/">xCLOUD</a></div>
+        <div><h4>Legale</h4><a href="/legale/privacy/">Privacy</a><a href="/legale/termini/">Termini</a><a href="/app/privacy/">Privacy app</a><a href="https://ourvelvet.online/" rel="noopener">OurVelvet (18+)</a></div>
+      </div>
+      <div>© 2026 ZDOS1.3 · P.IVA 11040550961 · Servizi non-custodial su Solana. Nessun consiglio finanziario.</div>
+    </footer>
+  </main>
+
+  <script>
+    function toggleDrawer(open) {
+      document.getElementById('sideDrawer').classList.toggle('open', open);
+      document.getElementById('drawerBackdrop').classList.toggle('open', open);
+    }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggleDrawer(false); });
+    function copyText(val, btn) {
+      if (navigator.clipboard) navigator.clipboard.writeText(val);
+      var old = btn.innerHTML; btn.innerHTML = '✓ Copiato';
+      setTimeout(function () { btn.innerHTML = old; }, 1600);
+    }
+    function inspectSol() {
+      var q = document.getElementById('solQuery').value.trim();
+      var out = document.getElementById('solResult');
+      if (!/^[1-9A-HJ-NP-Za-km-z]+$/.test(q)) { out.textContent = '⚠️ Inserisci un indirizzo (32-44 caratteri) o una firma di transazione (87-88 caratteri).'; return; }
+      if (q.length >= 64) { out.textContent = '✓ Firma di transazione: apro Solscan.'; window.open('https://solscan.io/tx/' + encodeURIComponent(q), '_blank', 'noopener'); }
+      else if (q.length >= 32) { out.textContent = '✓ Indirizzo: apro Solscan.'; window.open('https://solscan.io/account/' + encodeURIComponent(q), '_blank', 'noopener'); }
+      else { out.textContent = '⚠️ Inserisci un indirizzo (32-44 caratteri) o una firma di transazione (87-88 caratteri).'; }
+    }
+  </script>
+</body>
+</html>

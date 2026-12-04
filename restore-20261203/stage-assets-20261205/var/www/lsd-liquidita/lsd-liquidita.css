@@ -1,0 +1,13 @@
+.rv-warn{border-color:#fb7185}
+.rv-warn h2{color:#fb7185}
+.rv-mono{font-family:var(--mono);font-size:.8rem;word-break:break-all}
+.rv-dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:8px 0;font-size:.88rem}
+.rv-dl dt{color:var(--mut)}.rv-dl dd{margin:0;word-break:break-all}
+.rv-ok{color:var(--ok)}.rv-bad{color:var(--bad)}
+#walletList .fm-wbtn{margin:0}
+@media (max-width:520px){.rv-dl{grid-template-columns:1fr}}
+.rv-in{background:#00000055;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;max-width:240px}
+.rv-tw{overflow-x:auto}.rv-t{width:100%;border-collapse:collapse;font-size:.86rem}
+.rv-t th,.rv-t td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}.rv-t th{color:var(--mut);font-weight:600}
+.rv-pre{white-space:pre-wrap;font-family:var(--mono);font-size:.72rem;color:var(--mut);margin:10px 0 0}
+.rv-pre:empty{display:none}

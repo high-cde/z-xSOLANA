@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200"><defs>
+      <linearGradient id="xzOuterRing" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#8b5cf6" />
+        <stop offset="48%" stop-color="#06b6d4" />
+        <stop offset="100%" stop-color="#10b981" />
+      </linearGradient>
+      <radialGradient id="xzBgCore" cx="50%" cy="42%" r="60%">
+        <stop offset="0%" stop-color="#0d1726" />
+        <stop offset="100%" stop-color="#040811" />
+      </radialGradient>
+      <linearGradient id="solBar1" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#10b981" />
+        <stop offset="100%" stop-color="#34d399" />
+      </linearGradient>
+      <linearGradient id="solBar2" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#06b6d4" />
+        <stop offset="100%" stop-color="#2dd4bf" />
+      </linearGradient>
+      <linearGradient id="solBar3" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#8b5cf6" />
+        <stop offset="100%" stop-color="#a855f7" />
+      </linearGradient>
+
+      <g id="xzsolLogoMark">
+        <circle cx="100" cy="100" r="93" fill="url(#xzBgCore)" stroke="url(#xzOuterRing)" stroke-width="6.5" />
+        <circle cx="100" cy="100" r="82" fill="none" stroke="url(#xzOuterRing)" stroke-width="1.6" opacity="0.72" />
+        <polygon points="73,53 133,53 123,66 63,66" fill="url(#solBar1)" />
+        <polygon points="63,73 123,73 133,86 73,86" fill="url(#solBar2)" />
+        <polygon points="73,93 133,93 123,106 63,106" fill="url(#solBar3)" />
+        <g fill="#19e6c1">
+          <rect x="33" y="119" width="5" height="5"/><rect x="53" y="119" width="5" height="5"/>
+          <rect x="38" y="124" width="5" height="5"/><rect x="48" y="124" width="5" height="5"/>
+          <rect x="43" y="129" width="5" height="5"/>
+          <rect x="38" y="134" width="5" height="5"/><rect x="48" y="134" width="5" height="5"/>
+          <rect x="33" y="139" width="5" height="5"/><rect x="53" y="139" width="5" height="5"/>
+          <rect x="65" y="119" width="22" height="5"/><rect x="78" y="124" width="5" height="5"/>
+          <rect x="73" y="129" width="5" height="5"/><rect x="68" y="134" width="5" height="5"/>
+          <rect x="65" y="139" width="22" height="5"/>
+        </g>
+        <g fill="#f8fafc">
+          <rect x="97" y="119" width="20" height="5"/><rect x="94" y="124" width="5" height="5"/>
+          <rect x="97" y="129" width="17" height="5"/><rect x="113" y="134" width="5" height="5"/>
+          <rect x="94" y="139" width="20" height="5"/>
+          <rect x="126" y="119" width="16" height="5"/><rect x="123" y="124" width="5" height="15"/>
+          <rect x="140" y="124" width="5" height="15"/><rect x="126" y="139" width="16" height="5"/>
+          <rect x="151" y="119" width="5" height="20"/><rect x="151" y="139" width="19" height="5"/>
+        </g>
+      </g>
+    </defs><use href="#xzsolLogoMark" xlink:href="#xzsolLogoMark"/></svg>
