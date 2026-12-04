@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
+import { setupUeq } from './ueq-module.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(process.env.ZNOTE_CONFIG || path.join(here, 'config.json'), 'utf8'));
@@ -192,6 +193,7 @@ function resetTestnet() {
   } catch (e) { db.exec('ROLLBACK'); throw e; }
 }
 
+let handleUeq = null;
 function handle(req, res) {
   const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
   const url = new URL(req.url, 'http://x');
@@ -218,6 +220,10 @@ function handle(req, res) {
     }
 
     if (!allow('ip|' + ip, 20, 60)) return send(res, 429, { error: 'troppe richieste' });
+    if (p === '/ueq' || p.startsWith('/ueq/')) {
+      handleUeq(req, res, p, ip).catch((e) => { console.error(e); try { send(res, 500, { error: 'errore interno' }); } catch {} });
+      return;
+    }
     if (req.method === 'GET' && p === '/health') return send(res, 200, { ok: true, ...banner, emissionsLive: false, miningInPausa: paused() });
     if (req.method === 'GET' && p === '/params') return send(res, 200, { ...banner, bozza: 'modificabile da doc', config: CFG, minabile: fmt(MINABLE) });
     if (req.method === 'GET' && p === '/stats') {
@@ -291,4 +297,5 @@ function handle(req, res) {
     return send(res, 404, { error: 'non trovato' });
   } catch (e) { console.error(e); return send(res, 500, { error: 'errore interno' }); }
 }
+handleUeq = setupUeq({ db, CFG, here, send, reject, banner, fmt, utcDay, currentReward, minted, paused, allow, CAP, MINABLE, q });
 http.createServer(handle).listen(PORT, HOST, () => console.log(`znote-ledger ${CFG.network} su ${HOST}:${PORT}`));

@@ -62,12 +62,20 @@
 <section class="zl-card zc-card">
   <h2>Testnet pubblica attiva <span class="zc-g">TESTNET</span></h2>
   <p>Saldi azzerabili, nessun valore. Il server verifica le share, non mina. Endpoint: <a href="/launcher/znote/api/health"><code>/launcher/znote/api/</code></a> (https). Ci sono limiti per indirizzo IP. Nessun conio e nessun token in vendita.</p>
-  <h2>Miner di riferimento, solo sul tuo hardware</h2>
-  <p>Mai sul server ZDOS, mai nel browser, mai sul telefono dei visitatori, mai nell'app. Sul tuo computer, con <a href="/launcher/znote/miner.mjs">miner.mjs</a> e Node:</p>
-  <pre class="zc-cmd">node miner.mjs --server https://x-zdos.it/launcher/znote/api --wallet INDIRIZZO --device pc --shares 5 --own-hardware</pre>
-  <p>Senza <code>--own-hardware</code> il miner non parte. Per un Raspberry usa <code>--device rpi</code>, per un ESP32 <code>--device esp32</code>.</p>
+  <h2>µEQ: l'algoritmo di mining di ZNOTE <span class="zc-g">EQUIHASH(48,3)</span></h2>
+  <p>Ogni share è una prova Equihash(48,3) su BLAKE2b del protocollo <a href="https://github.com/high-cde/uEQ">uEQ</a> (licenza MIT). 1 share accettato = 1 µEQ, accreditato come 0,05 ZNOTE di prova. Il server assegna il lavoro (node_id, ora e tick sono del server), tu cerchi il nonce sul tuo hardware, il server verifica con 8 hash e accredita. Un job vale una volta sola e scade dopo 120 secondi misurati dal server. La difficoltà si adatta a ogni wallet, con circa 8 secondi per share, e resta il tetto di 20 ZNOTE al giorno.</p>
+  <h2>1. Token miner (firma col wallet)</h2>
+  <p>Il wallet si riconosce con una firma, non con una transazione: non muove fondi. Il token dura 24 ore e va solo sul tuo computer.</p>
+  <p><button class="zl-btn sm" type="button" id="zn-tok">Firma con Phantom e ottieni il token</button></p>
+  <pre class="zc-cmd" id="zn-tok-out" hidden></pre>
+  <h2>2. Mina sul tuo hardware</h2>
+  <p>Serve Python 3.10 o più recente, senza altre dipendenze. Mai sul server ZDOS, mai nel browser o sul telefono dei visitatori.</p>
+  <pre class="zc-cmd">git clone https://github.com/high-cde/uEQ.git &amp;&amp; cd uEQ
+echo 'TOKEN' &gt; ~/.znote-token
+python3 -m ueq.client --token-file ~/.znote-token --shares 5 --own-hardware</pre>
+  <p>Senza <code>--own-hardware</code> il miner non parte. Ogni share stampato è una riga JSON che puoi ricontrollare con <code>python3 verifier.py</code>. Saldo: <code>/launcher/znote/api/balance?wallet=INDIRIZZO</code>. Regole: <a href="/launcher/znote/api/ueq/info"><code>/launcher/znote/api/ueq/info</code></a>.</p>
   <h2>ESP32</h2>
-  <p>Non c'è ancora un firmware pubblicato, solo uno <a href="/launcher/znote/ESP32.md">schizzo</a>. L'indirizzo da usare è lo stesso, in https: <code>https://x-zdos.it/launcher/znote/api/job?wallet=...&amp;device=esp32</code> e poi <code>POST .../submit</code>. Sul dispositivo va scritto solo l'indirizzo pubblico, nessuna chiave privata.</p>
+  <p>Equihash(48,3) usa poca memoria e dovrebbe entrare in un ESP32 (stima da verificare: meno di 200 KB di RAM). Il firmware non è ancora pubblicato. Il vecchio miner SHA-256 (<a href="/launcher/znote/miner.mjs">miner.mjs</a>, <code>/job</code> e <code>/submit</code>) resta solo per compatibilità e verrà spento. Sul dispositivo va solo il token, mai una chiave privata.</p>
 </section>
 
 <section class="zl-card zc-card">
@@ -80,7 +88,7 @@
   <ol>
     <li><b>Fase 0, chiusa</b>: specifica, logo, nome ZNOTE e scelte di doc. Nessun conio.</li>
     <li><b>Fase 1, testnet pubblica attiva</b>: registro di prova con endpoint https e limiti. Saldi azzerabili, nessun valore. Restano da fare gli indirizzi monouso.</li>
-    <li><b>Fase 2</b>: login con firma, àncora Memo su devnet firmata da doc da Phantom, firmware ESP32 di prova, test senza premi reali.</li>
+    <li><b>Fase 2, in corso</b>: µEQ come algoritmo di mining e login con firma attivi; poi àncora Memo su devnet firmata da doc da Phantom, firmware ESP32 di prova, test senza premi reali.</li>
     <li><b>Fase 3</b>: token wrapped su devnet e bridge con tetti bassi; ogni conio lo firma doc sul suo multisig.</li>
     <li><b>Fase 4</b>: eventuale mainnet e scambio in zswap, solo con ok esplicito, parere legale e ricerca marchio.</li>
   </ol>
@@ -90,5 +98,29 @@
 <p class="zl-note">Informazione tecnica di ZDOS1.3, non un consiglio di investimento. Link: <a href="/launcher/">ZLang Launcher</a> · <a href="/launcher/piano/">Piano del progetto</a>.</p>
 </main></div>
 <footer class="zl-ft"><div class="zl-wrap">ZLang by ZDOS · ZDOS1.3 · P.IVA 11040550961 · Progetto in sviluppo: nessun token in vendita. · <a href="/launcher/znote/admin/">Pannello admin</a></div></footer>
+<script>
+(() => {
+  const b = document.getElementById('zn-tok'), out = document.getElementById('zn-tok-out');
+  const show = (t) => { out.hidden = false; out.textContent = t; };
+  b.addEventListener('click', async () => {
+    const ph = window.phantom?.solana || (window.solana?.isPhantom ? window.solana : null);
+    if (!ph) return show('Phantom non trovato. Apri questa pagina nel browser di Phantom o installa l\'estensione.');
+    try {
+      b.disabled = true;
+      const { publicKey } = await ph.connect();
+      const address = publicKey.toString();
+      const n = await (await fetch('/api/firma/nonce', { cache: 'no-store' })).json();
+      if (!n.ok) throw new Error(n.errore || 'nonce non disponibile');
+      const f = n.signIn;
+      const message = `${f.domain} wants you to sign in with your Solana account:\n${address}\n\n${f.statement}\n\nURI: ${f.uri}\nVersion: ${f.version}\nChain ID: ${f.chainId}\nNonce: ${f.nonce}\nIssued At: ${f.issuedAt}\nExpiration Time: ${f.expirationTime}`;
+      const { signature } = await ph.signMessage(new TextEncoder().encode(message), 'utf8');
+      const sig = btoa(String.fromCharCode(...signature));
+      const v = await (await fetch('/api/firma/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message, signature: sig, address }) })).json();
+      if (!v.ok) throw new Error(v.errore || 'firma rifiutata');
+      show(v.token + '\n\nWallet ' + address + ', scade ' + v.expiresAt + '. Tienilo solo sul tuo computer.');
+    } catch (e) { show('Errore: ' + (e.message || e)); } finally { b.disabled = false; }
+  });
+})();
+</script>
 </body>
 </html>

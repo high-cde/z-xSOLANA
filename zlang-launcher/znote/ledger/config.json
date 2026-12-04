@@ -13,10 +13,39 @@
   "targetSolveSec": 8,
   "jobTtlSec": 120,
   "classes": {
-    "esp32": { "base": 1500,  "min": 300,   "max": 12000,  "maxRate": 200000 },
-    "rpi":   { "base": 8000,  "min": 2000,  "max": 60000,  "maxRate": 2000000 },
-    "pc":    { "base": 30000, "min": 5000,  "max": 300000, "maxRate": 20000000 }
+    "esp32": {
+      "base": 1500,
+      "min": 300,
+      "max": 12000,
+      "maxRate": 200000
+    },
+    "rpi": {
+      "base": 8000,
+      "min": 2000,
+      "max": 60000,
+      "maxRate": 2000000
+    },
+    "pc": {
+      "base": 30000,
+      "min": 5000,
+      "max": 300000,
+      "maxRate": 20000000
+    }
   },
-  "anchor": { "cadence": "giornaliera", "memoProgram": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr", "signer": "doc da Phantom, nessuna chiave sul server" },
-  "antiSpam": "In produzione: wallet con login SIWS (zdos-firma). Nel prototipo e' accettato qualunque indirizzo Solana ben formato."
+  "anchor": {
+    "cadence": "giornaliera",
+    "memoProgram": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+    "signer": "doc da Phantom, nessuna chiave sul server"
+  },
+  "antiSpam": "µEQ: identità = sessione SIWS zdos-firma (Bearer). Il vecchio /job SHA-256 resta solo per compatibilità del prototipo (legacy).",
+  "ueq": {
+    "_nota": "µEQ Equihash(48,3) è l'algoritmo share di ZNOTE (decisione doc 5/12/2026). Bozza.",
+    "jobTtlSec": 120,
+    "targetSolveSec": 8,
+    "targetMax": 16777216,
+    "targetMin": 1024,
+    "firmaUrl": "http://127.0.0.1:8905/api/firma/session",
+    "firmaHost": "x-zdos.it",
+    "python": "/usr/bin/python3"
+  }
 }
