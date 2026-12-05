@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Viaggi · Business travel e tempo libero · ZDOS1.3</title>
+<meta name="description" content="Richieste di preventivo per viaggi di lavoro e di piacere: voli, hotel, treno, auto. Gestite con partner abilitati, fatturazione aziendale, informazioni di sicurezza per chi viaggia.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#fbf9ff">
+<link rel="canonical" href="https://x-zdos.it/viaggi/">
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/pagamenti/assets/sales.css?v=2">
+<link rel="stylesheet" href="/viaggi/assets/viaggi.css?v=3">
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="top"><div class="wrap"><a class="brand" href="/viaggi/"><i>Z</i><span>ZDOS1.3 Viaggi</span></a>
+<nav class="main" aria-label="Sezioni"><a href="#business">Business travel</a><a href="#leisure">Tempo libero</a><a href="#come">Come funziona</a><a href="#stato">Stato del servizio</a><a href="https://x-zdos.it/">x-zdos.it</a></nav></div></header>
+
+<main id="main" class="wrap">
+<section class="hero">
+<h1>Viaggi di lavoro e di piacere, <span>una richiesta sola</span></h1>
+<p>Dici dove, quando e con quali regole aziendali. Raccogliamo la richiesta, la giriamo a partner abilitati e ti restituiamo un preventivo scritto in euro. Voli, hotel, treno, auto, trasferimenti.</p>
+<p class="cta"><a class="btn" href="#business">Richiedi un preventivo aziendale</a><a class="btn ghost" href="#leisure">Viaggio personale</a></p>
+</section>
+
+<p class="notice" role="note"><b>Stato del servizio.</b> ZDOS1.3 non è un’agenzia di viaggi e non vende pacchetti turistici, biglietti o camere in proprio. Registra la tua richiesta e la inoltra a partner abilitati (agenzie con licenza, vettori, hotel). Oggi nessun partner è ancora convenzionato: le richieste vengono salvate e riceverai risposta quando un partner sarà attivo. Su questo sito non si paga nulla. <a href="#stato">Dettagli</a></p>
+
+<section id="business" aria-labelledby="h-b">
+<p class="kick">Business travel</p>
+<h2 id="h-b">Trasferte aziendali, con la tua policy</h2>
+<p class="lead">Per PMI, studi professionali, team di cantiere o commerciali. Una sola richiesta per una trasferta o per un programma ricorrente.</p>
+<div class="grid c3">
+<article class="card"><h3>Una richiesta, tutto il viaggio</h3><p class="small">Voli, treno, hotel, auto a noleggio e transfer nello stesso modulo, con date flessibili se servono.</p></article>
+<article class="card"><h3>La tua policy</h3><p class="small">Classe di viaggio, categoria hotel, tariffe flessibili o economiche, approvazione interna, centro di costo e riferimento d’ordine.</p></article>
+<article class="card"><h3>Preventivo scritto</h3><p class="small">Importo in euro con condizioni di cambio e cancellazione, emesso dal partner abilitato. Decidi tu se confermare.</p></article>
+</div>
+
+<form id="bizForm" class="form" autocomplete="on" novalidate>
+<h3>Richiesta di preventivo aziendale</h3>
+<fieldset><div class="lg full">Azienda e fatturazione</div>
+<label>Ragione sociale<input name="company" maxlength="120" required autocomplete="organization"></label>
+<label>Partita IVA<input name="piva" maxlength="20" required inputmode="text" placeholder="11 cifre, oppure VAT estero (es. DE123456789)"></label>
+<label><span>Codice SDI <span class="opt">(facoltativo)</span></span><input name="sdi" maxlength="7" placeholder="7 caratteri"></label>
+<label><span>PEC <span class="opt">(facoltativa)</span></span><input name="pec" type="email" maxlength="254"></label>
+<label class="full"><span>Indirizzo di fatturazione <span class="opt">(facoltativo)</span></span><input name="address" maxlength="200" autocomplete="street-address"></label>
+<label><span>Centro di costo <span class="opt">(facoltativo)</span></span><input name="costCentre" maxlength="40"></label>
+<label><span>Riferimento ordine / commessa <span class="opt">(facoltativo)</span></span><input name="po" maxlength="40"></label>
+</fieldset>
+<fieldset><div class="lg full">Chi richiede</div>
+<label>Nome e cognome<input name="name" maxlength="80" required autocomplete="name"></label>
+<label>Email di lavoro<input name="email" type="email" maxlength="254" required autocomplete="email"></label>
+<label><span>Telefono <span class="opt">(facoltativo)</span></span><input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+</fieldset>
+<fieldset><div class="lg full">Il viaggio</div>
+<label>Partenza da<input name="from" maxlength="80" placeholder="es. Milano"></label>
+<label>Destinazione<input name="to" maxlength="120" required placeholder="es. Francoforte, Monaco, Dubai"></label>
+<label>Andata<input name="dateFrom" type="date"></label>
+<label>Ritorno<input name="dateTo" type="date"></label>
+<label>Viaggiatori<input name="travellers" type="number" min="1" max="100" value="1" required></label>
+<label><span>Budget totale indicativo, € <span class="opt">(facoltativo)</span></span><input name="budgetEur" type="number" min="50" max="1000000" step="50"></label>
+<div class="full"><span class="lbl">Servizi richiesti</span><div class="chips">
+<label><input type="checkbox" name="services" value="voli"> Voli</label><label><input type="checkbox" name="services" value="hotel"> Hotel</label><label><input type="checkbox" name="services" value="treno"> Treno</label><label><input type="checkbox" name="services" value="auto"> Auto a noleggio</label><label><input type="checkbox" name="services" value="transfer"> Transfer</label><label><input type="checkbox" name="services" value="eventi"> Fiere / eventi</label></div></div>
+<label class="chk full"><input type="checkbox" name="flexible"> <span>Le date sono flessibili (±2 giorni)</span></label>
+</fieldset>
+<fieldset><div class="lg full">Policy di viaggio</div>
+<label>Classe aerea<select name="cabin"><option value="indifferente">Indifferente</option><option value="economy">Economy</option><option value="premium">Premium economy</option><option value="business">Business</option></select></label>
+<label>Hotel<select name="stars"><option value="indifferente">Indifferente</option><option value="3">3 stelle</option><option value="4">4 stelle</option><option value="5">5 stelle</option></select></label>
+<label>Tariffe<select name="fare"><option value="indifferente">Indifferente</option><option value="flessibile">Flessibili / cancellabili</option><option value="economica">Economiche</option></select></label>
+<label class="chk"><input type="checkbox" name="approval"> <span>Serve l’approvazione interna prima di confermare</span></label>
+<label class="chk"><input type="checkbox" name="recurring"> <span>Trasferta ricorrente (voglio un referente stabile)</span></label>
+<label class="full"><span>Altre regole aziendali o note <span class="opt">(facoltative)</span></span><textarea name="policy" maxlength="800" placeholder="Limiti di spesa per notte, compagnie preferite, accessibilità, orari…"></textarea></label>
+</fieldset>
+<input class="hp" type="text" name="sito" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk full"><input type="checkbox" name="privacy" required> <span>Ho letto l’<a href="/legale/privacy/">informativa privacy</a> e accetto che ZDOS1.3 usi questi dati per rispondere alla richiesta e inoltrarla ai partner abilitati. Non servono documenti d’identità.</span></label>
+<div class="full"><button class="btn" type="submit">Invia la richiesta</button></div>
+<p class="out" id="bizOut" role="status" aria-live="polite"></p>
+</form>
+
+<div class="grid c2 info">
+<article class="card" id="fattura"><h3>Fatturazione aziendale</h3>
+<ul class="f">
+<li>Per intestare il preventivo servono ragione sociale e partita IVA, più codice SDI o PEC per la fattura elettronica.</li>
+<li>I servizi di viaggio li fattura il partner abilitato che li vende, non ZDOS1.3. Il suo preventivo indica il regime IVA applicato: per i pacchetti di agenzia vale spesso un regime speciale (art. 74-ter DPR 633/1972) e l’IVA può non essere detraibile. Verifica con il tuo commercialista.</li>
+<li>ZDOS1.3 (P.IVA 11040550961) fattura solo eventuali compensi di gestione, concordati per iscritto prima.</li>
+<li>Centro di costo e riferimento d’ordine vengono riportati sul preventivo, così la contabilità li ritrova.</li>
+</ul></article>
+<article class="card" id="duty"><h3>Sicurezza di chi viaggia (duty of care)</h3>
+<ul class="f">
+<li>Chiediamo solo i dati utili al preventivo. Nomi come da documento e dati del passaporto servono solo dopo, al momento della prenotazione, e li gestisce il partner.</li>
+<li>Prima di partire controlla la scheda del Paese su <a href="https://www.viaggiaresicuri.it/" rel="noopener noreferrer" target="_blank">Viaggiare Sicuri</a> (Farnesina) e, per destinazioni a rischio, registra l’itinerario su <a href="https://www.dovesiamonelmondo.it/" rel="noopener noreferrer" target="_blank">Dove siamo nel mondo</a>.</li>
+<li>Emergenza all’estero: Unità di Crisi della Farnesina, <a href="tel:+39636225">+39 06 36225</a>, attiva ogni giorno 24 ore su 24 (<a href="https://www.esteri.it/it/unita_crisi/" rel="noopener noreferrer" target="_blank">informazioni</a>).</li>
+<li>La valutazione dei rischi delle trasferte resta del datore di lavoro (D.Lgs. 81/2008). Noi non sostituiamo il tuo responsabile della sicurezza né un’assicurazione di viaggio: il partner può proporne una, con condizioni scritte.</li>
+</ul></article>
+</div>
+</section>
+
+<section id="leisure" aria-labelledby="h-l">
+<p class="kick">Tempo libero</p>
+<h2 id="h-l">Un weekend, una vacanza, un viaggio di gruppo</h2>
+<p class="lead">Stesso percorso: scrivi cosa cerchi, noi giriamo la richiesta a un partner abilitato e ti torna un preventivo in euro. Nessun prezzo di vetrina, nessun pagamento qui.</p>
+<form id="leiForm" class="form" autocomplete="on" novalidate>
+<h3>Richiesta per un viaggio personale</h3>
+<fieldset>
+<label>Nome<input name="name" maxlength="80" required autocomplete="name"></label>
+<label>Email<input name="email" type="email" maxlength="254" required autocomplete="email"></label>
+<label><span>Telefono <span class="opt">(facoltativo)</span></span><input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+<label>Partenza da<input name="from" maxlength="80"></label>
+<label>Destinazione<input name="to" maxlength="120" required placeholder="es. Lisbona, Dolomiti, Giappone"></label>
+<label>Andata<input name="dateFrom" type="date"></label>
+<label>Ritorno<input name="dateTo" type="date"></label>
+<label>Adulti<input name="travellers" type="number" min="1" max="100" value="2" required></label>
+<label>Bambini<input name="children" type="number" min="0" max="20" value="0"></label>
+<label><span>Budget totale indicativo, € <span class="opt">(facoltativo)</span></span><input name="budgetEur" type="number" min="50" max="1000000" step="50"></label>
+<div class="full"><span class="lbl">Cosa ti serve</span><div class="chips">
+<label><input type="checkbox" name="services" value="voli"> Voli</label><label><input type="checkbox" name="services" value="hotel"> Hotel / alloggio</label><label><input type="checkbox" name="services" value="treno"> Treno</label><label><input type="checkbox" name="services" value="auto"> Auto a noleggio</label><label><input type="checkbox" name="services" value="transfer"> Transfer</label><label><input type="checkbox" name="services" value="eventi"> Esperienze / eventi</label></div></div>
+<label class="chk full"><input type="checkbox" name="flexible"> <span>Le date sono flessibili</span></label>
+<label class="full"><span>Note <span class="opt">(facoltative)</span></span><textarea name="note" maxlength="1500" placeholder="Tipo di viaggio, preferenze, esigenze di accessibilità…"></textarea></label>
+</fieldset>
+<input class="hp" type="text" name="sito" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk full"><input type="checkbox" name="privacy" required> <span>Ho letto l’<a href="/legale/privacy/">informativa privacy</a> e accetto che ZDOS1.3 usi questi dati per rispondere e inoltrare la richiesta ai partner abilitati.</span></label>
+<div class="full"><button class="btn" type="submit">Invia la richiesta</button></div>
+<p class="out" id="leiOut" role="status" aria-live="polite"></p>
+</form>
+<p class="small">Preferisci cercare da solo? Questi sono siti pubblici, senza alcuna affiliazione con ZDOS1.3:
+<a href="https://www.google.com/travel/flights" rel="noopener noreferrer nofollow" target="_blank">Google Voli</a> ·
+<a href="https://www.trenitalia.com/" rel="noopener noreferrer nofollow" target="_blank">Trenitalia</a> ·
+<a href="https://www.italotreno.it/" rel="noopener noreferrer nofollow" target="_blank">Italo</a> ·
+<a href="https://www.booking.com/" rel="noopener noreferrer nofollow" target="_blank">Booking.com</a> ·
+<a href="https://www.viaggiaresicuri.it/" rel="noopener noreferrer" target="_blank">Viaggiare Sicuri</a></p>
+</section>
+
+<section id="come" aria-labelledby="h-c">
+<h2 id="h-c">Come funziona</h2>
+<ol class="steps">
+<li><b>Invii la richiesta</b> dal modulo. Ricevi un codice (BZ-…).</li>
+<li><b>La esaminiamo</b> e la inoltriamo a un partner abilitato.</li>
+<li><b>Ricevi un preventivo scritto</b> in euro, con condizioni e regime IVA. Nessun obbligo di confermare.</li>
+<li><b>Confermi e paghi con il partner</b>, sul suo sistema e con i suoi documenti. Mai su questo sito.</li>
+</ol>
+<p class="small">Dati: li conserviamo 12 mesi per rispondere e poi li cancelliamo. Puoi cancellare subito una richiesta con il suo codice e la tua email: <a href="#cancella" id="delLink">cancella una richiesta</a>.</p>
+<form id="delForm" class="form del" hidden novalidate><label>Codice richiesta<input name="id" maxlength="11" placeholder="BZ-1A2B3C4D" required></label><label>Email usata<input name="email" type="email" required></label><div><button class="btn ghost" type="submit">Cancella i miei dati</button></div><p class="out" id="delOut" role="status" aria-live="polite"></p></form>
+</section>
+
+<section id="stato" aria-labelledby="h-s">
+<h2 id="h-s">Stato del servizio e cosa non facciamo</h2>
+<div class="grid c2">
+<article class="card"><h3>Dove siamo oggi</h3><ul class="f">
+<li>ZDOS1.3 (P.IVA 11040550961) raccoglie richieste di preventivo e le inoltra a partner abilitati.</li>
+<li>Non vendiamo pacchetti turistici o servizi di viaggio in proprio e non incassiamo il prezzo del viaggio.</li>
+<li>I partner (agenzie o tour operator con licenza, vettori, hotel) sono in selezione: oggi non ne è convenzionato nessuno, e quando lo saranno li indicheremo con nome e licenza.</li>
+<li>Quando ZDOS1.3 avrà un’agenzia propria o un partner con autorizzazione regionale, direttore tecnico, polizza e fondo di garanzia, lo scriveremo qui con gli estremi.</li></ul></article>
+<article class="card"><h3>Cosa non troverai</h3><ul class="f no">
+<li>Recensioni, premi o certificazioni inventati.</li>
+<li>Prezzi di vetrina o «offerte» senza un preventivo scritto.</li>
+<li>Loghi o nomi di compagnie e hotel che suggeriscano accordi che non esistono.</li>
+<li>Pagamenti su questo sito.</li></ul></article>
+</div>
+</section>
+</main>
+<footer><div class="wrap">
+<div><b>ZDOS1.3</b> · P.IVA 11040550961 · <span data-contact>contatto: indirizzo email in arrivo</span></div>
+<div class="l"><a href="/legale/termini/">Termini di servizio</a><a href="/legale/privacy/">Privacy</a><a href="/legale/rimborsi/">Rimborsi e recesso</a><a href="/servizi/">Servizi</a></div>
+<p class="small">Le richieste non sono contratti. Nessuna promessa di prezzi, disponibilità o risultati.</p>
+</div></footer>
+<script src="/pagamenti/assets/sales.js?v=2" defer></script>
+<script src="/viaggi/assets/viaggi.js?v=1" defer></script>
+</body>
+</html>

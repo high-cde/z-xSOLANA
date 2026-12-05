@@ -1,0 +1,5 @@
+#!/bin/bash
+# Elenco richieste viaggio (solo root, dal server). Uso: zdos-viaggi-richieste [stato] | zdos-viaggi-richieste BZ-XXXXXXXX
+K=$(cat /etc/zdos-gateway/admin.key)
+if [[ "${1:-}" =~ ^BZ- ]]; then P="/biz/$1"; else P="/biz${1:+?stato=$1}"; fi
+curl -s -H "x-gateway-admin: $K" -H "x-staff-user: root" "http://127.0.0.1:8912/api/gateway/admin$P" | python3 -m json.tool

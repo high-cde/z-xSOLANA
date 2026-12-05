@@ -8,6 +8,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import Database from "better-sqlite3";
 import { check as textCheck, normalize } from "./filter.mjs";
+import { cleanBiz, initBiz, BIZ_ORIGINS, BIZ_PRIVACY_V, BIZ_STATI } from "./biz.mjs";
 import { TERMS_V, RULES, MODULES, ROUTE, PACKAGE_IDS, EXTRAS, REFUND, MERIT, LEGAL } from "./catalog.mjs";
 
 const E = process.env;
@@ -46,6 +47,7 @@ CREATE TABLE IF NOT EXISTS merit(id INTEGER PRIMARY KEY AUTOINCREMENT, request T
 CREATE TABLE IF NOT EXISTS staff_log(id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, staff TEXT, action TEXT NOT NULL, target TEXT NOT NULL);
 `);
 const now = () => Math.floor(Date.now() / 1000);
+const BIZ = initBiz(db, now);
 const rid = () => "GW-" + crypto.randomBytes(4).toString("hex").toUpperCase();
 
 // ---------- HTTP ----------
@@ -198,6 +200,24 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, equivalenti: equivalents(eur, pr), rimborsoBase: { pct, eur: refundEur, lsd: pr.ok && pr.lsdEur ? Math.round(refundEur / pr.lsdEur) : null, stato: REFUND.stato, nota: "Percentuale base; +1% con badge «wallet verificato», +1% con profilo merito OV, massimo 5% e 150 €." }, avviso: pr.avviso || null }, cors);
     }
 
+    // ---- richieste di viaggio SFW (x-zdos.it/viaggi/): senza wallet, solo da x-zdos.it ----
+    if (p.startsWith("/api/gateway/biz/")) {
+      if (req.method === "GET" && p === "/api/gateway/biz/info") return send(res, 200, { ok: true, privacy: BIZ_PRIVACY_V, pagamenti: false, venditaDiretta: false });
+      if (req.method !== "POST" || req.headers["x-ov-gateway"] !== "1" || (origin && !BIZ_ORIGINS.has(origin))) return fail(res, 403, "richiesta non ammessa");
+      if (p === "/api/gateway/biz/richiesta") {
+        if (limited("bz:" + ip, 6, 3600)) return fail(res, 429, "troppe richieste da questa rete, riprova più tardi");
+        const o = cleanBiz(await readJson(req, 12288));
+        if (limited("bze:" + o.email, 3, 86400)) return fail(res, 429, "hai già inviato diverse richieste oggi: ti rispondiamo su quelle");
+        const id = BIZ.create(o); return send(res, 201, { ok: true, id, stato: "nuova", pagamenti: false });
+      }
+      if (p === "/api/gateway/biz/cancella") {
+        if (limited("bzd:" + ip, 10, 3600)) return fail(res, 429, "troppi tentativi");
+        const b = await readJson(req, 1024); const n = /^BZ-[0-9A-F]{8}$/.test(String(b.id || "")) ? BIZ.remove(b.id, b.email) : 0;
+        return n ? send(res, 200, { ok: true }) : fail(res, 404, "nessuna richiesta con questi dati");
+      }
+      return fail(res, 404, "non trovato");
+    }
+
     const me = await session(req);
     if (p === "/api/gateway/me" && req.method === "GET") {
       if (!me) return send(res, 200, { ok: true, autenticato: false });
@@ -303,6 +323,12 @@ async function admin(req, res, p, url, staff) {
     return send(res, 200, { ok: true, nota: "Solo proposte. Nessun pagamento parte da qui: ogni rimborso va confermato e firmato da doc.",
       rimborsi: db.prepare("SELECT request, wallet, eur, pct, refund_eur, refund_lsd, sottile, state, created FROM ledger ORDER BY id DESC LIMIT 200").all(),
       merito: db.prepare("SELECT request, wallet, action, points, ovid, state, created FROM merit ORDER BY id DESC LIMIT 200").all() });
+  }
+  if (p === "/biz" && req.method === "GET") return send(res, 200, { ok: true, stati: BIZ_STATI, richieste: BIZ.list(url.searchParams.get("stato")) });
+  if ((m = p.match(/^\/biz\/(BZ-[0-9A-F]{8})$/)) && req.method === "GET") { const r = BIZ.get(m[1]); return r ? send(res, 200, { ok: true, richiesta: r }) : fail(res, 404, "non trovata"); }
+  if ((m = p.match(/^\/biz\/(BZ-[0-9A-F]{8})\/status$/)) && req.method === "POST") {
+    const b = await readJson(req, 2048); if (!BIZ_STATI.includes(b.stato)) return fail(res, 400, "stato non valido");
+    const n = BIZ.setStatus(m[1], b.stato, b.nota); if (n) log("biz:" + b.stato, m[1]); return n ? send(res, 200, { ok: true }) : fail(res, 404, "non trovata");
   }
   if (p === "/stats" && req.method === "GET") return send(res, 200, { ok: true, perStato: db.prepare("SELECT status, COUNT(*) n FROM requests GROUP BY status").all() });
   return fail(res, 404, "non trovato");
