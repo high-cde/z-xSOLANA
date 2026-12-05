@@ -1,0 +1,30 @@
+[Unit]
+Description=ZDOS Accedi con X (OAuth 2.0 PKCE, sola lettura) · 127.0.0.1:8930 · nessun post, nessun token conservato
+After=network-online.target zdos-firma.service
+
+[Service]
+Type=simple
+User=zdosxauth
+Group=zdosxauth
+WorkingDirectory=/opt/zdos-x-auth
+Environment=PORT=8930
+Environment=XAUTH_CONF=/etc/zdos-x/oauth.json
+Environment=XAUTH_SESSION_SECRET_FILE=/etc/zdos-x/session.secret
+ExecStart=/opt/node22/bin/node /opt/zdos-x-auth/server/server.mjs
+Restart=on-failure
+RestartSec=5
+StateDirectory=zdos-x-auth
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryMax=150M
+CPUQuota=20%
+
+[Install]
+WantedBy=multi-user.target

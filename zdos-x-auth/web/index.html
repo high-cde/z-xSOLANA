@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accedi con X · ZDOS</title>
+<meta name="description" content="Accedi ai siti ZDOS con il tuo account X, in sola lettura. Nessun post, nessun messaggio: ZDOS1.3 legge solo id, username, nome e foto profilo.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#050609">
+<link rel="canonical" href="https://x-zdos.it/auth/x/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="X-ZDOS">
+<meta property="og:title" content="Accedi con X · ZDOS">
+<meta property="og:description" content="Accesso in sola lettura con il tuo account X. ZDOS1.3 non pubblica nulla a tuo nome.">
+<meta property="og:url" content="https://x-zdos.it/auth/x/">
+<meta property="og:image" content="https://x-zdos.it/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ZDOS_Core">
+<meta name="twitter:title" content="Accedi con X · ZDOS">
+<meta name="twitter:description" content="Accesso in sola lettura con il tuo account X.">
+<meta name="twitter:image" content="https://x-zdos.it/og.png">
+<script src="/firma/theme.js"></script>
+<link rel="stylesheet" href="/firma/firma.css?v=1">
+<link rel="stylesheet" href="/auth/x/account.css?v=1">
+</head>
+<body>
+<div class="fm-wrap">
+  <header class="fm-top">
+    <a class="fm-brand" href="/">ZDOS</a>
+    <nav aria-label="Pagina"><a href="/">Hub</a><a href="/verifica/">Wallet</a><a href="/legale/privacy/">Privacy</a></nav>
+  </header>
+
+  <h1>Accedi con X</h1>
+  <p class="fm-lead">Usa il tuo account X per entrare nei siti ZDOS. È un accesso in sola lettura: non pubblichiamo nulla a tuo nome, non leggiamo i tuoi messaggi e non vediamo la tua password.</p>
+
+  <p class="fm-res xa-err" id="xaErr" role="alert" hidden></p>
+
+  <section class="fm-card" aria-labelledby="hX">
+    <h2 id="hX">Il tuo account X</h2>
+    <div id="xaOut" role="status" aria-live="polite"><p class="fm-small">Controllo la sessione…</p></div>
+  </section>
+
+  <section class="fm-card" id="wallet" aria-labelledby="hW" hidden>
+    <h2 id="hW">Collega un wallet (facoltativo)</h2>
+    <p class="fm-small">Il collegamento richiede due prove: la firma del wallet e l’accesso con X. Senza entrambe non colleghiamo nulla. La firma non è una transazione e non muove fondi.</p>
+    <div id="xaWallet"></div>
+    <div data-firma-box id="xaFirma" hidden>
+      <div class="fm-row"><button type="button" class="fm-btn" data-zdos-firma>Firma con il wallet</button></div>
+      <div data-firma-wallets class="fm-small"></div>
+      <p class="fm-status" data-firma-status role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="fm-card" aria-labelledby="hD">
+    <h2 id="hD">Che cosa leggiamo</h2>
+    <ul class="fm-list">
+      <li>Permessi richiesti a X: <b>users.read</b> e <b>tweet.read</b>. Nessun permesso di scrittura, nessun accesso ai messaggi diretti.</li>
+      <li>Con il permesso leggiamo una sola volta id, username, nome e foto profilo, poi il token viene revocato e scartato. Nessun token resta sui nostri server.</li>
+      <li>Conserviamo id, username, nome, foto, data di accesso e, solo se lo chiedi, l’indirizzo del wallet collegato. Dettagli nella <a href="/legale/privacy/">privacy</a>.</li>
+      <li>Puoi uscire e scollegare il wallet da questa pagina, e revocare l’app dalle impostazioni di X.</li>
+    </ul>
+  </section>
+
+  <footer class="fm-foot">© 2026 ZDOS1.3 · P.IVA 11040550961. «X» è un marchio di X Corp.; ZDOS1.3 non è affiliata a X Corp.</footer>
+</div>
+<script src="/firma/firma.js?v=2"></script>
+<script src="/auth/x/account.js?v=1" defer></script>
+</body>
+</html>
