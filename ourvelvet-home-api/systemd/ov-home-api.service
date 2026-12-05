@@ -1,0 +1,24 @@
+[Unit]
+Description=OurVelvet home APIs · ricevuta vchain (sola lettura, senza ledger) e L$D live da snapshot (127.0.0.1:4242)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/ov-home-api
+ExecStart=/usr/bin/node /opt/ov-home-api/server.mjs
+Restart=on-failure
+RestartSec=3
+Environment=OV_HOME_API_HOST=127.0.0.1
+Environment=OV_HOME_API_PORT=4242
+Environment=LSD_SNAPSHOT=/var/www/pay.x-zdos.it/dom-coin/data.json
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadOnlyPaths=/var/www/pay.x-zdos.it/dom-coin /opt/ov-home-api
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
