@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { verifySignature } from "./stripesig.mjs";
+import { createXcloud } from "./xcloud.mjs";
 
 export const LINK_IDS = [
   "zdesk_pass7", "zdesk_mensile", "zdesk_annuale",
@@ -94,6 +95,7 @@ export function createHandler(deps) {
     });
   }
   const isInternal = (req) => !req.headers["x-real-ip"] && !req.headers["x-forwarded-for"]; // le richieste da nginx portano sempre x-real-ip
+  const xcloud = createXcloud({ db, now, log, stripe, restrictedKey, send, readBody, isInternal }); // abbonamenti xCLOUD (aggiunta: non modifica gli altri flussi)
 
   // ---- stato servizio ----
   function statusObj() {
@@ -186,6 +188,7 @@ export function createHandler(deps) {
       db.prepare("UPDATE verifiche SET stato='verificato', verificato_il=COALESCE(verificato_il, ?), livemode=? WHERE wallet=?").run(iso(now()), ev.livemode ? 1 : 0, v.wallet);
       return "verificato";
     }
+    { const x = xcloud.applyEvent(ev, obj); if (x) return x; } // xCLOUD: solo eventi con metadata.xcloud o abbonamenti noti
     if (ev.type === "checkout.session.completed" && obj.mode === "payment" && obj.metadata && obj.metadata.zdos_shop === "1") return shopPaid(ev, obj);
     if (ev.type === "checkout.session.completed" && (obj.mode === "payment" || obj.mode === "subscription")) return proPurchase(ev, obj);
     if (ev.type === "invoice.paid" && obj.subscription) return proRenew(ev, obj);
@@ -356,6 +359,7 @@ export function createHandler(deps) {
       if (m === "POST" && p === "/api/pay/verify/start") return await verifyStart(req, res);
       if (m === "GET" && p === "/api/pay/verify/status") return await verifyStatus(req, res, url);
       if (m === "POST" && p === "/api/pay/stripe/webhook") return await webhook(req, res);
+      if (await xcloud.route(req, res, p, m, url)) return;
       if (m === "GET" && p === "/api/pay/pro/status") return await proStatus(req, res);
       if (m === "GET" && p === "/api/pay/pro/checkout") return await proCheckout(req, res, url);
       if (m === "GET" && p === "/api/pay/internal/pro") { // solo da localhost

@@ -1,6 +1,6 @@
 // xCLOUD service worker: guscio dell'app in cache per l'uso offline. Le API non vengono mai messe in cache.
-const V = "xcloud-v1-4";
-const SHELL = ["./", "index.html", "app.css?v=4", "js/app.js?v=4", "js/core.js", "js/ui.js", "js/auto.js", "js/more.js", "js/crypto-core.js", "js/engine.js", "vendor/qrcode.js", "i18n/it.json?v=1", "i18n/en.json?v=1", "icon.svg", "manifest.webmanifest", "/firma/firma.js", "/assets/fonts/fonts.css", "/assets/fonts/SpaceGrotesk-var.woff2"];
+const V = "xcloud-v1-5";
+const SHELL = ["./", "index.html", "app.css?v=5", "js/app.js?v=6", "js/core.js", "js/ui.js", "js/auto.js", "js/more.js", "js/plan.js", "js/crypto-core.js", "js/engine.js", "vendor/qrcode.js", "i18n/it.json?v=2", "i18n/en.json?v=2", "icon.svg", "manifest.webmanifest", "/firma/firma.js", "/assets/fonts/fonts.css", "/assets/fonts/SpaceGrotesk-var.woff2"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", (e) => {

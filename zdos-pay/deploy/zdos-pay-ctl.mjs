@@ -53,6 +53,10 @@ if (cmd === "show") {
     db.prepare("INSERT INTO pro (wallet, piano, fino_al, customer_id, subscription_id, stato, aggiornato_il) VALUES (?,?,?,?,?,'attivo',?) ON CONFLICT(wallet) DO UPDATE SET piano=excluded.piano, fino_al=excluded.fino_al, subscription_id=COALESCE(excluded.subscription_id, pro.subscription_id), stato='attivo', aggiornato_il=excluded.aggiornato_il").run(b, r.piano, until, r.customer_id, r.subscription_id, new Date(now).toISOString());
     console.log("ok: Pro " + r.piano + " fino al " + until);
   }
+} else if (cmd === "xcloud-list") { // xCLOUD: elenco abbonamenti con carta (sola lettura)
+  const { DatabaseSync } = await import("node:sqlite");
+  const db = new DatabaseSync(process.env.ZDOS_PAY_DB || "/var/lib/zdos-pay/pay.db", { readOnly: true });
+  console.log(JSON.stringify(db.prepare("SELECT ws, piano, posti, fino_al, stato, livemode FROM xcloud_abbonamenti ORDER BY aggiornato_il DESC").all(), null, 2));
 } else {
   console.error("Uso: zdos-pay-ctl show | activate | deactivate | set-link <id> <url> | set-email <email>"); process.exit(1);
 }

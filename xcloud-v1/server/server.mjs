@@ -11,6 +11,7 @@ import crypto from "node:crypto";
 import { openDb } from "./lib/db.mjs";
 import { sealJSON, randomId } from "../shared/crypto-core.mjs";
 import * as E from "../shared/engine.mjs";
+import { createBilling, PLANS, planOut, MAX_SEATS, MAX_MONTHS, TREASURY } from "./lib/billing.mjs";
 
 const HOST = "127.0.0.1";
 const PORT = Number(process.env.XCLOUD_PORT || 8940);
@@ -22,13 +23,15 @@ const AIGW = process.env.XCLOUD_AIGW || "http://127.0.0.1:8091";
 const AI_SECRET_FILE = process.env.XCLOUD_AI_SECRET || "/etc/zdos-xcloud/ai-gw.internal";
 const PUBLIC_BASE = process.env.XCLOUD_PUBLIC || "https://x-zdos.it/xcloud";
 const TEST_AUTH = process.env.XCLOUD_TEST_AUTH === "1"; // solo test locali: mai in produzione
-const LIMITS = { wsPerUser: 20, opsPerPost: 200, opBytes: 64 * 1024, blobBytes: 8 * 1024 * 1024, wsQuota: 200 * 1024 * 1024, runsPerDay: 1000, automationsPerWs: 50, formsPerWs: 20, hookBytes: 16 * 1024 };
+const LIMITS = { wsPerUser: 20, opsPerPost: 200, opBytes: 64 * 1024, blobBytes: 8 * 1024 * 1024, hookBytes: 16 * 1024 };
 
 fs.mkdirSync(path.join(DATA, "blobs"), { recursive: true, mode: 0o700 });
 const db = openDb(path.join(DATA, "xcloud.db"));
 const now = () => Date.now();
 const H = (s) => crypto.createHash("sha256").update(s).digest("hex");
 const log = (...a) => console.log("[xcloud]", ...a);
+const billing = createBilling({ db, now, log });
+const limitsOf = async (ws) => (await billing.entitlement(ws)).limits;
 
 // ---------------- utilità HTTP ----------------
 const SEC = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Cache-Control": "no-store", "X-Frame-Options": "DENY", "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'" };
@@ -37,7 +40,7 @@ function send(res, code, obj, extra = {}) {
   res.writeHead(code, { "Content-Type": "application/json; charset=utf-8", "Content-Length": b.length, ...SEC, ...extra });
   res.end(b);
 }
-const fail = (res, code, errore, extra) => send(res, code, { ok: false, errore }, extra);
+const fail = (res, code, errore, extra, data) => send(res, code, { ok: false, errore, ...(data || {}) }, extra);
 function readBody(req, limit) {
   return new Promise((resolve, reject) => {
     const chunks = []; let n = 0;
@@ -128,8 +131,9 @@ function appendOps(ws, author, items) {
   return out;
 }
 async function appendSealed(ws, author, op) {
-  const w = db.prepare("SELECT wpub FROM workspaces WHERE id=?").get(ws);
+  const w = db.prepare("SELECT wpub, epoch FROM workspaces WHERE id=?").get(ws);
   const sealed = await sealJSON(JSON.parse(w.wpub), op);
+  if (w.epoch > 0) sealed.k = w.epoch;
   return appendOps(ws, author, [{ cid: "s-" + randomId(10), kind: "s", body: JSON.stringify(sealed) }])[0];
 }
 function merkleSync(leaves) {
@@ -175,16 +179,17 @@ export function postWebhook(url, payload) {
 }
 
 // ---------------- esecuzione automazioni ----------------
-function quotaOk(ws) {
-  const d = E.romeDay();
+async function quotaOk(ws) {
+  const cap = (await limitsOf(ws)).runsPerDay;
+  if (cap == null) return true; // Pro/Team: nessun limite giornaliero (restano i rate limit anti-abuso)
   const r = db.prepare("SELECT COUNT(*) n FROM runs WHERE ws=? AND at>?").get(ws, now() - 86_400_000);
-  return r.n < LIMITS.runsPerDay;
+  return r.n < cap;
 }
 async function runAutomation(row, ctx, trigger) {
   const def = JSON.parse(row.def);
   const steps = [];
   let ok = true;
-  if (!quotaOk(row.ws)) { steps.push({ type: "quota", ok: false, info: "limite giornaliero di esecuzioni raggiunto" }); ok = false; }
+  if (!(await quotaOk(row.ws))) { steps.push({ type: "quota", ok: false, info: "limite giornaliero di esecuzioni raggiunto" }); ok = false; }
   else if (!E.matchAll(def.conditions, ctx)) { steps.push({ type: "conditions", ok: true, info: "condizioni non soddisfatte: nessuna azione" }); }
   else {
     const author = "auto:" + row.id;
@@ -286,8 +291,8 @@ on("GET", /^\/users\/lookup$/, async (req, res, who, m, url) => {
 });
 
 on("GET", /^\/ws$/, async (req, res, who) => {
-  const rows = db.prepare("SELECT w.id, w.owner, w.name_enc, w.wpub, w.enc_priv, w.head_seq, m.role, m.wrapped FROM workspaces w JOIN members m ON m.ws=w.id WHERE m.uid=? ORDER BY w.created").all(who.id);
-  send(res, 200, { ok: true, workspaces: rows.map((r) => ({ id: r.id, owner: r.owner, nameEnc: JSON.parse(r.name_enc), wpub: JSON.parse(r.wpub), encPriv: JSON.parse(r.enc_priv), head: r.head_seq, role: r.role, wrapped: JSON.parse(r.wrapped) })) });
+  const rows = db.prepare("SELECT w.id, w.owner, w.name_enc, w.wpub, w.enc_priv, w.head_seq, w.epoch, w.hist, w.access, m.role, m.wrapped FROM workspaces w JOIN members m ON m.ws=w.id WHERE m.uid=? ORDER BY w.created").all(who.id);
+  send(res, 200, { ok: true, workspaces: rows.map((r) => ({ id: r.id, owner: r.owner, nameEnc: JSON.parse(r.name_enc), wpub: JSON.parse(r.wpub), encPriv: JSON.parse(r.enc_priv), head: r.head_seq, epoch: r.epoch, hist: r.hist ? JSON.parse(r.hist) : null, access: r.access, role: r.role, wrapped: JSON.parse(r.wrapped) })) });
 });
 on("POST", /^\/ws$/, async (req, res, who) => {
   const b = await readJson(req, 32 * 1024);
@@ -308,14 +313,15 @@ on("PUT", /^\/ws\/([\w-]+)\/name$/, async (req, res, who, m) => {
 }, { ws: true });
 on("DELETE", /^\/ws\/([\w-]+)$/, async (req, res, who, m) => {
   if (m.mem.role !== "owner") return fail(res, 403, "solo il proprietario può eliminare il workspace");
+  if ((await billing.cardSubs(m.ws, true)).some((x) => x.stato === "attivo")) return fail(res, 409, "c'è un abbonamento con carta attivo: disdicilo prima dalla pagina Piano, poi elimina il workspace");
   db.prepare("DELETE FROM workspaces WHERE id=?").run(m.ws);
   fs.rmSync(path.join(DATA, "blobs", m.ws), { recursive: true, force: true });
   send(res, 200, { ok: true });
 }, { ws: true });
 
 on("GET", /^\/ws\/([\w-]+)\/members$/, async (req, res, who, m) => {
-  const rows = db.prepare("SELECT m.uid, m.role, u.label FROM members m LEFT JOIN users u ON u.id=m.uid WHERE m.ws=? ORDER BY m.created").all(m.ws);
-  send(res, 200, { ok: true, members: rows });
+  const rows = db.prepare("SELECT m.uid, m.role, u.label, u.keyring FROM members m LEFT JOIN users u ON u.id=m.uid WHERE m.ws=? ORDER BY m.created").all(m.ws);
+  send(res, 200, { ok: true, members: rows.map((r) => ({ uid: r.uid, role: r.role, label: r.label, pub: r.keyring ? JSON.parse(r.keyring).pub : null })) });
 }, { ws: true });
 on("POST", /^\/ws\/([\w-]+)\/members$/, async (req, res, who, m) => {
   if (!canAdmin(m.mem)) return fail(res, 403, "serve il ruolo admin");
@@ -323,7 +329,14 @@ on("POST", /^\/ws\/([\w-]+)\/members$/, async (req, res, who, m) => {
   const role = b.role === "admin" ? "admin" : "member";
   if (!b.uid || !b.wrapped?.ct) return fail(res, 400, "dati mancanti");
   if (!db.prepare("SELECT 1 FROM users WHERE id=? AND keyring IS NOT NULL").get(b.uid)) return fail(res, 404, "utente non trovato");
-  if (db.prepare("SELECT COUNT(*) n FROM members WHERE ws=?").get(m.ws).n >= 25) return fail(res, 403, "massimo 25 membri nel piano gratuito");
+  const ent = await billing.entitlement(m.ws);
+  const cnt = db.prepare("SELECT COUNT(*) n FROM members WHERE ws=?").get(m.ws).n;
+  const already = !!db.prepare("SELECT 1 FROM members WHERE ws=? AND uid=?").get(m.ws, b.uid);
+  const cap = ent.limits.members == null ? ent.seats : ent.limits.members;
+  if (!already && cnt >= cap) return fail(res, 403, ent.plan === "free" ? "massimo " + cap + " membri nel piano gratuito: passa a Pro o Team per più utenti" : "posti esauriti (" + cap + "): aggiungi posti dalla pagina Piano");
+  const acc = db.prepare("SELECT access FROM workspaces WHERE id=?").get(m.ws).access;
+  if (ent.limits.access && acc === "x" && !b.uid.startsWith("x:")) return fail(res, 403, "il workspace accetta solo account X");
+  if (ent.limits.access && acc === "wallet" && !b.uid.startsWith("sol:")) return fail(res, 403, "il workspace accetta solo wallet Solana");
   db.prepare("INSERT INTO members(ws,uid,role,wrapped,added_by,created) VALUES(?,?,?,?,?,?) ON CONFLICT(ws,uid) DO UPDATE SET role=excluded.role, wrapped=excluded.wrapped").run(m.ws, b.uid, role, JSON.stringify(b.wrapped), who.id, now());
   send(res, 200, { ok: true });
 }, { ws: true });
@@ -347,10 +360,13 @@ on("POST", /^\/ws\/([\w-]+)\/ops$/, async (req, res, who, m) => {
   const b = await readJson(req, 4 * 1024 * 1024);
   if (!Array.isArray(b.ops) || !b.ops.length || b.ops.length > LIMITS.opsPerPost) return fail(res, 400, "operazioni non valide");
   const items = [];
+  const epoch = db.prepare("SELECT epoch FROM workspaces WHERE id=?").get(m.ws).epoch;
   for (const o of b.ops) {
     if (typeof o.cid !== "string" || !/^[\w-]{6,40}$/.test(o.cid)) return fail(res, 400, "id operazione non valido");
     const body = JSON.stringify(o.body);
-    if (!o.body || typeof o.body.iv !== "string" || typeof o.body.ct !== "string" || Object.keys(o.body).length !== 2) return fail(res, 400, "il server accetta solo operazioni cifrate {iv, ct}");
+    const okKeys = o.body && Object.keys(o.body).every((k) => k === "iv" || k === "ct" || k === "k") && Object.keys(o.body).length === (o.body.k === undefined ? 2 : 3);
+    if (!o.body || typeof o.body.iv !== "string" || typeof o.body.ct !== "string" || !okKeys || (o.body.k !== undefined && !(Number.isInteger(o.body.k) && o.body.k >= 0 && o.body.k < 1000))) return fail(res, 400, "il server accetta solo operazioni cifrate {iv, ct}");
+    if ((o.body.k || 0) !== epoch) return fail(res, 409, "la chiave del workspace è stata ruotata: aggiorna e riprova", { }, { epoch });
     if (body.length > LIMITS.opBytes) return fail(res, 413, "operazione troppo grande");
     items.push({ cid: o.cid, kind: "e", body });
   }
@@ -362,7 +378,8 @@ on("POST", /^\/ws\/([\w-]+)\/blobs$/, async (req, res, who, m) => {
   if (limited("blob:" + who.id, 30)) return fail(res, 429, "troppi caricamenti");
   const used = db.prepare("SELECT COALESCE(SUM(size),0) s FROM blobs WHERE ws=?").get(m.ws).s;
   const buf = await readBody(req, LIMITS.blobBytes + 1024);
-  if (used + buf.length > LIMITS.wsQuota) return fail(res, 413, "spazio del workspace esaurito (200 MB nel piano gratuito)");
+  const lq = await limitsOf(m.ws);
+  if (used + buf.length > lq.storage) return fail(res, 413, "spazio del workspace esaurito (" + Math.round(lq.storage / 1048576) + " MB nel piano " + lq.id + ")" + (lq.id === "free" ? ": passa a Pro per 5 GB" : ""));
   const id = "b_" + randomId(12);
   const dir = path.join(DATA, "blobs", m.ws); fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
   fs.writeFileSync(path.join(dir, id), buf, { mode: 0o600 });
@@ -417,7 +434,8 @@ on("POST", /^\/ws\/([\w-]+)\/automations$/, async (req, res, who, m) => {
   if (!canAdmin(m.mem)) return fail(res, 403, "serve il ruolo admin");
   const b = await readJson(req, 16 * 1024);
   try { E.validateAutomation(b.def); } catch (e) { return fail(res, 400, e.message); }
-  if (db.prepare("SELECT COUNT(*) n FROM automations WHERE ws=?").get(m.ws).n >= LIMITS.automationsPerWs) return fail(res, 403, "limite automazioni raggiunto");
+  const la = (await limitsOf(m.ws)).automations;
+  if (la != null && db.prepare("SELECT COUNT(*) n FROM automations WHERE ws=?").get(m.ws).n >= la) return fail(res, 403, "limite automazioni raggiunto (" + la + " nel piano gratuito): passa a Pro per automazioni illimitate");
   const id = "a_" + randomId(9);
   const hook = b.def.trigger.type === "webhook" ? randomId(24) : null;
   db.prepare("INSERT INTO automations(id,ws,def,enabled,hook_token,created,updated,author) VALUES(?,?,?,?,?,?,?,?)").run(id, m.ws, JSON.stringify(b.def), b.enabled === false ? 0 : 1, hook, now(), now(), who.id);
@@ -494,7 +512,8 @@ on("POST", /^\/ws\/([\w-]+)\/forms$/, async (req, res, who, m) => {
   if (!canAdmin(m.mem)) return fail(res, 403, "serve il ruolo admin");
   const b = await readJson(req, 16 * 1024);
   try { validForm(b.def); } catch (e) { return fail(res, 400, e.message); }
-  if (db.prepare("SELECT COUNT(*) n FROM forms WHERE ws=?").get(m.ws).n >= LIMITS.formsPerWs) return fail(res, 403, "limite moduli raggiunto");
+  const lf = (await limitsOf(m.ws)).forms;
+  if (db.prepare("SELECT COUNT(*) n FROM forms WHERE ws=?").get(m.ws).n >= lf) return fail(res, 403, "limite moduli raggiunto (" + lf + ")");
   const id = "f_" + randomId(9);
   db.prepare("INSERT INTO forms(id,ws,def,enabled,created,author) VALUES(?,?,?,?,?,?)").run(id, m.ws, JSON.stringify(b.def), 1, now(), who.id);
   send(res, 200, { ok: true, form: formOut(db.prepare("SELECT * FROM forms WHERE id=?").get(id)) });
@@ -553,6 +572,138 @@ on("POST", /^\/f\/(f_[\w-]+)$/, async (req, res, who, m) => {
   }
   send(res, 200, { ok: true, thanks: d.thanks || "Grazie, richiesta ricevuta." });
 }, { pub: true });
+
+// ---------------- piani, abbonamenti e pagamenti ----------------
+const PAYURL = process.env.XCLOUD_PAY_URL || "http://127.0.0.1:8921";
+let cardStat = { at: 0, v: false };
+async function cardEnabled() {
+  if (now() - cardStat.at < 60_000) return cardStat.v;
+  let v = false;
+  try { const r = await fetch(PAYURL + "/api/pay/status", { signal: AbortSignal.timeout(3000) }); const j = await r.json(); v = j.stato === "attivo"; } catch {}
+  cardStat = { at: now(), v }; return v;
+}
+async function planState(ws) {
+  const ent = await billing.entitlement(ws);
+  const members = db.prepare("SELECT COUNT(*) n FROM members WHERE ws=?").get(ws).n;
+  const storage = db.prepare("SELECT COALESCE(SUM(size),0) s FROM blobs WHERE ws=?").get(ws).s;
+  const autos = db.prepare("SELECT COUNT(*) n FROM automations WHERE ws=?").get(ws).n;
+  const w = db.prepare("SELECT epoch, access FROM workspaces WHERE id=?").get(ws);
+  const orders = db.prepare("SELECT * FROM pay_orders WHERE ws=? ORDER BY created DESC LIMIT 8").all(ws).map(billing.orderOut);
+  return { plan: ent.plan, seats: ent.seats, until: ent.until, periods: ent.periods.map((p) => ({ src: p.src, plan: p.plan, seats: p.seats, until: p.until, stato: p.stato })), limits: planOut(ent.limits), usage: { members, storage, automations: autos }, epoch: w.epoch, access: w.access, orders };
+}
+function checkoutArgs(b, ent, members) {
+  const plan = b.plan === "pro" || b.plan === "team" ? b.plan : null;
+  const seats = Number.isInteger(b.seats) ? b.seats : NaN;
+  if (!plan) return { err: "piano non valido" };
+  if (!(seats >= 1 && seats <= MAX_SEATS)) return { err: "posti da 1 a " + MAX_SEATS };
+  const sameTier = PLANS[ent.plan].tier === PLANS[plan].tier ? ent.seats : 0;
+  const total = PLANS[ent.plan].tier > PLANS[plan].tier ? seats : sameTier + seats;
+  if (PLANS[ent.plan].tier <= PLANS[plan].tier && total < members) return { err: "servono almeno " + (members - sameTier) + " posti: il workspace ha " + members + " membri" };
+  return { plan, seats };
+}
+on("GET", /^\/plans$/, async (req, res) => {
+  send(res, 200, { ok: true, plans: Object.values(PLANS).map(planOut), maxSeats: MAX_SEATS, maxMonths: MAX_MONTHS, card: await cardEnabled(), crypto: { treasury: TREASURY, assets: ["usdc", "sol"] }, currency: "EUR" }, { "Cache-Control": "public, max-age=60" });
+}, { pub: true });
+on("GET", /^\/ws\/([\w-]+)\/plan$/, async (req, res, who, m) => {
+  await billing.entitlement(m.ws, true);
+  send(res, 200, { ok: true, ...(await planState(m.ws)), card: await cardEnabled(), canBuy: canAdmin(m.mem) });
+}, { ws: true });
+on("POST", /^\/ws\/([\w-]+)\/checkout\/card$/, async (req, res, who, m) => {
+  if (!canAdmin(m.mem)) return fail(res, 403, "serve il ruolo admin");
+  if (limited("co:" + who.id, 10, 3_600_000)) return fail(res, 429, "troppe richieste, riprova più tardi");
+  const b = await readJson(req, 2048);
+  const ent = await billing.entitlement(m.ws);
+  const a = checkoutArgs(b, ent, db.prepare("SELECT COUNT(*) n FROM members WHERE ws=?").get(m.ws).n);
+  if (a.err) return fail(res, 400, a.err);
+  if (!(await cardEnabled())) return fail(res, 503, "pagamento con carta non disponibile ora: usa USDC o SOL");
+  try {
+    const r = await fetch(PAYURL + "/api/pay/internal/xcloud/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ws: m.ws, plan: a.plan, seats: a.seats }), signal: AbortSignal.timeout(20_000) });
+    const j = await r.json();
+    if (!r.ok || !j.ok || !/^https:\/\/checkout\.stripe\.com\//.test(j.url || "")) { log("checkout carta", r.status, String(j.errore || "").slice(0, 100)); return fail(res, 502, "impossibile aprire il pagamento con carta ora: riprova o usa USDC/SOL"); }
+    send(res, 200, { ok: true, url: j.url });
+  } catch (e) { fail(res, 502, "servizio di pagamento non raggiungibile"); }
+}, { ws: true });
+on("POST", /^\/ws\/([\w-]+)\/portal$/, async (req, res, who, m) => {
+  if (!canAdmin(m.mem)) return fail(res, 403, "serve il ruolo admin");
+  if (limited("po:" + who.id, 10, 3_600_000)) return fail(res, 429, "troppe richieste");
+  try {
+    const r = await fetch(PAYURL + "/api/pay/internal/xcloud/portal", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ws: m.ws }), signal: AbortSignal.timeout(15_000) });
+    const j = await r.json();
+    if (r.status === 404) return fail(res, 404, "nessun abbonamento con carta per questo workspace");
+    if (!r.ok || !j.ok) return fail(res, 502, "portale non disponibile: scrivi al contatto indicato in /legale/rimborsi/ per disdire");
+    send(res, 200, { ok: true, url: j.url });
+  } catch { fail(res, 502, "servizio di pagamento non raggiungibile"); }
+}, { ws: true });
+on("POST", /^\/ws\/([\w-]+)\/checkout\/crypto$/, async (req, res, who, m) => {
+  if (!canAdmin(m.mem)) return fail(res, 403, "serve il ruolo admin");
+  if (limited("cc:" + who.id, 20, 3_600_000)) return fail(res, 429, "troppe richieste, riprova più tardi");
+  const b = await readJson(req, 2048);
+  const ent = await billing.entitlement(m.ws);
+  const a = checkoutArgs(b, ent, db.prepare("SELECT COUNT(*) n FROM members WHERE ws=?").get(m.ws).n);
+  if (a.err) return fail(res, 400, a.err);
+  const months = Number.isInteger(b.months) ? b.months : 1;
+  if (!(months >= 1 && months <= MAX_MONTHS)) return fail(res, 400, "mesi da 1 a " + MAX_MONTHS);
+  if (b.asset !== "usdc" && b.asset !== "sol") return fail(res, 400, "scegli USDC o SOL");
+  try { send(res, 200, { ok: true, order: await billing.createOrder(m.ws, who.id, { ...a, months, asset: b.asset }) }); }
+  catch (e) { fail(res, e.code === 503 ? 503 : 502, e.code === 503 ? e.message : "cambio non disponibile ora, riprova tra poco"); }
+}, { ws: true });
+on("GET", /^\/ws\/([\w-]+)\/orders\/(o_[\w-]+)$/, async (req, res, who, m) => {
+  let o = db.prepare("SELECT * FROM pay_orders WHERE id=? AND ws=?").get(m.args[1], m.ws);
+  if (!o) return fail(res, 404, "ordine non trovato");
+  if (limited("ov:" + who.id, 30)) return fail(res, 429, "troppe verifiche, attendi qualche secondo");
+  if (o.status === "pending" && (!o.checked || now() - o.checked > 4000)) { try { o = await billing.verifyOrder(o); } catch (e) { log("verifica", e.message); } }
+  send(res, 200, { ok: true, order: billing.orderOut(o), plan: o.status === "paid" ? (({ plan, seats, until }) => ({ plan, seats, until }))(await billing.entitlement(m.ws, true)) : null });
+}, { ws: true });
+setInterval(() => { billing.pollPending().catch((e) => log("poll", e.message)); }, 30_000).unref();
+
+// ---- rotazione della chiave di workspace (Pro/Team): i dati scritti dopo la rotazione non sono leggibili con la chiave vecchia ----
+on("POST", /^\/ws\/([\w-]+)\/rotate$/, async (req, res, who, m) => {
+  if (!canAdmin(m.mem)) return fail(res, 403, "serve il ruolo admin");
+  const ent = await billing.entitlement(m.ws);
+  if (!ent.limits.rotation) return fail(res, 402, "la rotazione della chiave è inclusa nei piani Pro e Team");
+  const b = await readJson(req, 64 * 1024);
+  const w = db.prepare("SELECT epoch FROM workspaces WHERE id=?").get(m.ws);
+  if (b.epoch !== w.epoch + 1) return fail(res, 409, "epoca non valida: aggiorna e riprova", {}, { epoch: w.epoch });
+  if (!b.nameEnc?.ct || !b.wpub?.x || !b.encPriv?.ct || !b.hist?.ct || !b.wraps || typeof b.wraps !== "object") return fail(res, 400, "dati di rotazione mancanti");
+  let remain = db.prepare("SELECT uid, role FROM members WHERE ws=?").all(m.ws);
+  if (b.remove) {
+    const t = remain.find((r) => r.uid === b.remove);
+    if (!t) return fail(res, 404, "membro non trovato");
+    if (t.role === "owner") return fail(res, 400, "il proprietario non si rimuove");
+    remain = remain.filter((r) => r.uid !== b.remove);
+  }
+  const want = remain.map((r) => r.uid).sort(), got = Object.keys(b.wraps).sort();
+  if (want.length !== got.length || want.some((u, i) => u !== got[i]) || got.some((u) => !b.wraps[u]?.ct)) return fail(res, 400, "la nuova chiave va consegnata a tutti i membri rimasti");
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    if (b.remove) db.prepare("DELETE FROM members WHERE ws=? AND uid=?").run(m.ws, b.remove);
+    const up = db.prepare("UPDATE members SET wrapped=? WHERE ws=? AND uid=?");
+    for (const u of got) up.run(JSON.stringify(b.wraps[u]), m.ws, u);
+    db.prepare("UPDATE workspaces SET epoch=?, wpub=?, enc_priv=?, name_enc=?, hist=? WHERE id=?").run(b.epoch, JSON.stringify(b.wpub), JSON.stringify(b.encPriv), JSON.stringify(b.nameEnc), JSON.stringify(b.hist), m.ws);
+    db.exec("COMMIT");
+  } catch (e) { db.exec("ROLLBACK"); throw e; }
+  log("chiave ruotata", m.ws, "epoca", b.epoch, b.remove ? "con rimozione" : "");
+  send(res, 200, { ok: true, epoch: b.epoch });
+}, { ws: true });
+
+// ---- Team: politica di accesso e esportazione del registro ----
+on("PUT", /^\/ws\/([\w-]+)\/access$/, async (req, res, who, m) => {
+  if (!canAdmin(m.mem)) return fail(res, 403, "serve il ruolo admin");
+  if (!(await billing.entitlement(m.ws)).limits.access) return fail(res, 402, "la politica di accesso è inclusa nel piano Team");
+  const b = await readJson(req, 1024);
+  if (!["any", "x", "wallet"].includes(b.access)) return fail(res, 400, "valore non valido");
+  db.prepare("UPDATE workspaces SET access=? WHERE id=?").run(b.access, m.ws);
+  send(res, 200, { ok: true, access: b.access });
+}, { ws: true });
+on("GET", /^\/ws\/([\w-]+)\/export$/, async (req, res, who, m) => {
+  if (!canAdmin(m.mem)) return fail(res, 403, "serve il ruolo admin");
+  if (!(await billing.entitlement(m.ws)).limits.exportLog) return fail(res, 402, "l'esportazione del registro è inclusa nel piano Team");
+  if (limited("exp:" + who.id, 6, 3_600_000)) return fail(res, 429, "troppe esportazioni, riprova più tardi");
+  const w = db.prepare("SELECT id, epoch, head_seq, head_hash, created FROM workspaces WHERE id=?").get(m.ws);
+  const ops = db.prepare("SELECT seq, kind, author, body, ct_hash, prev, hash, ts, day FROM ops WHERE ws=? ORDER BY seq").all(m.ws).map((r) => ({ ...r, body: JSON.parse(r.body) }));
+  const anchors = db.prepare("SELECT day, root, sig, count, at FROM anchors WHERE ws=?").all(m.ws);
+  send(res, 200, { ok: true, workspace: { id: w.id, epoch: w.epoch, head: w.head_seq, headHash: w.head_hash, created: w.created }, ops, anchors, exportedAt: now() });
+}, { ws: true });
 
 // ---- assistente AI ----
 on("POST", /^\/ws\/([\w-]+)\/ai$/, async (req, res, who, m) => {

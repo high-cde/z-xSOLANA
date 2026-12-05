@@ -16,5 +16,10 @@ CREATE INDEX IF NOT EXISTS runs_aid ON runs(aid, id);
 CREATE TABLE IF NOT EXISTS forms(id TEXT PRIMARY KEY, ws TEXT NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE, def TEXT NOT NULL, enabled INTEGER NOT NULL DEFAULT 1, submissions INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, author TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS anchors(ws TEXT NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE, day TEXT NOT NULL, root TEXT NOT NULL, sig TEXT NOT NULL, count INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY(ws, day));
 `);
+  // colonne aggiunte dopo la v1 (epoca della chiave di workspace, storico chiavi cifrato, politica di accesso)
+  const cols = db.prepare("PRAGMA table_info(workspaces)").all().map((c) => c.name);
+  if (!cols.includes("epoch")) db.exec("ALTER TABLE workspaces ADD COLUMN epoch INTEGER NOT NULL DEFAULT 0");
+  if (!cols.includes("hist")) db.exec("ALTER TABLE workspaces ADD COLUMN hist TEXT");
+  if (!cols.includes("access")) db.exec("ALTER TABLE workspaces ADD COLUMN access TEXT NOT NULL DEFAULT 'any'");
   return db;
 }

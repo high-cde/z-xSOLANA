@@ -145,3 +145,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 @media(min-width:900px){.xc-toast{bottom:24px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .xc-block>.xc-btn,.xc-stack>.xc-btn:not(.wide),.xc-sec>.xc-btn{align-self:flex-start}
+.xc-price{font-size:1.5rem;font-weight:700;margin:4px 0 8px}.xc-price small{font-size:.8rem;font-weight:400;color:var(--mut)}
+.xc-hl{outline:2px solid #8b5cf6;outline-offset:2px}
+.xc-plain{list-style:none;padding:0;margin:6px 0}
+.xc-auto ul:not(.xc-plain){padding-left:18px;margin:6px 0}

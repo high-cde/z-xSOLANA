@@ -40,11 +40,25 @@ Tutto è cifrato nel browser prima di arrivare al server. Progetto di ZDOS1.3.
 | `deploy/` | unit systemd con hardening, backup giornaliero (03:40, 14 giorni), snippet nginx con CSP e rate limit, `deploy.sh` con backup e `rollback.sh` in `/var/backups/xcloud-<timestamp>/` |
 | `tests/` | test API (locale e produzione con account usa e getta), E2E browser (Playwright, 360 e 1280 px), test anti-SSRF |
 
+## Piani e pagamenti
+
+| Piano | Prezzo | Include |
+|---|---|---|
+| Gratis | 0 € | tutte le funzioni, 25 membri, 200 MB, 50 automazioni, 1000 esecuzioni/giorno, 20 moduli |
+| Pro | 7 € per utente al mese | posti = membri, 5 GB, 100 moduli, automazioni ed esecuzioni senza limiti di piano, rotazione della chiave |
+| Team | 12 € per utente al mese | tutto Pro, 20 GB, esportazione del registro (CSV + JSON), criterio di accesso solo X / solo wallet |
+
+- Il piano è per workspace; il piano effettivo è il più alto tra i periodi attivi, i posti dello stesso livello si sommano. Vista in app: `#/plan`; listino pubblico: https://x-zdos.it/xcloud/prezzi/.
+- **Carta**: sessioni Stripe Checkout in abbonamento create da `zdos-pay` (endpoint interno, mai esposto da nginx); la chiave Stripe resta in zdos-pay. Eventi gestiti: `checkout.session.completed`, `invoice.paid`, `customer.subscription.deleted`.
+- **USDC / SOL**: Solana Pay non custodial verso la tesoreria; il server genera una `reference` casuale, blocca il cambio per 45 minuti e verifica on-chain (RPC pubblico, sola lettura) una transazione finalizzata che contiene la reference e accredita almeno l'importo; la firma della transazione è UNIQUE (anti-replay). Nessuna chiave sul server: il server non firma né invia nulla.
+- **Rotazione della chiave** (Pro/Team): `POST /ws/:id/rotate` con nuova chiave ricifrata per i soli membri rimasti; le operazioni portano l'epoca (`k`); chi scrive con una chiave vecchia riceve 409 e ricifra.
+- Test: `tests/billing-test.mjs` (API, servizi finti), `tests/browser-plan-e2e.py` con `tests/local-stack.mjs` (browser, pagamento finto e rotazione), `tests/browser-plan-prod.py` (produzione, nessun addebito).
+
 ## Limiti noti (v1)
 
 - La configurazione delle automazioni è leggibile dal server, perché deve eseguirle. L'app lo dice in chiaro.
-- Nessuna rotazione della chiave quando si rimuove un membro.
+- Nel piano Gratis la rimozione di un membro non ruota la chiave (Pro e Team sì). La rotazione protegge ciò che si scrive dopo: non può togliere a un ex membro ciò che aveva già letto.
 - Nessuno snapshot: al caricamento viene decifrato tutto l'op-log.
-- Piano unico gratuito: 20 workspace per utente, 25 membri, 200 MB per workspace, 50 automazioni, 1000 esecuzioni al giorno.
+- Piano Gratis: 20 workspace per utente, 25 membri, 200 MB per workspace, 50 automazioni, 1000 esecuzioni al giorno, 20 moduli.
 
 Licenza: vedi LICENSE del repository · © ZDOS1.3

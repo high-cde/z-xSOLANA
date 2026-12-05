@@ -93,7 +93,18 @@ export async function viewAudit(v) {
   const ws = S.ws;
   v.append(h("h1", null, t("nav.audit")), h("p", { class: "xc-lead" }, t("audit.lead")),
     h("div", { class: "xc-note " + (ws.chainOk ? "ok" : "warn") }, ws.chainOk ? t("audit.chainok", { n: ws.seq }) : t("audit.chainko", { at: ws.chainErr || "?" })),
-    h("p", { class: "xc-small mono" }, t("audit.head"), ": ", ws.headHash.slice(0, 16), "…"));
+    h("p", { class: "xc-small mono" }, t("audit.head"), ": ", ws.headHash.slice(0, 16), "…"),
+    ws.role === "owner" || ws.role === "admin" ? h("div", { class: "xc-row wrap" }, h("button", { class: "xc-btn sm", type: "button", onclick: exportLog }, t("audit.export")), h("span", { class: "xc-small" }, t("audit.exportteam"))) : null);
+  async function exportLog() {
+    try {
+      const b = await C.exportAudit();
+      const day = E.romeDay();
+      const csv = ["seq;ora;autore;entita;id;azione;campi;titolo;hash"].concat(b.rows.flatMap((r) => (r.entities.length ? r.entities : [{ entity: "", id: "", action: r.decrypted ? "" : "non-decifrabile", fields: [], title: "" }]).map((e) => [r.seq, r.time, r.author, e.entity, e.id, e.action, e.fields.join(","), String(e.title).replace(/[;\n\r"]/g, " "), r.hash].join(";")))).join("\n");
+      download("xcloud-registro-" + ws.id + "-" + day + ".csv", new Blob([csv], { type: "text/csv" }));
+      download("xcloud-registro-" + ws.id + "-" + day + ".json", new Blob([JSON.stringify(b, null, 1)], { type: "application/json" }));
+      toast(b.chainOk ? t("audit.exportok") : t("audit.exportko"), b.chainOk ? "" : "err");
+    } catch (e) { toast(e.message, "err"); }
+  }
   const box = h("div", { class: "xc-cards" }, h("p", { class: "xc-small" }, t("ui.loading"))); v.append(box);
   try {
     const r = await api("GET", "/ws/" + ws.id + "/audit");
@@ -197,7 +208,16 @@ export async function viewSettings(v) {
   const inv = h("input", { class: "xc-in", placeholder: t("set.inviteph") });
   const role = h("select", { class: "xc-in sm" }, h("option", { value: "member" }, t("role.member")), h("option", { value: "admin" }, t("role.admin")));
   const mbox = h("div", { class: "xc-list" });
-  async function drawMembers() { mbox.textContent = ""; for (const m of await loadMembers()) mbox.append(h("div", { class: "xc-li" }, h("span", { class: "xc-li-t" }, m.label || m.uid), h("span", { class: "xc-chip" }, t("role." + m.role)), admin && m.role !== "owner" ? h("button", { class: "xc-icon", type: "button", "aria-label": t("ui.remove"), onclick: async () => { if (!(await confirmBox(t("set.removeq")))) return; await api("DELETE", "/ws/" + ws.id + "/members/" + encodeURIComponent(m.uid)); drawMembers(); } }, "✕") : null)); }
+  async function drawMembers() { mbox.textContent = ""; for (const m of await loadMembers()) mbox.append(h("div", { class: "xc-li" }, h("span", { class: "xc-li-t" }, m.label || m.uid), h("span", { class: "xc-chip" }, t("role." + m.role)), admin && m.role !== "owner" ? h("button", { class: "xc-icon", type: "button", "aria-label": t("ui.remove"), onclick: () => removeMember(m) }, "✕") : null)); }
+  async function removeMember(m) {
+    let rot = false; try { rot = (await C.planInfo()).limits.rotation; } catch {}
+    const plain = async () => { try { await api("DELETE", "/ws/" + ws.id + "/members/" + encodeURIComponent(m.uid)); toast(t("set.removed")); drawMembers(); } catch (e) { toast(e.message, "err"); } };
+    if (!rot) { if (await confirmBox(t("set.removeq") + " " + t("set.rotatepro"))) await plain(); return; }
+    modal(t("set.removetitle"), h("div", { class: "xc-stack" }, h("p", null, t("set.removerot")), h("p", { class: "xc-small" }, t("set.rotatenote"))), [
+      { label: t("ui.cancel") },
+      { label: t("set.removeonly"), fn: plain },
+      { label: t("set.removeandrotate"), kind: "pri", fn: async () => { try { await C.rotateKey(m.uid); toast(t("set.rotated")); route(true); } catch (e) { toast(e.message, "err"); return false; } } }]);
+  }
   drawMembers();
   const addPass = h("input", { class: "xc-in", type: "password", autocomplete: "new-password", placeholder: t("key.passph") });
   v.append(h("h1", null, t("nav.settings")),
@@ -211,6 +231,13 @@ export async function viewSettings(v) {
       !S.keyring.wraps.pass ? h("div", { class: "xc-stack" }, field(t("set.addpass"), addPass), h("button", { class: "xc-btn sm", type: "button", onclick: async () => {
         try { if (addPass.value.length < 10) throw new Error(t("key.short")); const sig = S.me.kind === "sol" ? await C.walletSignKey(S.me.id.slice(4)) : null; const { masterRaw } = await C.unlockKeyring(S.keyring, { walletSig: sig }); const k = await C.addWrap(S.keyring, masterRaw, { pass: addPass.value }); await api("PUT", "/me/keyring", { keyring: k }); S.keyring = k; toast(t("ui.saved")); route(true); } catch (e) { toast(e.message, "err"); }
       } }, t("set.addpassbtn"))) : null,
+      admin ? h("div", { class: "xc-stack" }, h("p", { class: "xc-small" }, t("plan.keyepoch", { n: ws.epoch }), " · ", t("set.rotatenote")), h("button", { class: "xc-btn sm", type: "button", onclick: async () => {
+        let rot = false; try { rot = (await C.planInfo()).limits.rotation; } catch {}
+        if (!rot) return toast(t("set.rotatepro"), "err");
+        if (!(await confirmBox(t("set.rotateq")))) return;
+        try { await C.rotateKey(null); toast(t("set.rotated")); route(true); } catch (e) { toast(e.message, "err"); }
+      } }, t("set.rotate"))) : null,
+      admin ? h("div", { class: "xc-stack" }, field(t("set.access"), h("select", { class: "xc-in", onchange: async (e) => { try { await api("PUT", "/ws/" + ws.id + "/access", { access: e.target.value }); toast(t("ui.saved")); } catch (er) { toast(er.message, "err"); e.target.value = "any"; } } }, [["any", t("set.access.any")], ["x", t("set.access.x")], ["wallet", t("set.access.wallet")]].map(([c, l]) => h("option", { value: c, selected: (ws.meta.access || "any") === c }, l))), t("set.accessnote"))) : null,
       h("div", { class: "xc-row wrap" }, h("button", { class: "xc-btn sm", type: "button", onclick: async () => { await C.forgetDevice(); toast(t("set.forgot")); location.reload(); } }, t("set.forget")), h("button", { class: "xc-btn sm", type: "button", onclick: logout }, t("ui.logout")))),
     h("section", { class: "xc-block" }, h("h2", null, t("set.data")),
       h("button", { class: "xc-btn sm", type: "button", onclick: () => { const st = {}; for (const [k, m] of Object.entries(ws.state)) st[k] = live(m).map(({ _t, ...x }) => x); download("xcloud-" + ws.id + "-" + E.romeDay() + ".json", new Blob([JSON.stringify({ workspace: ws.name, exported: new Date().toISOString(), data: st }, null, 1)], { type: "application/json" })); } }, t("set.export")),

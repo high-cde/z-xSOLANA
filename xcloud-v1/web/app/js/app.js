@@ -4,6 +4,7 @@ import { S, t, K, E, api, put, del, newId, live } from "./core.js";
 import { h, $, toast, modal, confirmBox, field, fmtDate, fmtTime, dur, download, copy, md, qrSvg } from "./ui.js";
 import { viewAutomations, viewAutomation, viewForms } from "./auto.js";
 import { viewTime, viewInvoices, viewAudit, viewAI, viewSettings, viewNotifs } from "./more.js";
+import { viewPlan } from "./plan.js";
 
 const ST = E.STATUSES, PR = E.PRIORITIES;
 export const stLabel = (s) => t("status." + s), prLabel = (p) => t("prio." + p);
@@ -124,12 +125,13 @@ async function enterApp(first) {
 }
 
 // ---------------- guscio ----------------
-const NAV = [["tasks", "☰", "nav.tasks"], ["docs", "✎", "nav.docs"], ["auto", "⚡", "nav.auto"], ["forms", "▤", "nav.forms"], ["time", "◷", "nav.time"], ["invoices", "◎", "nav.invoices"], ["audit", "⛓", "nav.audit"], ["ai", "✦", "nav.ai"], ["settings", "⚙", "nav.settings"]];
+const NAV = [["tasks", "☰", "nav.tasks"], ["docs", "✎", "nav.docs"], ["auto", "⚡", "nav.auto"], ["forms", "▤", "nav.forms"], ["time", "◷", "nav.time"], ["invoices", "◎", "nav.invoices"], ["audit", "⛓", "nav.audit"], ["ai", "✦", "nav.ai"], ["plan", "★", "nav.plan"], ["settings", "⚙", "nav.settings"]];
 const BOTTOM = ["tasks", "docs", "auto", "more"];
 function renderShell() {
   const side = $("#side"); side.textContent = "";
   side.append(h("nav", { class: "xc-nav", "aria-label": t("nav.label") }, NAV.map(([id, ic, k]) => h("a", { href: "#/" + id, dataset: { nav: id } }, h("i", { "aria-hidden": "true" }, ic), t(k)))),
-    h("div", { class: "xc-side-foot" }, h("p", null, S.me.label), h("p", { class: "xc-small" }, "ZDOS1.3 · ", h("a", { href: "/legale/privacy/" }, t("auth.privacy")))));
+    h("div", { class: "xc-side-foot" }, h("p", null, S.me.label), h("p", { class: "xc-small" }, h("a", { id: "planLink", href: "#/plan" }, t("plan.upgrade"))), h("p", { class: "xc-small" }, "ZDOS1.3 · ", h("a", { href: "/legale/privacy/" }, t("auth.privacy")))));
+  C.planInfo().then((i) => { const a = $("#planLink"); if (a) a.textContent = i.plan === "free" ? t("plan.upgrade") : t("plan.yourplan", { p: i.plan === "team" ? "Team" : "Pro" }); }).catch(() => {});
   const bot = $("#bottom"); bot.textContent = "";
   for (const id of BOTTOM) {
     const n = NAV.find((x) => x[0] === id);
@@ -173,13 +175,13 @@ export function route(soft, fromHash) {
   if (!S.ws) return;
   if (fromHash && lastRoute.h === location.hash && Date.now() - lastRoute.ts < 400) return; // doppio evento di navigazione
   lastRoute = { h: location.hash, ts: Date.now() };
-  const [, name = "tasks", arg] = (location.hash || "#/tasks").split("/");
+  const [, name = "tasks", arg] = (location.hash || "#/tasks").split("?")[0].split("/");
   document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === name || (name === "task" && a.dataset.nav === "tasks") || (name === "doc" && a.dataset.nav === "docs")));
   const root = $("#view"); const y = window.scrollY;
   root.textContent = ""; root.dataset.live = "1";
   // contenitore nuovo a ogni navigazione: le viste asincrone di una navigazione precedente scrivono in un nodo staccato
   const v = h("div", { class: "xc-page" }); root.append(v);
-  const views = { tasks: viewTasks, task: () => viewTask(v, arg), docs: viewDocs, doc: () => viewDoc(v, arg), auto: viewAutomations, automation: () => viewAutomation(v, arg), forms: viewForms, time: viewTime, invoices: viewInvoices, audit: viewAudit, ai: viewAI, settings: viewSettings, notifs: viewNotifs };
+  const views = { tasks: viewTasks, task: () => viewTask(v, arg), docs: viewDocs, doc: () => viewDoc(v, arg), auto: viewAutomations, automation: () => viewAutomation(v, arg), forms: viewForms, time: viewTime, invoices: viewInvoices, audit: viewAudit, ai: viewAI, plan: () => viewPlan(v, arg), settings: viewSettings, notifs: viewNotifs };
   try { const r = (views[name] || viewTasks)(v); if (r && r.catch) r.catch((e) => { console.error(e); v.append(h("p", { class: "xc-note warn" }, e.message)); }); } catch (e) { console.error(e); v.append(h("p", { class: "xc-note warn" }, e.message)); }
   if (soft) window.scrollTo(0, y); else window.scrollTo(0, 0);
   if (!soft) root.focus({ preventScroll: true });

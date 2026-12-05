@@ -30,10 +30,12 @@
 "l.not.h": "What it does not do yet",
 "l.not.1": "It does not issue e-invoices to the Italian SDI system: Solana Pay invoices are courtesy documents.",
 "l.not.2": "Automation settings are readable by the server, which has to run them; the data they produce is encrypted.",
-"l.not.3": "Removing a member does not rotate the workspace key yet: rotation comes in the next version.",
+"l.not.3": "On the Free plan, removing a member does not change the workspace key: key rotation is included in Pro and Team and protects what you write afterwards.",
 "l.not.4": "No native store apps for now: install it from the browser.",
 "l.plan.h": "Plan",
-"l.plan.p": "Today xCLOUD is free: up to 20 workspaces, 25 members per workspace and 200 MB of encrypted attachments per workspace. Any paid plans will be announced in advance, without changing the terms for existing users.",
+"l.plan.p": "Free: up to 20 workspaces, 25 members per workspace and 200 MB of encrypted attachments per workspace, no card. Pro at €7 and Team at €12 per user per month, with more space, key rotation and, for Team, log export and access limited to X or wallets. Pay by card or with USDC/SOL.",
 "l.terms": "Terms of service",
-"l.foot": "No promise of results. xCLOUD is not a financial service and does not hold funds."
+"l.foot": "No promise of results. xCLOUD is not a financial service and does not hold funds.",
+"l.nav.pricing": "Pricing",
+"l.plan.link": "See pricing and what each plan includes"
 }

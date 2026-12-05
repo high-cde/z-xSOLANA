@@ -51,6 +51,27 @@ export function openDb(file) {
       pagato_il   TEXT,
       livemode    INTEGER
     );
+    CREATE TABLE IF NOT EXISTS xcloud_sessioni (
+      session_id TEXT PRIMARY KEY,
+      ws         TEXT NOT NULL,
+      piano      TEXT NOT NULL,
+      posti      INTEGER NOT NULL,
+      creato_il  TEXT NOT NULL,
+      livemode   INTEGER
+    );
+    CREATE TABLE IF NOT EXISTS xcloud_abbonamenti (
+      subscription_id TEXT PRIMARY KEY,
+      ws          TEXT NOT NULL,
+      piano       TEXT NOT NULL,
+      posti       INTEGER NOT NULL,
+      fino_al     TEXT NOT NULL,
+      stato       TEXT NOT NULL DEFAULT 'attivo' CHECK (stato IN ('attivo','disdetto')),
+      customer_id TEXT,
+      creato_il   TEXT NOT NULL,
+      aggiornato_il TEXT NOT NULL,
+      livemode    INTEGER
+    );
+    CREATE INDEX IF NOT EXISTS xcloud_ws ON xcloud_abbonamenti(ws);
     CREATE TABLE IF NOT EXISTS eventi_stripe (
       event_id TEXT PRIMARY KEY,
       tipo     TEXT NOT NULL,

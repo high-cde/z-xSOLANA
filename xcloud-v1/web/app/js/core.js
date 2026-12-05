@@ -10,7 +10,7 @@ export async function initI18n() {
   const nav = (navigator.languages || [navigator.language || "it"]).map((l) => String(l).slice(0, 2).toLowerCase());
   const supported = ["it", "en"];
   I18N.lang = saved && supported.includes(saved) ? saved : (nav.find((l) => supported.includes(l)) || (nav[0] === "it" ? "it" : "en"));
-  const load = async (l) => { try { const r = await fetch("i18n/" + l + ".json?v=1"); return await r.json(); } catch { return {}; } };
+  const load = async (l) => { try { const r = await fetch("i18n/" + l + ".json?v=2"); return await r.json(); } catch { return {}; } };
   I18N.fallback = await load("it");
   I18N.dict = I18N.lang === "it" ? I18N.fallback : await load(I18N.lang);
   document.documentElement.lang = I18N.lang;
@@ -69,7 +69,7 @@ export async function api(method, path, body, opts = {}) {
   const r = await fetch(API + path, init);
   if (opts.raw) { if (!r.ok) throw new Error("HTTP " + r.status); return new Uint8Array(await r.arrayBuffer()); }
   const j = await r.json().catch(() => ({ ok: false, errore: "risposta non valida" }));
-  if (!r.ok || j.ok === false) { const e = new Error(j.errore || ("HTTP " + r.status)); e.status = r.status; throw e; }
+  if (!r.ok || j.ok === false) { const e = new Error(j.errore || ("HTTP " + r.status)); e.status = r.status; e.data = j; throw e; }
   return j;
 }
 
@@ -148,10 +148,31 @@ export async function createWorkspace(name) {
   await listWorkspaces();
   return j.id;
 }
+// Chiavi del workspace per epoca: la corrente (da meta.wrapped) più lo storico cifrato con la corrente (meta.hist).
+// Dopo una rotazione le operazioni nuove usano la chiave nuova; quelle vecchie restano leggibili ai membri rimasti.
 export async function wsKey(w) {
-  let k = await kv.get("wsk:" + w.id);
-  if (!k) { const raw = await K.unseal(S.priv, w.wrapped); k = await K.importAesRaw(raw, false); await kv.set("wsk:" + w.id, k); }
+  const ck = "wsk:" + w.id + ":" + (w.epoch || 0);
+  let k = await kv.get(ck);
+  if (!k) { const raw = await K.unseal(S.priv, w.wrapped); k = await K.importAesRaw(raw, false); await kv.set(ck, k); }
   return k;
+}
+async function buildKeys(meta) {
+  const epoch = meta.epoch || 0;
+  const cur = await wsKey(meta);
+  const wprivJwk = await K.decJSON(cur, meta.encPriv, "xcloud-wpriv");
+  const hist = meta.hist ? await K.decJSON(cur, meta.hist, "xcloud-hist") : { k: [], wp: [] };
+  const keys = [], wprivs = [];
+  for (let i = 0; i < epoch; i++) { keys[i] = await K.importAesRaw(K.b64u.dec(hist.k[i]), false); wprivs[i] = await K.importPrivJwk(hist.wp[i], false); }
+  keys[epoch] = cur; wprivs[epoch] = await K.importPrivJwk(wprivJwk, false);
+  return { meta, epoch, key: cur, keys, wprivs, wpriv: wprivs[epoch], wprivJwk, hist };
+}
+// riallinea l'area di lavoro aperta ai metadati del server (dopo una rotazione fatta da un admin)
+export async function refreshWs(ws) {
+  await listWorkspaces();
+  const meta = S.workspaces.find((w) => w.id === ws.id);
+  if (!meta) throw Object.assign(new Error(t("err.removed")), { status: 404 });
+  Object.assign(ws, await buildKeys(meta), { role: meta.role, name: await wsName(meta) });
+  return ws;
 }
 export async function wsName(w) { try { return (await K.decJSON(await wsKey(w), w.nameEnc, "xcloud-name")).name; } catch { return "(?)"; } }
 export async function renameWorkspace(name) { await api("PUT", "/ws/" + S.ws.id + "/name", { nameEnc: await K.encJSON(S.ws.key, { name }, "xcloud-name") }); S.ws.name = name; }
@@ -177,14 +198,14 @@ export function applyOp(state, op) {
 }
 export const live = (map) => Object.values(map).filter((x) => !x._del);
 
-async function decryptOp(row, ws) {
-  if (row.kind === "s") return K.unsealJSON(ws.wpriv, row.body);
-  return K.decJSON(ws.key, row.body, ws.id);
+export async function decryptOp(row, ws) {
+  const k = row.body.k || 0;
+  if (k > ws.epoch) await refreshWs(ws);
+  if (row.kind === "s") return K.unsealJSON(ws.wprivs[k], row.body);
+  return K.decJSON(ws.keys[k], row.body, ws.id);
 }
 export async function openWorkspace(meta) {
-  const key = await wsKey(meta);
-  const wprivJwk = await K.decJSON(key, meta.encPriv, "xcloud-wpriv");
-  const ws = { id: meta.id, meta, key, wpriv: await K.importPrivJwk(wprivJwk, false), role: meta.role, name: await wsName(meta), state: emptyState(), seq: 0, headHash: "genesis", chainOk: true, chainErr: null, hashes: [] };
+  const ws = { id: meta.id, ...(await buildKeys(meta)), role: meta.role, name: await wsName(meta), state: emptyState(), seq: 0, headHash: "genesis", chainOk: true, chainErr: null, hashes: [] };
   const rows = (await opsDb.all(meta.id)).sort((a, b) => a.seq - b.seq);
   for (const r of rows) { try { applyOp(ws.state, await decryptOp(r, ws)); } catch (e) { console.warn("op non decifrabile", r.seq); } ws.seq = r.seq; ws.headHash = r.hash; ws.hashes.push({ seq: r.seq, hash: r.hash, ts: r.ts }); }
   for (const p of await pendDb.all()) if (p.ws === meta.id) applyOp(ws.state, p.plain);
@@ -200,6 +221,7 @@ export async function change(chs) {
   const ws = S.ws; const ts = Date.now();
   const op = { id: "op_" + K.randomId(9), ts, a: S.me.id, ch: chs.map((c) => ({ ...c, ts })) };
   const body = await K.encJSON(ws.key, op, ws.id);
+  if (ws.epoch > 0) body.k = ws.epoch;
   await pendDb.put({ cid: "c" + K.randomId(12), ws: ws.id, body, plain: op });
   applyOp(ws.state, op);
   emit("state");
@@ -218,8 +240,15 @@ async function doSync() {
   try {
     const pend = (await pendDb.all()).filter((p) => p.ws === ws.id);
     for (let i = 0; i < pend.length; i += 100) {
-      const batch = pend.slice(i, i + 100);
-      await api("POST", "/ws/" + ws.id + "/ops", { ops: batch.map((p) => ({ cid: p.cid, body: p.body })) });
+      let batch = pend.slice(i, i + 100);
+      try { await api("POST", "/ws/" + ws.id + "/ops", { ops: batch.map((p) => ({ cid: p.cid, body: p.body })) }); }
+      catch (e) {
+        if (e.status !== 409) throw e;
+        // chiave ruotata da un admin mentre eri offline: si prende la chiave nuova e si ricifrano le modifiche in coda
+        await refreshWs(ws); await reencryptPending(ws);
+        batch = (await pendDb.all()).filter((p) => batch.some((b) => b.cid === p.cid));
+        await api("POST", "/ws/" + ws.id + "/ops", { ops: batch.map((p) => ({ cid: p.cid, body: p.body })) });
+      }
       await pendDb.del(batch.map((p) => p.cid));
     }
     let more = true;
@@ -246,6 +275,50 @@ async function doSync() {
   S.pending = (await pendDb.all()).filter((p) => p.ws === ws.id).length;
   emit("sync"); emit("state");
 }
+export async function reencryptPending(ws) {
+  for (const p of await pendDb.all()) {
+    if (p.ws !== ws.id) continue;
+    const body = await K.encJSON(ws.key, p.plain, ws.id);
+    if (ws.epoch > 0) body.k = ws.epoch;
+    await pendDb.put({ ...p, body });
+  }
+}
+// Rotazione della chiave (Pro/Team). removeUid: rimuove un membro nella stessa operazione. I dati scritti dopo la rotazione
+// non sono leggibili con la chiave vecchia; quelli già scritti restano cifrati con la chiave che il membro rimosso già conosceva.
+export async function rotateKey(removeUid) {
+  const ws = S.ws;
+  await sync();
+  const j = await api("GET", "/ws/" + ws.id + "/members");
+  const rest = j.members.filter((m) => m.uid !== removeUid);
+  if (rest.some((m) => !m.pub)) throw new Error(t("err.nopub"));
+  const curRaw = await K.unseal(S.priv, ws.meta.wrapped);
+  const Kn = await K.genAesKey(true), rawN = await K.exportRaw(Kn), wp = await K.genEcdh(true);
+  const hist = { k: [...ws.hist.k, K.b64u.enc(curRaw)], wp: [...ws.hist.wp, ws.wprivJwk] };
+  const wraps = {}; for (const m of rest) wraps[m.uid] = await K.seal(m.pub, rawN);
+  const epoch = ws.epoch + 1;
+  await api("POST", "/ws/" + ws.id + "/rotate", { epoch, remove: removeUid || null, nameEnc: await K.encJSON(Kn, { name: ws.name }, "xcloud-name"), wpub: await K.exportJwk(wp.publicKey), encPriv: await K.encJSON(Kn, await K.exportJwk(wp.privateKey), "xcloud-wpriv"), hist: await K.encJSON(Kn, hist, "xcloud-hist"), wraps });
+  await refreshWs(ws); await reencryptPending(ws);
+  await change([{ e: "setting", id: "rotation", set: { epoch, at: Date.now(), by: S.me.id, removed: removeUid || "" } }]);
+  emit("state");
+  return epoch;
+}
+// Team: registro esportabile. Il server consegna solo testo cifrato; la decifratura e la verifica della catena avvengono qui.
+export async function exportAudit() {
+  const ws = S.ws;
+  await sync();
+  const j = await api("GET", "/ws/" + ws.id + "/export");
+  let prev = "genesis", chainOk = true; const rows = [];
+  for (const o of j.ops) {
+    const ct = await K.sha256hex(JSON.stringify(o.body));
+    if (o.prev !== prev || (await K.chainHash(prev, o.seq, o.author, ct)) !== o.hash || ct !== o.ct_hash) chainOk = false;
+    prev = o.hash;
+    let op = null; try { op = await decryptOp(o, ws); } catch {}
+    const ch = op ? op.ch || [] : [];
+    rows.push({ seq: o.seq, time: new Date(o.ts).toISOString(), author: o.author, hash: o.hash, prev: o.prev, entities: ch.map((c) => ({ entity: c.e, id: c.id, action: c.del ? "delete" : "set", fields: Object.keys(c.set || {}), title: (c.set && (c.set.title || c.set.name)) || "" })), decrypted: !!op });
+  }
+  return { workspace: ws.id, epoch: j.workspace.epoch, exportedAt: new Date(j.exportedAt).toISOString(), head: j.workspace.head, headHash: j.workspace.headHash, chainOk: chainOk && prev === j.workspace.headHash, anchors: j.anchors, rows };
+}
+export async function planInfo() { return api("GET", "/ws/" + S.ws.id + "/plan"); }
 export async function pendingCount() { return S.ws ? (await pendDb.all()).filter((p) => p.ws === S.ws.id).length : 0; }
 window.addEventListener("online", () => { S.online = true; sync(); });
 window.addEventListener("offline", () => { S.online = false; emit("sync"); });
@@ -260,11 +333,11 @@ export async function uploadAttachment(file) {
   const iv = K.b64u.dec(box.iv), ct = K.b64u.dec(box.ct);
   const out = new Uint8Array(12 + ct.length); out.set(iv, 0); out.set(ct, 12);
   const j = await api("POST", "/ws/" + S.ws.id + "/blobs", out);
-  return { blob: j.id, name: file.name.slice(0, 120), size: file.size, type: file.type || "application/octet-stream" };
+  return { blob: j.id, name: file.name.slice(0, 120), size: file.size, type: file.type || "application/octet-stream", ...(S.ws.epoch > 0 ? { k: S.ws.epoch } : {}) };
 }
 export async function downloadAttachment(a) {
   const raw = await api("GET", "/ws/" + S.ws.id + "/blobs/" + a.blob, undefined, { raw: true });
-  const plain = await K.decBytes(S.ws.key, { iv: K.b64u.enc(raw.slice(0, 12)), ct: K.b64u.enc(raw.slice(12)) }, S.ws.id + ":blob");
+  const plain = await K.decBytes(S.ws.keys[a.k || 0], { iv: K.b64u.enc(raw.slice(0, 12)), ct: K.b64u.enc(raw.slice(12)) }, S.ws.id + ":blob");
   return new Blob([plain], { type: a.type });
 }
 

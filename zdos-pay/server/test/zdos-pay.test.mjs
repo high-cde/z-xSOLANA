@@ -71,6 +71,8 @@ function setup({ keys = true, links } = {}) {
     calls.push({ key, p, params });
     if (p === "/v1/customers") return { id: "cus_TEST" + (++n), livemode: false };
     if (p === "/v1/checkout/sessions") return { id: "cs_test_SESSIONE" + (++n) + "abcdefghij", url: "https://checkout.stripe.com/c/pay/cs_test_x" };
+    if (p === "/v1/billing_portal/sessions") return { id: "bps_TEST", url: "https://billing.stripe.com/p/session/test_x" };
+    if (/^\/v1\/checkout\/sessions\/cs_[\w]+\/expire$/.test(p)) return { id: p.split("/")[4], status: "expired" };
     throw new Error("inatteso");
   };
   const state = { session: { autenticato: true, address: WALLET } };
@@ -305,3 +307,83 @@ test("shop: sessione solo da localhost, importo verificato dal webhook, stato in
   assert.equal(c.calls.at(-1).params.payment_intent_data.application_fee_amount, 100);
   c.close();
 });
+
+// ---------- xCLOUD (abbonamenti Pro/Team con carta) ----------
+const WSID = "ws_TESTxcloud01";
+async function xcSession(c, body) { return req(c, "POST", "/api/pay/internal/xcloud/session", { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); }
+test("xcloud: sessione subscription mensile, prezzo e posti decisi dal server, solo da localhost", async () => {
+  const c = await setup();
+  const r = await xcSession(c, { ws: WSID, plan: "pro", seats: 3 });
+  assert.equal(r.status, 200); assert.match(r.json.url, /^https:\/\/checkout\.stripe\.com\//);
+  const s = c.calls.find((x) => x.p === "/v1/checkout/sessions").params;
+  assert.equal(s.mode, "subscription"); assert.equal(s.client_reference_id, WSID);
+  const li = s.line_items[0];
+  assert.equal(li.quantity, 3); assert.equal(li.price_data.unit_amount, 700); assert.equal(li.price_data.currency, "eur"); assert.equal(li.price_data.recurring.interval, "month");
+  assert.equal(s.metadata.xcloud, "1"); assert.equal(s.subscription_data.metadata.ws, WSID);
+  assert.match(s.custom_text.submit.message, /14 giorni/);
+  assert.ok(s.success_url.startsWith("https://x-zdos.it/xcloud/app/"));
+  assert.equal((await xcSession(c, { ws: WSID, plan: "team", seats: 2 })).status, 200);
+  assert.equal(c.calls.filter((x) => x.p === "/v1/checkout/sessions").pop().params.line_items[0].price_data.unit_amount, 1200);
+  // dall'esterno (nginx aggiunge x-real-ip) non esiste
+  const ext = await req(c, "POST", "/api/pay/internal/xcloud/session", { headers: { "X-Real-IP": "1.2.3.4", "Content-Type": "application/json" }, body: JSON.stringify({ ws: WSID, plan: "pro", seats: 1 }) });
+  assert.equal(ext.status, 404);
+  c.close();
+});
+test("xcloud: parametri non validi (piano, posti, ws) rifiutati senza chiamare Stripe", async () => {
+  const c = await setup();
+  for (const b of [{ ws: WSID, plan: "gratis", seats: 1 }, { ws: WSID, plan: "pro", seats: 0 }, { ws: WSID, plan: "pro", seats: 101 }, { ws: WSID, plan: "pro", seats: 1.5 }, { ws: "x", plan: "pro", seats: 1 }, { ws: WSID, plan: "pro", seats: "3" }])
+    assert.equal((await xcSession(c, b)).status, 400, JSON.stringify(b));
+  assert.equal(c.calls.length, 0);
+  c.close();
+});
+test("xcloud: webhook attiva, rinnova (anche API recente), disdice; importo errato rifiutato; eventi duplicati ignorati", async () => {
+  const c = await setup();
+  const s1 = (await xcSession(c, { ws: WSID, plan: "pro", seats: 2 })).json.session_id;
+  const get = async () => (await req(c, "GET", "/api/pay/internal/xcloud?ws=" + WSID)).json.subs;
+  assert.deepEqual(await get(), []);
+  // importo non corrispondente: non attiva
+  let r = await hook(c, evt("checkout.session.completed", { id: s1, mode: "subscription", payment_status: "paid", subscription: "sub_x1", customer: "cus_x1", amount_total: 700, currency: "eur", metadata: { xcloud: "1" } }));
+  assert.equal(r.json.esito, "xcloud_importo_non_corrispondente"); assert.deepEqual(await get(), []);
+  // sessione sconosciuta
+  r = await hook(c, evt("checkout.session.completed", { id: "cs_test_ignota", mode: "subscription", payment_status: "paid", subscription: "sub_x9", amount_total: 1400, currency: "eur", metadata: { xcloud: "1" } }));
+  assert.equal(r.json.esito, "xcloud_sessione_sconosciuta");
+  // pagamento completato
+  const id = "evt_dup1";
+  r = await hook(c, evt("checkout.session.completed", { id: s1, mode: "subscription", payment_status: "paid", subscription: "sub_x1", customer: "cus_x1", amount_total: 1400, currency: "eur", metadata: { xcloud: "1" } }, id));
+  assert.equal(r.json.esito, "xcloud_attivato");
+  let subs = await get();
+  assert.equal(subs.length, 1); assert.equal(subs[0].piano, "pro"); assert.equal(subs[0].posti, 2); assert.equal(subs[0].stato, "attivo");
+  assert.equal((await hook(c, evt("checkout.session.completed", { id: s1, mode: "subscription" }, id))).json.duplicato, true);
+  // rinnovo (campo classico) e rinnovo (campo API recente)
+  const end = Math.floor(clockEnd(c) / 1000);
+  r = await hook(c, evt("invoice.paid", { subscription: "sub_x1", lines: { data: [{ period: { end } }] } }));
+  assert.equal(r.json.esito, "xcloud_rinnovato");
+  r = await hook(c, evt("invoice.paid", { parent: { subscription_details: { subscription: "sub_x1" } }, lines: { data: [{ period: { end: end + 31 * 86400 } }] } }));
+  assert.equal(r.json.esito, "xcloud_rinnovato");
+  subs = await get(); assert.ok(Date.parse(subs[0].fino_al) >= (end + 31 * 86400) * 1000);
+  // un abbonamento ZDESK non viene toccato da xCLOUD: invoice.paid di una sub sconosciuta segue il flusso esistente
+  assert.equal((await hook(c, evt("invoice.paid", { subscription: "sub_zdesk", lines: { data: [] } }))).json.esito, "abbonamento_sconosciuto");
+  // disdetta: l'accesso termina
+  r = await hook(c, evt("customer.subscription.deleted", { id: "sub_x1", current_period_end: end + 99999 }));
+  assert.equal(r.json.esito, "xcloud_disdetto"); assert.deepEqual(await get(), []);
+  c.close();
+});
+test("xcloud: gli acquisti ZDESK Pro non sono toccati", async () => {
+  const c = await setup();
+  const r = await hook(c, evt("checkout.session.completed", { id: "cs_test_z1", mode: "subscription", payment_status: "paid", payment_link: "plink_1UgsOz8vAKyPRZKPwQjzMR1m", client_reference_id: WALLET, subscription: "sub_z1", customer: "cus_z1" }));
+  assert.equal(r.json.esito, "pro_attivato");
+  c.close();
+});
+test("xcloud: portale e scadenza sessione", async () => {
+  const c = await setup();
+  const s1 = (await xcSession(c, { ws: WSID, plan: "team", seats: 1 })).json.session_id;
+  assert.equal((await req(c, "POST", "/api/pay/internal/xcloud/portal", { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ws: WSID }) })).status, 404); // nessun abbonamento ancora
+  await hook(c, evt("checkout.session.completed", { id: s1, mode: "subscription", payment_status: "paid", subscription: "sub_p1", customer: "cus_p1", amount_total: 1200, currency: "eur", metadata: { xcloud: "1" } }));
+  const p = await req(c, "POST", "/api/pay/internal/xcloud/portal", { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ws: WSID }) });
+  assert.equal(p.status, 200); assert.match(p.json.url, /^https:\/\//);
+  assert.equal(c.calls.find((x) => x.p === "/v1/billing_portal/sessions").params.customer, "cus_p1");
+  assert.equal((await req(c, "POST", "/api/pay/internal/xcloud/expire", { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: s1 }) })).status, 200);
+  assert.equal((await req(c, "POST", "/api/pay/internal/xcloud/expire", { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: "cs_test_nonmia" }) })).status, 404);
+  c.close();
+});
+function clockEnd(c) { return c.clock.t + 31 * 86400000; }
