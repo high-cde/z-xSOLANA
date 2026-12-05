@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it" data-brand="OurVelvet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atelier · OurVelvet — foto, didascalie, slideshow e bozze per creator 18+</title>
+<meta name="description" content="Atelier OurVelvet per creator maggiorenni: editor foto (ritaglio, filtri, testo), didascalie e hashtag, slideshow video con la musica di Z-Sound, bozze e libreria sul tuo dispositivo. Consenso, safeword ROSSO.">
+<meta name="theme-color" content="#070410">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://ourvelvet.online/creator/atelier/">
+<link rel="icon" href="/creator-radar/assets/logo-lsd.png" type="image/png">
+<link rel="stylesheet" href="/creator-radar/creator.css?v=5">
+<link rel="stylesheet" href="/assets/velvet-zdos.css?v=1">
+<link rel="stylesheet" href="/creator/studio-bar.css?v=1">
+<link rel="stylesheet" href="atelier.css?v=1">
+<script src="/zdos-tag.js" defer></script>
+<script src="/firma/theme.js"></script>
+</head>
+<body>
+<canvas id="magic" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT" hidden>
+  <div class="gate-card glass">
+    <div class="seal">18+</div>
+    <h2 id="gateT">Spazio per adulti</h2>
+    <p>Questa sezione è per persone maggiorenni. Qui tutto è consensuale: puoi dire stop in qualsiasi momento, e la parola di sicurezza è <b>ROSSO</b>.</p>
+    <div class="gate-actions">
+      <button class="btn primary" id="gateOk" type="button">Ho 18 anni o più, entro</button>
+      <a class="btn ghost" href="/">Esco</a>
+    </div>
+  </div>
+</div>
+
+<div class="app studio atelier" id="app">
+  <header class="studio-top glass">
+    <a class="logo" href="/creator-radar/"><span class="logo-mark">✦</span><span>OurVelvet<small>Atelier</small></span></a>
+    <nav class="chips" aria-label="Sezioni Creator">
+      <a class="chip" href="/creator-radar/">Creator</a>
+      <a class="chip" href="/creator/">Studio</a>
+      <a class="chip" href="/creator/z-sound/">Z-Sound</a>
+      <a class="chip on" href="/creator/atelier/" aria-current="page">Atelier</a>
+      <span class="chip-me" id="meChip" hidden></span>
+    </nav>
+  </header>
+
+  <main class="studio-main">
+    <section class="glass pad">
+      <h1>Atelier</h1>
+      <p class="lead sm">Strumenti per preparare i tuoi contenuti: tutto si svolge nel browser, sul tuo dispositivo. Niente parte verso il server finché non premi tu «Pubblica». Nessuna pubblicazione automatica, né qui né altrove.</p>
+      <div class="chips at-tabs" id="atTabs" role="tablist" aria-label="Strumenti">
+        <button class="chip on" role="tab" type="button" data-tab="foto" aria-selected="true">Foto</button>
+        <button class="chip" role="tab" type="button" data-tab="didascalia" aria-selected="false">Didascalia</button>
+        <button class="chip" role="tab" type="button" data-tab="video" aria-selected="false">Slideshow</button>
+        <button class="chip" role="tab" type="button" data-tab="bozze" aria-selected="false">Bozze e libreria</button>
+      </div>
+    </section>
+
+    <section class="glass pad mt2 at-panel" id="tab-foto" role="tabpanel" aria-label="Editor foto"></section>
+    <section class="glass pad mt2 at-panel" id="tab-didascalia" role="tabpanel" aria-label="Didascalia e hashtag" hidden></section>
+    <section class="glass pad mt2 at-panel" id="tab-video" role="tabpanel" aria-label="Slideshow video" hidden></section>
+    <section class="glass pad mt2 at-panel" id="tab-bozze" role="tabpanel" aria-label="Bozze e libreria" hidden></section>
+
+    <section class="glass pad mt2" id="accesso" data-firma-box>
+      <h2 class="at-h">Accesso per pubblicare</h2>
+      <p class="muted sm" id="meNote">Per pubblicare nel profilo serve la firma OurVelvet con il tuo wallet (nessun costo, nessuna transazione). L'editor, le didascalie, lo slideshow e le bozze funzionano anche senza accesso.</p>
+      <div class="row-btn"><button class="btn primary sm" type="button" data-zdos-firma>Accedi con OurVelvet</button></div>
+      <div class="wallets" data-firma-wallets></div>
+      <label class="at-check"><input type="checkbox" data-firma-pubblico> <span>Mostra il badge «wallet verificato» sul mio profilo (facoltativo).</span></label>
+      <p class="fm-status" data-firma-status role="status" aria-live="polite"></p>
+    </section>
+
+    <p class="fine at-foot">© 2026 ZDOS1.3 · Licenza proprietaria · P.IVA 11040550961 · Solo adulti 18+, solo consenso, safeword <b>ROSSO</b>. Pubblica solo contenuti tuoi o con licenza, di persone maggiorenni che hanno dato il consenso. <a href="/privacy/">Privacy</a> · <a href="/termini/">Termini</a></p>
+  </main>
+</div>
+<noscript><p class="glass pad">L'Atelier usa JavaScript e le funzioni di disegno del browser: attivali per usarlo.</p></noscript>
+
+<script src="/creator/ov-lib.js?v=1"></script>
+<script src="/creator/ov-webm.js?v=1"></script>
+<script src="atelier.js?v=1"></script>
+<script src="at-photo.js?v=1"></script>
+<script src="at-caption.js?v=1"></script>
+<script src="at-video.js?v=1"></script>
+<script src="at-library.js?v=1"></script>
+<script src="/firma/firma.js?v=1"></script>
+</body>
+</html>

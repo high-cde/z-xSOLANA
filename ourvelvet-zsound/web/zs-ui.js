@@ -306,6 +306,7 @@
   function bindKeys() {
     var downK = {};
     D.addEventListener("keydown", function (e) {
+      if (ZS.mode === "prod") return;
       if (e.ctrlKey || e.metaKey || e.altKey) return; var t = e.target; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && t.type !== "range") return; if (t && t.isContentEditable) return;
       var k = e.key.toLowerCase();
       if (k === "arrowleft" || k === "arrowright") { if (t && t.type === "range") return; ensure(); var c = CTL.xfader; c.set(clamp(c.get() + (k === "arrowleft" ? -0.05 : 0.05), 0, 1)); e.preventDefault(); return; }

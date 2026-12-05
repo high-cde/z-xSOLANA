@@ -12,3 +12,10 @@ Studio immagini per creator 18+ su ourvelvet.online.
 Deploy VPS: copiare `site/` in `/var/www/ourvelvet/creator/`, `studio-api.mjs` in `/opt/ov-studio/`, unità systemd, sostituire il blocco `ZDOS_CREATOR_8868` nel server ourvelvet con `nginx/ov-studio.conf`, `nginx -t` e `systemctl reload nginx`.
 
 Rollback: `/var/backups/ov-studio/<ts>/rollback.sh`.
+
+## 5 dicembre 2026 · Studio, Z-Sound e Atelier potenziati (tutto nel browser, nessuna chiave a pagamento)
+- **Z-Sound · Produzione** (`/creator/z-sound/`, interruttore DJ / Produzione): sequencer a passi con 4 pattern e catena, batteria sintetica, synth con preset, arpeggiatore, effetti (filtro, delay, riverbero, compressore), registrazione da microfono, ritaglio forma d'onda, rilevamento BPM e tonalità (indicativo), esportazione WAV e MP3 (lamejs 1.2.1 LGPL, locale), salvataggio/caricamento progetto come file, libreria locale.
+- **Atelier** (`/creator/atelier/`): editor foto (ritaglio, rotazione, filtri, regolazioni, testo; esportazione senza EXIF), didascalie e hashtag da modelli di testo (non AI, rifiuta riferimenti a minori), slideshow video WebM con la musica di Z-Sound (MediaRecorder), bozze con promemoria .ics e libreria in IndexedDB. Pubblica solo su richiesta dell'utente, con la stessa firma e la stessa moderazione di Creator.
+- Nessuna pubblicazione automatica; l'hook AI resta spento finché non viene fornita una chiave tramite campo protetto.
+- nginx: `nginx/ov-creator-studio.conf` (upload audio fino a 25 MB) incluso in `ourvelvet.conf`; Permissions-Policy di Z-Sound con `microphone=(self)`.
+- Rollback mirato: `rollback-20261205-0112.sh` (sul VPS: `/var/backups/creator-20261205-0112/rollback.sh`).

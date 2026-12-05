@@ -212,6 +212,7 @@
     ZS.samplesReady = Promise.all(Object.keys(jobs).map(function (k) { return jobs[k]; }));
   }
   ZS.sampler = { vol: 0.9, pitch: 0, send: false };
+  ZS.sample = function (id) { return samples[id] || null; };
   ZS.hit = function (i, vel) {
     ZS.init(); var p = ZS.PADS[i]; if (!p || !samples[p.id]) return;
     var s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = samples[p.id]; s.playbackRate.value = Math.pow(2, ZS.sampler.pitch / 12);

@@ -1,0 +1,66 @@
+/* Z-Sound · modalità Produzione. Stessi colori e componenti dello studio DJ. © 2026 ZDOS1.3 */
+[hidden]{display:none!important}
+.modebar{position:relative;z-index:2;display:flex;justify-content:center;gap:6px;margin:6px auto 2px;padding:4px;width:max-content;max-width:calc(100% - 16px);background:rgba(14,8,26,.7);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.modebar button{font:inherit;font-size:.82rem;font-weight:700;color:var(--mut);background:transparent;border:0;border-radius:999px;padding:8px 20px;min-height:38px;cursor:pointer}
+.modebar button.on{background:linear-gradient(90deg,rgba(155,92,255,.55),rgba(255,61,127,.45));color:#fff}
+.modebar button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.prodmain{position:relative;z-index:1;max-width:1500px;margin:0 auto;padding:8px;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.prodmain>section{min-width:0;display:block}
+#seqp,#clipp{grid-column:1/-1}
+.prodmain h3{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:16px 0 8px}
+.prodmain .row{margin:8px 0}
+.row.tp{align-items:center}.row.tp #seqPlay{width:auto;margin:0;min-width:110px}
+.bpmw{display:flex;align-items:center;gap:6px}.bpmi{width:74px;text-align:center}
+.seqk{margin:8px 0}
+.pats .kl,.chain .kl,.scalerow .kl{margin-right:2px}
+.pats .pb{min-width:40px}
+.chainl{font-weight:800;letter-spacing:.2em;color:var(--cy);min-width:3ch}
+.seqgrid,.mel{--n:8}
+.sg-r{display:grid;grid-template-columns:56px repeat(var(--n),minmax(0,1fr));gap:4px;align-items:center;margin:4px 0}
+.sg-l{font:inherit;font-size:.68rem;font-weight:700;color:var(--ink);text-align:left;background:transparent;border:0;padding:6px 2px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:34px}
+.sg-l.empty,.tm-n.empty{opacity:.45}
+.sc{height:34px;min-width:0;padding:0;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;touch-action:manipulation;transition:background .08s}
+.sc.q{background:rgba(255,255,255,.1)}
+.sc.v1{background:rgba(155,92,255,.7);border-color:transparent}
+.sc.v2{background:linear-gradient(135deg,var(--rose),var(--vio));border-color:transparent;box-shadow:0 0 12px rgba(255,61,127,.5)}
+.sc.now{outline:2px solid #fff;outline-offset:-1px}
+.sc:focus-visible{outline:2px solid var(--cy);outline-offset:1px}
+.mc{font-size:.62rem;font-weight:700;letter-spacing:0}.mc.on{background:rgba(94,230,255,.28);border-color:var(--cy);color:#fff}.mc.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.mel-l{color:var(--cy)!important;cursor:default}
+.notepick{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.pad-btn.nb{min-width:42px;padding:4px 6px;min-height:36px;font-size:.72rem}.nb.root{border-color:var(--gold);color:var(--gold)}
+.pad-btn.xs{min-height:28px;padding:3px 9px;font-size:.7rem}
+.tmix{display:grid;gap:4px}
+.tm-r{display:grid;grid-template-columns:62px minmax(0,1fr) auto auto auto;gap:6px;align-items:center}
+.tm-n{font-size:.76rem;font-weight:700}
+.tm-r .fader{width:100%}
+.sel{font:inherit;font-size:.82rem;color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-height:34px;max-width:100%}
+.selw{display:flex;flex-direction:column;gap:2px;min-width:0}
+.synk{margin:10px 0}.synk .knob-w{width:62px}
+.arp{margin-top:12px}.arp h3{margin-top:0}
+.piano{position:relative;display:grid;grid-template-columns:repeat(var(--w,8),1fr);height:128px;margin:8px 0;--bw:calc(100% / var(--w,8) * .6);touch-action:none;user-select:none;-webkit-user-select:none}
+.pk{font:inherit;border:1px solid rgba(0,0,0,.5);cursor:pointer;touch-action:none;padding:0}
+.pk.wht{background:linear-gradient(#f6eefc,#d9cdea);border-radius:0 0 8px 8px;height:100%}
+.pk.blk{position:absolute;top:0;height:62%;width:var(--bw);background:linear-gradient(#2a1a48,#0d0818);border-radius:0 0 6px 6px;z-index:2}
+.pk.dn.wht{background:linear-gradient(var(--rose),var(--vio))}.pk.dn.blk{background:linear-gradient(var(--vio),var(--rose))}
+.clipcv{display:block;width:100%;height:120px;margin:10px 0 4px;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;touch-action:pan-y;cursor:crosshair}
+.mic-vu{display:block;width:100%;height:8px;border-radius:4px;background:rgba(0,0,0,.35);margin:2px 0}
+.edit .pad-btn{flex:0 1 auto}
+.lib-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:5px 0;border-bottom:1px dashed var(--line)}
+.lib-n{flex:1;min-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.86rem}
+.lib-r small{color:var(--mut)}
+@media (max-width:1100px){
+  .prodmain{grid-template-columns:minmax(0,1fr)}
+  .prodmain>section{display:none}
+  .prodmain[data-tab=seq] #seqp,.prodmain[data-tab=syn] #synp,.prodmain[data-tab=clip] #clipp,.prodmain[data-tab=exp] #expp{display:block}
+  .ptabs{grid-template-columns:repeat(4,1fr)!important}
+}
+@media (max-width:560px){
+  .modebar button{padding:8px 16px}
+  .sg-r{grid-template-columns:48px repeat(var(--n),minmax(0,1fr));gap:3px}
+  .sg-l{font-size:.62rem}
+  .tm-r{grid-template-columns:54px minmax(0,1fr) auto auto auto;gap:4px}
+  .synk .knob-w{width:54px}
+  .piano{height:112px}
+}
+@media (min-width:1101px){.ptabs{display:none!important}}

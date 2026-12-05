@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Z-Sound · Studio DJ per creator — OurVelvet</title>
-<meta name="description" content="Z-Sound: lo studio DJ nel browser per i creator OurVelvet. Due deck, mixer, effetti, campionatore, registrazione del mix e pubblicazione nel profilo. Solo 18+, consenso, safeword ROSSO.">
+<title>Z-Sound · Studio DJ e produzione per creator — OurVelvet</title>
+<meta name="description" content="Z-Sound: lo studio DJ nel browser per i creator OurVelvet. Due deck, mixer, effetti, campionatore, sequencer a passi, sintetizzatore, microfono, editor audio, esportazione WAV e MP3 e pubblicazione nel profilo. Solo 18+, consenso, safeword ROSSO.">
 <meta name="theme-color" content="#070410">
 <meta property="og:title" content="Z-Sound · Studio DJ — OurVelvet Creator">
 <meta property="og:description" content="Deck, mixer, effetti e campionatore nel browser. Registra il mix e pubblicalo nel tuo profilo creator.">
 <link rel="canonical" href="https://ourvelvet.online/creator/z-sound/">
 <link rel="stylesheet" href="/assets/velvet-zdos.css?v=1">
-<link rel="stylesheet" href="zsound.css?v=6">
+<link rel="stylesheet" href="zsound.css?v=7">
+<link rel="stylesheet" href="zsprod.css?v=1">
 <link rel="icon" href="/assets/vz-coin.png" type="image/png">
 <script src="/zdos-tag.js" defer></script>
 <script src="/firma/theme.js"></script>
@@ -24,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Z-Sound · Studio DJ per creator — OurVelvet">
-<meta name="twitter:description" content="Z-Sound: lo studio DJ nel browser per i creator OurVelvet. Due deck, mixer, effetti, campionatore, registrazione del mix e pubblicazione nel profilo. Solo 18+, consenso, safeword ROSSO.">
+<meta name="twitter:description" content="Z-Sound: lo studio DJ nel browser per i creator OurVelvet. Due deck, mixer, effetti, campionatore, sequencer a passi, sintetizzatore, microfono, editor audio, esportazione WAV e MP3 e pubblicazione nel profilo. Solo 18+, consenso, safeword ROSSO.">
 <meta name="twitter:image" content="https://x-zdos.it/ecosistema/og-zsound.png">
 </head>
 <body>
@@ -36,10 +37,13 @@
     <button type="button" class="state" id="audioState" aria-live="polite">Tocca per attivare l'audio</button>
     <button type="button" class="pad-btn ghost sm" id="midiBtn">MIDI</button>
     <button type="button" class="pad-btn ghost sm" id="helpBtn">Tasti</button>
+    <a class="pad-btn sm" href="/creator/atelier/">Atelier</a>
     <a class="pad-btn sm" href="/creator-radar/">Creator</a>
   </div>
   <div class="top-me"><span class="chip-me" id="meChip" hidden></span><a class="pad-btn sm primary" id="loginLink" href="#pubblica">Accedi</a></div>
 </header>
+
+<div class="modebar" id="modebar" role="group" aria-label="Modalità dello studio"><button type="button" data-mode="dj" class="on" aria-pressed="true">DJ</button><button type="button" data-mode="prod" aria-pressed="false">Produzione</button></div>
 
 <div class="floatp glass" id="midiPanel" hidden>
   <h3>MIDI</h3>
@@ -79,13 +83,31 @@
   <section id="aip" class="panel glass" data-p="pub" aria-label="Genera con AI"></section>
 </main>
 
+<nav class="tabs ptabs" id="ptabs" aria-label="Sezioni della produzione" hidden>
+  <button type="button" data-tab="seq" class="on">Ritmo</button>
+  <button type="button" data-tab="syn">Synth</button>
+  <button type="button" data-tab="clip">Clip</button>
+  <button type="button" data-tab="exp">Master</button>
+</nav>
+
+<main class="prodmain" id="prod" data-tab="seq" hidden>
+  <section id="seqp" class="panel glass" aria-label="Ritmo e melodia"></section>
+  <section id="synp" class="panel glass" aria-label="Sintetizzatore"></section>
+  <section id="expp" class="panel glass" aria-label="Master, render e progetto"></section>
+  <section id="clipp" class="panel glass" aria-label="Clip, microfono ed esportazione"></section>
+</main>
+
 <noscript><p class="panel">Z-Sound usa Web Audio e JavaScript: attivali per usare lo studio.</p></noscript>
 <footer class="vz-foot"><div class="vz-wrap"><a class="vz-lockup" href="/" aria-label="Dom-Coin &amp; Velvet by ZDOS"><span class="vz-logos" aria-hidden="true"><img class="vz-ov" src="/assets/vz-ov.png" width="34" height="34" alt=""><img class="vz-coin" src="/assets/vz-coin.png" width="34" height="34" alt=""></span><span class="vz-name"><b>Dom-Coin <i>&amp;</i> Velvet</b><small>by ZDOS</small></span></a><div class="vz-copy"><p>© ZDOS1.3 · Licenza proprietaria · P.IVA 11040550961</p><p>Solo adulti 18+ · consenso reciproco · safeword <b>ROSSO</b></p><p>Non pubblicare brani di altri senza licenza: mixare file tuoi o con licenza resta sotto la tua responsabilità.</p></div><nav aria-label="Link utili"><a href="/gateway/">Gateway</a><a href="https://zx.x-zdos.it/rivista/">ARIA 18+</a><a href="/pool-party/">Pool Party</a><a href="/creator-radar/">Creator</a><a href="/verifica/">Verifica firma</a><a href="/privacy/">Privacy</a><a href="/termini/">Termini</a></nav></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="zs-engine.js?v=5"></script>
-<script src="zs-ui.js?v=6"></script>
-<script src="zs-social.js?v=6"></script>
+<script src="/creator/ov-lib.js?v=1"></script>
+<script src="zs-engine.js?v=6"></script>
+<script src="zs-ui.js?v=7"></script>
+<script src="zs-tools.js?v=1"></script>
+<script src="zs-seq.js?v=1"></script>
+<script src="zs-prod.js?v=1"></script>
+<script src="zs-social.js?v=7"></script>
 <script src="/firma/firma.js?v=1"></script>
 <script src="/assets/vz-tiktok.js?v=1" defer></script>
 </body>

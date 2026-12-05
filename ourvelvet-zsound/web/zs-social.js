@@ -55,6 +55,7 @@
     if (s && !$("#pubTitle").value) $("#pubTitle").value = s.name.slice(0, 60);
     upd();
   }
+  ZS.setPublishSource = function (s) { setSrc(s); };
   function upd() {
     var ok = !!(ME.addr && ME.prof) && !!src && $("#pubRights").checked;
     $("#pubGo").disabled = !ok;

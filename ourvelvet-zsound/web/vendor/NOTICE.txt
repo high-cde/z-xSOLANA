@@ -1,0 +1,4 @@
+Z-Sound · componenti di terze parti
+lamejs 1.2.1 (encoder MP3, JavaScript) - licenza LGPL-3.0, file lame.min.js incluso senza modifiche.
+Testo della licenza: lamejs-LICENSE.txt. Sorgente originale: https://github.com/zhuker/lamejs
+Il file è caricato solo quando scegli l'esportazione MP3; puoi sostituirlo con una tua copia della stessa versione.
