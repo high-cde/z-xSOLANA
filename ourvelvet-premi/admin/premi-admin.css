@@ -1,0 +1,4 @@
+/* Premi · staff · solo componenti nuovi (base: ../admin.css) · © 2026 ZDOS1.3 */
+label{display:block;font-size:12px;margin:8px 0;color:#bbb}
+input{display:block;width:100%;max-width:520px;margin-top:4px;padding:8px;border-radius:8px;border:1px solid #555;background:#111;color:#eee;font:inherit}
+.mono{font-family:ui-monospace,monospace;word-break:break-all}

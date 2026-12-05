@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Premi · OurVelvet</title>
+<meta name="description" content="Premi di OurVelvet: piccoli buoni veri per chi contribuisce davvero. Anteprima: nessun premio ancora erogato.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14060d">
+<link rel="stylesheet" href="/ov-agents/gioco.css?v=1">
+<link rel="stylesheet" href="/premi/premi.css?v=1">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<main class="g-wrap" id="pm">
+  <header class="g-top">
+    <a class="g-home" href="/" data-i18n="premi.home">← OurVelvet</a>
+    <span class="g-tag" data-i18n="premi.tag">18+ · safeword ROSSO</span>
+  </header>
+
+  <section class="g-hero">
+    <p class="g-eye" data-i18n="premi.eye">OurVelvet · Premi</p>
+    <h1 data-i18n="premi.h1">Piccoli premi veri, per chi contribuisce davvero</h1>
+    <p data-i18n="premi.lead">Buoni da pochi euro, con soglie che si raggiungono in giorni o settimane di uso normale. Non si comprano e non dipendono da nessun token.</p>
+  </section>
+
+  <div class="pm-line" id="pmStatus" aria-live="polite">
+    <span>PREMI // <b id="stProg" data-i18n="premi.st.preview">ANTEPRIMA</b></span>
+    <span><b id="stErog" data-i18n="premi.st.nessuno">nessun premio ancora erogato</b></span>
+  </div>
+  <div class="pm-line pm-thin" id="pmRules">
+    <span><span data-i18n="premi.st.budget">BUDGET MESE</span>: <b id="stBudget">…</b></span>
+    <span><span data-i18n="premi.st.tetto">TETTO A PERSONA</span>: <b id="stTetto">…</b></span>
+    <span><span data-i18n="premi.st.attesa">ATTESA</span>: <b id="stAttesa">…</b></span>
+  </div>
+
+  <section class="g-card" id="terzi">
+    <h2 data-i18n="premi.terzi.h">Guadagnare con terze parti</h2>
+    <p class="pm-sub" data-i18n="premi.terzi.p">Sono programmi di altri: li paga chi li gestisce, non OurVelvet né ZDOS1.3. Ogni sito ha regole, requisiti (età, Paese, verifica identità) e premi propri, che possono cambiare o finire. Non promettiamo guadagni e non siamo affiliati.</p>
+    <ul class="pm-rows" id="terziList"></ul>
+    <p class="pm-note" data-i18n="premi.terzi.note">Sondaggi pagati e offerwall: non sono attivi su OurVelvet, perché le regole dei fornitori escludono i siti per adulti. Nessun sito serio chiede la frase di recupero del wallet: se succede, chiudi la pagina.</p>
+  </section>
+
+  <section class="g-card" id="login" hidden>
+    <h2 data-i18n="premi.login.h">Accedi con il wallet</h2>
+    <p data-i18n="premi.login.p">Per vedere i tuoi punti serve la firma di accesso (Sign-In With Solana): non è una transazione e non muove fondi.</p>
+    <div id="firmaBox"></div>
+  </section>
+
+  <section class="g-card" id="premiSec">
+    <h2 data-i18n="premi.cat.h">Premi OurVelvet</h2>
+    <p class="pm-sub" data-i18n="premi.cat.p">Buoni digitali pagati dal budget mensile di OurVelvet. Si guadagnano punti con contributi verificati dallo staff; una richiesta alla volta, controllata a mano prima di ogni invio.</p>
+    <div class="pm-me" id="meBox" hidden>
+      <span class="pm-mono" id="who"></span>
+      <span><span data-i18n="premi.me.punti">Punti disponibili</span>: <b id="meDisp">0</b></span>
+      <span id="meAnz"></span>
+    </div>
+    <ul class="pm-prem" id="premList" aria-live="polite"></ul>
+    <p class="pm-empty" id="premEmpty" hidden data-i18n="premi.cat.empty">Il catalogo non è disponibile ora.</p>
+    <form class="pm-form" id="claimForm" hidden novalidate>
+      <h3 id="claimTitle"></h3>
+      <label class="pm-lab" for="claimEmail" data-i18n="premi.f.email">Email dove ricevere il buono</label>
+      <input class="pm-in" id="claimEmail" type="email" inputmode="email" autocomplete="email" maxlength="254" required>
+      <label class="pm-check"><input type="checkbox" id="claimAge"><span data-i18n="premi.f.age">Sono maggiorenne.</span></label>
+      <label class="pm-check"><input type="checkbox" id="claimRules"><span><span data-i18n="premi.f.rules">Ho letto le regole qui sotto.</span></span></label>
+      <p class="pm-note" data-i18n="premi.f.privacy">L'email serve solo a inviare il buono e viene cancellata appena la richiesta è chiusa.</p>
+      <div class="pm-acts"><button class="pm-btn" type="submit" id="claimGo" data-i18n="premi.f.go">Invia la richiesta</button><button class="pm-btn alt" type="button" id="claimNo" data-i18n="premi.f.no">Annulla</button></div>
+      <p class="pm-msg" id="claimMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section class="g-card" id="storicoSec" hidden>
+    <h2 data-i18n="premi.st.h">Le tue richieste</h2>
+    <ul class="pm-rows" id="storico"></ul>
+  </section>
+
+  <section class="g-card" id="regole">
+    <h2 data-i18n="premi.r.h">Come funziona</h2>
+    <ul class="pm-list">
+      <li><b>Punti.</b> Si ottengono con contributi veri, verificati dallo staff (per esempio un lavoro Creator approvato o un uso corretto del Radar). Non si comprano, non si scambiano e non dipendono da token, wallet o saldo.</li>
+      <li><b>Un account per persona.</b> Un wallet con firma, una richiesta aperta alla volta, un tetto mensile a persona. Account doppi o punti ottenuti con trucchi: richiesta rifiutata e punti azzerati.</li>
+      <li><b>Controllo a mano.</b> Ogni richiesta resta in coda per il periodo di attesa, poi la guarda lo staff. Il budget del mese è fisso: quando finisce, si riprova il mese dopo.</li>
+      <li><b>Solo adulti.</b> Servono 18 anni compiuti. OurVelvet resta una comunità adulta e consensuale: niente servizi sessuali, escort o incontri a pagamento, niente minori.</li>
+      <li><b>Nessuna affiliazione.</b> ZDOS1.3 non è affiliata ad Amazon, Google, PayPal né ad altri marchi dei buoni. Il fornitore del buono può avere regole sue; il buono ha scadenza e condizioni del marchio.</li>
+      <li><b>Fisco.</b> Un premio può avere rilevanza fiscale per chi lo riceve: conserva la documentazione. Non è consulenza fiscale né legale.</li>
+      <li><b>Token.</b> I buoni non sono legati ad alcun token. Dom-Coin (L$D) e i punti merito VELVET sono programmi separati, con regole proprie: <a href="/merito/">merito</a> · <a href="/mint-lsd/">L$D</a>. Nessuna promessa di rendimento.</li>
+    </ul>
+  </section>
+
+  <footer class="pm-foot"><span data-i18n="premi.foot">Premi di OurVelvet · anteprima · solo maggiorenni</span><br>
+  <a href="/termini/">Termini</a> · <a href="/privacy/">Privacy</a><br>© 2026 ZDOS1.3 · P.IVA 11040550961</footer>
+</main>
+<script src="/premi/premi-i18n.js?v=1"></script>
+<script src="/premi/premi.js?v=1"></script>
+</body>
+</html>

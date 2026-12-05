@@ -1,0 +1,11 @@
+{
+  "site": "ourvelvet.online",
+  "programma": "preview",
+  "budget_mensile_eur": 50,
+  "tetto_utente_mensile_eur": 5,
+  "attesa_ore": 72,
+  "anzianita_giorni": 7,
+  "provider": "manuale",
+  "provider_url": "",
+  "provider_prodotti": {}
+}

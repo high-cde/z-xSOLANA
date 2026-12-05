@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Premi · OurVelvet (staff)</title>
+<link rel="stylesheet" href="../admin.css?v=1">
+<link rel="stylesheet" href="premi-admin.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div><b>Premi</b> · staff · <a href="../">← Creator</a></div>
+  <div class="stats" id="stats">…</div>
+</header>
+<main>
+  <p class="rule" id="cfg">…</p>
+  <p class="rule">Regole: approva solo dopo il periodo di attesa e solo se il wallet è unico, i punti vengono da contributi veri e l'email è plausibile. In dubbio, rifiuta con motivo. Mai un premio a minorenni o a chi offre/chiede servizi sessuali o incontri a pagamento. Il buono si invia dalla dashboard del fornitore; qui si registra solo il riferimento d'ordine (mai il codice).</p>
+  <nav class="tabs"><button data-t="coda" class="on">Coda richieste</button><button data-t="punti">Assegna punti</button><button data-t="storico">Storico</button></nav>
+  <section id="t-coda"><div class="grid" id="coda"></div><p class="empty" id="codaEmpty" hidden>Nessuna richiesta aperta.</p></section>
+  <section id="t-punti" hidden>
+    <div class="item"><div class="b">
+      <label>Wallet (indirizzo Solana)<input id="pWallet" maxlength="44" autocomplete="off" spellcheck="false"></label>
+      <label>Punti (1–500, negativi per correggere)<input id="pPunti" type="number" min="-500" max="500" step="1" value="10"></label>
+      <label>Motivo (visibile nello storico)<input id="pMotivo" maxlength="200"></label>
+      <div class="row"><button class="btn ok" type="button" id="pGo">Assegna</button></div>
+    </div></div>
+    <h3>Ultimi punti assegnati</h3>
+    <table><thead><tr><th>Quando</th><th>Wallet</th><th>Fonte</th><th>Punti</th><th>Motivo</th><th>Da</th></tr></thead><tbody id="pti"></tbody></table>
+  </section>
+  <section id="t-storico" hidden><table><thead><tr><th>Quando</th><th>Wallet</th><th>Premio</th><th>Stato</th><th>Rif. fornitore</th><th>Nota</th></tr></thead><tbody id="rec"></tbody></table></section>
+</main>
+<div class="toast" id="toast"></div>
+<script src="premi-admin.js?v=1"></script>
+</body>
+</html>
