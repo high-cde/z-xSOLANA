@@ -1,0 +1,6 @@
+[Unit]
+Description=xCLOUD backup notturno (database cifrato + allegati cifrati) in /var/backups/xcloud-db
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /opt/zdos-xcloud/current/deploy/backup.sh

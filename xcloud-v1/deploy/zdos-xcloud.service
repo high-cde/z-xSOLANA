@@ -1,0 +1,35 @@
+[Unit]
+Description=xCLOUD by ZDOS v1 · sincronizzazione cifrata end-to-end, automazioni, moduli (127.0.0.1:8940) · solo testo cifrato, nessuna chiave sul server
+After=network-online.target zdos-firma.service zdos-x-auth.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=zdosxcloud
+Group=zdosxcloud
+WorkingDirectory=/opt/zdos-xcloud/current
+Environment=NODE_ENV=production
+Environment=XCLOUD_PORT=8940
+Environment=XCLOUD_DATA=/var/lib/zdos-xcloud
+Environment=XCLOUD_AI_SECRET=/etc/zdos-xcloud/ai-gw.internal
+ExecStart=/opt/node22/bin/node --disable-warning=ExperimentalWarning /opt/zdos-xcloud/current/server/server.mjs
+Restart=on-failure
+RestartSec=3
+StateDirectory=zdos-xcloud
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>xCLOUD by ZDOS · app</title>
+<meta name="description" content="xCLOUD by ZDOS: task, documenti, automazioni, moduli, tempo e fatture Solana Pay. Cifrato nel browser, funziona offline.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf9ff">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="app.css?v=4">
+<script src="/firma/firma.js" defer></script>
+<script src="vendor/qrcode.js" defer></script>
+<script type="module" src="js/app.js?v=4"></script>
+</head>
+<body>
+<div id="boot" class="xc-boot" role="status"><span class="xc-logo">x</span> <span data-i18n="ui.loading">Caricamento…</span></div>
+<div id="auth" hidden><main class="xc-auth"><div id="authBox" class="xc-auth-card"></div></main></div>
+<div id="app" hidden>
+  <header class="xc-top">
+    <a class="xc-brand" href="#/tasks"><span class="xc-logo">x</span><span><b>xCLOUD</b><small>by ZDOS</small></span></a>
+    <button id="wsBtn" class="xc-ws" type="button" data-i18n-title="ws.switch"><span id="wsName">—</span> ▾</button>
+    <span class="xc-sp"></span>
+    <button id="syncBtn" class="xc-sync" type="button"><span class="dot"></span><span id="syncTxt"></span></button>
+    <button id="bell" class="xc-icon xc-bell" type="button" data-i18n-title="nav.notifs">🔔<span id="bellN" class="xc-badge" hidden></span></button>
+  </header>
+  <aside id="side" class="xc-side"></aside>
+  <main id="view" class="xc-view" tabindex="-1"></main>
+  <nav id="bottom" class="xc-bottom" data-i18n-title="nav.label"></nav>
+</div>
+<div id="modal" class="xc-modal" hidden></div>
+<div id="toast" class="xc-toast" role="status" aria-live="polite"></div>
+</body>
+</html>
