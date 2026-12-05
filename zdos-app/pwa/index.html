@@ -11,6 +11,7 @@
 <link rel="icon" href="/app/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/app/icons/icon-192.png">
 <link rel="stylesheet" href="/app/app.css?v=4">
+<link rel="stylesheet" href="/app/games.css?v=2">
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
@@ -41,6 +42,9 @@
       <a href="#info" class="tile t-cream"><i>i</i><b>Info</b><small>Privacy e contatti</small></a>
       <a href="#quiz" class="tile t-orange"><i>?</i><b>Quiz a temi</b><small>13 temi, +5 punti</small></a>
       <a href="#profilo" class="tile t-pink"><i>☺</i><b>Profilo</b><small id="tileProfiloSmall">Crea il tuo avatar</small></a>
+      <a href="#giochi" class="tile t-violet"><i>▦</i><b>Giochi</b><small>Quiz, puzzle, sudoku</small></a>
+      <a href="#premi" class="tile t-gold"><i>◈</i><b>Premi terze parti</b><small>Learn &amp; earn esterni</small></a>
+      <a href="#viaggi" class="tile t-cyan"><i>✈</i><b>Viaggi</b><small>Preventivi lavoro e svago</small></a>
     </nav>
   </section>
 
@@ -69,7 +73,6 @@
       <p>Missioni, quiz e sfide con i personaggi fanno guadagnare <b>punti merito</b>.</p>
       <p class="muted small">I punti merito non sono token, non si comprano e non valgono denaro.</p>
       <div class="stage small-stage" id="stage2"></div>
-      <a class="btn gold" id="gameLink" target="_blank" rel="noopener" href="https://x-zdos.it/gioco/">Gioca le missioni ↗</a>
       <a class="btn pink" href="#quiz">Quiz a temi: finanza, Solana, storia…</a>
     </div>
     <div class="card">
@@ -127,6 +130,27 @@
     </div>
   </section>
 
+  <!-- GIOCHI (quiz, puzzle, sudoku) -->
+  <section data-view="giochi" hidden>
+    <div class="card">
+      <h2>▦ Giochi</h2>
+      <div id="zgBox"><p class="muted">Carico i giochi…</p></div>
+    </div>
+  </section>
+
+  <!-- PREMI DI TERZE PARTI -->
+  <section data-view="premi" hidden>
+    <div class="card">
+      <h2>◈ Premi di terze parti</h2>
+      <div id="zgPremi"><p class="muted">Carico l'elenco…</p></div>
+    </div>
+  </section>
+
+  <!-- VIAGGI -->
+  <section data-view="viaggi" hidden>
+    <div id="zgViaggi"><div class="card"><p class="muted">Carico…</p></div></div>
+  </section>
+
   <!-- INFO -->
   <section data-view="info" hidden>
     <div class="card">
@@ -135,7 +159,7 @@
       <ul class="links">
         <li><a href="/app/privacy/">Privacy dell'app</a></li>
         <li><a target="_blank" rel="noopener" href="https://x-zdos.it/">Sito x-zdos.it ↗</a></li>
-        <li><a target="_blank" rel="noopener" href="https://discord.gg/4CGZrAAxaq">Supporto su Discord ↗</a></li>
+        <li><a target="_blank" rel="noopener" href="https://x.com/ZDOS_Core">X @ZDOS_Core ↗</a></li>
       </ul>
       <p class="muted small">Non è consulenza finanziaria. Le cripto-attività sono rischiose e possono perdere tutto il loro valore. Nessuna promessa di guadagno.</p>
       <p class="muted small" id="ver"></p>
@@ -154,5 +178,7 @@
 <script src="/app/vendor/nacl-fast.min.js?v=1"></script>
 <script src="/app/app.js?v=3"></script>
 <script src="/app/app-extra.js?v=1"></script>
+<script src="/app/games-quiz.js?v=1"></script>
+<script src="/app/games.js?v=1"></script>
 </body>
 </html>

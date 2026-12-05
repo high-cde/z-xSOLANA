@@ -7,5 +7,10 @@
     "_nota": "Dentro l'app Google Play: gli abbonamenti digitali (ZDESK Pro, xCLOUD) non hanno link ne prezzi finche non si usa Google Play Billing o il programma offerte esterne SEE.",
     "abbonamentiDigitaliLink": false,
     "serviziSocialLink": true
-  }
+  },
+  "premiTerzi": true,
+  "viaggiUrl": "",
+  "ariaWeb": true,
+  "ariaUrl": "https://ourvelvet.online/aria/",
+  "_nota_games": "ariaWeb: false nasconde il link ad ARIA anche sul web. Nella build Play/Seeker (modalita play) il link non viene mai creato. viaggiUrl: pagina viaggi (solo x-zdos.it, senza #); vuoto = https://x-zdos.it/viaggi/."
 }
