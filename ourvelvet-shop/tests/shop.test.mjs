@@ -18,7 +18,7 @@ const FEE = Keypair.generate().publicKey.toBase58();
 async function setup(cfg = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "shop-"));
   const conf = path.join(dir, "conf"); fs.mkdirSync(conf);
-  fs.writeFileSync(path.join(conf, "config.json"), JSON.stringify({ fee_bps: 1000, fee_wallet: "", solana_pay: "in_attesa", stripe: "attivo", official_wallets: [OFF], ...cfg }));
+  fs.writeFileSync(path.join(conf, "config.json"), JSON.stringify({ fee_bps: 500, fee_wallet: "", solana_pay: "in_attesa", stripe: "attivo", official_wallets: [OFF], ...cfg }));
   fs.writeFileSync(path.join(conf, "admin.key"), "k".repeat(40));
   fs.writeFileSync(path.join(conf, "dl.secret"), "s".repeat(48));
   const db = openDb(":memory:");
@@ -206,9 +206,9 @@ test("solana pay: non custodial, commissione separata, sblocco solo dopo verific
   const q = JSON.parse(o.sol_quote);
   assert.equal(q.creatorWallet, CRE); assert.equal(q.feeWallet, FEE);
   assert.equal(BigInt(q.total), sol.quoteAtomic(1500, 0.95, 6));
-  assert.equal(BigInt(q.fee), BigInt(q.total) / 10n);
+  assert.equal(BigInt(q.fee), (BigInt(q.total) * 500n) / 10000n);
   assert.equal(BigInt(q.creator) + BigInt(q.fee), BigInt(q.total));
-  assert.equal(o.fee_cent, 150);
+  assert.equal(o.fee_cent, 75);
   // transaction request
   r = await t.call("GET", `/api/shop/solana/tx?o=${oid}`);
   assert.equal(r.j.label, "Velvet Shop · ZDOS1.3");
@@ -220,7 +220,7 @@ test("solana pay: non custodial, commissione separata, sblocco solo dopo verific
   r = await t.call("GET", `/api/shop/order/${oid}`);
   assert.equal(r.j.ordine.stato, "pagato");
   const led = t.db.prepare("SELECT * FROM ledger WHERE order_id=?").get(oid);
-  assert.equal(led.stato, "pagato_onchain"); assert.equal(led.netto_cent, 1350);
+  assert.equal(led.stato, "pagato_onchain"); assert.equal(led.netto_cent, 1425);
   r = await t.call("GET", "/api/shop/solana/qr?o=" + oid);
   assert.equal(r.status, 200);
   t.close();

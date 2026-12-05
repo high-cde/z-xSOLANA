@@ -17,22 +17,20 @@ Marketplace di prodotti digitali dei creator OurVelvet (ZDOS1.3). 18+, consenso,
 ## Config (/etc/zdos-shop/config.json, riletto a caldo)
 | chiave | significato |
 |---|---|
-| `fee_bps` | commissione piattaforma in punti base (1000 = 10%, segnaposto) |
-| `fee_wallet` | wallet Solana che riceve la commissione ZDOS1.3 (vuoto finché doc non conferma) |
-| `solana_pay` | `"in_attesa"` / `"attivo"` |
+| `fee_bps` | commissione piattaforma in punti base (500 = 5%, confermata da doc il 05/12/2026) |
+| `fee_wallet` | tesoreria ZDOS1.3 `A4JY5VGS1oGSqMxW6a7EtwTg7q6wjG3uxVpNaHPyG9PJ` (stesso indirizzo per l'incasso del negozio ufficiale) |
+| `solana_pay` | `"attivo"` (SOL e USDC, non custodial) |
 | `stripe` | `"attivo"` / `"spento"` (solo prodotti ZDOS1.3 finché `connect` è false) |
 | `connect` | `false`; vedi la checklist CONNECT.md |
 | `official_wallets` | wallet dei negozi ufficiali ZDOS1.3 |
 | `rpc_url`, `max_file_mb` | RPC Solana e limite di upload |
 
-## Attivare Solana Pay (dopo l'ok di doc)
-1. Mettere in `fee_wallet` l'indirizzo confermato da doc.
-2. Impostare `"solana_pay": "attivo"`.
-3. Ogni creator imposta il proprio wallet di incasso nel profilo (/shop/vendi/). Per il negozio ZDOS1.3 serve il `payout_wallet` del creator `zdos13`.
-4. Non custodial: una sola transazione con creator + fee + reference. Il server verifica on-chain prima di sbloccare.
+## Solana Pay
+Attivo: chi compra paga nella stessa transazione il wallet del creator (95%) e la tesoreria ZDOS1.3 (5%). Il negozio ufficiale incassa il 100% sulla tesoreria. Il server verifica on-chain (chiave di riferimento) prima di sbloccare il download. Ogni creator imposta il proprio wallet di incasso in /shop/vendi/.
 
 ## Rollback
-`/var/backups/shop-20261205-020837/rollback.sh` (ripristina nginx, home, zdos-pay, rimuove servizio e file shop).
+- Solo questa attivazione (config, payout zdos13, statici, app.mjs): `/var/backups/shop-20261205-105235/rollback.sh`
+- Disinstallazione completa dello Shop (nginx, home, zdos-pay, servizio): `/var/backups/shop-20261205-020837/rollback.sh`
 
 ## Test
 `cd server && node --test ../tests/shop.test.mjs` e `cd zdos-pay/server && node --test test/zdos-pay.test.mjs`

@@ -1,12 +1,12 @@
 {
   "site": "ourvelvet.online",
-  "fee_bps": 1000,
-  "fee_wallet": "",
-  "solana_pay": "in_attesa",
+  "fee_bps": 500,
+  "fee_wallet": "A4JY5VGS1oGSqMxW6a7EtwTg7q6wjG3uxVpNaHPyG9PJ",
+  "solana_pay": "attivo",
   "stripe": "attivo",
   "connect": false,
   "official_wallets": ["A4JY5VGS1oGSqMxW6a7EtwTg7q6wjG3uxVpNaHPyG9PJ"],
   "rpc_url": "https://api.mainnet-beta.solana.com",
   "max_file_mb": 50,
-  "_note": "fee_wallet e solana_pay restano in attesa finché doc non conferma l'indirizzo che riceve la commissione. connect=true solo dopo l'attivazione di Stripe Connect (vedi CONNECT.md)."
+  "_note": "fee_wallet e incasso del negozio ufficiale: tesoreria ZDOS1.3, confermata da doc il 05/12/2026. Commissione 5% (500 bps). connect=true solo dopo Stripe Connect (CONNECT.md)."
 }

@@ -1,7 +1,7 @@
 // Velvet Shop · gestore HTTP. © 2026 ZDOS1.3 · P.IVA 11040550961
 // Ascolta solo su 127.0.0.1. Identità: sessione della firma wallet OurVelvet (zdos-firma).
 // Pagamenti: Stripe tramite zdos-pay (solo prodotti ZDOS1.3 finché Stripe Connect non è attivo)
-// e Solana Pay non custodial (chi compra paga direttamente il creator; in attesa di conferma).
+// e Solana Pay non custodial (chi compra paga direttamente il creator e, nella stessa transazione, la commissione ZDOS1.3).
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -64,7 +64,7 @@ export function createApp(deps) {
   function conf() {
     return readCached("config.json", (t) => {
       const j = JSON.parse(t);
-      const fee = Number.isInteger(j.fee_bps) && j.fee_bps >= 0 && j.fee_bps <= 3000 ? j.fee_bps : 1000;
+      const fee = Number.isInteger(j.fee_bps) && j.fee_bps >= 0 && j.fee_bps <= 3000 ? j.fee_bps : 500;
       return {
         site: typeof j.site === "string" ? j.site : "ourvelvet.online",
         fee_bps: fee,
@@ -76,7 +76,7 @@ export function createApp(deps) {
         rpc_url: typeof j.rpc_url === "string" && /^https:\/\//.test(j.rpc_url) ? j.rpc_url : "https://api.mainnet-beta.solana.com",
         max_file_mb: Number.isInteger(j.max_file_mb) && j.max_file_mb > 0 && j.max_file_mb <= 200 ? j.max_file_mb : 50,
       };
-    }, { site: "ourvelvet.online", fee_bps: 1000, fee_wallet: "", solana_pay: "in_attesa", stripe: "spento", connect: false, official_wallets: [], rpc_url: "https://api.mainnet-beta.solana.com", max_file_mb: 50 });
+    }, { site: "ourvelvet.online", fee_bps: 500, fee_wallet: "", solana_pay: "in_attesa", stripe: "spento", connect: false, official_wallets: [], rpc_url: "https://api.mainnet-beta.solana.com", max_file_mb: 50 });
   }
   const secret = (name) => readCached(name, (t) => { const v = t.trim(); if (v.length < 32) throw new Error("corto"); return v; }, null);
   let conn = null, connUrl = "";

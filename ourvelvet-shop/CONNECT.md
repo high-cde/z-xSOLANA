@@ -11,8 +11,8 @@ Stato oggi: Connect **spento** (`"connect": false` in /etc/zdos-shop/config.json
 ## 2. Pagamenti
 - [ ] **Destination charges**: la Checkout Session (creata da zdos-pay, `/api/pay/internal/shop/session`) passa già, se presenti:
   - `payment_intent_data[transfer_data][destination] = acct_…` del creator
-  - `payment_intent_data[application_fee_amount]` = commissione ZDOS1.3 (fee_bps in config, oggi 1000 = 10% segnaposto)
-- [ ] Margine: le commissioni Stripe (circa 1,5% + 0,25 € per le carte UE, di più per le extra-UE) le paga la piattaforma. Su un prodotto da 2 € con il 10% di fee, ZDOS1.3 incassa 0,20 € e ne spende circa 0,28 €. Serve un **prezzo minimo** per la carta (es. 3–5 €) oppure una fee minima fissa.
+  - `payment_intent_data[application_fee_amount]` = commissione ZDOS1.3 (fee_bps in config, oggi 500 = 5%, confermata da doc il 05/12/2026)
+- [ ] Margine: le commissioni Stripe (circa 1,5% + 0,25 € per le carte UE, di più per le extra-UE) le paga la piattaforma. Con la commissione al 5% il margine sulla carta è più stretto: su un prodotto da 2 € ZDOS1.3 incassa 0,10 € e ne spende circa 0,28 € (1,5% + 0,25 €, carte UE). Il pareggio è intorno ai 7,15 €. Serve un **prezzo minimo** per la carta di almeno 8–10 €, oppure una fee minima fissa. Sulle carte extra-UE il costo Stripe è più alto.
 - [ ] Mettere `"connect": true` in /etc/zdos-shop/config.json. Il servizio rilegge il file da solo, senza restart. Da quel momento i prodotti dei creator con `stripe_account` mostrano "Carta".
 
 ## 3. Webhook

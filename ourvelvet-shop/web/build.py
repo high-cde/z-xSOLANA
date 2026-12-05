@@ -1,6 +1,6 @@
 # Genera le pagine HTML di Velvet Shop da un unico modello (stesse intestazioni e piè di pagina). © 2026 ZDOS1.3
 import pathlib
-V = "2"
+V = "3"
 HEAD = """<!doctype html>
 <html lang="it">
 <head>
@@ -65,7 +65,7 @@ page("index.html", "Velvet Shop · OurVelvet", "Velvet Shop: il negozio dei crea
     <ul class="vs-rules">
       <li><b>Compri</b> con la firma del wallet (nessuna spesa per accedere) e trovi i file nella tua <a href="/shop/libreria/">libreria</a>.</li>
       <li><b>Vendi</b>: carichi il file, scegli il prezzo, lo staff controlla e lo pubblica.</li>
-      <li><b>Paghi</b> con carta (prodotti ZDOS1.3) oppure con Solana Pay, che manda i soldi direttamente al wallet del creator (in attesa di conferma).</li>
+      <li><b>Paghi</b> con carta (prodotti ZDOS1.3) oppure con Solana Pay, che manda i soldi direttamente al wallet del creator e la commissione di ZDOS1.3 (5%) nella stessa transazione.</li>
       <li>Solo maggiorenni. Niente servizi sessuali, escort o incontri a pagamento. <a href="/shop/termini/">Regole complete</a>.</li>
     </ul>
   </section>

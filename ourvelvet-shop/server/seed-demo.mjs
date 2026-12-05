@@ -9,8 +9,9 @@ const DATA = process.env.SHOP_DATA || "/var/lib/zdos-shop";
 const db = openDb(path.join(DATA, "shop.db"));
 const t = new Date().toISOString();
 if (!db.prepare("SELECT 1 FROM creators WHERE wallet=?").get(wallet))
-  db.prepare("INSERT INTO creators (wallet, handle, nome, bio, payout_wallet, ufficiale, regole_ok_il, creato_il, aggiornato_il) VALUES (?, 'zdos13', 'ZDOS1.3', ?, NULL, 1, ?, ?, ?)")
-    .run(wallet, "Negozio ufficiale di ZDOS1.3: strumenti e risorse per i creator di OurVelvet.", t, t, t);
+  db.prepare("INSERT INTO creators (wallet, handle, nome, bio, payout_wallet, ufficiale, regole_ok_il, creato_il, aggiornato_il) VALUES (?, 'zdos13', 'ZDOS1.3', ?, ?, 1, ?, ?, ?)")
+    .run(wallet, "Negozio ufficiale di ZDOS1.3: strumenti e risorse per i creator di OurVelvet.", wallet, t, t, t);
+else db.prepare("UPDATE creators SET payout_wallet=COALESCE(payout_wallet, ?) WHERE wallet=?").run(wallet, wallet);
 if (db.prepare("SELECT 1 FROM products WHERE demo=1").get()) { console.log("demo già presente"); process.exit(0); }
 const id = "zsdemo" + crypto.randomBytes(2).toString("hex").replace(/[^a-z0-9]/g, "a").slice(0, 4);
 const fdir = path.join(DATA, "files", id); fs.mkdirSync(fdir, { recursive: true, mode: 0o700 });
