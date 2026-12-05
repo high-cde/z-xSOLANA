@@ -138,5 +138,6 @@ R=[
 ("Termini","Terms","Términos","Conditions","Bedingungen"),
 ("Ecosistema","Ecosystem","Ecosistema","Écosystème","Ökosystem"),
 ]
+# anche: nuovo contratto VELVET in arrivo (in home.json)
 keep=["OV♥","OURVELVET & ROSE","Blockchain","Chain","Velvet Shop","ZDOS","Telegram","X @ZDOS_Core","Magazine","ARIA","Pool Party","Pool Party (proposta)","ZLANG / SOLANA ANCHOR RECEIPT","Dom-Coin"]
 write('/workspace/i18n-20261205/tr/ov/home.json',R,keep=keep)

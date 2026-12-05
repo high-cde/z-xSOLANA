@@ -65,7 +65,15 @@
     if (!firmaLoad) firmaLoad = fetch("/api/firma/health", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return new Promise(function (ok, ko) {
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/firma/firma.css"; document.head.appendChild(l);
       var s = document.createElement("script"); s.src = "/firma/firma.js"; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); });
-    firmaLoad.then(function () { var slot = document.createElement("div"); box.appendChild(slot); window.ZDOSFirma.mount(slot, function (err) { if (!err && cb) cb(); }); })
+    firmaLoad.then(function () {
+      var slot = el("div", { "data-firma-box": "" }, [
+        el("button", { type: "button", class: "btn", "data-zdos-firma": "", text: "Accedi con OurVelvet" }),
+        el("div", { "data-firma-wallets": "" }),
+        el("p", { class: "fm-status", "data-firma-status": "", role: "status", "aria-live": "polite" })
+      ]);
+      box.appendChild(slot);
+      window.ZDOSFirma.mount(slot, function (err) { if (!err && cb) cb(); });
+    })
       .catch(function () { box.appendChild(el("p", { class: "ova-note", text: "L'accesso con firma non è disponibile ora." })); });
   }
   function me() { return api("/api/shop/me"); }

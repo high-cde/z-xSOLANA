@@ -324,8 +324,7 @@
   var PREMI = [
     { n: "Superteam Earn", t: "Solana · bounty e grant", d: "Compiti retribuiti e grant per costruire nell'ecosistema Solana. Si lavora a un incarico e, se scelti, si viene pagati.", u: "https://superteam.fun/earn" },
     { n: "KuCoin Learn & Earn", t: "Exchange · corsi con quiz", d: "Corsi brevi con quiz su progetti e prodotti; le campagne attive e i premi sono indicati nella pagina. Disponibilità e requisiti variano per Paese.", u: "https://www.kucoin.com/learn-and-earn" },
-    { n: "Zealy", t: "Quest di community", d: "Piattaforma dove le community pubblicano quest; alcune hanno ricompense in cripto definite dalla community stessa.", u: "https://zealy.io/earn" },
-    { n: "Galxe Quest", t: "Quest e credenziali web3", d: "Elenco di quest di progetti web3, con ricompense decise da ciascun progetto.", u: "https://app.galxe.com/quest" }
+    { n: "Zealy", t: "Quest di community", d: "Piattaforma dove le community pubblicano quest; alcune hanno ricompense in cripto definite dalla community stessa.", u: "https://zealy.io/earn" }
   ];
   function premi() {
     var b = $("#zgPremi"); if (!b) return;
