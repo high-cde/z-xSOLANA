@@ -1,13 +1,42 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Staff · Gateway OurVelvet</title><link rel="stylesheet" href="/gateway/assets/gateway.css?v=1"><link rel="stylesheet" href="staff.css?v=1"></head>
-<body>
+<title>Staff · Gateway OurVelvet</title><link rel="stylesheet" href="/gateway/assets/gateway.css?v=1"><link rel="stylesheet" href="staff.css?v=2"></head>
+<body class="staff">
 <header class="top"><div class="wrap"><a class="brand" href="/gateway/staff/">OurVelvet <small>Gateway · staff</small></a>
-<nav class="links"><a href="#" data-f="">Tutte</a><a href="#" data-f="nuova">Nuove</a><a href="#" data-f="in_lavorazione">In lavorazione</a><a href="#" data-f="preventivo_inviato">Preventivo</a><a href="#" data-f="completata">Completate</a><a href="#ledger" id="ledgerBtn">Registro</a></nav></div></header>
-<main class="wrap" style="padding-top:24px">
-<div class="zl warn"><span class="zl-k">REGOLA</span><span class="zl-d">Mai organizzare o incassare prestazioni sessuali, mai rendere prenotabile una persona. Le richieste che lo chiedono si chiudono come «annullata» con un messaggio cortese. Nessun pagamento da qui: rimborso L$D e merito sono solo proposte a registro.</span></div>
-<div class="grid2"><div id="list"></div><div id="detail"><p class="muted">Scegli una richiesta.</p></div></div>
-<section id="ledger" class="sec"><h2>Registro proposte (rimborsi L$D e merito)</h2><div id="ledgerOut" class="small muted">—</div></section>
+<nav class="links tabs" id="secTabs" aria-label="Sezioni staff">
+  <a href="#route" data-sec="route" class="on" aria-current="page">Velvet Route</a>
+  <a href="#viaggi" data-sec="viaggi">Viaggi</a>
+</nav></div></header>
+<main class="wrap staff-main">
+
+<section id="sec-route">
+  <div class="zl warn"><span class="zl-k">REGOLA</span><span class="zl-d">Mai organizzare o incassare prestazioni sessuali, mai rendere prenotabile una persona. Le richieste che lo chiedono si chiudono come «annullata» con un messaggio cortese. Nessun pagamento da qui: rimborso L$D e merito sono solo proposte a registro.</span></div>
+  <nav class="filters" aria-label="Filtro richieste Velvet Route">
+    <a href="#" data-f="" class="on">Tutte</a>
+    <a href="#" data-f="nuova">Nuove</a>
+    <a href="#" data-f="in_lavorazione">In lavorazione</a>
+    <a href="#" data-f="preventivo_inviato">Preventivo</a>
+    <a href="#" data-f="completata">Completate</a>
+    <a href="#ledger" id="ledgerBtn">Registro</a>
+  </nav>
+  <div class="grid2"><div id="list"></div><div id="detail"><p class="muted">Scegli una richiesta.</p></div></div>
+  <section id="ledger" class="sec"><h2>Registro proposte (rimborsi L$D e merito)</h2><div id="ledgerOut" class="small muted">—</div></section>
+</section>
+
+<section id="sec-viaggi" hidden>
+  <div class="zl rose"><span class="zl-k">VIAGGI</span><span class="zl-d">Richieste dal modulo di x-zdos.it/viaggi/ (lavoro e piacere). Solo viaggi, alloggi, trasporti ed eventi. Nessun pagamento da qui: si inoltra ai partner abilitati.</span></div>
+  <nav class="filters" id="bizFilters" aria-label="Filtro richieste viaggi">
+    <a href="#" data-bz="" class="on">Tutte</a>
+    <a href="#" data-bz="nuova">Nuove</a>
+    <a href="#" data-bz="in_lavorazione">In lavorazione</a>
+    <a href="#" data-bz="inoltrata_partner">Inoltrate</a>
+    <a href="#" data-bz="preventivo_inviato">Preventivo</a>
+    <a href="#" data-bz="chiusa">Chiuse</a>
+    <a href="#" data-bz="annullata">Annullate</a>
+  </nav>
+  <div class="grid2"><div id="bizList"></div><div id="bizDetail"><p class="muted">Tocca una richiesta per i dettagli.</p></div></div>
+</section>
+
 </main>
-<script src="staff.js?v=1"></script>
+<script src="staff.js?v=2"></script>
 </body></html>

@@ -1,6 +1,36 @@
-.grid2{display:grid;grid-template-columns:360px 1fr;gap:16px;margin-top:16px}
-#list .it{display:block;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 8px;color:var(--tx);cursor:pointer;font:inherit}
-#list .it.on{border-color:var(--ac)}#list .it small{display:block;color:var(--mu)}
-.badge{background:var(--ac);color:#14040d;border-radius:999px;padding:0 7px;font-size:11px;font-weight:700;margin-left:6px}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left;font-size:12.5px}
+body.staff main.staff-main{padding-top:24px}
+.form-mt{margin-top:12px}
+.form-msg{grid-template-columns:1fr auto;margin-top:10px}
+/* Staff Gateway · Velvet Route + Viaggi. Visibile anche a 360px (gateway.css nasconde nav.links sotto i 560px). © 2026 ZDOS1.3 */
+.grid2{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px;margin-top:16px}
+#list .it,#bizList .it{display:block;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 8px;color:var(--tx);cursor:pointer;font:inherit;overflow-wrap:anywhere}
+#list .it.on,#bizList .it.on{border-color:var(--ac)}
+#list .it small,#bizList .it small{display:block;color:var(--mu);font-size:12.5px;margin-top:3px;overflow-wrap:anywhere}
+.badge{background:var(--ac);color:#14040d;border-radius:999px;padding:0 7px;font-size:11px;font-weight:700;margin-left:6px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;max-width:100%}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left;font-size:12.5px;overflow-wrap:anywhere}
+#ledgerOut{overflow-x:auto}
+
+body.staff header.top .wrap{height:auto;min-height:58px;flex-wrap:wrap;align-items:center;padding-top:8px;padding-bottom:8px;row-gap:8px}
+body.staff nav.links{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px}
+body.staff nav.links a[aria-current="page"]{color:var(--tx);background:rgba(255,255,255,.05)}
+
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.filters a{color:var(--mu);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid var(--line)}
+.filters a:hover,.filters a.on{color:var(--tx);background:rgba(255,255,255,.05);border-color:transparent}
+
+.kvs{display:grid;grid-template-columns:minmax(7.5rem,32%) minmax(0,1fr);gap:6px 12px;margin:12px 0;font-size:14px}
+.kvs dt{color:var(--mu);font-size:12px;padding-top:2px}
+.kvs dd{margin:0;overflow-wrap:anywhere;word-break:break-word}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);margin:0 4px 4px 0;color:var(--tx)}
+.tag.lavoro{border-color:rgba(108,229,255,.35);color:var(--cy)}
+.tag.piacere{border-color:rgba(244,114,182,.35);color:var(--ac)}
+#bizDetail h2{font-size:1.15rem;overflow-wrap:anywhere}
+
 @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+@media(max-width:560px){
+  body.staff nav.links,body.staff nav.tabs{display:flex!important;width:100%;margin-left:0}
+  body.staff .brand small{display:inline}
+  .kvs{grid-template-columns:1fr;gap:2px 0}
+  .kvs dt{padding-top:8px}
+  #ledgerOut table{font-size:11.5px}
+}
