@@ -6,7 +6,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 
-export function setupUeq({ db, CFG, here, send, reject, banner, fmt, utcDay, currentReward, minted, paused, allow, CAP, MINABLE, q }) {
+export function setupUeq({ db, CFG, here, send, reject, banner, fmt, utcDay, currentReward, minted, paused, allow, CAP, MINABLE, q, resolveBearer }) {
   const U = CFG.ueq || {};
   const TTL = (U.jobTtlSec || 120) * 1000;
   const T_MAX = U.targetMax ?? 2 ** 24;   // = 8 bit della difficoltà base del protocollo
@@ -40,11 +40,20 @@ CREATE TABLE IF NOT EXISTS ueq_wallet(wallet TEXT PRIMARY KEY, tick INTEGER NOT 
   setInterval(() => { try { s.jGc.run(Date.now() - 3600_000); } catch {} }, 60_000).unref();
 
   const sess = new Map();
+  function labelOf(b) {
+    const raw = (b && (b.node || b.label)) || '';
+    if (typeof raw !== 'string') return '';
+    const s = raw.trim().slice(0, 32);
+    return /^[A-Za-z0-9._-]{1,32}$/.test(s) ? s : '';
+  }
   async function walletFrom(req) {
     const a = String(req.headers.authorization || '');
     if (!a.startsWith('Bearer ')) return null;
     const tok = a.slice(7).trim();
     if (tok.length < 20 || tok.length > 2048) return null;
+    if (resolveBearer) {
+      try { const w = resolveBearer(tok); if (w) return w; } catch {}
+    }
     const c = sess.get(tok); if (c && c.until > Date.now()) return c.wallet;
     try {
       const r = await fetch(FIRMA, { headers: { authorization: 'Bearer ' + tok, host: FIRMA_HOST, 'x-forwarded-host': FIRMA_HOST }, signal: AbortSignal.timeout(3000) });
@@ -136,7 +145,7 @@ CREATE TABLE IF NOT EXISTS ueq_wallet(wallet TEXT PRIMARY KEY, tick INTEGER NOT 
         if (!ch.changes) { db.exec('ROLLBACK'); send(res, 409, { accepted: false, error: 'replay', reason: 'replay' }); return true; }
         s.seenIns.run(hh, wallet, now);
         if (pay > 0) { q.addBal.run(wallet, pay); q.addDay.run(wallet, day, pay); q.setMeta.run('minted', String(m + pay)); }
-        q.insShare.run(now, wallet, 'ueq', 'ueq', j.target, took, pay);
+        q.insShare.run(now, wallet, labelOf(b) || 'ueq', 'ueq', j.target, took, pay, j.node_id || '');
         s.wTarget.run(nt, wallet);
         db.exec('COMMIT');
       } catch (e) { db.exec('ROLLBACK'); throw e; }

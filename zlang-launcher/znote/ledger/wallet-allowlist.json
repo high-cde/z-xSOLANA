@@ -1,0 +1,6 @@
+{
+  "_nota": "Wallet autorizzati al wallet privato ZNOTE/ZPulse (https://x-zdos.it/launcher/znote/wallet/). Solo questi indirizzi Solana passano le API /wallet/*; gli altri ricevono 403. Aggiungere qui altri indirizzi se doc lo chiede. Nessun segreto in questo file.",
+  "wallets": [
+    "A4JY5VGS1oGSqMxW6a7EtwTg7q6wjG3uxVpNaHPyG9PJ"
+  ]
+}

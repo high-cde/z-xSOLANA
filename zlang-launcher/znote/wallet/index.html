@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wallet privato ZNOTE · TESTNET · ZDOS1.3</title>
+<meta name="description" content="Wallet privato ZNOTE/ZPulse, testnet. Saldi di prova senza valore. Accesso solo con firma Phantom.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbf9ff">
+<link rel="canonical" href="https://x-zdos.it/launcher/znote/wallet/">
+<link rel="icon" type="image/svg+xml" href="/launcher/assets/zcoin-logo.svg">
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/launcher/launcher.css?v=2">
+<link rel="stylesheet" href="/launcher/znote/znote.css?v=3">
+<link rel="stylesheet" href="/launcher/znote/wallet/wallet.css?v=1">
+</head>
+<body>
+<a class="zl-skip" href="#main">Vai al contenuto</a>
+<header class="zl-top"><div class="zl-wrap">
+  <a class="zl-brand" href="/launcher/" aria-label="ZLang by ZDOS, launcher"><img src="/launcher/assets/zlang-mark.svg" alt="" width="34" height="34"><span><b>ZLang</b><small>by ZDOS</small></span></a>
+  <span class="zl-spacer"></span>
+  <a class="zl-btn ghost sm" href="/launcher/znote/">ZNOTE</a>
+</div></header>
+<div class="zl-band"><div class="zl-wrap"><span class="k">ZLANG // ZNOTE WALLET</span><span class="zl-pill">TESTNET</span><span>ZDOS1.3</span></div></div>
+<div class="zl-wrap"><main class="zc-main" id="main">
+
+<section class="zc-hero">
+  <img src="/launcher/assets/zcoin-logo-512.png" alt="Logo ZNOTE" width="132" height="132">
+  <div>
+    <h1>Wallet privato ZNOTE <span class="zc-g">ZPulse</span></h1>
+    <p>Solo per wallet autorizzati, dopo la firma con Phantom. Le chiavi restano in Phantom, mai sul server.</p>
+  </div>
+</section>
+
+<section class="zl-card zc-card zc-stop">
+  <h2>TESTNET, saldi di prova senza valore</h2>
+  <p>Questo è un registro di prova. I saldi si possono azzerare. Non c'è un prezzo, non si trasferisce nulla e non si mina dal browser.</p>
+</section>
+
+<section class="zl-card zc-card" id="zw-gate">
+  <h2>Entra con Phantom</h2>
+  <p>La firma riconosce il wallet: non muove fondi. Se il tuo indirizzo non è in elenco, il server risponde 403.</p>
+  <p class="zw-row"><button class="zl-btn" type="button" id="zw-in">Firma e entra</button></p>
+  <p class="zw-msg err zw-hide" id="zw-gate-msg" role="status"></p>
+</section>
+
+<section class="zl-card zc-card zw-hide" id="zw-dash">
+  <h2>Saldo testnet</h2>
+  <p class="zw-addr" id="zw-wallet"></p>
+  <div class="zw-grid" style="margin-top:10px">
+    <div class="zw-stat"><b id="zw-bal">—</b><span>Saldo ZNOTE (testnet)</span></div>
+    <div class="zw-stat"><b id="zw-today">—</b><span>Guadagnato oggi</span></div>
+    <div class="zw-stat"><b id="zw-cap">—</b><span>Tetto giornaliero</span></div>
+    <div class="zw-stat"><b id="zw-shares">—</b><span>Share oggi / totali</span></div>
+  </div>
+</section>
+
+<section class="zl-card zc-card zw-hide" id="zw-nodes">
+  <h2>I tuoi nodi</h2>
+  <p>Etichette viste nelle share accettate (campo opzionale <code>node</code> in invio). Senza etichetta restano raggruppate insieme.</p>
+  <div id="zw-nodes-body"></div>
+</section>
+
+<section class="zl-card zc-card zw-hide" id="zw-hist">
+  <h2>Ultime 50 share accettate</h2>
+  <div style="overflow-x:auto"><table class="zw-table" id="zw-hist-table">
+    <thead><tr><th>Ora (UTC)</th><th>Nodo</th><th>node_id</th><th>Premio</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+
+<section class="zl-card zc-card zw-hide" id="zw-tok">
+  <h2>Token per ueq.client</h2>
+  <p>Serve sui tuoi computer o nodi, nel file <code>~/.znote-token</code>. Lo mostriamo una sola volta; sul server resta solo un hash. Generarne uno nuovo disattiva i precedenti.</p>
+  <p id="zw-tok-state" class="zw-msg"></p>
+  <p class="zw-row">
+    <button class="zl-btn" type="button" id="zw-tok-btn">Genera o ruota il token</button>
+    <button class="zl-btn ghost sm zw-hide" type="button" id="zw-tok-copy">Copia il token</button>
+  </p>
+  <pre class="zc-cmd zw-hide" id="zw-tok-out"></pre>
+  <p class="zw-msg err zw-hide" id="zw-tok-msg" role="status"></p>
+</section>
+
+<section class="zl-card zc-card zw-hide" id="zw-out-box">
+  <p class="zw-row"><button class="zl-btn ghost sm" type="button" id="zw-out">Esci</button></p>
+</section>
+
+<p class="zl-note">Informazione tecnica di ZDOS1.3, non un consiglio di investimento. Pagina privata, non indicizzata.</p>
+</main></div>
+<footer class="zl-ft"><div class="zl-wrap">ZLang by ZDOS · ZDOS1.3 · P.IVA 11040550961 · TESTNET, saldi di prova senza valore.</div></footer>
+<script>
+(() => {
+  const API = '/launcher/znote/api';
+  const SS = 'znote-wallet-siws';
+  const $ = (id) => document.getElementById(id);
+  const show = (el, on) => el.classList.toggle('zw-hide', !on);
+  const fmtTs = (ts) => {
+    const d = new Date(ts);
+    const p = (n) => String(n).padStart(2, '0');
+    return p(d.getUTCDate()) + '/' + p(d.getUTCMonth() + 1) + '/' + d.getUTCFullYear() + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) + ':' + p(d.getUTCSeconds()) + ' UTC';
+  };
+  let token = sessionStorage.getItem(SS) || '';
+  let lastPlain = '';
+
+  const headers = () => ({ authorization: 'Bearer ' + token, accept: 'application/json' });
+
+  function gateMsg(t) { const m = $('zw-gate-msg'); m.textContent = t; show(m, !!t); }
+
+  function paint(me) {
+    show($('zw-gate'), false);
+    ['zw-dash','zw-nodes','zw-hist','zw-tok','zw-out-box'].forEach((id) => show($(id), true));
+    $('zw-wallet').textContent = me.wallet;
+    $('zw-bal').textContent = me.balance + ' ZNOTE';
+    $('zw-today').textContent = me.earnedToday + ' ZNOTE';
+    $('zw-cap').textContent = me.dailyCap + ' ZNOTE';
+    $('zw-shares').textContent = (me.sharesToday || 0) + ' / ' + (me.sharesTotal || 0);
+    const nb = $('zw-nodes-body');
+    if (!me.nodi || !me.nodi.length) nb.innerHTML = '<p>Nessuna share ancora, quindi nessun nodo in elenco.</p>';
+    else {
+      const rows = me.nodi.map((n) => '<tr><td>' + n.etichetta + '</td><td>' + n.shares + '</td><td>' + fmtTs(n.ultima) + '</td></tr>').join('');
+      nb.innerHTML = '<table class="zw-table"><thead><tr><th>Etichetta</th><th>Share</th><th>Ultima</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    }
+    const tb = $('zw-hist-table').querySelector('tbody');
+    tb.textContent = '';
+    (me.shares || []).forEach((s) => {
+      const tr = document.createElement('tr');
+      const short = s.node_id ? (s.node_id.length > 16 ? s.node_id.slice(0, 10) + '…' + s.node_id.slice(-6) : s.node_id) : '—';
+      tr.innerHTML = '<td>' + fmtTs(s.ts) + '</td><td>' + (s.nodo || '—') + '</td><td><code title="' + (s.node_id || '') + '">' + short + '</code></td><td>' + s.reward + '</td>';
+      tb.appendChild(tr);
+    });
+    if (!(me.shares || []).length) {
+      const tr = document.createElement('tr'); tr.innerHTML = '<td colspan="4">Nessuna share accettata per questo wallet.</td>'; tb.appendChild(tr);
+    }
+    $('zw-tok-state').textContent = me.tokenMiner && me.tokenMiner.presente
+      ? 'C\'è già un token attivo (creato il ' + fmtTs(me.tokenMiner.creatoIl) + '). Il valore in chiaro non è sul server: se non l\'hai salvato, generane uno nuovo.'
+      : 'Non c\'è ancora un token miner per questo wallet.';
+  }
+
+  async function loadMe() {
+    const r = await fetch(API + '/wallet/me', { headers: headers(), cache: 'no-store' });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) {
+      sessionStorage.removeItem(SS); token = '';
+      show($('zw-gate'), true);
+      ['zw-dash','zw-nodes','zw-hist','zw-tok','zw-out-box'].forEach((id) => show($(id), false));
+      gateMsg(j.error || 'Sessione scaduta. Firma di nuovo.');
+      return;
+    }
+    if (r.status === 403) {
+      show($('zw-gate'), true);
+      ['zw-dash','zw-nodes','zw-hist','zw-tok','zw-out-box'].forEach((id) => show($(id), false));
+      gateMsg(j.avviso || 'Questo wallet non è autorizzato.');
+      return;
+    }
+    if (!r.ok) { gateMsg(j.error || 'Errore del server.'); return; }
+    paint(j);
+  }
+
+  $('zw-in').addEventListener('click', async () => {
+    const b = $('zw-in');
+    const ph = window.phantom?.solana || (window.solana?.isPhantom ? window.solana : null);
+    if (!ph) { gateMsg('Phantom non trovato. Apri questa pagina nel browser di Phantom o installa l\'estensione.'); return; }
+    try {
+      b.disabled = true; gateMsg('');
+      const { publicKey } = await ph.connect();
+      const address = publicKey.toString();
+      const n = await (await fetch('/api/firma/nonce', { cache: 'no-store' })).json();
+      if (!n.ok) throw new Error(n.errore || 'nonce non disponibile');
+      const f = n.signIn;
+      const message = `${f.domain} wants you to sign in with your Solana account:\n${address}\n\n${f.statement}\n\nURI: ${f.uri}\nVersion: ${f.version}\nChain ID: ${f.chainId}\nNonce: ${f.nonce}\nIssued At: ${f.issuedAt}\nExpiration Time: ${f.expirationTime}`;
+      const { signature } = await ph.signMessage(new TextEncoder().encode(message), 'utf8');
+      const sig = btoa(String.fromCharCode(...signature));
+      const v = await (await fetch('/api/firma/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message, signature: sig, address }) })).json();
+      if (!v.ok || !v.token) throw new Error(v.errore || 'firma rifiutata');
+      token = v.token;
+      sessionStorage.setItem(SS, token);
+      await loadMe();
+    } catch (e) { gateMsg('Errore: ' + (e.message || e)); }
+    finally { b.disabled = false; }
+  });
+
+  $('zw-tok-btn').addEventListener('click', async () => {
+    const b = $('zw-tok-btn'), msg = $('zw-tok-msg'), out = $('zw-tok-out'), copy = $('zw-tok-copy');
+    if (!confirm('Generare un nuovo token disattiva quelli precedenti. Vuoi continuare?')) return;
+    try {
+      b.disabled = true; show(msg, false);
+      const r = await fetch(API + '/wallet/token', { method: 'POST', headers: headers(), cache: 'no-store' });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 403 || r.status === 401) { show(msg, true); msg.textContent = j.avviso || j.error || 'Non autorizzato.'; return; }
+      if (!r.ok || !j.token) { show(msg, true); msg.textContent = j.error || 'Impossibile creare il token.'; return; }
+      lastPlain = j.token;
+      out.textContent = "echo '" + j.token + "' > ~/.znote-token\n" + (j.comando || 'python3 -m ueq.client --token-file ~/.znote-token --own-hardware');
+      show(out, true); show(copy, true);
+      $('zw-tok-state').textContent = 'Token nuovo, mostrato una sola volta. Copialo ora e tienilo solo sul tuo computer.';
+    } catch (e) { show(msg, true); msg.textContent = 'Errore: ' + (e.message || e); }
+    finally { b.disabled = false; }
+  });
+
+  $('zw-tok-copy').addEventListener('click', async () => {
+    const msg = $('zw-tok-msg');
+    if (!lastPlain) return;
+    try {
+      await navigator.clipboard.writeText(lastPlain);
+      show(msg, true); msg.classList.remove('err'); msg.textContent = 'Token copiato negli appunti.';
+    } catch {
+      show(msg, true); msg.classList.add('err'); msg.textContent = 'Copia non riuscita: seleziona il token qui sotto.';
+    }
+  });
+
+  $('zw-out').addEventListener('click', () => {
+    sessionStorage.removeItem(SS); token = ''; lastPlain = '';
+    show($('zw-gate'), true); gateMsg('');
+    ['zw-dash','zw-nodes','zw-hist','zw-tok','zw-out-box'].forEach((id) => show($(id), false));
+    $('zw-tok-out').textContent = ''; show($('zw-tok-out'), false); show($('zw-tok-copy'), false);
+  });
+
+  if (token) loadMe();
+})();
+</script>
+</body>
+</html>

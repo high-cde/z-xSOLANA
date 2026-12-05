@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { setupUeq } from './ueq-module.mjs';
+import { setupWallet } from './wallet-module.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(process.env.ZNOTE_CONFIG || path.join(here, 'config.json'), 'utf8'));
@@ -34,12 +35,13 @@ CREATE TABLE IF NOT EXISTS snapshots(day TEXT PRIMARY KEY, root TEXT, leaves INT
 CREATE TABLE IF NOT EXISTS rejected(id INTEGER PRIMARY KEY, ts INTEGER, wallet TEXT, device TEXT, reason TEXT);
 CREATE INDEX IF NOT EXISTS shares_ts ON shares(ts);
 CREATE INDEX IF NOT EXISTS rejected_ts ON rejected(ts);`);
+try { db.exec("ALTER TABLE shares ADD COLUMN node_id TEXT NOT NULL DEFAULT ''"); } catch { /* già presente */ }
 const q = {
   bal: db.prepare('SELECT micro FROM balances WHERE wallet=?'),
   addBal: db.prepare('INSERT INTO balances(wallet,micro) VALUES(?,?) ON CONFLICT(wallet) DO UPDATE SET micro=micro+excluded.micro'),
   day: db.prepare('SELECT micro,shares FROM daily WHERE wallet=? AND day=?'),
   addDay: db.prepare('INSERT INTO daily(wallet,day,micro,shares) VALUES(?,?,?,1) ON CONFLICT(wallet,day) DO UPDATE SET micro=micro+excluded.micro, shares=shares+1'),
-  insShare: db.prepare('INSERT INTO shares(ts,wallet,device,class,diff,elapsed_ms,reward) VALUES(?,?,?,?,?,?,?)'),
+  insShare: db.prepare('INSERT INTO shares(ts,wallet,device,class,diff,elapsed_ms,reward,node_id) VALUES(?,?,?,?,?,?,?,?)'),
   getDiff: db.prepare('SELECT diff FROM diffs WHERE wallet=? AND device=?'),
   setDiff: db.prepare('INSERT INTO diffs(wallet,device,diff) VALUES(?,?,?) ON CONFLICT(wallet,device) DO UPDATE SET diff=excluded.diff'),
   getMeta: db.prepare('SELECT v FROM meta WHERE k=?'),
@@ -194,6 +196,7 @@ function resetTestnet() {
 }
 
 let handleUeq = null;
+let handleWallet = null;
 function handle(req, res) {
   const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
   const url = new URL(req.url, 'http://x');
@@ -220,6 +223,10 @@ function handle(req, res) {
     }
 
     if (!allow('ip|' + ip, 20, 60)) return send(res, 429, { error: 'troppe richieste' });
+    if (p === '/wallet' || p.startsWith('/wallet/')) {
+      handleWallet(req, res, p, ip).catch((e) => { console.error(e); try { send(res, 500, { error: 'errore interno' }); } catch {} });
+      return;
+    }
     if (p === '/ueq' || p.startsWith('/ueq/')) {
       handleUeq(req, res, p, ip).catch((e) => { console.error(e); try { send(res, 500, { error: 'errore interno' }); } catch {} });
       return;
@@ -267,7 +274,7 @@ function handle(req, res) {
         db.exec('BEGIN');
         try {
           if (pay > 0) { q.addBal.run(wallet, pay); q.addDay.run(wallet, day, pay); q.setMeta.run('minted', String(m + pay)); }
-          q.insShare.run(Date.now(), wallet, device, device, j.diff, elapsed, pay);
+          q.insShare.run(Date.now(), wallet, device, device, j.diff, elapsed, pay, '');
           const rate = (j.nonce + 1) / Math.max(elapsed, 200) * 1000;
           const want = rate * CFG.targetSolveSec / 50, mix = (j.diff + want) / 2;
           q.setDiff.run(wallet, device, Math.round(Math.min(cls.max, Math.max(cls.min, mix))));
@@ -297,5 +304,7 @@ function handle(req, res) {
     return send(res, 404, { error: 'non trovato' });
   } catch (e) { console.error(e); return send(res, 500, { error: 'errore interno' }); }
 }
-handleUeq = setupUeq({ db, CFG, here, send, reject, banner, fmt, utcDay, currentReward, minted, paused, allow, CAP, MINABLE, q });
+const walletApi = setupWallet({ db, CFG, here, send, banner, fmt, utcDay, CAP, q, allow });
+handleWallet = walletApi.handle;
+handleUeq = setupUeq({ db, CFG, here, send, reject, banner, fmt, utcDay, currentReward, minted, paused, allow, CAP, MINABLE, q, resolveBearer: walletApi.resolveMinerToken });
 http.createServer(handle).listen(PORT, HOST, () => console.log(`znote-ledger ${CFG.network} su ${HOST}:${PORT}`));

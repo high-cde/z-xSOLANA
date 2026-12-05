@@ -1,0 +1,16 @@
+/* Solo per /launcher/znote/wallet/. Riusa launcher.css e znote.css. © 2026 ZDOS1.3 */
+.zw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:720px){.zw-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.zw-stat{padding:12px 14px;border:1px solid var(--line,#e6e0f0);border-radius:12px;background:#fff}
+.zw-stat b{display:block;font-size:1.15rem;line-height:1.2;word-break:break-word}
+.zw-stat span{display:block;margin-top:2px;font-size:.75rem;color:var(--mut);letter-spacing:.02em}
+.zw-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.zw-table th,.zw-table td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line,#eee);vertical-align:top}
+.zw-table th{color:var(--mut);font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
+.zw-table code{font-size:.72rem;word-break:break-all}
+.zw-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.zw-msg{margin:8px 0 0;color:var(--ink)}
+.zw-msg.err{color:var(--bad,#c8264f)}
+.zw-hide{display:none}
+.zw-addr{font:0.78rem/1.4 var(--mono,ui-monospace,monospace);word-break:break-all}
+.zl-btn:disabled{opacity:.6}
