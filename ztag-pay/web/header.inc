@@ -1,0 +1,3 @@
+<a class="skip" href="#main" data-i18n="ztag.skip">Vai al contenuto</a>
+<header class="top"><div class="wrap"><a class="brand" href="/pay/tag/"><i>Z</i><span>ZTag Pay <small>ZDOS1.3</small></span></a>
+<nav class="main" aria-label="Sezioni"><a href="/pay/tag/#invia" data-i18n="ztag.nav.send">Invia</a><a href="/pay/tag/#richiedi" data-i18n="ztag.nav.request">Richiedi</a><a href="/pay/tag/#dividi" data-i18n="ztag.nav.split">Dividi</a><a href="/pay/tag/#storico" data-i18n="ztag.nav.history">Storico</a><a href="/pay/tag/termini/" data-i18n="ztag.nav.terms">Termini</a><a href="https://x-zdos.it/">x-zdos.it</a></nav></div></header>

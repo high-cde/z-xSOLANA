@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="it">
+<head>
+{{HEAD}}
+<title>ZTag Pay · pagamenti tra persone con il tuo $tag · ZDOS1.3</title>
+<meta name="description" content="Manda, chiedi e dividi pagamenti in USDC o SOL con un $tag legato al tuo wallet Solana. Non custodial: firmi tu ogni pagamento, nessuna commissione ZDOS1.3.">
+<link rel="canonical" href="https://x-zdos.it/pay/tag/">
+<meta property="og:title" content="ZTag Pay · ZDOS1.3">
+<meta property="og:description" content="Manda, chiedi e dividi pagamenti in USDC o SOL con un $tag legato al tuo wallet. Non custodial.">
+<meta property="og:url" content="https://x-zdos.it/pay/tag/">
+<script src="/firma/firma.js" defer></script>
+<script src="/pay/tag/ztag-core.js?v=2" defer></script>
+<script src="/pay/tag/ztag-app.js?v=2" defer></script>
+</head>
+<body>
+{{HEADER}}
+<main id="main" class="wrap">
+<section class="hero">
+<h1 data-i18n="ztag.hero.title">Paga una persona con il suo <span>$tag</span></h1>
+<p data-i18n="ztag.hero.lead">Un nome breve legato al tuo wallet Solana. Mandi, chiedi e dividi pagamenti in USDC o SOL con un link o un QR. Ogni pagamento lo firmi tu nel wallet.</p>
+</section>
+
+<p class="notice" role="note"><b data-i18n="ztag.notice.title">Interfaccia non custodial.</b> <span data-i18n="ztag.notice.text">ZDOS1.3 non tiene fondi né chiavi, non mostra saldi e non offre conti in euro, carte o rendimenti. I pagamenti vanno direttamente da wallet a wallet sulla rete Solana e non si possono annullare. Nessuna commissione ZDOS1.3.</span> <a href="/pay/tag/termini/" data-i18n="ztag.notice.link">Termini</a></p>
+
+<section id="account" aria-labelledby="h-acc" class="card zt-card">
+<h2 id="h-acc" data-i18n="ztag.acc.title">Il tuo $tag</h2>
+<div id="zt-account" aria-live="polite"><p class="small" data-i18n="ztag.loading">Caricamento…</p></div>
+</section>
+
+<div class="zt-tabs" role="tablist" aria-label="Funzioni">
+<button role="tab" id="t-invia" aria-controls="invia" aria-selected="true" data-i18n="ztag.nav.send">Invia</button>
+<button role="tab" id="t-richiedi" aria-controls="richiedi" aria-selected="false" data-i18n="ztag.nav.request">Richiedi</button>
+<button role="tab" id="t-dividi" aria-controls="dividi" aria-selected="false" data-i18n="ztag.nav.split">Dividi</button>
+<button role="tab" id="t-storico" aria-controls="storico" aria-selected="false" data-i18n="ztag.nav.history">Storico</button>
+</div>
+
+<section id="invia" role="tabpanel" aria-labelledby="t-invia" class="card zt-card zt-panel">
+<h2 data-i18n="ztag.send.title">Invia</h2>
+<form id="f-invia" autocomplete="off" novalidate>
+<label for="s-a" data-i18n="ztag.send.to">A chi: $tag, indirizzo Solana o link</label>
+<div class="zt-inline"><input id="s-a" name="a" required maxlength="200" placeholder="$nome oppure indirizzo" spellcheck="false" autocapitalize="off"><button type="button" class="btn ghost zt-small" id="s-scan" hidden data-i18n="ztag.send.scan">Scansiona QR</button></div>
+<p id="s-who" class="small" aria-live="polite"></p>
+<div class="zt-grid2">
+<div><label for="s-amt" data-i18n="ztag.field.amount">Importo</label><input id="s-amt" name="importo" inputmode="decimal" required placeholder="0,00"></div>
+<div><label for="s-tok" data-i18n="ztag.field.token">Moneta</label><select id="s-tok" name="token"><option value="USDC">USDC</option><option value="SOL">SOL</option></select></div>
+</div>
+<p id="s-eur" class="small"></p>
+<label for="s-memo" data-i18n="ztag.field.memo">Nota (solo per te, non va sulla blockchain)</label>
+<input id="s-memo" name="memo" maxlength="80">
+<button class="btn" type="submit" data-i18n="ztag.send.continue">Continua</button>
+<p id="s-st" class="zt-status" role="status"></p>
+</form>
+<div id="s-scanbox" hidden><video id="s-video" playsinline muted></video><button type="button" class="btn ghost" id="s-scanstop" data-i18n="ztag.send.scanstop">Chiudi fotocamera</button></div>
+</section>
+
+<section id="richiedi" role="tabpanel" aria-labelledby="t-richiedi" class="card zt-card zt-panel" hidden>
+<h2 data-i18n="ztag.req.title">Richiedi un pagamento</h2>
+<p class="small" data-i18n="ztag.req.lead">Crei un link e un QR con importo, nota e scadenza. Lo stato diventa «pagata» appena la transazione con il suo codice di riferimento compare sulla blockchain.</p>
+<form id="f-req" autocomplete="off" novalidate>
+<div class="zt-grid2">
+<div><label for="r-amt" data-i18n="ztag.field.amount">Importo</label><input id="r-amt" inputmode="decimal" required placeholder="0,00"></div>
+<div><label for="r-tok" data-i18n="ztag.field.token">Moneta</label><select id="r-tok"><option value="USDC">USDC</option><option value="SOL">SOL</option></select></div>
+</div>
+<p id="r-eur" class="small"></p>
+<label for="r-memo" data-i18n="ztag.req.memo">Per cosa (visibile a chi paga)</label><input id="r-memo" maxlength="80">
+<label for="r-exp" data-i18n="ztag.field.expiry">Scadenza</label>
+<select id="r-exp"><option value="1">1 ora</option><option value="24">24 ore</option><option value="168" selected>7 giorni</option><option value="720">30 giorni</option></select>
+<button class="btn" type="submit" data-i18n="ztag.req.create">Crea richiesta</button>
+<p id="r-st" class="zt-status" role="status"></p>
+</form>
+<div id="r-out"></div>
+<h3 data-i18n="ztag.req.mine">Le tue richieste</h3>
+<div id="r-list" class="zt-list"><p class="small" data-i18n="ztag.needlogin">Accedi per vedere le tue richieste.</p></div>
+</section>
+
+<section id="dividi" role="tabpanel" aria-labelledby="t-dividi" class="card zt-card zt-panel" hidden>
+<h2 data-i18n="ztag.split.title">Dividi un conto</h2>
+<p class="small" data-i18n="ztag.split.lead">Indica il totale e le persone con il loro $tag: ognuna riceve una richiesta con la sua quota, e vedi chi ha pagato in tempo reale. La tua quota non va inserita.</p>
+<form id="f-split" autocomplete="off" novalidate>
+<label for="d-title" data-i18n="ztag.split.what">Titolo</label><input id="d-title" maxlength="60" placeholder="Cena di venerdì">
+<div class="zt-grid2">
+<div><label for="d-tot" data-i18n="ztag.split.total">Totale da dividere (te compreso)</label><input id="d-tot" inputmode="decimal" placeholder="0,00"></div>
+<div><label for="d-tok" data-i18n="ztag.field.token">Moneta</label><select id="d-tok"><option value="USDC">USDC</option><option value="SOL">SOL</option></select></div>
+</div>
+<label class="zt-check"><input type="checkbox" id="d-me" checked> <span data-i18n="ztag.split.includeme">Conta anche me nella divisione in parti uguali</span></label>
+<div id="d-people"></div>
+<div class="zt-row"><button type="button" class="btn ghost" id="d-add" data-i18n="ztag.split.add">+ Persona</button><button type="button" class="btn ghost" id="d-equal" data-i18n="ztag.split.equal">Dividi in parti uguali</button></div>
+<label for="d-exp" data-i18n="ztag.field.expiry">Scadenza</label>
+<select id="d-exp"><option value="24">24 ore</option><option value="168" selected>7 giorni</option><option value="720">30 giorni</option></select>
+<button class="btn" type="submit" data-i18n="ztag.split.create">Crea le richieste</button>
+<p id="d-st" class="zt-status" role="status"></p>
+</form>
+<h3 data-i18n="ztag.split.mine">Le tue divisioni</h3>
+<div id="d-list" class="zt-list"><p class="small" data-i18n="ztag.needlogin">Accedi per vedere le tue richieste.</p></div>
+</section>
+
+<section id="storico" role="tabpanel" aria-labelledby="t-storico" class="card zt-card zt-panel" hidden>
+<h2 data-i18n="ztag.hist.title">Storico</h2>
+<p class="small" data-i18n="ztag.hist.lead">Ultimi movimenti SOL e USDC del wallet collegato, letti dalla blockchain. Le note che aggiungi restano solo in questo browser.</p>
+<button class="btn ghost" type="button" id="h-load" data-i18n="ztag.hist.load">Carica lo storico</button>
+<div id="h-list" class="zt-list"></div>
+</section>
+
+<section aria-labelledby="h-how" class="zt-how">
+<h2 id="h-how" data-i18n="ztag.how.title">Come funziona</h2>
+<ol>
+<li data-i18n="ztag.how.1">Accedi con il wallet (Phantom, Solflare, Backpack) oppure con X, poi scegli un $tag da 3 a 20 caratteri e firmi un messaggio che lo collega al wallet. La firma non è una transazione.</li>
+<li data-i18n="ztag.how.2">La tua pagina pubblica è x-zdos.it/$tuotag: mostra nome, avatar e il pulsante Paga. Non mostra saldi.</li>
+<li data-i18n="ztag.how.3">Chi paga vede $tag, indirizzo completo e importo prima di firmare. I fondi vanno direttamente al tuo wallet: ZDOS1.3 non li tocca e non trattiene commissioni.</li>
+<li data-i18n="ztag.how.4">Vietato usare ZTag Pay per servizi sessuali, escort o attività illegali. I $tag segnalati vengono controllati e sospesi.</li>
+</ol>
+</section>
+</main>
+{{FOOTER}}
+</body>
+</html>

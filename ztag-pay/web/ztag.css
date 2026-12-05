@@ -1,0 +1,55 @@
+/* ZTag Pay · si appoggia a /pagamenti/assets/sales.css (stile ZDOS1.3 chiaro e leggero). © 2026 ZDOS1.3 */
+.zt-card{margin:18px 0}
+.zt-narrow{max-width:640px}
+label{display:block;font-weight:600;font-size:.92rem;margin:10px 0 4px}
+input,select,textarea{font:inherit;width:100%;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);min-height:44px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--vio);outline-offset:1px}
+.btn{margin-top:10px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line2);box-shadow:none}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.zt-small{width:auto;display:inline-block;min-height:40px;padding:8px 12px;margin-top:0}
+.zt-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.zt-row .btn{width:auto;flex:1 1 140px}
+.zt-inline{display:flex;gap:8px;align-items:center}.zt-inline input{flex:1}
+.zt-dollar span{font-weight:700;font-size:1.2rem;color:var(--vio)}
+.zt-grid2{display:grid;grid-template-columns:1fr 120px;gap:10px}
+.zt-status{min-height:1.4em;margin:8px 0 0;color:var(--mut);font-size:.93rem}.zt-status.ok{color:var(--ok)}.zt-status.err,.zt-err{color:var(--rose)}
+.zt-link{background:none;border:0;color:var(--vio);font:inherit;cursor:pointer;text-decoration:underline;padding:4px}
+.zt-tabs{display:flex;gap:6px;overflow-x:auto;margin:18px 0 0;padding-bottom:2px}
+.zt-tabs button{font:inherit;font-weight:600;border:1px solid var(--line2);background:#fff;color:var(--mut);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px;white-space:nowrap}
+.zt-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.zt-panel[hidden]{display:none}
+.zt-me{display:flex;gap:12px;align-items:center;margin:6px 0 4px;word-break:break-all}
+.zt-av{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:var(--grad);color:#fff;display:inline-grid;place-items:center;font-weight:700}
+.zt-avl{width:88px;height:88px;font-size:2rem}
+.zt-big{font-size:1.35rem;font-weight:700;letter-spacing:-.01em}
+.zt-addr{word-break:break-all;font-family:var(--mono);font-size:.86rem;background:#f4f0fc;border-radius:6px;padding:2px 6px}
+code{font-family:var(--mono);font-size:.88em}
+.zt-list{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.zt-item{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.zt-hist .zt-note{flex:1 1 100%;min-height:36px;padding:6px 10px;font-size:.88rem}
+.zt-in{color:var(--ok)}.zt-out{color:var(--ink)}.zt-failed{opacity:.6}
+.zt-badge{display:inline-block;font-size:.74rem;font-weight:600;letter-spacing:.03em;border-radius:999px;padding:2px 8px;background:#efe9fb;color:#4b3a78}
+.zt-aperta{background:var(--gold-l);color:var(--warn)}.zt-pagata{background:#e9f8f1;color:#0b6a4d}.zt-scaduta,.zt-annullata{background:#f3f1f6;color:#6b6283}
+.zt-person{display:grid;grid-template-columns:1fr 110px 36px;gap:6px;margin:6px 0;align-items:center}
+.zt-check{display:flex;gap:8px;align-items:center;font-weight:500}.zt-check input{width:auto;min-height:0}
+.zt-qr{display:block;margin:10px auto;border:1px solid var(--line);border-radius:12px;background:#fff;max-width:100%;height:auto}
+.zt-reqout{border-top:1px solid var(--line);margin-top:12px;padding-top:8px;text-align:center}
+.zt-modal{position:fixed;inset:0;z-index:80;background:rgba(29,18,51,.45);display:flex;align-items:flex-end;justify-content:center;padding:10px}
+@media(min-width:700px){.zt-modal{align-items:center}}
+.zt-sheet{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:18px;max-height:92vh;overflow:auto;box-shadow:0 20px 60px -20px rgba(29,18,51,.5)}
+.zt-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:8px 0}.zt-dl dt{color:var(--mut);font-size:.88rem}.zt-dl dd{margin:0;overflow-wrap:anywhere}
+.zt-warn{background:var(--gold-l);border:1px solid #f1deb3;color:var(--warn);border-radius:12px;padding:8px 10px 8px 26px;font-size:.9rem}
+.zt-profile{align-items:center;text-align:center}.zt-profile form{width:100%;text-align:left}.zt-profile details{width:100%;text-align:left}
+.zt-ptag{margin:6px 0 0;font-size:clamp(1.6rem,7vw,2.2rem)}
+.zt-pname{margin:0;font-weight:600}
+.zt-pre{white-space:pre-wrap;word-break:break-all;background:#f7f4fd;border-radius:10px;padding:10px;font-size:.8rem}
+.zt-progress{font-size:1.1rem}
+.zt-devnet{border-color:#c9d8ff;background:#eef3ff;color:#23408e}
+.zt-how ol{padding-left:1.2em}.zt-how li{margin:6px 0;color:#2b2144}
+.zt-login .btn{max-width:420px}
+.zt-login [data-firma-wallets]{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.zt-login .fm-wbtn{font:inherit;font-weight:600;border:1px solid var(--line2);background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer}
+.zt-login .fm-status{margin:6px 0;color:var(--mut)}.zt-login .fm-status.fm-ok{color:var(--ok)}.zt-login .fm-status.fm-err{color:var(--rose)}
+#s-scanbox video{width:100%;border-radius:12px;margin-top:10px}
+.kick{text-transform:uppercase;letter-spacing:.08em;font-size:.74rem;color:var(--mut);margin:0}
+.zt-foot-note{margin-top:18px}

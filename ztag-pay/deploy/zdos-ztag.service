@@ -1,0 +1,32 @@
+[Unit]
+Description=ZTag Pay · $tag e pagamenti tra persone su Solana, interfaccia non custodial (127.0.0.1:8947). Nessuna chiave, nessun saldo, nessuna commissione
+After=network-online.target zdos-firma.service zdos-x-auth.service
+
+[Service]
+Type=simple
+User=zdosztag
+Group=zdosztag
+WorkingDirectory=/opt/zdos-ztag
+Environment=PORT=8947
+Environment=ZTAG_CONF=/etc/zdos-ztag
+Environment=ZTAG_DATA=/var/lib/zdos-ztag
+Environment=FIRMA_URL=http://127.0.0.1:8905
+Environment=XAUTH_URL=http://127.0.0.1:8930
+ExecStart=/opt/node22/bin/node --disable-warning=ExperimentalWarning /opt/zdos-ztag/server.mjs
+Restart=on-failure
+RestartSec=5
+StateDirectory=zdos-ztag
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryMax=250M
+CPUQuota=30%
+
+[Install]
+WantedBy=multi-user.target
