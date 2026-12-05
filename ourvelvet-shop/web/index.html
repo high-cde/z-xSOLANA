@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Velvet Shop · OurVelvet</title>
+<meta name="description" content="Velvet Shop: il negozio dei creator di OurVelvet. Suoni, immagini, PDF e preset digitali, con download sicuro dopo l'acquisto.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#14060d">
+<link rel="stylesheet" href="/ov-agents/gioco.css?v=1">
+<link rel="stylesheet" href="/shop/shop.css?v=2">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<main class="g-wrap" id="vs">
+  <header class="g-top">
+    <a class="g-home" href="/">← OurVelvet</a>
+    <span class="g-tag">18+ · safeword ROSSO</span>
+  </header>
+  <nav class="vs-nav" aria-label="Velvet Shop">
+    <a href="/shop/" data-k="shop">Shop</a>
+    <a href="/shop/vendi/" data-k="vendi">Vendi</a>
+    <a href="/shop/libreria/" data-k="libreria">Libreria</a>
+    <a href="/shop/termini/" data-k="termini">Regole</a>
+  </nav>
+
+  <section class="g-hero">
+    <p class="g-eye">OurVelvet · Velvet Shop</p>
+    <h1>Il negozio dei creator, file digitali in un tocco</h1>
+    <p>Suoni da Z-Sound, immagini da Atelier, PDF, preset e archivi. Paghi, e il file è tuo nella libreria.</p>
+    <div class="vs-cta"><a class="vs-btn" href="/shop/vendi/">⚡ Vendi in 60 secondi</a><a class="vs-btn alt" href="/shop/libreria/">La mia libreria</a></div>
+  </section>
+  <div class="vs-line" id="vsStatus"><span>VELVET SHOP // <b>FILE DIGITALI</b></span><span>CARTA: <b id="stCard">…</b></span><span>SOLANA PAY: <b id="stSol">…</b></span></div>
+  <div class="vs-filters" role="group" aria-label="Filtra per tipo">
+    <button type="button" class="vs-chip" data-t="" aria-pressed="true">Tutto</button>
+    <button type="button" class="vs-chip" data-t="audio" aria-pressed="false">🎧 Audio</button>
+    <button type="button" class="vs-chip" data-t="immagine" aria-pressed="false">🖼️ Immagini</button>
+    <button type="button" class="vs-chip" data-t="pdf" aria-pressed="false">📄 PDF</button>
+    <button type="button" class="vs-chip" data-t="preset" aria-pressed="false">🎛️ Preset</button>
+    <button type="button" class="vs-chip" data-t="zip" aria-pressed="false">🗂️ ZIP</button>
+  </div>
+  <label class="vs-hide" for="q">Cerca</label>
+  <input class="vs-in" id="q" type="search" placeholder="Cerca per titolo, tag o @creator" maxlength="60" autocomplete="off">
+  <div class="vs-grid" id="grid" aria-live="polite"></div>
+  <p class="vs-empty" id="empty" hidden>Ancora nessun prodotto qui. I primi creator stanno preparando i loro file.</p>
+  <section class="g-card">
+    <h2>Come funziona</h2>
+    <ul class="vs-rules">
+      <li><b>Compri</b> con la firma del wallet (nessuna spesa per accedere) e trovi i file nella tua <a href="/shop/libreria/">libreria</a>.</li>
+      <li><b>Vendi</b>: carichi il file, scegli il prezzo, lo staff controlla e lo pubblica.</li>
+      <li><b>Paghi</b> con carta (prodotti ZDOS1.3) oppure con Solana Pay, che manda i soldi direttamente al wallet del creator (in attesa di conferma).</li>
+      <li>Solo maggiorenni. Niente servizi sessuali, escort o incontri a pagamento. <a href="/shop/termini/">Regole complete</a>.</li>
+    </ul>
+  </section>
+  <footer class="vs-foot">Velvet Shop di OurVelvet · prodotti digitali di creator maggiorenni · niente servizi sessuali né incontri a pagamento<br>
+  <a href="/shop/termini/">Termini dello Shop</a> · <a href="/termini/">Termini OurVelvet</a> · <a href="/privacy/">Privacy</a><br>© 2026 ZDOS1.3 · P.IVA 11040550961</footer>
+</main>
+<script src="/shop/shop.js?v=2"></script>
+<script src="/shop/home.js?v=2"></script>
+</body>
+</html>

@@ -31,7 +31,7 @@ async function stripe(key, apiPath, params, idemKey) {
   if (idemKey) headers["Idempotency-Key"] = idemKey + ":" + Math.floor(Date.now() / 3600000);
   const r = await fetch("https://api.stripe.com" + apiPath, { method: "POST", headers, body, signal: AbortSignal.timeout(15000) });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error("stripe " + r.status + " " + (j && j.error && (j.error.code || j.error.type) || "errore"));
+  if (!r.ok) throw new Error("stripe " + r.status + " " + (j && j.error && (j.error.code || j.error.type) || "errore") + (j && j.error && j.error.message ? " · " + String(j.error.message).slice(0, 160) : ""));
   return j;
 }
 // La sessione wallet la valida zdos-firma (nessun segreto condiviso): si inoltrano solo cookie e host.

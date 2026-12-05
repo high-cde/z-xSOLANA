@@ -1,0 +1,13 @@
+{
+  "name": "zdos-shop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Velvet Shop · negozio creator di OurVelvet (prodotti digitali). © 2026 ZDOS1.3",
+  "type": "module",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.98.0",
+    "qrcode": "^1.5.4"
+  }
+}

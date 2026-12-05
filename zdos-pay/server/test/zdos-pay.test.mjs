@@ -266,3 +266,42 @@ test("pro: checkout.session.completed su link Pro con wallet attiva il Pro; dupl
   assert.equal(bad.status, 400);
   srv.close();
 });
+
+// ---------- Velvet Shop (sessioni interne + webhook) ----------
+test("shop: sessione solo da localhost, importo verificato dal webhook, stato interno", async () => {
+  const c = await setup();
+  const base = `http://127.0.0.1:${c.port}`;
+  // da nginx (x-real-ip) -> 404
+  let r = await fetch(base + "/api/pay/internal/shop/session", { method: "POST", headers: { "x-real-ip": "1.2.3.4" }, body: JSON.stringify({ order: "abcdefghij", importo_cent: 500, nome: "x" }) });
+  assert.equal(r.status, 404);
+  // parametri non validi
+  r = await fetch(base + "/api/pay/internal/shop/session", { method: "POST", body: JSON.stringify({ order: "abc", importo_cent: 10 }) });
+  assert.equal(r.status, 400);
+  r = await fetch(base + "/api/pay/internal/shop/session", { method: "POST", body: JSON.stringify({ order: "abcdefghij", importo_cent: 499, nome: "Pack suoni" }) });
+  const j = await r.json();
+  assert.equal(j.ok, true);
+  const call = c.calls.at(-1);
+  assert.equal(call.params.mode, "payment");
+  assert.equal(call.params.client_reference_id, "abcdefghij");
+  assert.equal(call.params.line_items[0].price_data.unit_amount, 499);
+  assert.match(call.params.success_url, /^https:\/\/x-zdos\.it\/pagamenti\/esito\//);
+  assert.equal(call.params.payment_intent_data.transfer_data, undefined);
+  let st = await (await fetch(base + "/api/pay/internal/shop/status?order=abcdefghij")).json();
+  assert.equal(st.stato, "in_attesa");
+  async function post(ev) {
+    const body = JSON.stringify(ev);
+    const rr = await fetch(base + "/api/pay/stripe/webhook", { method: "POST", headers: { "stripe-signature": signForTest(body, SECRET, T0) }, body });
+    return (await rr.json()).esito;
+  }
+  const obj = { id: j.session_id, mode: "payment", payment_status: "paid", amount_total: 400, currency: "eur", client_reference_id: "abcdefghij", metadata: { zdos_shop: "1", order: "abcdefghij" } };
+  assert.equal(await post({ id: "evt_s1", type: "checkout.session.completed", livemode: false, data: { object: obj } }), "shop_importo_non_corrispondente");
+  assert.equal(await post({ id: "evt_s2", type: "checkout.session.completed", livemode: false, data: { object: { ...obj, amount_total: 499 } } }), "shop_pagato");
+  st = await (await fetch(base + "/api/pay/internal/shop/status?order=abcdefghij")).json();
+  assert.equal(st.stato, "pagato");
+  // connect: destination charge solo con acct_ valido e fee < importo
+  r = await fetch(base + "/api/pay/internal/shop/session", { method: "POST", body: JSON.stringify({ order: "bbbbbbbbbb", importo_cent: 1000, nome: "x", connect: { destination: "acct_1234567890AB", application_fee_cent: 100 } }) });
+  assert.equal((await r.json()).ok, true);
+  assert.equal(c.calls.at(-1).params.payment_intent_data.transfer_data.destination, "acct_1234567890AB");
+  assert.equal(c.calls.at(-1).params.payment_intent_data.application_fee_amount, 100);
+  c.close();
+});

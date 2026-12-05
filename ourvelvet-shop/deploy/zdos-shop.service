@@ -1,0 +1,32 @@
+[Unit]
+Description=Velvet Shop di OurVelvet · negozio creator, prodotti digitali (127.0.0.1:8925). Carta solo via zdos-pay, Solana Pay non custodial
+After=network-online.target zdos-firma.service zdos-pay.service
+
+[Service]
+Type=simple
+User=zdosshop
+Group=zdosshop
+WorkingDirectory=/opt/zdos-shop
+Environment=PORT=8925
+Environment=SHOP_CONF=/etc/zdos-shop
+Environment=SHOP_DATA=/var/lib/zdos-shop
+Environment=FIRMA_URL=http://127.0.0.1:8905
+Environment=PAY_URL=http://127.0.0.1:8921
+ExecStart=/opt/node22/bin/node --disable-warning=ExperimentalWarning /opt/zdos-shop/server.mjs
+Restart=on-failure
+RestartSec=5
+StateDirectory=zdos-shop
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryMax=300M
+CPUQuota=30%
+
+[Install]
+WantedBy=multi-user.target

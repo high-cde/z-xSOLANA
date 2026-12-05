@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Moderazione Shop · OurVelvet (staff)</title>
+<link rel="stylesheet" href="../admin.css?v=1">
+<link rel="stylesheet" href="shop-admin.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div><b>Velvet Shop</b> · moderazione staff · <a href="../">← Creator</a></div>
+  <div class="stats" id="stats">…</div>
+</header>
+<main>
+  <p class="rule">Regole Shop: solo adulti e consenso (safeword <b>ROSSO</b>). Vietati servizi sessuali, escort e incontri a pagamento; niente minori o personaggi dall'aspetto minorenne; niente materiale di terzi senza diritti; niente contenuti espliciti in copertine e descrizioni; niente promesse di rendimento. Scarica e apri il file prima di approvare. In caso di dubbio, rifiuta.</p>
+  <nav class="tabs"><button data-t="coda" class="on">Coda prodotti</button><button data-t="ordini">Ordini e pagamenti</button><button data-t="creator">Creator</button></nav>
+  <section id="t-coda"><div class="grid" id="coda"></div><p class="empty" id="codaEmpty" hidden>Nessun prodotto in revisione.</p>
+    <h3>Ultime decisioni</h3><table><thead><tr><th>Quando</th><th>Prodotto</th><th>Creator</th><th>Stato</th><th>Nota</th></tr></thead><tbody id="rec"></tbody></table></section>
+  <section id="t-ordini" hidden><p class="rule" id="cfg"></p>
+    <h3>Registro pagamenti (per creator)</h3><table><thead><tr><th>Creator</th><th>Metodo</th><th>Stato</th><th>Vendite</th><th>Lordo</th><th>Commissione</th><th>Netto</th></tr></thead><tbody id="led"></tbody></table>
+    <h3>Ultimi ordini</h3><table><thead><tr><th>Quando</th><th>Ordine</th><th>Prodotto</th><th>Creator</th><th>Metodo</th><th>Importo</th><th>Stato</th></tr></thead><tbody id="ord"></tbody></table></section>
+  <section id="t-creator" hidden><table><thead><tr><th>Handle</th><th>Nome</th><th>Pubblicati</th><th>Stato</th><th></th></tr></thead><tbody id="cre"></tbody></table></section>
+</main>
+<div class="toast" id="toast"></div>
+<script src="shop-admin.js?v=1"></script>
+</body>
+</html>

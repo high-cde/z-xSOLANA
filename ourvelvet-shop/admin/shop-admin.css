@@ -1,0 +1,5 @@
+/* Velvet Shop · moderazione staff (estende admin.css) · © 2026 ZDOS1.3 */
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 18px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}
+h3{margin:18px 0 6px;font-size:15px}.item .ph{width:100%;aspect-ratio:1;display:grid;place-items:center;background:#000;font-size:40px}
+.item textarea{width:100%;min-height:54px;background:#0b0614;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px;font:inherit;font-size:13px}
+.mono{font-family:ui-monospace,monospace;font-size:11px;word-break:break-all;color:var(--mut)}a{color:var(--gold)}

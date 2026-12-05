@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vendi · Velvet Shop</title>
+<meta name="description" content="Apri il tuo negozio su Velvet Shop e vendi file digitali in pochi passaggi.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14060d">
+<link rel="stylesheet" href="/ov-agents/gioco.css?v=1">
+<link rel="stylesheet" href="/shop/shop.css?v=2">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<main class="g-wrap" id="vs">
+  <header class="g-top">
+    <a class="g-home" href="/">← OurVelvet</a>
+    <span class="g-tag">18+ · safeword ROSSO</span>
+  </header>
+  <nav class="vs-nav" aria-label="Velvet Shop">
+    <a href="/shop/" data-k="shop">Shop</a>
+    <a href="/shop/vendi/" data-k="vendi">Vendi</a>
+    <a href="/shop/libreria/" data-k="libreria">Libreria</a>
+    <a href="/shop/termini/" data-k="termini">Regole</a>
+  </nav>
+
+  <section class="g-hero"><p class="g-eye">Velvet Shop · Vendi</p><h1>Vendi in 60 secondi</h1><p>File, titolo, prezzo. Il resto lo puoi aggiungere dopo.</p></section>
+  <section class="g-card" id="login" hidden><h2>Accedi con il wallet</h2>
+    <p>Il tuo negozio è legato al wallet che firma. Firma di accesso: <b>non è una transazione</b> e non muove fondi.</p>
+    <div id="firmaBox"></div>
+  </section>
+  <section class="g-card" id="onb" hidden><h2>Apri il tuo negozio</h2>
+    <form id="onbForm" autocomplete="off">
+      <label class="vs-lab" for="oHandle">Handle (indirizzo del negozio)</label>
+      <input class="vs-in" id="oHandle" required minlength="3" maxlength="24" pattern="[a-z0-9_]{3,24}" placeholder="es. luna_suoni">
+      <small class="ova-note">Il negozio sarà su ourvelvet.online/shop/@<span id="oPrev">handle</span></small>
+      <label class="vs-lab" for="oNome">Nome visibile</label>
+      <input class="vs-in" id="oNome" maxlength="40" placeholder="Come vuoi apparire">
+      <label class="vs-lab" for="oBio">Bio (facoltativa)</label>
+      <textarea class="vs-ta" id="oBio" maxlength="400" placeholder="Cosa crei, in due righe"></textarea>
+      <label class="vs-lab" for="oPay">Wallet Solana per ricevere i pagamenti</label>
+      <input class="vs-in vs-mono" id="oPay" maxlength="44" placeholder="indirizzo pubblico Solana">
+      <small class="ova-note">Con Solana Pay chi compra paga direttamente questo wallet. Puoi cambiarlo quando vuoi.</small>
+      <h2 class="vs-lab">Regole dello Shop</h2>
+      <ul class="vs-rules" id="oRules"></ul>
+      <label class="vs-check"><input type="checkbox" id="oOk" required><span>Ho 18 anni o più, accetto le regole e i <a href="/shop/termini/">termini dello Shop</a>.</span></label>
+      <button class="vs-btn vs-wide" type="submit">Apri il negozio</button>
+    </form>
+  </section>
+  <section id="dash" hidden>
+    <div class="vs-store g-card"><div class="vs-av" id="dAv">V</div><div><b id="dName"></b><br><a id="dLink" href="#"></a><br><small class="ova-note" id="dPay"></small></div></div>
+    <nav class="vs-tabs" role="tablist" aria-label="Il tuo negozio">
+      <button type="button" class="on" data-p="nuovo">＋ Nuovo</button>
+      <button type="button" data-p="prodotti">Prodotti</button>
+      <button type="button" data-p="codici">Codici sconto</button>
+      <button type="button" data-p="vendite">Vendite</button>
+      <button type="button" data-p="profilo">Profilo</button>
+    </nav>
+    <section class="vs-pane g-card" id="p-nuovo">
+      <div class="vs-steps"><span class="on" id="s1">1 · File</span><span id="s2">2 · Titolo e prezzo</span><span id="s3">3 · Invia</span></div>
+      <form id="pf" autocomplete="off">
+        <input type="hidden" id="pfId">
+        <label class="vs-drop" id="drop" for="pfFile"><span aria-hidden="true">⬆️</span><b id="dropT">Tocca o trascina il file da vendere</b><small id="dropS">Audio (WAV, MP3…), immagini, PDF, preset o ZIP</small><input type="file" id="pfFile"></label>
+        <label class="vs-lab" for="pfTitolo">Titolo</label>
+        <input class="vs-in" id="pfTitolo" required minlength="3" maxlength="80" placeholder="es. 12 loop ambient in Do minore">
+        <div class="vs-row">
+          <div><label class="vs-lab" for="pfPrezzo">Prezzo (€)</label><input class="vs-in" id="pfPrezzo" inputmode="decimal" placeholder="0 = gratis" value="0"></div>
+          <div><label class="vs-lab" for="pfQta">Quantità</label><input class="vs-in" id="pfQta" inputmode="numeric" placeholder="illimitata"></div>
+        </div>
+        <label class="vs-check"><input type="checkbox" id="pfPwyw"><span>Prezzo libero: chi compra può pagare di più (il prezzo diventa il minimo)</span></label>
+        <details><summary class="vs-lab">Copertina, descrizione e tag (facoltativi)</summary>
+          <label class="vs-lab" for="pfCover">Copertina (PNG, JPG o WebP, max 2 MB, niente contenuti espliciti)</label>
+          <input class="vs-in" type="file" id="pfCover" accept="image/png,image/jpeg,image/webp">
+          <label class="vs-lab" for="pfDesc">Descrizione</label>
+          <textarea class="vs-ta" id="pfDesc" maxlength="2000" placeholder="Cosa c'è dentro, formato, licenza d'uso"></textarea>
+          <label class="vs-lab" for="pfTags">Tag (separati da virgola)</label>
+          <input class="vs-in" id="pfTags" maxlength="200" placeholder="ambient, loop, 120bpm">
+        </details>
+        <label class="vs-check"><input type="checkbox" id="pfOk" required><span>Il file è mio o ne ho i diritti e rispetta le regole dello Shop.</span></label>
+        <div class="vs-bar" id="bar" hidden><i id="barI"></i></div>
+        <div class="vs-cta"><button class="vs-btn" type="submit" id="pfGo">Invia in revisione</button><button class="vs-btn alt" type="button" id="pfDraft">Salva bozza</button><button class="vs-btn alt vs-hide" type="button" id="pfReset">Annulla modifica</button></div>
+        <p class="ova-note">Lo staff controlla ogni prodotto prima della pubblicazione. Suoni da <a href="/creator/z-sound/">Z-Sound</a> e immagini da <a href="/creator/atelier/">Atelier</a>: esportali e caricali qui.</p>
+      </form>
+    </section>
+    <section class="vs-pane g-card" id="p-prodotti" hidden><h2>I tuoi prodotti</h2><div class="vs-list" id="myList"></div><p class="vs-empty" id="myEmpty" hidden>Ancora nessun prodotto.</p></section>
+    <section class="vs-pane g-card" id="p-codici" hidden><h2>Codici sconto</h2>
+      <form id="cf" autocomplete="off">
+        <div class="vs-row"><div><label class="vs-lab" for="cCode">Codice</label><input class="vs-in" id="cCode" required maxlength="20" placeholder="LANCIO"></div><div><label class="vs-lab" for="cPct">Sconto %</label><input class="vs-in" id="cPct" required inputmode="numeric" placeholder="20"></div></div>
+        <div class="vs-row"><div><label class="vs-lab" for="cMax">Utilizzi massimi</label><input class="vs-in" id="cMax" inputmode="numeric" placeholder="illimitati"></div><div><label class="vs-lab" for="cProd">Prodotto</label><select class="vs-sel" id="cProd"><option value="">Tutti i miei prodotti</option></select></div></div>
+        <div class="vs-cta"><button class="vs-btn" type="submit">Crea codice</button></div>
+      </form>
+      <div class="vs-list" id="cList"></div>
+    </section>
+    <section class="vs-pane g-card" id="p-vendite" hidden><h2>Vendite e pagamenti</h2>
+      <div class="vs-kv" id="kv"></div>
+      <p class="ova-note" id="payNote"></p>
+      <div class="vs-list" id="sList"></div><p class="vs-empty" id="sEmpty" hidden>Nessuna vendita per ora.</p>
+    </section>
+    <section class="vs-pane g-card" id="p-profilo" hidden><h2>Profilo del negozio</h2>
+      <form id="prf" autocomplete="off">
+        <label class="vs-lab" for="rNome">Nome visibile</label><input class="vs-in" id="rNome" maxlength="40">
+        <label class="vs-lab" for="rBio">Bio</label><textarea class="vs-ta" id="rBio" maxlength="400"></textarea>
+        <label class="vs-lab" for="rPay">Wallet Solana per i pagamenti</label><input class="vs-in vs-mono" id="rPay" maxlength="44">
+        <div class="vs-cta"><button class="vs-btn" type="submit">Salva</button></div>
+      </form>
+    </section>
+  </section>
+  <footer class="vs-foot">Velvet Shop di OurVelvet · prodotti digitali di creator maggiorenni · niente servizi sessuali né incontri a pagamento<br>
+  <a href="/shop/termini/">Termini dello Shop</a> · <a href="/termini/">Termini OurVelvet</a> · <a href="/privacy/">Privacy</a><br>© 2026 ZDOS1.3 · P.IVA 11040550961</footer>
+</main>
+<script src="/shop/shop.js?v=2"></script>
+<script src="/shop/vendi/vendi.js?v=2"></script>
+</body>
+</html>

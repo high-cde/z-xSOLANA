@@ -15,6 +15,10 @@ const WALLET_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const CORS_ORIGINS = new Set(["https://x-zdos.it", "https://www.x-zdos.it", "https://zdesk.x-zdos.it", "https://ourvelvet.online"]);
 const POST_ORIGINS = new Set(["https://x-zdos.it", "https://www.x-zdos.it"]); // Checkout solo da x-zdos.it, mai da ourvelvet.online
 export const RETURN_BASE = "https://x-zdos.it/verifica-metodo/"; // pagina neutra, senza collegamenti a contenuti 18+
+// Velvet Shop: anche il ritorno da Checkout è una pagina neutra di x-zdos.it, senza collegamenti a contenuti 18+.
+export const SHOP_RETURN = "https://x-zdos.it/pagamenti/esito/";
+const SHOP_URL = process.env.SHOP_URL || "http://127.0.0.1:8925";
+const ORDER_RE = /^[a-z0-9]{10}$/;
 const MAX_WEBHOOK = 256 * 1024;
 
 // ZDESK Pro: Payment Link esistenti (live, creati il 28/11) -> piano e durata. Nessun prezzo nuovo.
@@ -182,10 +186,68 @@ export function createHandler(deps) {
       db.prepare("UPDATE verifiche SET stato='verificato', verificato_il=COALESCE(verificato_il, ?), livemode=? WHERE wallet=?").run(iso(now()), ev.livemode ? 1 : 0, v.wallet);
       return "verificato";
     }
+    if (ev.type === "checkout.session.completed" && obj.mode === "payment" && obj.metadata && obj.metadata.zdos_shop === "1") return shopPaid(ev, obj);
     if (ev.type === "checkout.session.completed" && (obj.mode === "payment" || obj.mode === "subscription")) return proPurchase(ev, obj);
     if (ev.type === "invoice.paid" && obj.subscription) return proRenew(ev, obj);
     if (ev.type === "customer.subscription.deleted" && obj.id) return proCancel(obj);
     return "ignorato"; // altri eventi (es. acquisti xCLOUD/social da Payment Link) non toccano i dati
+  }
+
+  // ---- Velvet Shop (solo chiamate interne da zdos-shop su 127.0.0.1) ----
+  function shopPaid(ev, obj) {
+    const r = db.prepare("SELECT * FROM shop_pagamenti WHERE session_id=?").get(obj.id);
+    if (!r) return "shop_sessione_sconosciuta";
+    if (obj.payment_status !== "paid") return "shop_in_attesa_pagamento";
+    if (Number(obj.amount_total) !== r.importo_cent || String(obj.currency).toLowerCase() !== "eur" || obj.client_reference_id !== r.order_id) return "shop_importo_non_corrispondente";
+    db.prepare("UPDATE shop_pagamenti SET stato='pagato', pagato_il=?, livemode=? WHERE session_id=?").run(iso(now()), ev.livemode ? 1 : 0, obj.id);
+    return "shop_pagato";
+  }
+  function notifyShop(orderId) {
+    fetch(SHOP_URL + "/internal/stripe-paid", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ order: orderId }), signal: AbortSignal.timeout(8000) })
+      .catch((e) => log("notifica shop non riuscita:", String(e && e.message).slice(0, 120)));
+  }
+  async function shopSession(req, res) {
+    const rk = restrictedKey();
+    if (!rk) return send(res, 503, { ok: false, errore: "chiave mancante" });
+    let b; try { b = JSON.parse((await readBody(req, 4096)).toString("utf8")); } catch { return send(res, 400, { ok: false, errore: "json non valido" }); }
+    const order = String(b.order || ""), cents = Number(b.importo_cent);
+    if (!ORDER_RE.test(order) || !Number.isInteger(cents) || cents < 50 || cents > 50000) return send(res, 400, { ok: false, errore: "parametri non validi" });
+    const nome = String(b.nome || "").replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, 80) || "Contenuto digitale";
+    const params = {
+      mode: "payment", locale: "it", client_reference_id: order,
+      // niente payment_method_types: Stripe non lo accetta più su Checkout; i metodi si scelgono dalla dashboard
+      // oggetto con chiave "0" (non array): flatten() codifica cosi line_items[0][...]
+      line_items: { 0: { quantity: 1, price_data: { currency: "eur", unit_amount: cents, product_data: { name: "ZDOS1.3 · contenuto digitale: " + nome } } } },
+      success_url: SHOP_RETURN + "?o=" + order + "&esito=ok",
+      cancel_url: SHOP_RETURN + "?o=" + order + "&esito=annullato",
+      expires_at: Math.floor(now() / 1000) + 31 * 60,
+      metadata: { zdos_shop: "1", order },
+      payment_intent_data: { description: "ZDOS1.3 · ordine " + order, metadata: { zdos_shop: "1", order } },
+    };
+    const c = b.connect;
+    if (c) { // Stripe Connect (destination charge): usato solo quando doc avrà attivato Connect
+      if (!/^acct_[A-Za-z0-9]{8,40}$/.test(String(c.destination || "")) || !Number.isInteger(c.application_fee_cent) || c.application_fee_cent < 0 || c.application_fee_cent >= cents) return send(res, 400, { ok: false, errore: "connect non valido" });
+      params.payment_intent_data.application_fee_amount = c.application_fee_cent;
+      params.payment_intent_data.transfer_data = { destination: c.destination };
+    }
+    try {
+      const cs = await stripe(rk, "/v1/checkout/sessions", params, "shop-" + order);
+      db.prepare("INSERT OR REPLACE INTO shop_pagamenti (session_id, order_id, importo_cent, stato, creato_il, livemode) VALUES (?,?,?, 'in_attesa', ?, ?)").run(cs.id, order, cents, iso(now()), cs.livemode ? 1 : 0);
+      return send(res, 200, { ok: true, url: cs.url, session_id: cs.id, livemode: !!cs.livemode });
+    } catch (e) {
+      log("shop/session errore:", String(e && e.message).slice(0, 200));
+      return send(res, 502, { ok: false, errore: "stripe: " + String(e && e.message).slice(0, 80) });
+    }
+  }
+  async function shopExpire(req, res) {
+    const rk = restrictedKey();
+    let b; try { b = JSON.parse((await readBody(req, 2048)).toString("utf8")); } catch { return send(res, 400, { ok: false }); }
+    const sid = String(b.session_id || "");
+    const r = db.prepare("SELECT * FROM shop_pagamenti WHERE session_id=?").get(sid);
+    if (!r || !rk) return send(res, 404, { ok: false });
+    try { await stripe(rk, "/v1/checkout/sessions/" + sid + "/expire", {}); } catch (e) { return send(res, 502, { ok: false, errore: String(e.message).slice(0, 80) }); }
+    db.prepare("UPDATE shop_pagamenti SET stato='scaduto' WHERE session_id=? AND stato='in_attesa'").run(sid);
+    return send(res, 200, { ok: true });
   }
 
   // ---- ZDESK Pro ----
@@ -269,6 +331,7 @@ export function createHandler(deps) {
       if (Number(ins.changes) === 0) { db.exec("COMMIT"); return send(res, 200, { ok: true, duplicato: true }); }
       const esito = applyEvent(ev);
       db.exec("COMMIT");
+      if (esito === "shop_pagato") notifyShop(ev.data.object.client_reference_id);
       return send(res, 200, { ok: true, esito });
     } catch (e) {
       try { db.exec("ROLLBACK"); } catch {}
@@ -300,6 +363,16 @@ export function createHandler(deps) {
         const w = url.searchParams.get("wallet") || "";
         if (!WALLET_RE.test(w)) return send(res, 400, { ok: false });
         return send(res, 200, { ok: true, wallet: w, ...proOf(w) });
+      }
+      if (p.startsWith("/api/pay/internal/shop/")) { // solo da localhost (nginx risponde 404 su /api/pay/internal/)
+        if (!isInternal(req)) return send(res, 404, { ok: false });
+        if (m === "POST" && p === "/api/pay/internal/shop/session") return await shopSession(req, res);
+        if (m === "POST" && p === "/api/pay/internal/shop/expire") return await shopExpire(req, res);
+        if (m === "GET" && p === "/api/pay/internal/shop/status") {
+          const r = db.prepare("SELECT session_id, importo_cent, stato, pagato_il FROM shop_pagamenti WHERE order_id=?").get(url.searchParams.get("order") || "");
+          return send(res, 200, r ? { ok: true, ...r } : { ok: true, stato: "sconosciuto" });
+        }
+        return send(res, 404, { ok: false });
       }
       if (m === "GET" && p === "/api/pay/internal/eligible") { // solo da localhost (nginx non lo espone)
         if (!isInternal(req)) return send(res, 404, { ok: false });
