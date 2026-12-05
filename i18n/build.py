@@ -26,7 +26,7 @@ def page_text(cfg, live):
     t2=html.unescape(t)
     t2=t2.replace("\\'","'").replace('\\"','"')
     return norm(re.sub(r'<[^>]+>',' ',t2))+' '+norm(re.sub(r'<[^>]+>','',t2))+' '+norm(t2)
-KEYDICTS={'zd-app':('dia.',),'ov-shop':('shop.',),'ov-common':('dia.','shop.'),'xz-ztag':('ztag.',)}
+KEYDICTS={'zd-app':('dia.',),'ov-shop':('shop.',),'xz-ztag':('ztag.',)}
 def build(site, cfgf, collectf, outdir):
     C=json.load(open(cfgf)); live=C.get('live',ROOT+'/live')
     col=json.load(open(collectf)) if collectf and os.path.exists(collectf) else {}

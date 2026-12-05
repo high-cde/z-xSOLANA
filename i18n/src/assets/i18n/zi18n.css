@@ -7,3 +7,4 @@
 .zi18n-sw .zi18n-dot{opacity:.4}
 .zi18n-legal{font-size:.86em;opacity:.85;margin:.4em 0 1em;padding:.5em .7em;border-left:3px solid currentColor;border-radius:2px}
 .zi18n-legal a{color:inherit;text-decoration:underline}
+@media (max-width:480px){.zi18n-sw{flex-wrap:nowrap;white-space:nowrap;flex:none}.zi18n-sw .zi18n-lb{display:none}}

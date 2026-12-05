@@ -9,3 +9,10 @@ Auto-adattamento lingua per i siti ZDOS1.3. Italiano = fonte e default; nessun s
 - Verifica: `python3 check.py pages-xz.json en-US,es-ES,fr-FR,de-DE "" 360,1280 <dir>`.
 
 Deploy: x-zdos.it `/assets/i18n/` (/var/www/x-zdos-portal/current/assets/i18n), ZDESK `/overlays/i18n/` (/opt/zdesk/public/overlays/i18n). Rollback: `/var/backups/i18n-20261205-1330/rollback.sh` (toglie il tag e gli asset; `--full` ripristina i backup).
+
+## Aggiornamento 2026-12-05 (sera)
+- OurVelvet (home, shop, ciclo, creator/atelier/z-sound, aria, radar18/invita/gioco, termini/privacy, premi): dizionari `ov-*`, tag `?v=20261205d`, asset in /var/www/ourvelvet/assets/i18n/.
+- Quiz dell'app (games-quiz.js) tradotto in `tr/xz/quiz.json` (dizionario xz-app).
+- Core: remap Intl/Date/Number, alert/confirm/prompt e showNotification tradotti, attributi dei textarea, switcher compatto su schermi stretti.
+- Rollback OV: /var/backups/i18n-20261205-1330/ov-rollback.sh (toglie i tag, asset OV, ripristina xz-app.js).
+- Non fatto: hreflang nelle sitemap, quiz tematico lato server, articoli ARIA (restano in italiano), re-deploy del core v=…d su x-zdos.it/ZDESK (restano su v=…c).

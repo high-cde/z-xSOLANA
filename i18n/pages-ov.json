@@ -1,0 +1,238 @@
+{
+ "site": "https://ourvelvet.online",
+ "live": "/workspace/i18n-20261205/live",
+ "pages": {
+  "/": {
+   "file": "/var/www/ourvelvet/index.html",
+   "dict": "ov-home",
+   "menu": "#menuDrawer",
+   "src": [
+    "/var/www/ourvelvet/index.html",
+    "/var/www/ourvelvet/assets/ov-home-restore.js",
+    "/var/www/ourvelvet/assets/ov-blockchain-menu.js",
+    "/var/www/ourvelvet/assets/ov-home-clean.js"
+   ],
+   "pos": "append"
+  },
+  "/404.html": {
+   "file": "/var/www/ourvelvet/404.html",
+   "dict": "ov-home",
+   "menu": "footer",
+   "src": [
+    "/var/www/ourvelvet/404.html"
+   ]
+  },
+  "/shop/": {
+   "file": "/var/www/ourvelvet/shop/index.html",
+   "dict": "ov-shop",
+   "menu": ".vs-foot",
+   "src": [
+    "/var/www/ourvelvet/shop/index.html",
+    "/var/www/ourvelvet/shop/shop.js",
+    "/var/www/ourvelvet/shop/home.js"
+   ]
+  },
+  "/shop/libreria/": {
+   "file": "/var/www/ourvelvet/shop/libreria/index.html",
+   "dict": "ov-shop",
+   "menu": ".vs-foot",
+   "src": [
+    "/var/www/ourvelvet/shop/libreria/index.html",
+    "/var/www/ourvelvet/shop/shop.js",
+    "/var/www/ourvelvet/shop/libreria/libreria.js"
+   ]
+  },
+  "/shop/vendi/": {
+   "file": "/var/www/ourvelvet/shop/vendi/index.html",
+   "dict": "ov-shop",
+   "menu": ".vs-foot",
+   "src": [
+    "/var/www/ourvelvet/shop/vendi/index.html",
+    "/var/www/ourvelvet/shop/shop.js",
+    "/var/www/ourvelvet/shop/vendi/vendi.js"
+   ]
+  },
+  "/shop/@zzzzz/": {
+   "file": "/var/www/ourvelvet/shop/creator.html",
+   "dict": "ov-shop",
+   "menu": ".vs-foot",
+   "src": [
+    "/var/www/ourvelvet/shop/creator.html",
+    "/var/www/ourvelvet/shop/shop.js",
+    "/var/www/ourvelvet/shop/negozio.js"
+   ]
+  },
+  "/shop/p/abcdefghij/": {
+   "file": "/var/www/ourvelvet/shop/prodotto.html",
+   "dict": "ov-shop",
+   "menu": ".vs-foot",
+   "src": [
+    "/var/www/ourvelvet/shop/prodotto.html",
+    "/var/www/ourvelvet/shop/shop.js",
+    "/var/www/ourvelvet/shop/prodotto.js",
+    "/var/www/ourvelvet/shop/dia-eur.js"
+   ]
+  },
+  "/shop/termini/": {
+   "file": "/var/www/ourvelvet/shop/termini/index.html",
+   "dict": "ov-legal",
+   "menu": "footer",
+   "src": [
+    "/var/www/ourvelvet/shop/termini/index.html"
+   ],
+   "legal": 1
+  },
+  "/termini/": {
+   "file": "/var/www/ourvelvet/termini/index.html",
+   "dict": "ov-legal",
+   "menu": "footer",
+   "src": [
+    "/var/www/ourvelvet/termini/index.html"
+   ],
+   "legal": 1
+  },
+  "/privacy/": {
+   "file": "/var/www/ourvelvet/privacy/index.html",
+   "dict": "ov-legal",
+   "menu": "footer",
+   "src": [
+    "/var/www/ourvelvet/privacy/index.html"
+   ],
+   "legal": 1
+  },
+  "/ciclo/": {
+   "file": "/var/www/ourvelvet/ciclo/index.html",
+   "dict": "ov-ciclo",
+   "menu": "#top",
+   "src": [
+    "/var/www/ourvelvet/ciclo/index.html",
+    "/var/www/ourvelvet/ciclo/app.js",
+    "/var/www/ourvelvet/ciclo/engine.js"
+   ]
+  },
+  "/creator/": {
+   "file": "/var/www/ourvelvet/creator/index.html",
+   "dict": "ov-creator",
+   "menu": "header.studio-top",
+   "src": [
+    "/var/www/ourvelvet/creator/index.html",
+    "/var/www/ourvelvet/creator/studio.js",
+    "/var/www/ourvelvet/creator/ov-lib.js"
+   ]
+  },
+  "/creator/atelier/": {
+   "file": "/var/www/ourvelvet/creator/atelier/index.html",
+   "dict": "ov-creator",
+   "menu": "header.studio-top",
+   "src": [
+    "/var/www/ourvelvet/creator/atelier/index.html",
+    "/var/www/ourvelvet/creator/atelier/atelier.js",
+    "/var/www/ourvelvet/creator/atelier/at-photo.js",
+    "/var/www/ourvelvet/creator/atelier/at-caption.js",
+    "/var/www/ourvelvet/creator/atelier/at-video.js",
+    "/var/www/ourvelvet/creator/atelier/at-library.js",
+    "/var/www/ourvelvet/creator/ov-lib.js"
+   ]
+  },
+  "/creator-radar/": {
+   "file": "/var/www/ourvelvet/creator-hub/index.html",
+   "dict": "ov-creator",
+   "menu": ".foot",
+   "src": [
+    "/var/www/ourvelvet/creator-hub/index.html",
+    "/var/www/ourvelvet/creator-hub/creator.js"
+   ]
+  },
+  "/creator/z-sound/": {
+   "file": "/var/www/ourvelvet/z-sound/index.html",
+   "dict": "ov-zsound",
+   "menu": "footer.vz-foot",
+   "src": [
+    "/var/www/ourvelvet/z-sound/index.html",
+    "/var/www/ourvelvet/z-sound/zs-engine.js",
+    "/var/www/ourvelvet/z-sound/zs-ui.js",
+    "/var/www/ourvelvet/z-sound/zs-tools.js",
+    "/var/www/ourvelvet/z-sound/zs-seq.js",
+    "/var/www/ourvelvet/z-sound/zs-prod.js",
+    "/var/www/ourvelvet/z-sound/zs-social.js"
+   ]
+  },
+  "/aria/": {
+   "file": "/var/www/rivista/index.html",
+   "dict": "ov-aria",
+   "menu": "footer.foot",
+   "src": [
+    "/var/www/rivista/index.html",
+    "/var/www/rivista/app.js"
+   ]
+  },
+  "/radar18/": {
+   "file": "/var/www/ov-radar18/index.html",
+   "dict": "ov-radar",
+   "menu": ".g-foot",
+   "src": [
+    "/var/www/ov-radar18/index.html",
+    "/var/www/ov-radar18/radar.js",
+    "/var/www/ov-radar18/radar-avatar.js"
+   ]
+  },
+  "/radar18/regole/": {
+   "file": "/var/www/ov-radar18/regole/index.html",
+   "dict": "ov-radar",
+   "menu": ".g-foot",
+   "src": [
+    "/var/www/ov-radar18/regole/index.html"
+   ],
+   "legal": 1
+  },
+  "/invita/": {
+   "file": "/var/www/ov-invita/index.html",
+   "dict": "ov-radar",
+   "menu": ".g-foot",
+   "src": [
+    "/var/www/ov-invita/index.html",
+    "/var/www/ov-invita/invita.js"
+   ]
+  },
+  "/gioco/": {
+   "file": "/var/www/ov-agents/gioco/index.html",
+   "dict": "ov-radar",
+   "menu": ".g-foot",
+   "src": [
+    "/var/www/ov-agents/gioco/index.html",
+    "/var/www/ov-agents/gioco.js",
+    "/var/www/ov-agents/ov-agents.js"
+   ]
+  },
+  "/premi/": {
+   "file": "/var/www/ourvelvet/premi/index.html",
+   "dict": "ov-premi",
+   "menu": ".pm-foot",
+   "src": [
+    "/var/www/ourvelvet/premi/index.html",
+    "/var/www/ourvelvet/premi/premi.js",
+    "/var/www/ourvelvet/premi/premi-i18n.js"
+   ]
+  }
+ },
+ "actions": {
+  "/ciclo/": [
+   "eval:document.querySelector('input[type=checkbox]').click()",
+   "click:button.btn.pri",
+   "eval:(function(){var c=document.querySelectorAll('input[type=checkbox]');if(c.length)c[c.length-1].click()})()",
+   "click:button.btn.pri.block",
+   "hash:#/calendario",
+   "eval:(function(){var b=document.querySelectorAll('main button[aria-label*=\",\"], main .grid button, main button');for(var i=0;i<b.length;i++){if(/^\\d+$/.test(b[i].textContent.trim())){b[i].click();break}}})()",
+   "hash:#/dati",
+   "hash:#/altro",
+   "hash:#/impostazioni",
+   "hash:#/sicurezza",
+   "hash:#/privacy",
+   "hash:#/salute",
+   "hash:#/extra",
+   "hash:#/info",
+   "hash:#/oggi",
+   "eval:(function(){var b=document.querySelector('main button.btn');if(b)b.click()})()"
+  ]
+ }
+}

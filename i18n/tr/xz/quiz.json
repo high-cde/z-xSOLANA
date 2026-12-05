@@ -1,0 +1,1328 @@
+{
+"Solana e cripto: le basi": [
+"Solana and crypto: the basics",
+"Solana y cripto: lo básico",
+"Solana et crypto : les bases",
+"Solana und Krypto: die Grundlagen"
+],
+"Wallet, token, firme e sicurezza.": [
+"Wallets, tokens, signatures and security.",
+"Wallets, tokens, firmas y seguridad.",
+"Portefeuilles, jetons, signatures et sécurité.",
+"Wallets, Token, Signaturen und Sicherheit."
+],
+"Ecosistema ZDOS": [
+"ZDOS ecosystem",
+"Ecosistema ZDOS",
+"Écosystème ZDOS",
+"ZDOS-Ökosystem"
+],
+"L'app, L$D, ZSwap e ZNOTE.": [
+"The app, L$D, ZSwap and ZNOTE.",
+"La app, L$D, ZSwap y ZNOTE.",
+"L’app, L$D, ZSwap et ZNOTE.",
+"Die App, L$D, ZSwap und ZNOTE."
+],
+"Cultura generale": [
+"General knowledge",
+"Cultura general",
+"Culture générale",
+"Allgemeinwissen"
+],
+"Italia, scienza, storia e mondo.": [
+"Italy, science, history and the world.",
+"Italia, ciencia, historia y mundo.",
+"Italie, science, histoire et monde.",
+"Italien, Wissenschaft, Geschichte und Welt."
+],
+"Qual è l'unità più piccola di SOL?": [
+"What is the smallest unit of SOL?",
+"¿Cuál es la unidad más pequeña de SOL?",
+"Quelle est la plus petite unité de SOL ?",
+"Was ist die kleinste Einheit von SOL?"
+],
+"1 SOL = 1.000.000.000 lamport. Il nome ricorda Leslie Lamport, informatico dei sistemi distribuiti.": [
+"1 SOL = 1,000,000,000 lamports. The name recalls Leslie Lamport, a computer scientist of distributed systems.",
+"1 SOL = 1.000.000.000 lamports. El nombre recuerda a Leslie Lamport, informático de sistemas distribuidos.",
+"1 SOL = 1 000 000 000 lamports. Le nom rappelle Leslie Lamport, informaticien des systèmes distribués.",
+"1 SOL = 1.000.000.000 Lamports. Der Name erinnert an Leslie Lamport, Informatiker für verteilte Systeme."
+],
+"Come si chiama lo standard dei token fungibili su Solana?": [
+"What is the standard for fungible tokens on Solana called?",
+"¿Cómo se llama el estándar de tokens fungibles en Solana?",
+"Comment s’appelle le standard des jetons fongibles sur Solana ?",
+"Wie heißt der Standard für fungible Token auf Solana?"
+],
+"Gli altri nomi sono standard di altre reti: ERC-20 per Ethereum, BEP-20 per BNB Chain, TRC-20 per Tron.": [
+"The other names are standards of other networks: ERC-20 for Ethereum, BEP-20 for BNB Chain, TRC-20 for Tron.",
+"Los demás nombres son estándares de otras redes: ERC-20 para Ethereum, BEP-20 para BNB Chain, TRC-20 para Tron.",
+"Les autres noms sont des standards d’autres réseaux : ERC-20 pour Ethereum, BEP-20 pour BNB Chain, TRC-20 pour Tron.",
+"Die anderen Namen sind Standards anderer Netzwerke: ERC-20 für Ethereum, BEP-20 für BNB Chain, TRC-20 für Tron."
+],
+"Quale dato non va mai condiviso con nessuno?": [
+"Which piece of data must never be shared with anyone?",
+"¿Qué dato no se debe compartir nunca con nadie?",
+"Quelle donnée ne doit jamais être partagée avec personne ?",
+"Welche Angabe darf man niemals mit jemandem teilen?"
+],
+"La frase di recupero (seed phrase)": [
+"The recovery phrase (seed phrase)",
+"La frase de recuperación (seed phrase)",
+"La phrase de récupération (seed phrase)",
+"Die Wiederherstellungsphrase (Seed Phrase)"
+],
+"L'indirizzo pubblico del wallet": [
+"The wallet’s public address",
+"La dirección pública del wallet",
+"L’adresse publique du portefeuille",
+"Die öffentliche Adresse des Wallets"
+],
+"L'hash di una transazione": [
+"A transaction’s hash",
+"El hash de una transacción",
+"Le hash d’une transaction",
+"Der Hash einer Transaktion"
+],
+"Il nome di un token": [
+"A token’s name",
+"El nombre de un token",
+"Le nom d’un jeton",
+"Der Name eines Tokens"
+],
+"Chi conosce la frase di recupero controlla il wallet. Indirizzi e hash sono pubblici per natura.": [
+"Whoever knows the recovery phrase controls the wallet. Addresses and hashes are public by nature.",
+"Quien conoce la frase de recuperación controla el wallet. Las direcciones y los hashes son públicos por naturaleza.",
+"Qui connaît la phrase de récupération contrôle le portefeuille. Les adresses et les hashes sont publics par nature.",
+"Wer die Wiederherstellungsphrase kennt, kontrolliert das Wallet. Adressen und Hashes sind von Natur aus öffentlich."
+],
+"Un indirizzo Solana è…": [
+"A Solana address is…",
+"Una dirección de Solana es…",
+"Une adresse Solana est…",
+"Eine Solana-Adresse ist …"
+],
+"una chiave pubblica scritta in base58": [
+"a public key written in base58",
+"una clave pública escrita en base58",
+"une clé publique écrite en base58",
+"ein öffentlicher Schlüssel in Base58-Schreibweise"
+],
+"una password scelta dall'utente": [
+"a password chosen by the user",
+"una contraseña elegida por el usuario",
+"un mot de passe choisi par l’utilisateur",
+"ein vom Nutzer gewähltes Passwort"
+],
+"un numero di conto bancario": [
+"a bank account number",
+"un número de cuenta bancaria",
+"un numéro de compte bancaire",
+"eine Bankkontonummer"
+],
+"un codice a 6 cifre": [
+"a 6-digit code",
+"un código de 6 cifras",
+"un code à 6 chiffres",
+"ein 6-stelliger Code"
+],
+"È una chiave pubblica di 32 byte, mostrata in base58 (di solito 32-44 caratteri). Si può condividere per ricevere fondi.": [
+"It is a 32-byte public key, shown in base58 (usually 32–44 characters). It can be shared to receive funds.",
+"Es una clave pública de 32 bytes, mostrada en base58 (normalmente 32-44 caracteres). Se puede compartir para recibir fondos.",
+"C’est une clé publique de 32 octets, affichée en base58 (en général 32 à 44 caractères). On peut la partager pour recevoir des fonds.",
+"Es ist ein 32-Byte-Public-Key, in Base58 dargestellt (meist 32–44 Zeichen). Man kann ihn teilen, um Guthaben zu empfangen."
+],
+"Quanto vale la commissione base di una transazione per firma?": [
+"What is the base fee of a transaction per signature?",
+"¿Cuánto vale la comisión base de una transacción por firma?",
+"Quel est le montant des frais de base d’une transaction par signature ?",
+"Wie hoch ist die Basisgebühr einer Transaktion pro Signatur?"
+],
+"5.000 lamport (0,000005 SOL)": [
+"5,000 lamports (0.000005 SOL)",
+"5.000 lamports (0,000005 SOL)",
+"5 000 lamports (0,000005 SOL)",
+"5.000 Lamports (0,000005 SOL)"
+],
+"0,01 SOL": [
+"0.01 SOL",
+"0,01 SOL",
+"0,01 SOL",
+"0,01 SOL"
+],
+"Nessuna commissione": [
+"No fee",
+"Ninguna comisión",
+"Aucuns frais",
+"Keine Gebühr"
+],
+"La commissione base è di 5.000 lamport per firma. Possono aggiungersi commissioni di priorità opzionali nei momenti di traffico.": [
+"The base fee is 5,000 lamports per signature. Optional priority fees may be added when traffic is high.",
+"La comisión base es de 5.000 lamports por firma. En momentos de mucho tráfico pueden añadirse comisiones de prioridad opcionales.",
+"Les frais de base sont de 5 000 lamports par signature. Des frais de priorité optionnels peuvent s’ajouter en cas de forte affluence.",
+"Die Basisgebühr beträgt 5.000 Lamports pro Signatur. Bei hohem Verkehr können optionale Prioritätsgebühren hinzukommen."
+],
+"In quale linguaggio si scrivono più spesso i programmi (smart contract) di Solana?": [
+"In which language are Solana programs (smart contracts) most often written?",
+"¿En qué lenguaje se escriben con más frecuencia los programas (smart contracts) de Solana?",
+"Dans quel langage écrit-on le plus souvent les programmes (smart contracts) de Solana ?",
+"In welcher Sprache werden Solana-Programme (Smart Contracts) am häufigsten geschrieben?"
+],
+"Rust, spesso con il framework Anchor. Esistono anche C e C++.": [
+"Rust, often with the Anchor framework. C and C++ also exist.",
+"Rust, a menudo con el framework Anchor. También existen C y C++.",
+"Rust, souvent avec le framework Anchor. Il existe aussi C et C++.",
+"Rust, oft mit dem Anchor-Framework. Es gibt auch C und C++."
+],
+"Cosa significa che un wallet è non-custodial?": [
+"What does it mean for a wallet to be non-custodial?",
+"¿Qué significa que un wallet sea no custodial?",
+"Que signifie qu’un portefeuille soit non custodial ?",
+"Was bedeutet es, dass ein Wallet non-custodial ist?"
+],
+"Le chiavi le controlli tu": [
+"You control the keys",
+"Las claves las controlas tú",
+"Vous contrôlez les clés",
+"Du kontrollierst die Schlüssel"
+],
+"Le chiavi le tiene l'app": [
+"The app holds the keys",
+"Las claves las guarda la app",
+"L’app détient les clés",
+"Die App verwahrt die Schlüssel"
+],
+"Il wallet è assicurato": [
+"The wallet is insured",
+"El wallet está asegurado",
+"Le portefeuille est assuré",
+"Das Wallet ist versichert"
+],
+"Il wallet non si può perdere": [
+"The wallet cannot be lost",
+"El wallet no se puede perder",
+"Le portefeuille ne peut pas se perdre",
+"Das Wallet kann nicht verloren gehen"
+],
+"Nessun intermediario può spostare i tuoi fondi, ma nessuno può nemmeno recuperarli se perdi la frase di recupero.": [
+"No intermediary can move your funds, but nobody can recover them either if you lose the recovery phrase.",
+"Ningún intermediario puede mover tus fondos, pero nadie puede recuperarlos si pierdes la frase de recuperación.",
+"Aucun intermédiaire ne peut déplacer vos fonds, mais personne ne peut non plus les récupérer si vous perdez la phrase de récupération.",
+"Kein Vermittler kann deine Mittel bewegen, aber auch niemand kann sie wiederherstellen, wenn du die Wiederherstellungsphrase verlierst."
+],
+"A cosa serve il Memo Program?": [
+"What is the Memo Program for?",
+"¿Para qué sirve el Memo Program?",
+"À quoi sert le Memo Program ?",
+"Wofür dient das Memo Program?"
+],
+"Ad allegare un breve testo a una transazione": [
+"To attach a short text to a transaction",
+"Para adjuntar un breve texto a una transacción",
+"À joindre un court texte à une transaction",
+"Um einer Transaktion einen kurzen Text beizufügen"
+],
+"A coniare nuovi token": [
+"To mint new tokens",
+"Para acuñar nuevos tokens",
+"À créer de nouveaux jetons",
+"Um neue Token zu prägen"
+],
+"A bloccare un wallet": [
+"To lock a wallet",
+"Para bloquear un wallet",
+"À bloquer un portefeuille",
+"Um ein Wallet zu sperren"
+],
+"A cambiare la commissione": [
+"To change the fee",
+"Para cambiar la comisión",
+"À modifier les frais",
+"Um die Gebühr zu ändern"
+],
+"Il testo del memo resta registrato in modo pubblico e immutabile: si usa per riferimenti, ricevute e àncore di dati.": [
+"The memo text stays recorded publicly and immutably: it is used for references, receipts and data anchors.",
+"El texto del memo queda registrado de forma pública e inmutable: se usa para referencias, recibos y anclas de datos.",
+"Le texte du mémo reste enregistré de façon publique et immuable : on l’utilise pour des références, des reçus et des ancrages de données.",
+"Der Memo-Text bleibt öffentlich und unveränderlich gespeichert: Er dient für Referenzen, Belege und Daten-Anker."
+],
+"Cos'è un block explorer (per esempio Solscan)?": [
+"What is a block explorer (for example Solscan)?",
+"¿Qué es un block explorer (por ejemplo Solscan)?",
+"Qu’est-ce qu’un explorateur de blocs (par exemple Solscan) ?",
+"Was ist ein Block Explorer (zum Beispiel Solscan)?"
+],
+"Un sito che mostra transazioni e account pubblici": [
+"A website that shows public transactions and accounts",
+"Un sitio que muestra transacciones y cuentas públicas",
+"Un site qui affiche les transactions et comptes publics",
+"Eine Website, die öffentliche Transaktionen und Konten anzeigt"
+],
+"Un wallet custodial": [
+"A custodial wallet",
+"Un wallet custodial",
+"Un portefeuille custodial",
+"Ein Custodial-Wallet"
+],
+"Un exchange": [
+"An exchange",
+"Un exchange",
+"Une plateforme d’échange",
+"Eine Börse"
+],
+"Un antivirus": [
+"An antivirus",
+"Un antivirus",
+"Un antivirus",
+"Ein Virenscanner"
+],
+"Permette di controllare token, saldi pubblici e storico di un indirizzo senza collegare il wallet.": [
+"It lets you check tokens, public balances and the history of an address without connecting the wallet.",
+"Permite comprobar tokens, saldos públicos e historial de una dirección sin conectar el wallet.",
+"Il permet de consulter les jetons, les soldes publics et l’historique d’une adresse sans connecter le portefeuille.",
+"Damit lassen sich Token, öffentliche Guthaben und der Verlauf einer Adresse prüfen, ohne das Wallet zu verbinden."
+],
+"Cos'è lo slippage in uno swap?": [
+"What is slippage in a swap?",
+"¿Qué es el slippage en un swap?",
+"Qu’est-ce que le slippage dans un swap ?",
+"Was ist Slippage bei einem Swap?"
+],
+"La differenza tra prezzo atteso e prezzo eseguito": [
+"The difference between the expected price and the executed price",
+"La diferencia entre el precio esperado y el precio ejecutado",
+"L’écart entre le prix attendu et le prix exécuté",
+"Der Unterschied zwischen erwartetem und ausgeführtem Preis"
+],
+"Una tassa dello Stato": [
+"A state tax",
+"Un impuesto del Estado",
+"Un impôt de l’État",
+"Eine staatliche Steuer"
+],
+"Il tempo di attesa di una transazione": [
+"A transaction’s waiting time",
+"El tiempo de espera de una transacción",
+"Le temps d’attente d’une transaction",
+"Die Wartezeit einer Transaktion"
+],
+"Il numero di decimali del token": [
+"The token’s number of decimals",
+"El número de decimales del token",
+"Le nombre de décimales du jeton",
+"Die Anzahl der Dezimalstellen des Tokens"
+],
+"Su pool piccoli o in momenti di forte movimento il prezzo può cambiare tra l'invio e l'esecuzione. Si imposta un limite massimo.": [
+"On small pools or during sharp price moves, the price can change between sending and execution. You set a maximum limit.",
+"En pools pequeños o en momentos de fuerte movimiento, el precio puede cambiar entre el envío y la ejecución. Se fija un límite máximo.",
+"Sur de petits pools ou lors de forts mouvements, le prix peut changer entre l’envoi et l’exécution. On fixe une limite maximale.",
+"Bei kleinen Pools oder starken Kursbewegungen kann sich der Preis zwischen Senden und Ausführung ändern. Man legt ein Höchstlimit fest."
+],
+"Cosa identifica in modo univoco un token su Solana?": [
+"What uniquely identifies a token on Solana?",
+"¿Qué identifica de forma única a un token en Solana?",
+"Qu’est-ce qui identifie de façon unique un jeton sur Solana ?",
+"Was identifiziert einen Token auf Solana eindeutig?"
+],
+"Il suo mint address": [
+"Its mint address",
+"Su mint address",
+"Son mint address",
+"Seine Mint-Adresse"
+],
+"Il suo nome": [
+"Its name",
+"Su nombre",
+"Son nom",
+"Sein Name"
+],
+"Il suo simbolo": [
+"Its symbol",
+"Su símbolo",
+"Son symbole",
+"Sein Symbol"
+],
+"Il suo logo": [
+"Its logo",
+"Su logotipo",
+"Son logo",
+"Sein Logo"
+],
+"Nome, simbolo e logo si possono copiare. Prima di uno swap confronta sempre il mint address con quello ufficiale.": [
+"Name, symbol and logo can be copied. Before a swap, always compare the mint address with the official one.",
+"El nombre, el símbolo y el logotipo se pueden copiar. Antes de un swap, compara siempre el mint address con el oficial.",
+"Le nom, le symbole et le logo peuvent être copiés. Avant un swap, comparez toujours le mint address avec l’officiel.",
+"Name, Symbol und Logo lassen sich kopieren. Vergleiche vor einem Swap immer die Mint-Adresse mit der offiziellen."
+],
+"Un'app mostra il tuo saldo in sola lettura. Può spostare i tuoi fondi?": [
+"An app shows your balance in read-only mode. Can it move your funds?",
+"Una app muestra tu saldo en solo lectura. ¿Puede mover tus fondos?",
+"Une app affiche votre solde en lecture seule. Peut-elle déplacer vos fonds ?",
+"Eine App zeigt dein Guthaben nur lesend an. Kann sie deine Mittel bewegen?"
+],
+"No: serve la tua firma": [
+"No: your signature is needed",
+"No: hace falta tu firma",
+"Non : votre signature est nécessaire",
+"Nein: deine Signatur ist nötig"
+],
+"Sì, con un clic": [
+"Yes, with one click",
+"Sí, con un clic",
+"Oui, en un clic",
+"Ja, mit einem Klick"
+],
+"Sì, ma solo piccoli importi": [
+"Yes, but only small amounts",
+"Sí, pero solo importes pequeños",
+"Oui, mais seulement de petits montants",
+"Ja, aber nur kleine Beträge"
+],
+"Dipende dal prezzo del token": [
+"It depends on the token’s price",
+"Depende del precio del token",
+"Cela dépend du prix du jeton",
+"Es hängt vom Preis des Tokens ab"
+],
+"Leggere un saldo pubblico richiede solo l'indirizzo. Per muovere fondi occorre una firma, che si dà solo dal proprio wallet.": [
+"Reading a public balance only requires the address. Moving funds requires a signature, which you give only from your own wallet.",
+"Leer un saldo público solo requiere la dirección. Para mover fondos hace falta una firma, que solo se da desde el propio wallet.",
+"Lire un solde public ne demande que l’adresse. Pour déplacer des fonds, il faut une signature, que l’on ne donne que depuis son propre portefeuille.",
+"Zum Lesen eines öffentlichen Guthabens genügt die Adresse. Zum Bewegen von Mitteln braucht es eine Signatur, die man nur aus dem eigenen Wallet gibt."
+],
+"Ricevi un messaggio: «Valida il wallet inserendo la frase di recupero». Cosa fai?": [
+"You receive a message: “Validate your wallet by entering the recovery phrase”. What do you do?",
+"Recibes un mensaje: «Valida el wallet introduciendo la frase de recuperación». ¿Qué haces?",
+"Vous recevez un message : « Validez le portefeuille en saisissant la phrase de récupération ». Que faites-vous ?",
+"Du erhältst eine Nachricht: „Validiere das Wallet, indem du die Wiederherstellungsphrase eingibst.“ Was tust du?"
+],
+"Ignoro e segnalo: è phishing": [
+"I ignore it and report it: it’s phishing",
+"Lo ignoro y lo denuncio: es phishing",
+"J’ignore et je signale : c’est du phishing",
+"Ich ignoriere und melde es: Es ist Phishing"
+],
+"Inserisco la frase, è una verifica": [
+"I enter the phrase, it’s a verification",
+"Introduzco la frase, es una verificación",
+"Je saisis la phrase, c’est une vérification",
+"Ich gebe die Phrase ein, es ist eine Überprüfung"
+],
+"Inserisco solo metà frase": [
+"I enter only half the phrase",
+"Introduzco solo la mitad de la frase",
+"Je ne saisis que la moitié de la phrase",
+"Ich gebe nur die halbe Phrase ein"
+],
+"Rispondo chiedendo un codice": [
+"I reply asking for a code",
+"Respondo pidiendo un código",
+"Je réponds en demandant un code",
+"Ich antworte und frage nach einem Code"
+],
+"Nessun servizio serio chiede la frase di recupero. Chi la ottiene può svuotare il wallet.": [
+"No serious service asks for the recovery phrase. Whoever gets it can empty the wallet.",
+"Ningún servicio serio pide la frase de recuperación. Quien la obtiene puede vaciar el wallet.",
+"Aucun service sérieux ne demande la phrase de récupération. Celui qui l’obtient peut vider le portefeuille.",
+"Kein seriöser Dienst verlangt die Wiederherstellungsphrase. Wer sie erhält, kann das Wallet leeren."
+],
+"Quale combinazione descrive il meccanismo di consenso di Solana?": [
+"Which combination describes Solana’s consensus mechanism?",
+"¿Qué combinación describe el mecanismo de consenso de Solana?",
+"Quelle combinaison décrit le mécanisme de consensus de Solana ?",
+"Welche Kombination beschreibt den Konsensmechanismus von Solana?"
+],
+"Proof of Stake con Proof of History": [
+"Proof of Stake with Proof of History",
+"Proof of Stake con Proof of History",
+"Proof of Stake avec Proof of History",
+"Proof of Stake mit Proof of History"
+],
+"Solo Proof of Work": [
+"Proof of Work only",
+"Solo Proof of Work",
+"Proof of Work uniquement",
+"Nur Proof of Work"
+],
+"Solo voto dei fondatori": [
+"Only a vote by the founders",
+"Solo el voto de los fundadores",
+"Seulement le vote des fondateurs",
+"Nur Abstimmung der Gründer"
+],
+"Nessun consenso": [
+"No consensus",
+"Ningún consenso",
+"Aucun consensus",
+"Kein Konsens"
+],
+"I validatori mettono in staking SOL; la Proof of History è un orologio verificabile che ordina gli eventi.": [
+"Validators stake SOL; Proof of History is a verifiable clock that orders events.",
+"Los validadores hacen staking de SOL; la Proof of History es un reloj verificable que ordena los eventos.",
+"Les validateurs mettent des SOL en staking ; la Proof of History est une horloge vérifiable qui ordonne les événements.",
+"Validatoren staken SOL; Proof of History ist eine überprüfbare Uhr, die Ereignisse ordnet."
+],
+"A cosa serve il deposito minimo (rent-exempt) di un account Solana?": [
+"What is the minimum deposit (rent-exempt) of a Solana account for?",
+"¿Para qué sirve el depósito mínimo (rent-exempt) de una cuenta de Solana?",
+"À quoi sert le dépôt minimum (rent-exempt) d’un compte Solana ?",
+"Wofür dient die Mindesteinlage (rent-exempt) eines Solana-Kontos?"
+],
+"A mantenere l'account sulla rete senza costi periodici": [
+"To keep the account on the network without recurring costs",
+"Para mantener la cuenta en la red sin costes periódicos",
+"À maintenir le compte sur le réseau sans frais périodiques",
+"Um das Konto ohne wiederkehrende Kosten im Netzwerk zu halten"
+],
+"A pagare le tasse": [
+"To pay taxes",
+"Para pagar impuestos",
+"À payer des impôts",
+"Um Steuern zu zahlen"
+],
+"A ricevere un premio": [
+"To receive a prize",
+"Para recibir un premio",
+"À recevoir un prix",
+"Um einen Preis zu erhalten"
+],
+"A sbloccare lo swap": [
+"To unlock swaps",
+"Para desbloquear el swap",
+"À débloquer le swap",
+"Um den Swap freizuschalten"
+],
+"Ogni account occupa spazio sulla rete: depositando un minimo di SOL resta attivo. Il deposito si recupera chiudendo l'account.": [
+"Every account takes up space on the network: by depositing a minimum of SOL it stays active. The deposit is recovered by closing the account.",
+"Cada cuenta ocupa espacio en la red: depositando un mínimo de SOL permanece activa. El depósito se recupera cerrando la cuenta.",
+"Chaque compte occupe de l’espace sur le réseau : en déposant un minimum de SOL, il reste actif. Le dépôt se récupère en fermant le compte.",
+"Jedes Konto belegt Platz im Netzwerk: Mit einer Mindesteinlage in SOL bleibt es aktiv. Die Einlage erhält man zurück, wenn man das Konto schließt."
+],
+"Una stablecoin come USDC…": [
+"A stablecoin such as USDC…",
+"Una stablecoin como USDC…",
+"Un stablecoin comme l’USDC…",
+"Ein Stablecoin wie USDC …"
+],
+"punta a restare vicina a 1 dollaro, ma ha rischi propri": [
+"aims to stay close to 1 dollar, but has risks of its own",
+"busca mantenerse cerca de 1 dólar, pero tiene riesgos propios",
+"vise à rester proche de 1 dollar, mais comporte ses propres risques",
+"soll nahe bei 1 Dollar bleiben, birgt aber eigene Risiken"
+],
+"vale sempre esattamente 1 dollaro": [
+"is always worth exactly 1 dollar",
+"vale siempre exactamente 1 dólar",
+"vaut toujours exactement 1 dollar",
+"ist immer genau 1 Dollar wert"
+],
+"è garantita dallo Stato italiano": [
+"is guaranteed by the Italian State",
+"está garantizada por el Estado italiano",
+"est garanti par l’État italien",
+"wird vom italienischen Staat garantiert"
+],
+"non può essere scambiata": [
+"cannot be exchanged",
+"no se puede intercambiar",
+"ne peut pas être échangé",
+"kann nicht getauscht werden"
+],
+"Il valore dipende da riserve ed emittente: in casi di stress può scostarsi dal dollaro. Non è un deposito bancario.": [
+"The value depends on reserves and issuer: under stress it can drift from the dollar. It is not a bank deposit.",
+"El valor depende de las reservas y del emisor: en situaciones de estrés puede separarse del dólar. No es un depósito bancario.",
+"La valeur dépend des réserves et de l’émetteur : en cas de stress, elle peut s’écarter du dollar. Ce n’est pas un dépôt bancaire.",
+"Der Wert hängt von Reserven und Emittent ab: Unter Stress kann er vom Dollar abweichen. Es ist keine Bankeinlage."
+],
+"Quale azienda pubblica l'app Dom-Coin L$D?": [
+"Which company publishes the Dom-Coin L$D app?",
+"¿Qué empresa publica la app Dom-Coin L$D?",
+"Quelle entreprise publie l’app Dom-Coin L$D ?",
+"Welches Unternehmen veröffentlicht die Dom-Coin-L$D-App?"
+],
+"L'app è di ZDOS1.3 (P.IVA 11040550961). Nell'app non ci sono affiliazioni con altre aziende.": [
+"The app belongs to ZDOS1.3 (VAT no. 11040550961). The app has no affiliations with other companies.",
+"La app es de ZDOS1.3 (NIF-IVA 11040550961). En la app no hay afiliaciones con otras empresas.",
+"L’app appartient à ZDOS1.3 (n° de TVA 11040550961). L’app n’a aucune affiliation avec d’autres entreprises.",
+"Die App gehört ZDOS1.3 (USt-IdNr. 11040550961). In der App gibt es keine Verbindungen zu anderen Unternehmen."
+],
+"Dove restano le tue chiavi quando usi l'app?": [
+"Where do your keys stay when you use the app?",
+"¿Dónde quedan tus claves cuando usas la app?",
+"Où restent vos clés lorsque vous utilisez l’app ?",
+"Wo bleiben deine Schlüssel, wenn du die App nutzt?"
+],
+"Nel tuo wallet (Phantom), mai nell'app": [
+"In your wallet (Phantom), never in the app",
+"En tu wallet (Phantom), nunca en la app",
+"Dans votre portefeuille (Phantom), jamais dans l’app",
+"In deinem Wallet (Phantom), nie in der App"
+],
+"Sul server ZDOS": [
+"On the ZDOS server",
+"En el servidor de ZDOS",
+"Sur le serveur ZDOS",
+"Auf dem ZDOS-Server"
+],
+"Su Google Drive": [
+"On Google Drive",
+"En Google Drive",
+"Sur Google Drive",
+"In Google Drive"
+],
+"Nel codice dell'app": [
+"In the app’s code",
+"En el código de la app",
+"Dans le code de l’app",
+"Im Code der App"
+],
+"L'app è non-custodial: non tiene fondi né chiavi e ogni firma avviene nel wallet.": [
+"The app is non-custodial: it holds neither funds nor keys, and every signature happens in the wallet.",
+"La app es no custodial: no guarda fondos ni claves y cada firma se hace en el wallet.",
+"L’app est non custodiale : elle ne détient ni fonds ni clés, et chaque signature a lieu dans le portefeuille.",
+"Die App ist non-custodial: Sie verwahrt weder Mittel noch Schlüssel, und jede Signatur erfolgt im Wallet."
+],
+"Come funziona la sezione Pay dell'app?": [
+"How does the app’s Pay section work?",
+"¿Cómo funciona la sección Pay de la app?",
+"Comment fonctionne la section Pay de l’app ?",
+"Wie funktioniert der Bereich Pay der App?"
+],
+"Mostra i saldi pubblici in sola lettura": [
+"It shows public balances in read-only mode",
+"Muestra los saldos públicos en solo lectura",
+"Elle affiche les soldes publics en lecture seule",
+"Er zeigt öffentliche Guthaben nur lesend an"
+],
+"Sposta fondi per te": [
+"It moves funds for you",
+"Mueve fondos por ti",
+"Elle déplace des fonds pour vous",
+"Er bewegt Mittel für dich"
+],
+"Chiede la frase di recupero": [
+"It asks for the recovery phrase",
+"Pide la frase de recuperación",
+"Elle demande la phrase de récupération",
+"Er fragt nach der Wiederherstellungsphrase"
+],
+"Compra token in automatico": [
+"It buys tokens automatically",
+"Compra tokens automáticamente",
+"Elle achète des jetons automatiquement",
+"Er kauft automatisch Token"
+],
+"Pay legge dati pubblici dell'indirizzo; non chiede firme né chiavi.": [
+"Pay reads the address’s public data; it asks for neither signatures nor keys.",
+"Pay lee datos públicos de la dirección; no pide firmas ni claves.",
+"Pay lit les données publiques de l’adresse ; elle ne demande ni signatures ni clés.",
+"Pay liest öffentliche Daten der Adresse; es verlangt weder Signaturen noch Schlüssel."
+],
+"Che cosa sono i punti merito del gioco?": [
+"What are the game’s merit points?",
+"¿Qué son los puntos de mérito del juego?",
+"Que sont les points de mérite du jeu ?",
+"Was sind die Verdienstpunkte des Spiels?"
+],
+"Non sono token e non valgono denaro": [
+"They are not tokens and have no cash value",
+"No son tokens y no valen dinero",
+"Ce ne sont pas des jetons et ils n’ont pas de valeur monétaire",
+"Sie sind keine Token und haben keinen Geldwert"
+],
+"Un token scambiabile": [
+"A tradable token",
+"Un token intercambiable",
+"Un jeton échangeable",
+"Ein handelbarer Token"
+],
+"Una moneta acquistabile": [
+"A purchasable currency",
+"Una moneda comprable",
+"Une monnaie achetable",
+"Eine kaufbare Währung"
+],
+"Un titolo finanziario": [
+"A financial security",
+"Un valor financiero",
+"Un titre financier",
+"Ein Finanzinstrument"
+],
+"Servono per la classifica del gioco: non si comprano e non hanno valore in denaro.": [
+"They are for the game’s leaderboard: they cannot be bought and have no cash value.",
+"Sirven para la clasificación del juego: no se compran y no tienen valor en dinero.",
+"Ils servent au classement du jeu : ils ne s’achètent pas et n’ont pas de valeur monétaire.",
+"Sie dienen der Rangliste des Spiels: Sie können nicht gekauft werden und haben keinen Geldwert."
+],
+"Su quale rete esiste il token L$D?": [
+"On which network does the L$D token exist?",
+"¿En qué red existe el token L$D?",
+"Sur quel réseau existe le jeton L$D ?",
+"In welchem Netzwerk existiert der L$D-Token?"
+],
+"L$D (Dom-Coin) è un token SPL su Solana.": [
+"L$D (Dom-Coin) is an SPL token on Solana.",
+"L$D (Dom-Coin) es un token SPL en Solana.",
+"L$D (Dom-Coin) est un jeton SPL sur Solana.",
+"L$D (Dom-Coin) ist ein SPL-Token auf Solana."
+],
+"Quanti decimali ha il token L$D?": [
+"How many decimals does the L$D token have?",
+"¿Cuántos decimales tiene el token L$D?",
+"Combien de décimales le jeton L$D a-t-il ?",
+"Wie viele Dezimalstellen hat der L$D-Token?"
+],
+"Con 6 decimali la quantità minima è 0,000001 L$D. Lo stesso valore è usato da USDC.": [
+"With 6 decimals the minimum amount is 0.000001 L$D. USDC uses the same value.",
+"Con 6 decimales la cantidad mínima es 0,000001 L$D. USDC usa el mismo valor.",
+"Avec 6 décimales, la quantité minimale est 0,000001 L$D. L’USDC utilise la même valeur.",
+"Bei 6 Dezimalstellen beträgt die Mindestmenge 0,000001 L$D. USDC verwendet denselben Wert."
+],
+"Che cos'è ZSwap?": [
+"What is ZSwap?",
+"¿Qué es ZSwap?",
+"Qu’est-ce que ZSwap ?",
+"Was ist ZSwap?"
+],
+"Uno swap non-custodial dove firmi tu dal wallet": [
+"A non-custodial swap where you sign from your wallet",
+"Un swap no custodial donde firmas tú desde el wallet",
+"Un swap non custodial où vous signez depuis votre portefeuille",
+"Ein Non-Custodial-Swap, bei dem du aus deinem Wallet signierst"
+],
+"Una banca online": [
+"An online bank",
+"Un banco en línea",
+"Une banque en ligne",
+"Eine Online-Bank"
+],
+"Un exchange che custodisce i fondi": [
+"An exchange that holds funds",
+"Un exchange que custodia los fondos",
+"Une plateforme d’échange qui détient les fonds",
+"Eine Börse, die die Mittel verwahrt"
+],
+"Un servizio di prestiti": [
+"A lending service",
+"Un servicio de préstamos",
+"Un service de prêts",
+"Ein Kreditdienst"
+],
+"ZSwap si apre sul sito, fuori dall'app. Ogni scambio lo confermi tu in Phantom, dopo aver controllato token, importo e commissioni.": [
+"ZSwap opens on the website, outside the app. You confirm every swap yourself in Phantom, after checking token, amount and fees.",
+"ZSwap se abre en el sitio web, fuera de la app. Cada intercambio lo confirmas tú en Phantom, tras comprobar token, importe y comisiones.",
+"ZSwap s’ouvre sur le site, en dehors de l’app. Vous confirmez chaque échange vous-même dans Phantom, après avoir vérifié jeton, montant et frais.",
+"ZSwap öffnet sich auf der Website, außerhalb der App. Jeden Tausch bestätigst du selbst in Phantom, nachdem du Token, Betrag und Gebühren geprüft hast."
+],
+"Cosa mostra la sezione Cassa BONK?": [
+"What does the Cassa BONK section show?",
+"¿Qué muestra la sección Cassa BONK?",
+"Que montre la section Cassa BONK ?",
+"Was zeigt der Bereich Cassa BONK?"
+],
+"Statistiche pubbliche in sola lettura": [
+"Public statistics, read-only",
+"Estadísticas públicas en solo lectura",
+"Statistiques publiques en lecture seule",
+"Öffentliche Statistiken, nur lesend"
+],
+"Un conto in cui depositare BONK": [
+"An account to deposit BONK into",
+"Una cuenta donde depositar BONK",
+"Un compte où déposer des BONK",
+"Ein Konto, auf das man BONK einzahlen kann"
+],
+"Un servizio di staking": [
+"A staking service",
+"Un servicio de staking",
+"Un service de staking",
+"Ein Staking-Dienst"
+],
+"Una chat": [
+"A chat",
+"Un chat",
+"Un chat",
+"Ein Chat"
+],
+"Sono dati della cassa comune, consultabili senza collegare nulla e senza firmare.": [
+"They are data from the shared fund, viewable without connecting anything and without signing.",
+"Son datos de la caja común, consultables sin conectar nada y sin firmar.",
+"Ce sont des données de la caisse commune, consultables sans rien connecter et sans signer.",
+"Es sind Daten der gemeinsamen Kasse, einsehbar ohne etwas zu verbinden und ohne zu signieren."
+],
+"L'app usa la CPU del telefono per minare?": [
+"Does the app use the phone’s CPU to mine?",
+"¿La app usa la CPU del teléfono para minar?",
+"L’app utilise-t-elle le processeur du téléphone pour miner ?",
+"Nutzt die App die CPU des Telefons zum Minen?"
+],
+"No, mai": [
+"No, never",
+"No, nunca",
+"Non, jamais",
+"Nein, nie"
+],
+"Sì, in background": [
+"Yes, in the background",
+"Sí, en segundo plano",
+"Oui, en arrière-plan",
+"Ja, im Hintergrund"
+],
+"Solo con la batteria al 100%": [
+"Only with the battery at 100%",
+"Solo con la batería al 100 %",
+"Seulement avec la batterie à 100 %",
+"Nur bei 100 % Akku"
+],
+"Solo di notte": [
+"Only at night",
+"Solo de noche",
+"Seulement la nuit",
+"Nur nachts"
+],
+"L'app non mina: né in background né in primo piano. Nessun worker che calcola hash.": [
+"The app does not mine: neither in the background nor in the foreground. No worker computing hashes.",
+"La app no mina: ni en segundo plano ni en primer plano. Ningún worker que calcule hashes.",
+"L’app ne mine pas : ni en arrière-plan ni au premier plan. Aucun worker qui calcule des hashes.",
+"Die App minet nicht: weder im Hintergrund noch im Vordergrund. Kein Worker, der Hashes berechnet."
+],
+"ZNOTE (µEQ) è attualmente…": [
+"ZNOTE (µEQ) is currently…",
+"ZNOTE (µEQ) es actualmente…",
+"ZNOTE (µEQ) est actuellement…",
+"ZNOTE (µEQ) ist derzeit …"
+],
+"Un registro di prova (testnet)": [
+"A test ledger (testnet)",
+"Un registro de prueba (testnet)",
+"Un registre de test (testnet)",
+"Ein Testregister (Testnet)"
+],
+"Una moneta quotata": [
+"A listed currency",
+"Una moneda cotizada",
+"Une monnaie cotée",
+"Eine börsennotierte Währung"
+],
+"Un conto di risparmio": [
+"A savings account",
+"Una cuenta de ahorro",
+"Un compte d’épargne",
+"Ein Sparkonto"
+],
+"Una carta di pagamento": [
+"A payment card",
+"Una tarjeta de pago",
+"Une carte de paiement",
+"Eine Zahlungskarte"
+],
+"I saldi di prova non hanno valore. Il registro ancora i dati su Solana in modo verificabile.": [
+"Test balances have no value. The ledger anchors data on Solana in a verifiable way.",
+"Los saldos de prueba no tienen valor. El registro ancla los datos en Solana de forma verificable.",
+"Les soldes de test n’ont aucune valeur. Le registre ancre les données sur Solana de façon vérifiable.",
+"Testguthaben haben keinen Wert. Das Register verankert Daten überprüfbar auf Solana."
+],
+"Dove si può minare ZNOTE di prova?": [
+"Where can test ZNOTE be mined?",
+"¿Dónde se puede minar ZNOTE de prueba?",
+"Où peut-on miner du ZNOTE de test ?",
+"Wo kann man Test-ZNOTE minen?"
+],
+"Solo dal proprio hardware": [
+"Only from your own hardware",
+"Solo desde el propio hardware",
+"Uniquement depuis son propre matériel",
+"Nur mit der eigenen Hardware"
+],
+"Dal browser": [
+"From the browser",
+"Desde el navegador",
+"Depuis le navigateur",
+"Im Browser"
+],
+"Dal server ZDOS": [
+"From the ZDOS server",
+"Desde el servidor de ZDOS",
+"Depuis le serveur ZDOS",
+"Auf dem ZDOS-Server"
+],
+"Dallo smartphone in background": [
+"From a smartphone in the background",
+"Desde el smartphone en segundo plano",
+"Depuis un smartphone en arrière-plan",
+"Vom Smartphone im Hintergrund"
+],
+"Mai dal browser né dal server: chi partecipa usa il proprio dispositivo, ad esempio schede dedicate.": [
+"Never from the browser or the server: participants use their own device, for example dedicated boards.",
+"Nunca desde el navegador ni desde el servidor: quien participa usa su propio dispositivo, por ejemplo placas dedicadas.",
+"Jamais depuis le navigateur ni depuis le serveur : les participants utilisent leur propre appareil, par exemple des cartes dédiées.",
+"Nie im Browser oder auf dem Server: Teilnehmende nutzen ihr eigenes Gerät, zum Beispiel dedizierte Platinen."
+],
+"Con quali lettere inizia il mint ufficiale di L$D?": [
+"With which letters does L$D’s official mint begin?",
+"¿Con qué letras empieza el mint oficial de L$D?",
+"Par quelles lettres commence le mint officiel de L$D ?",
+"Mit welchen Buchstaben beginnt der offizielle Mint von L$D?"
+],
+"Controlla sempre l'indirizzo completo sull'explorer prima di scambiare. Gli altri sono wallet o token diversi.": [
+"Always check the full address on the explorer before swapping. The others are different wallets or tokens.",
+"Comprueba siempre la dirección completa en el explorer antes de intercambiar. Los demás son wallets o tokens distintos.",
+"Vérifiez toujours l’adresse complète sur l’explorateur avant d’échanger. Les autres sont des portefeuilles ou des jetons différents.",
+"Prüfe vor dem Tausch immer die vollständige Adresse im Explorer. Die anderen sind andere Wallets oder Token."
+],
+"Qual è il canale X ufficiale di ZDOS?": [
+"What is ZDOS’s official X channel?",
+"¿Cuál es el canal oficial de ZDOS en X?",
+"Quel est le canal X officiel de ZDOS ?",
+"Was ist der offizielle X-Kanal von ZDOS?"
+],
+"Diffida di profili con nomi simili che offrono omaggi o chiedono messaggi privati: ZDOS non regala fondi.": [
+"Beware of profiles with similar names offering giveaways or asking for private messages: ZDOS does not give away funds.",
+"Desconfía de perfiles con nombres parecidos que ofrecen regalos o piden mensajes privados: ZDOS no regala fondos.",
+"Méfiez-vous des profils aux noms similaires qui proposent des cadeaux ou demandent des messages privés : ZDOS n’offre pas de fonds.",
+"Sei misstrauisch bei Profilen mit ähnlichen Namen, die Geschenke anbieten oder private Nachrichten verlangen: ZDOS verschenkt keine Mittel."
+],
+"Cosa dice l'app sui rendimenti di L$D?": [
+"What does the app say about L$D returns?",
+"¿Qué dice la app sobre los rendimientos de L$D?",
+"Que dit l’app sur les rendements de L$D ?",
+"Was sagt die App zu Renditen von L$D?"
+],
+"Nessun rendimento garantito: il valore può scendere a zero": [
+"No guaranteed return: the value can drop to zero",
+"Ningún rendimiento garantizado: el valor puede caer a cero",
+"Aucun rendement garanti : la valeur peut tomber à zéro",
+"Keine garantierte Rendite: Der Wert kann auf null fallen"
+],
+"Garantisce un interesse annuo": [
+"It guarantees an annual interest",
+"Garantiza un interés anual",
+"Elle garantit un intérêt annuel",
+"Sie garantiert einen Jahreszins"
+],
+"Promette un raddoppio": [
+"It promises a doubling",
+"Promete una duplicación",
+"Elle promet un doublement",
+"Sie verspricht eine Verdopplung"
+],
+"Assicura il capitale": [
+"It insures the capital",
+"Asegura el capital",
+"Elle assure le capital",
+"Sie sichert das Kapital ab"
+],
+"Le cripto-attività sono rischiose. L'app non è consulenza finanziaria.": [
+"Crypto-assets are risky. The app is not financial advice.",
+"Las criptoactividades son arriesgadas. La app no es asesoramiento financiero.",
+"Les crypto-actifs sont risqués. L’app n’est pas un conseil financier.",
+"Krypto-Assets sind riskant. Die App ist keine Finanzberatung."
+],
+"Oltre agli store, come si può usare l'app Dom-Coin?": [
+"Besides the stores, how can the Dom-Coin app be used?",
+"Además de las tiendas, ¿cómo se puede usar la app Dom-Coin?",
+"En dehors des stores, comment peut-on utiliser l’app Dom-Coin ?",
+"Wie lässt sich die Dom-Coin-App außer über die Stores nutzen?"
+],
+"Come PWA dal browser, su x-zdos.it/app": [
+"As a PWA from the browser, at x-zdos.it/app",
+"Como PWA desde el navegador, en x-zdos.it/app",
+"En PWA depuis le navigateur, sur x-zdos.it/app",
+"Als PWA im Browser, unter x-zdos.it/app"
+],
+"Solo da PC con driver speciale": [
+"Only from a PC with a special driver",
+"Solo desde PC con un driver especial",
+"Uniquement depuis un PC avec un pilote spécial",
+"Nur am PC mit Spezialtreiber"
+],
+"Non si può": [
+"It cannot be done",
+"No se puede",
+"Ce n’est pas possible",
+"Das geht nicht"
+],
+"Solo via SMS": [
+"Only via SMS",
+"Solo por SMS",
+"Uniquement par SMS",
+"Nur per SMS"
+],
+"La stessa interfaccia è disponibile sul web e si può aggiungere alla schermata Home come app.": [
+"The same interface is available on the web and can be added to the Home screen as an app.",
+"La misma interfaz está disponible en la web y se puede añadir a la pantalla de inicio como app.",
+"La même interface est disponible sur le web et peut être ajoutée à l’écran d’accueil comme une app.",
+"Dieselbe Oberfläche ist im Web verfügbar und lässt sich als App zum Startbildschirm hinzufügen."
+],
+"Qual è la capitale dell'Australia?": [
+"What is the capital of Australia?",
+"¿Cuál es la capital de Australia?",
+"Quelle est la capitale de l’Australie ?",
+"Was ist die Hauptstadt von Australien?"
+],
+"Canberra fu scelta come compromesso tra Sydney e Melbourne, le due città più grandi.": [
+"Canberra was chosen as a compromise between Sydney and Melbourne, the two largest cities.",
+"Canberra fue elegida como compromiso entre Sídney y Melbourne, las dos ciudades más grandes.",
+"Canberra a été choisie comme compromis entre Sydney et Melbourne, les deux plus grandes villes.",
+"Canberra wurde als Kompromiss zwischen Sydney und Melbourne, den beiden größten Städten, gewählt."
+],
+"Sydney": [
+"Sydney",
+"Sídney",
+"Sydney",
+"Sydney"
+],
+"Chi scrisse la Divina Commedia?": [
+"Who wrote the Divine Comedy?",
+"¿Quién escribió la Divina Comedia?",
+"Qui a écrit la Divine Comédie ?",
+"Wer schrieb die Göttliche Komödie?"
+],
+"Dante la scrisse nel primo Trecento: Inferno, Purgatorio e Paradiso.": [
+"Dante wrote it in the early 14th century: Inferno, Purgatorio and Paradiso.",
+"Dante la escribió a principios del siglo XIV: Infierno, Purgatorio y Paraíso.",
+"Dante l’a écrite au début du XIVe siècle : Enfer, Purgatoire et Paradis.",
+"Dante schrieb sie im frühen 14. Jahrhundert: Inferno, Purgatorio und Paradiso."
+],
+"In che anno fu proclamato il Regno d'Italia?": [
+"In which year was the Kingdom of Italy proclaimed?",
+"¿En qué año se proclamó el Reino de Italia?",
+"En quelle année le Royaume d’Italie a-t-il été proclamé ?",
+"In welchem Jahr wurde das Königreich Italien ausgerufen?"
+],
+"Il 17 marzo 1861. Roma divenne capitale nel 1871.": [
+"On 17 March 1861. Rome became the capital in 1871.",
+"El 17 de marzo de 1861. Roma se convirtió en capital en 1871.",
+"Le 17 mars 1861. Rome est devenue capitale en 1871.",
+"Am 17. März 1861. Rom wurde 1871 Hauptstadt."
+],
+"Qual è il pianeta più grande del Sistema Solare?": [
+"What is the largest planet in the Solar System?",
+"¿Cuál es el planeta más grande del Sistema Solar?",
+"Quelle est la plus grande planète du Système solaire ?",
+"Welcher ist der größte Planet des Sonnensystems?"
+],
+"Giove": [
+"Jupiter",
+"Júpiter",
+"Jupiter",
+"Jupiter"
+],
+"Saturno": [
+"Saturn",
+"Saturno",
+"Saturne",
+"Saturn"
+],
+"Nettuno": [
+"Neptune",
+"Neptuno",
+"Neptune",
+"Neptun"
+],
+"Terra": [
+"Earth",
+"Tierra",
+"Terre",
+"Erde"
+],
+"Giove ha un diametro circa 11 volte quello terrestre.": [
+"Jupiter’s diameter is about 11 times that of Earth.",
+"Júpiter tiene un diámetro unas 11 veces el de la Tierra.",
+"Jupiter a un diamètre environ 11 fois supérieur à celui de la Terre.",
+"Jupiters Durchmesser beträgt etwa das 11-Fache des Erddurchmessers."
+],
+"Qual è il simbolo chimico dell'oro?": [
+"What is the chemical symbol for gold?",
+"¿Cuál es el símbolo químico del oro?",
+"Quel est le symbole chimique de l’or ?",
+"Wie lautet das chemische Symbol für Gold?"
+],
+"Au viene dal latino aurum. Ag è l'argento (argentum).": [
+"Au comes from the Latin aurum. Ag is silver (argentum).",
+"Au viene del latín aurum. Ag es la plata (argentum).",
+"Au vient du latin aurum. Ag est l’argent (argentum).",
+"Au kommt vom lateinischen aurum. Ag steht für Silber (argentum)."
+],
+"Chi scrisse «I promessi sposi»?": [
+"Who wrote “The Betrothed” (I promessi sposi)?",
+"¿Quién escribió «Los novios» (I promessi sposi)?",
+"Qui a écrit « Les Fiancés » (I promessi sposi) ?",
+"Wer schrieb „Die Verlobten“ (I promessi sposi)?"
+],
+"Pubblicato nella versione definitiva nel 1840-42, è considerato il primo grande romanzo storico italiano.": [
+"Published in its final version in 1840–42, it is considered the first great Italian historical novel.",
+"Publicado en su versión definitiva en 1840-42, se considera la primera gran novela histórica italiana.",
+"Publié dans sa version définitive en 1840-42, il est considéré comme le premier grand roman historique italien.",
+"In der endgültigen Fassung 1840–42 erschienen, gilt er als der erste große italienische historische Roman."
+],
+"Qual è il fiume più lungo d'Italia?": [
+"What is the longest river in Italy?",
+"¿Cuál es el río más largo de Italia?",
+"Quel est le plus long fleuve d’Italie ?",
+"Welcher ist der längste Fluss Italiens?"
+],
+"Il Po": [
+"The Po",
+"El Po",
+"Le Pô",
+"Der Po"
+],
+"Il Tevere": [
+"The Tiber",
+"El Tíber",
+"Le Tibre",
+"Der Tiber"
+],
+"L'Adige": [
+"The Adige",
+"El Adigio",
+"L’Adige",
+"Die Etsch"
+],
+"L'Arno": [
+"The Arno",
+"El Arno",
+"L’Arno",
+"Der Arno"
+],
+"Il Po misura circa 650 km e attraversa la Pianura Padana fino all'Adriatico.": [
+"The Po is about 650 km long and crosses the Po Valley down to the Adriatic.",
+"El Po mide unos 650 km y atraviesa la llanura Padana hasta el Adriático.",
+"Le Pô mesure environ 650 km et traverse la plaine du Pô jusqu’à l’Adriatique.",
+"Der Po ist etwa 650 km lang und durchquert die Poebene bis zur Adria."
+],
+"Chi fu il primo uomo a camminare sulla Luna?": [
+"Who was the first man to walk on the Moon?",
+"¿Quién fue el primer hombre en caminar sobre la Luna?",
+"Qui fut le premier homme à marcher sur la Lune ?",
+"Wer war der erste Mensch auf dem Mond?"
+],
+"Il 20 luglio 1969, missione Apollo 11. Aldrin lo seguì pochi minuti dopo.": [
+"On 20 July 1969, Apollo 11 mission. Aldrin followed a few minutes later.",
+"El 20 de julio de 1969, misión Apolo 11. Aldrin lo siguió pocos minutos después.",
+"Le 20 juillet 1969, mission Apollo 11. Aldrin l’a suivi quelques minutes plus tard.",
+"Am 20. Juli 1969, Mission Apollo 11. Aldrin folgte wenige Minuten später."
+],
+"In che anno cadde il Muro di Berlino?": [
+"In which year did the Berlin Wall fall?",
+"¿En qué año cayó el Muro de Berlín?",
+"En quelle année le mur de Berlin est-il tombé ?",
+"In welchem Jahr fiel die Berliner Mauer?"
+],
+"Il 9 novembre 1989. Il muro era stato costruito nel 1961.": [
+"On 9 November 1989. The wall had been built in 1961.",
+"El 9 de noviembre de 1989. El muro se había construido en 1961.",
+"Le 9 novembre 1989. Le mur avait été construit en 1961.",
+"Am 9. November 1989. Die Mauer war 1961 gebaut worden."
+],
+"Quale gas assorbono le piante con la fotosintesi?": [
+"Which gas do plants absorb during photosynthesis?",
+"¿Qué gas absorben las plantas con la fotosíntesis?",
+"Quel gaz les plantes absorbent-elles lors de la photosynthèse ?",
+"Welches Gas nehmen Pflanzen bei der Photosynthese auf?"
+],
+"Anidride carbonica": [
+"Carbon dioxide",
+"Dióxido de carbono",
+"Dioxyde de carbone",
+"Kohlendioxid"
+],
+"Ossigeno": [
+"Oxygen",
+"Oxígeno",
+"Oxygène",
+"Sauerstoff"
+],
+"Azoto": [
+"Nitrogen",
+"Nitrógeno",
+"Azote",
+"Stickstoff"
+],
+"Elio": [
+"Helium",
+"Helio",
+"Hélium",
+"Helium"
+],
+"Con luce e acqua producono zuccheri e rilasciano ossigeno.": [
+"With light and water they produce sugars and release oxygen.",
+"Con luz y agua producen azúcares y liberan oxígeno.",
+"Avec la lumière et l’eau, elles produisent des sucres et libèrent de l’oxygène.",
+"Mit Licht und Wasser erzeugen sie Zucker und geben Sauerstoff ab."
+],
+"Quando entrò in vigore la Costituzione italiana?": [
+"When did the Italian Constitution come into force?",
+"¿Cuándo entró en vigor la Constitución italiana?",
+"Quand la Constitution italienne est-elle entrée en vigueur ?",
+"Wann trat die italienische Verfassung in Kraft?"
+],
+"Il 1° gennaio 1948": [
+"On 1 January 1948",
+"El 1 de enero de 1948",
+"Le 1er janvier 1948",
+"Am 1. Januar 1948"
+],
+"Il 2 giugno 1946": [
+"On 2 June 1946",
+"El 2 de junio de 1946",
+"Le 2 juin 1946",
+"Am 2. Juni 1946"
+],
+"Il 25 aprile 1945": [
+"On 25 April 1945",
+"El 25 de abril de 1945",
+"Le 25 avril 1945",
+"Am 25. April 1945"
+],
+"Il 1° gennaio 1861": [
+"On 1 January 1861",
+"El 1 de enero de 1861",
+"Le 1er janvier 1861",
+"Am 1. Januar 1861"
+],
+"Fu approvata dall'Assemblea costituente il 22 dicembre 1947 e promulgata il 27 dicembre.": [
+"It was approved by the Constituent Assembly on 22 December 1947 and promulgated on 27 December.",
+"Fue aprobada por la Asamblea Constituyente el 22 de diciembre de 1947 y promulgada el 27 de diciembre.",
+"Elle a été approuvée par l’Assemblée constituante le 22 décembre 1947 et promulguée le 27 décembre.",
+"Sie wurde am 22. Dezember 1947 von der Verfassunggebenden Versammlung angenommen und am 27. Dezember verkündet."
+],
+"Qual è l'oceano più esteso?": [
+"What is the largest ocean?",
+"¿Cuál es el océano más extenso?",
+"Quel est le plus vaste océan ?",
+"Welcher ist der größte Ozean?"
+],
+"Pacifico": [
+"Pacific",
+"Pacífico",
+"Pacifique",
+"Pazifik"
+],
+"Atlantico": [
+"Atlantic",
+"Atlántico",
+"Atlantique",
+"Atlantik"
+],
+"Indiano": [
+"Indian",
+"Índico",
+"Indien",
+"Indischer Ozean"
+],
+"Artico": [
+"Arctic",
+"Ártico",
+"Arctique",
+"Arktischer Ozean"
+],
+"Il Pacifico copre circa un terzo della superficie terrestre.": [
+"The Pacific covers about a third of the Earth’s surface.",
+"El Pacífico cubre aproximadamente un tercio de la superficie terrestre.",
+"Le Pacifique couvre environ un tiers de la surface terrestre.",
+"Der Pazifik bedeckt etwa ein Drittel der Erdoberfläche."
+],
+"Quanti lati ha un esagono?": [
+"How many sides does a hexagon have?",
+"¿Cuántos lados tiene un hexágono?",
+"Combien de côtés a un hexagone ?",
+"Wie viele Seiten hat ein Sechseck?"
+],
+"Esa- significa sei. Un pentagono ne ha 5, un ettagono 7.": [
+"Hexa- means six. A pentagon has 5, a heptagon 7.",
+"Hexa- significa seis. Un pentágono tiene 5, un heptágono 7.",
+"Hexa- signifie six. Un pentagone en a 5, un heptagone 7.",
+"Hexa- bedeutet sechs. Ein Fünfeck hat 5 Seiten, ein Siebeneck 7."
+],
+"Chi dipinse la Gioconda?": [
+"Who painted the Mona Lisa?",
+"¿Quién pintó la Gioconda?",
+"Qui a peint la Joconde ?",
+"Wer malte die Mona Lisa?"
+],
+"Leonardo da Vinci": [
+"Leonardo da Vinci",
+"Leonardo da Vinci",
+"Léonard de Vinci",
+"Leonardo da Vinci"
+],
+"Raffaello Sanzio": [
+"Raphael",
+"Rafael",
+"Raphaël",
+"Raffael"
+],
+"Leonardo la dipinse nei primi anni del Cinquecento: oggi è al Louvre di Parigi.": [
+"Leonardo painted it in the early 16th century: today it is in the Louvre in Paris.",
+"Leonardo la pintó a principios del siglo XVI: hoy está en el Louvre de París.",
+"Léonard l’a peinte au début du XVIe siècle : elle se trouve aujourd’hui au Louvre, à Paris.",
+"Leonardo malte es im frühen 16. Jahrhundert: Heute hängt es im Louvre in Paris."
+],
+"Qual è il vulcano attivo più alto d'Europa?": [
+"What is the highest active volcano in Europe?",
+"¿Cuál es el volcán activo más alto de Europa?",
+"Quel est le plus haut volcan actif d’Europe ?",
+"Welcher ist der höchste aktive Vulkan Europas?"
+],
+"L'Etna": [
+"Etna",
+"El Etna",
+"L’Etna",
+"Der Ätna"
+],
+"Il Vesuvio": [
+"Vesuvius",
+"El Vesubio",
+"Le Vésuve",
+"Der Vesuv"
+],
+"Lo Stromboli": [
+"Stromboli",
+"El Estrómboli",
+"Le Stromboli",
+"Der Stromboli"
+],
+"Il Teide": [
+"Teide",
+"El Teide",
+"Le Teide",
+"Der Teide"
+],
+"L'Etna, in Sicilia, supera i 3.300 metri; l'altezza varia con le eruzioni.": [
+"Etna, in Sicily, exceeds 3,300 metres; its height varies with eruptions.",
+"El Etna, en Sicilia, supera los 3.300 metros; la altura varía con las erupciones.",
+"L’Etna, en Sicile, dépasse 3 300 mètres ; sa hauteur varie avec les éruptions.",
+"Der Ätna auf Sizilien ist über 3.300 Meter hoch; die Höhe verändert sich mit den Ausbrüchen."
+],
+"Quale lingua ha più madrelingua al mondo?": [
+"Which language has the most native speakers in the world?",
+"¿Qué lengua tiene más hablantes nativos en el mundo?",
+"Quelle langue compte le plus de locuteurs natifs dans le monde ?",
+"Welche Sprache hat weltweit die meisten Muttersprachler?"
+],
+"Cinese mandarino": [
+"Mandarin Chinese",
+"Chino mandarín",
+"Chinois mandarin",
+"Mandarin-Chinesisch"
+],
+"Inglese": [
+"English",
+"Inglés",
+"Anglais",
+"Englisch"
+],
+"Spagnolo": [
+"Spanish",
+"Español",
+"Espagnol",
+"Spanisch"
+],
+"Se si contano tutti i parlanti, compresi i non madrelingua, l'inglese è la più diffusa.": [
+"If all speakers are counted, including non-native ones, English is the most widespread.",
+"Si se cuentan todos los hablantes, incluidos los no nativos, el inglés es la más extendida.",
+"Si l’on compte tous les locuteurs, y compris non natifs, l’anglais est la plus répandue.",
+"Zählt man alle Sprecher, auch Nichtmuttersprachler, ist Englisch am weitesten verbreitet."
+]
+}

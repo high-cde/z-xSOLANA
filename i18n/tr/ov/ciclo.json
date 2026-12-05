@@ -1,0 +1,1682 @@
+{
+"Velvet Ciclo · calendario del ciclo privato": [
+"Velvet Ciclo · private cycle calendar",
+"Velvet Ciclo · calendario menstrual privado",
+"Velvet Ciclo · calendrier menstruel privé",
+"Velvet Ciclo · privater Zykluskalender"
+],
+"Calendario del ciclo mestruale che resta sul tuo dispositivo: nessun account, nessun tracciamento, funziona offline. Le previsioni sono stime.": [
+"A menstrual cycle calendar that stays on your device: no account, no tracking, works offline. Predictions are estimates.",
+"Calendario del ciclo menstrual que se queda en tu dispositivo: sin cuenta, sin rastreo, funciona sin conexión. Las previsiones son estimaciones.",
+"Calendrier du cycle menstruel qui reste sur votre appareil : sans compte, sans suivi, fonctionne hors ligne. Les prévisions sont des estimations.",
+"Menstruationskalender, der auf deinem Gerät bleibt: kein Konto, kein Tracking, funktioniert offline. Die Vorhersagen sind Schätzungen."
+],
+"Vai al contenuto": [
+"Skip to content",
+"Ir al contenido",
+"Aller au contenu",
+"Zum Inhalt"
+],
+"privato · sul tuo dispositivo": [
+"private · on your device",
+"privado · en tu dispositivo",
+"privé · sur votre appareil",
+"privat · auf deinem Gerät"
+],
+"Blocca": [
+"Lock",
+"Bloquear",
+"Verrouiller",
+"Sperren"
+],
+"Sezioni": [
+"Sections",
+"Secciones",
+"Sections",
+"Bereiche"
+],
+"Oggi": [
+"Today",
+"Hoy",
+"Aujourd’hui",
+"Heute"
+],
+"Calendario": [
+"Calendar",
+"Calendario",
+"Calendrier",
+"Kalender"
+],
+"Dati": [
+"Data",
+"Datos",
+"Données",
+"Daten"
+],
+"Altro": [
+"More",
+"Más",
+"Plus",
+"Mehr"
+],
+"Un calendario del ciclo che resta tuo. Segni le mestruazioni, come stai, e vedi stime su prossimo ciclo e finestra fertile.": [
+"A cycle calendar that stays yours. You log your period and how you feel, and see estimates for your next cycle and fertile window.",
+"Un calendario del ciclo que sigue siendo tuyo. Anotas la menstruación y cómo estás, y ves estimaciones del próximo ciclo y de la ventana fértil.",
+"Un calendrier du cycle qui reste à vous. Vous notez vos règles et comment vous allez, et vous voyez des estimations du prochain cycle et de la fenêtre fertile.",
+"Ein Zykluskalender, der dir allein gehört. Du trägst Periode und Befinden ein und siehst Schätzungen zum nächsten Zyklus und zum fruchtbaren Fenster."
+],
+"<0>Privato: </0>i dati restano solo su questo dispositivo. Nessun account, nessun tracciamento.": [
+"<0>Private: </0>data stays on this device only. No account, no tracking.",
+"<0>Privado: </0>los datos se quedan solo en este dispositivo. Sin cuenta, sin rastreo.",
+"<0>Privé : </0>les données restent uniquement sur cet appareil. Sans compte, sans suivi.",
+"<0>Privat: </0>Die Daten bleiben nur auf diesem Gerät. Kein Konto, kein Tracking."
+],
+"<0>Stime, non certezze: </0>metodo del calendario, può sbagliare.": [
+"<0>Estimates, not certainties: </0>calendar method, it can be wrong.",
+"<0>Estimaciones, no certezas: </0>método del calendario, puede fallar.",
+"<0>Des estimations, pas des certitudes : </0>méthode du calendrier, elle peut se tromper.",
+"<0>Schätzungen, keine Gewissheiten: </0>Kalendermethode, sie kann falsch liegen."
+],
+"<0>Non è un metodo contraccettivo</0> né un dispositivo medico. Per dubbi di salute parla con un medico o un consultorio.": [
+"<0>It is not a contraceptive method</0> nor a medical device. For health concerns, talk to a doctor or a family-planning clinic.",
+"<0>No es un método anticonceptivo</0> ni un producto sanitario. Ante dudas de salud, habla con un médico o un centro de salud sexual.",
+"<0>Ce n’est pas une méthode contraceptive</0> ni un dispositif médical. En cas de doute sur votre santé, parlez à un médecin ou à un centre de planification.",
+"<0>Keine Verhütungsmethode</0> und kein Medizinprodukt. Bei gesundheitlichen Fragen sprich mit einer Ärztin, einem Arzt oder einer Beratungsstelle."
+],
+"Ho capito: sono stime, non un uso medico né contraccettivo.": [
+"I understand: these are estimates, not for medical or contraceptive use.",
+"Lo entiendo: son estimaciones, no sirven para uso médico ni anticonceptivo.",
+"J’ai compris : ce sont des estimations, pas un usage médical ni contraceptif.",
+"Verstanden: Das sind Schätzungen, keine medizinische und keine Verhütungsanwendung."
+],
+"Continua": [
+"Continue",
+"Continuar",
+"Continuer",
+"Weiter"
+],
+"Qualche dato per iniziare": [
+"A few details to start",
+"Algunos datos para empezar",
+"Quelques informations pour commencer",
+"Ein paar Angaben zum Start"
+],
+"Se non sei sicura o sicuro dei valori lascia quelli proposti: l’app si adatta man mano che registri i cicli.": [
+"If you are not sure about the values, keep the suggested ones: the app adapts as you log cycles.",
+"Si no estás segura o seguro de los valores, deja los propuestos: la app se adapta a medida que registras ciclos.",
+"Si vous n’êtes pas sûr·e des valeurs, gardez celles proposées : l’app s’adapte au fil des cycles enregistrés.",
+"Wenn du dir bei den Werten nicht sicher bist, lass die Vorschläge stehen: Die App passt sich an, sobald du Zyklen einträgst."
+],
+"Durata media del ciclo (giorni, dall’inizio di una mestruazione alla successiva)": [
+"Average cycle length (days, from the start of one period to the next)",
+"Duración media del ciclo (días, desde el inicio de una menstruación hasta la siguiente)",
+"Durée moyenne du cycle (jours, du début d’une période au début de la suivante)",
+"Durchschnittliche Zykluslänge (Tage, vom Beginn einer Periode bis zur nächsten)"
+],
+"Durata media delle mestruazioni (giorni)": [
+"Average period length (days)",
+"Duración media de la menstruación (días)",
+"Durée moyenne des règles (jours)",
+"Durchschnittliche Periodendauer (Tage)"
+],
+"Primo giorno dell’ultima mestruazione": [
+"First day of your last period",
+"Primer día de la última menstruación",
+"Premier jour de vos dernières règles",
+"Erster Tag deiner letzten Periode"
+],
+"Non lo ricordo, inizierò da oggi": [
+"I don’t remember, I will start from today",
+"No lo recuerdo, empezaré desde hoy",
+"Je ne m’en souviens pas, je commence à partir d’aujourd’hui",
+"Ich weiß es nicht mehr, ich fange heute an"
+],
+"Inizia": [
+"Start",
+"Empezar",
+"Commencer",
+"Starten"
+],
+"Segna il primo giorno": [
+"Log the first day",
+"Anota el primer día",
+"Notez le premier jour",
+"Trage den ersten Tag ein"
+],
+"Appena segni l’inizio delle mestruazioni compaiono le previsioni.": [
+"As soon as you log the start of your period, predictions appear.",
+"En cuanto anotes el inicio de la menstruación aparecerán las previsiones.",
+"Dès que vous notez le début de vos règles, les prévisions apparaissent.",
+"Sobald du den Beginn deiner Periode einträgst, erscheinen die Vorhersagen."
+],
+"Oggi ho le mestruazioni": [
+"I have my period today",
+"Hoy tengo la menstruación",
+"J’ai mes règles aujourd’hui",
+"Ich habe heute meine Periode"
+],
+"Come stai oggi?": [
+"How are you today?",
+"¿Cómo estás hoy?",
+"Comment allez-vous aujourd’hui ?",
+"Wie geht es dir heute?"
+],
+"Giorno di mestruazioni": [
+"Period day",
+"Día de menstruación",
+"Jour de règles",
+"Periodentag"
+],
+"Flusso": [
+"Flow",
+"Flujo",
+"Flux",
+"Blutung"
+],
+"Nessuno": [
+"None",
+"Ninguno",
+"Aucun",
+"Keine"
+],
+"Leggero": [
+"Light",
+"Leve",
+"Léger",
+"Leicht"
+],
+"Medio": [
+"Medium",
+"Medio",
+"Moyen",
+"Mittel"
+],
+"Abbondante": [
+"Heavy",
+"Abundante",
+"Abondant",
+"Stark"
+],
+"Sintomi": [
+"Symptoms",
+"Síntomas",
+"Symptômes",
+"Symptome"
+],
+"crampi": [
+"cramps",
+"calambres",
+"crampes",
+"Krämpfe"
+],
+"mal di testa": [
+"headache",
+"dolor de cabeza",
+"mal de tête",
+"Kopfschmerzen"
+],
+"gonfiore": [
+"bloating",
+"hinchazón",
+"ballonnements",
+"Blähungen"
+],
+"seno teso": [
+"breast tenderness",
+"pechos sensibles",
+"seins tendus",
+"Brustspannen"
+],
+"mal di schiena": [
+"back pain",
+"dolor de espalda",
+"mal de dos",
+"Rückenschmerzen"
+],
+"acne": [
+"acne",
+"acné",
+"acné",
+"Akne"
+],
+"stanchezza": [
+"tiredness",
+"cansancio",
+"fatigue",
+"Müdigkeit"
+],
+"nausea": [
+"nausea",
+"náuseas",
+"nausées",
+"Übelkeit"
+],
+"insonnia": [
+"insomnia",
+"insomnio",
+"insomnie",
+"Schlaflosigkeit"
+],
+"voglie": [
+"cravings",
+"antojos",
+"envies alimentaires",
+"Heißhunger"
+],
+"Umore": [
+"Mood",
+"Estado de ánimo",
+"Humeur",
+"Stimmung"
+],
+"serena": [
+"calm",
+"serena",
+"sereine",
+"ausgeglichen"
+],
+"energica": [
+"energetic",
+"enérgica",
+"énergique",
+"energiegeladen"
+],
+"calma": [
+"relaxed",
+"tranquila",
+"calme",
+"ruhig"
+],
+"irritabile": [
+"irritable",
+"irritable",
+"irritable",
+"gereizt"
+],
+"ansiosa": [
+"anxious",
+"ansiosa",
+"anxieuse",
+"ängstlich"
+],
+"triste": [
+"sad",
+"triste",
+"triste",
+"traurig"
+],
+"sensibile": [
+"sensitive",
+"sensible",
+"sensible",
+"empfindlich"
+],
+"Note": [
+"Notes",
+"Notas",
+"Notes",
+"Notizen"
+],
+"Note solo per te (restano sul dispositivo)": [
+"Notes just for you (they stay on the device)",
+"Notas solo para ti (se quedan en el dispositivo)",
+"Notes rien que pour vous (elles restent sur l’appareil)",
+"Notizen nur für dich (bleiben auf dem Gerät)"
+],
+"Come vengono calcolate le stime": [
+"How the estimates are calculated",
+"Cómo se calculan las estimaciones",
+"Comment les estimations sont calculées",
+"Wie die Schätzungen berechnet werden"
+],
+"Metodo del calendario: la durata del ciclo è la media degli ultimi cicli registrati (fino a 6; con meno di 3 cicli si usa anche il valore che hai indicato all’inizio). L’ovulazione è stimata 14 giorni prima del ciclo successivo e la finestra fertile va da 5 giorni prima a 1 giorno dopo. Stress, malattie, allattamento, contraccettivi ormonali, età e molto altro cambiano i tempi: nessun calcolo è sicuro.": [
+"Calendar method: cycle length is the average of your last logged cycles (up to 6; with fewer than 3 cycles, the value you entered at the start is also used). Ovulation is estimated 14 days before the next cycle, and the fertile window runs from 5 days before to 1 day after. Stress, illness, breastfeeding, hormonal contraceptives, age and much more change the timing: no calculation is certain.",
+"Método del calendario: la duración del ciclo es la media de los últimos ciclos registrados (hasta 6; con menos de 3 ciclos también se usa el valor que indicaste al principio). La ovulación se estima 14 días antes del ciclo siguiente y la ventana fértil va de 5 días antes a 1 día después. El estrés, las enfermedades, la lactancia, los anticonceptivos hormonales, la edad y muchas otras cosas cambian los tiempos: ningún cálculo es seguro.",
+"Méthode du calendrier : la durée du cycle est la moyenne des derniers cycles enregistrés (jusqu’à 6 ; avec moins de 3 cycles, la valeur indiquée au départ est aussi utilisée). L’ovulation est estimée 14 jours avant le cycle suivant et la fenêtre fertile va de 5 jours avant à 1 jour après. Le stress, la maladie, l’allaitement, les contraceptifs hormonaux, l’âge et bien d’autres facteurs modifient les délais : aucun calcul n’est sûr.",
+"Kalendermethode: Die Zykluslänge ist der Durchschnitt deiner zuletzt eingetragenen Zyklen (bis zu 6; bei weniger als 3 Zyklen wird auch der Wert vom Anfang berücksichtigt). Der Eisprung wird 14 Tage vor dem nächsten Zyklus geschätzt, das fruchtbare Fenster reicht von 5 Tagen davor bis 1 Tag danach. Stress, Krankheit, Stillzeit, hormonelle Verhütungsmittel, Alter und vieles mehr verschieben den Zeitpunkt: Keine Berechnung ist sicher."
+],
+"<0>Non è un metodo contraccettivo e non è un dispositivo medico. </0>Per consigli di salute rivolgiti a un medico o a un consultorio.": [
+"<0>It is not a contraceptive method and not a medical device. </0>For health advice, contact a doctor or a family-planning clinic.",
+"<0>No es un método anticonceptivo ni un producto sanitario. </0>Para consejos de salud, acude a un médico o a un centro de salud sexual.",
+"<0>Ce n’est pas une méthode contraceptive ni un dispositif médical. </0>Pour des conseils de santé, adressez-vous à un médecin ou à un centre de planification.",
+"<0>Keine Verhütungsmethode und kein Medizinprodukt. </0>Für gesundheitliche Ratschläge wende dich an eine Ärztin, einen Arzt oder eine Beratungsstelle."
+],
+"Velvet Ciclo · Oggi": [
+"Velvet Ciclo · Today",
+"Velvet Ciclo · Hoy",
+"Velvet Ciclo · Aujourd’hui",
+"Velvet Ciclo · Heute"
+],
+"Velvet Ciclo · Calendario": [
+"Velvet Ciclo · Calendar",
+"Velvet Ciclo · Calendario",
+"Velvet Ciclo · Calendrier",
+"Velvet Ciclo · Kalender"
+],
+"Velvet Ciclo · Dati": [
+"Velvet Ciclo · Data",
+"Velvet Ciclo · Datos",
+"Velvet Ciclo · Données",
+"Velvet Ciclo · Daten"
+],
+"Velvet Ciclo · Altro": [
+"Velvet Ciclo · More",
+"Velvet Ciclo · Más",
+"Velvet Ciclo · Plus",
+"Velvet Ciclo · Mehr"
+],
+"Velvet Ciclo · Impostazioni": [
+"Velvet Ciclo · Settings",
+"Velvet Ciclo · Ajustes",
+"Velvet Ciclo · Réglages",
+"Velvet Ciclo · Einstellungen"
+],
+"Velvet Ciclo · Sicurezza": [
+"Velvet Ciclo · Security",
+"Velvet Ciclo · Seguridad",
+"Velvet Ciclo · Sécurité",
+"Velvet Ciclo · Sicherheit"
+],
+"Velvet Ciclo · Privacy": [
+"Velvet Ciclo · Privacy",
+"Velvet Ciclo · Privacidad",
+"Velvet Ciclo · Confidentialité",
+"Velvet Ciclo · Datenschutz"
+],
+"Velvet Ciclo · Salute": [
+"Velvet Ciclo · Health",
+"Velvet Ciclo · Salud",
+"Velvet Ciclo · Santé",
+"Velvet Ciclo · Gesundheit"
+],
+"Velvet Ciclo · Extra": [
+"Velvet Ciclo · Extra",
+"Velvet Ciclo · Extra",
+"Velvet Ciclo · Extra",
+"Velvet Ciclo · Extra"
+],
+"Velvet Ciclo · Info": [
+"Velvet Ciclo · Info",
+"Velvet Ciclo · Información",
+"Velvet Ciclo · Infos",
+"Velvet Ciclo · Info"
+],
+"Tutto pronto. Per ricevere promemoria vai in Altro › Impostazioni.": [
+"All set. To get reminders, go to More › Settings.",
+"Todo listo. Para recibir recordatorios ve a Más › Ajustes.",
+"Tout est prêt. Pour recevoir des rappels, allez dans Plus › Réglages.",
+"Alles bereit. Für Erinnerungen gehe zu Mehr › Einstellungen."
+],
+"Mese precedente": [
+"Previous month",
+"Mes anterior",
+"Mois précédent",
+"Vorheriger Monat"
+],
+"Mese successivo": [
+"Next month",
+"Mes siguiente",
+"Mois suivant",
+"Nächster Monat"
+],
+"<0></0>mestruazioni": [
+"<0></0>period",
+"<0></0>menstruación",
+"<0></0>règles",
+"<0></0>Periode"
+],
+"<0></0>previste (stima)": [
+"<0></0>expected (estimate)",
+"<0></0>prevista (estimación)",
+"<0></0>prévues (estimation)",
+"<0></0>erwartet (Schätzung)"
+],
+"<0></0>finestra fertile (stima)": [
+"<0></0>fertile window (estimate)",
+"<0></0>ventana fértil (estimación)",
+"<0></0>fenêtre fertile (estimation)",
+"<0></0>fruchtbares Fenster (Schätzung)"
+],
+"<0></0>ovulazione (stima)": [
+"<0></0>ovulation (estimate)",
+"<0></0>ovulación (estimación)",
+"<0></0>ovulation (estimation)",
+"<0></0>Eisprung (Schätzung)"
+],
+"Tocca un giorno per segnare mestruazioni, sintomi, umore e note. Le previsioni sono stime col metodo del calendario: non sono un metodo contraccettivo.": [
+"Tap a day to log your period, symptoms, mood and notes. Predictions are estimates using the calendar method: they are not a contraceptive method.",
+"Toca un día para anotar menstruación, síntomas, estado de ánimo y notas. Las previsiones son estimaciones con el método del calendario: no son un método anticonceptivo.",
+"Touchez un jour pour noter vos règles, symptômes, humeur et notes. Les prévisions sont des estimations par la méthode du calendrier : ce n’est pas une méthode contraceptive.",
+"Tippe auf einen Tag, um Periode, Symptome, Stimmung und Notizen einzutragen. Die Vorhersagen sind Schätzungen nach der Kalendermethode: Sie sind keine Verhütungsmethode."
+],
+"Chiudi": [
+"Close",
+"Cerrar",
+"Fermer",
+"Schließen"
+],
+"I tuoi dati": [
+"Your data",
+"Tus datos",
+"Vos données",
+"Deine Daten"
+],
+"giorni di ciclo, media": [
+"days of cycle, average",
+"días de ciclo, media",
+"jours de cycle, moyenne",
+"Zyklustage, Durchschnitt"
+],
+"giorni di mestruazioni, media": [
+"days of period, average",
+"días de menstruación, media",
+"jours de règles, moyenne",
+"Tage Periode, Durchschnitt"
+],
+"ciclo più corto e più lungo": [
+"shortest and longest cycle",
+"ciclo más corto y más largo",
+"cycle le plus court et le plus long",
+"kürzester und längster Zyklus"
+],
+"servono almeno 3 cicli": [
+"at least 3 cycles needed",
+"hacen falta al menos 3 ciclos",
+"au moins 3 cycles nécessaires",
+"mindestens 3 Zyklen nötig"
+],
+"Durata dei cicli": [
+"Cycle length",
+"Duración de los ciclos",
+"Durée des cycles",
+"Zykluslänge"
+],
+"Il grafico compare dopo almeno 2 cicli completi (cioè 3 inizi di mestruazioni).": [
+"The chart appears after at least 2 complete cycles (that is, 3 period starts).",
+"El gráfico aparece tras al menos 2 ciclos completos (es decir, 3 inicios de menstruación).",
+"Le graphique apparaît après au moins 2 cycles complets (soit 3 débuts de règles).",
+"Das Diagramm erscheint nach mindestens 2 vollständigen Zyklen (also 3 Periodenbeginnen)."
+],
+"Storico": [
+"History",
+"Historial",
+"Historique",
+"Verlauf"
+],
+"Durata delle mestruazioni": [
+"Period length",
+"Duración de la menstruación",
+"Durée des règles",
+"Periodendauer"
+],
+"Nessun periodo registrato.": [
+"No period logged yet.",
+"Ningún periodo registrado.",
+"Aucune période enregistrée.",
+"Noch keine Periode eingetragen."
+],
+"Sintomi più annotati": [
+"Most logged symptoms",
+"Síntomas más anotados",
+"Symptômes les plus notés",
+"Am häufigsten eingetragene Symptome"
+],
+"Quando annoti dei sintomi, qui vedi quali tornano più spesso.": [
+"When you log symptoms, you will see here which ones come back most often.",
+"Cuando anotes síntomas, aquí verás cuáles se repiten más.",
+"Quand vous notez des symptômes, vous voyez ici ceux qui reviennent le plus souvent.",
+"Wenn du Symptome einträgst, siehst du hier, welche am häufigsten wiederkehren."
+],
+"Se noti cicli molto irregolari, dolori forti o sanguinamenti insoliti, parlane con un medico: questi dati possono aiutarti a spiegarlo.": [
+"If you notice very irregular cycles, strong pain or unusual bleeding, talk to a doctor: this data can help you explain it.",
+"Si notas ciclos muy irregulares, dolores fuertes o sangrados inusuales, habla con un médico: estos datos pueden ayudarte a explicarlo.",
+"Si vous remarquez des cycles très irréguliers, de fortes douleurs ou des saignements inhabituels, parlez-en à un médecin : ces données peuvent vous aider à l’expliquer.",
+"Wenn du sehr unregelmäßige Zyklen, starke Schmerzen oder ungewöhnliche Blutungen bemerkst, sprich mit einer Ärztin oder einem Arzt: Diese Daten können helfen, es zu erklären."
+],
+"Impostazioni e promemoria<0>Durata media, promemoria sul dispositivo</0>": [
+"Settings and reminders<0>Average length, reminders on the device</0>",
+"Ajustes y recordatorios<0>Duración media, recordatorios en el dispositivo</0>",
+"Réglages et rappels<0>Durée moyenne, rappels sur l’appareil</0>",
+"Einstellungen und Erinnerungen<0>Durchschnittsdauer, Erinnerungen auf dem Gerät</0>"
+],
+"Sicurezza e backup<0>PIN, esporta e importa cifrato, cancella tutto</0>": [
+"Security and backup<0>PIN, encrypted export and import, delete everything</0>",
+"Seguridad y copia<0>PIN, exportar e importar cifrado, borrar todo</0>",
+"Sécurité et sauvegarde<0>PIN, export et import chiffrés, tout effacer</0>",
+"Sicherheit und Backup<0>PIN, verschlüsselter Export und Import, alles löschen</0>"
+],
+"Sicurezza e backup": [
+"Security and backup",
+"Seguridad y copia",
+"Sécurité et sauvegarde",
+"Sicherheit und Backup"
+],
+"Privacy<0>Cosa resta sul dispositivo e cosa non viene mai inviato</0>": [
+"Privacy<0>What stays on the device and what is never sent</0>",
+"Privacidad<0>Qué se queda en el dispositivo y qué no se envía nunca</0>",
+"Confidentialité<0>Ce qui reste sur l’appareil et ce qui n’est jamais envoyé</0>",
+"Datenschutz<0>Was auf dem Gerät bleibt und was nie gesendet wird</0>"
+],
+"Privacy": [
+"Privacy",
+"Privacidad",
+"Confidentialité",
+"Datenschutz"
+],
+"Salute e fonti<0>Avvertenze e informazioni ufficiali</0>": [
+"Health and sources<0>Warnings and official information</0>",
+"Salud y fuentes<0>Advertencias e información oficial</0>",
+"Santé et sources<0>Avertissements et informations officielles</0>",
+"Gesundheit und Quellen<0>Hinweise und offizielle Informationen</0>"
+],
+"Salute e fonti": [
+"Health and sources",
+"Salud y fuentes",
+"Santé et sources",
+"Gesundheit und Quellen"
+],
+"Programmi di terze parti<0>Learn & earn di altri siti, senza legami con i tuoi dati</0>": [
+"Third-party programs<0>Learn & earn from other sites, unrelated to your data</0>",
+"Programas de terceros<0>Learn & earn de otros sitios, sin relación con tus datos</0>",
+"Programmes tiers<0>Learn & earn d’autres sites, sans lien avec vos données</0>",
+"Programme Dritter<0>Learn & Earn anderer Seiten, ohne Bezug zu deinen Daten</0>"
+],
+"Programmi di terze parti": [
+"Third-party programs",
+"Programas de terceros",
+"Programmes tiers",
+"Programme Dritter"
+],
+"Informazioni<0>Chi lo ha fatto, licenza, versione</0>": [
+"About<0>Who made it, licence, version</0>",
+"Información<0>Quién lo hizo, licencia, versión</0>",
+"À propos<0>Qui l’a fait, licence, version</0>",
+"Info<0>Wer es gemacht hat, Lizenz, Version</0>"
+],
+"Informazioni": [
+"About",
+"Información",
+"À propos",
+"Info"
+],
+"← Indietro": [
+"← Back",
+"← Atrás",
+"← Retour",
+"← Zurück"
+],
+"Impostazioni": [
+"Settings",
+"Ajustes",
+"Réglages",
+"Einstellungen"
+],
+"Il tuo ciclo": [
+"Your cycle",
+"Tu ciclo",
+"Votre cycle",
+"Dein Zyklus"
+],
+"Durata media del ciclo (giorni)": [
+"Average cycle length (days)",
+"Duración media del ciclo (días)",
+"Durée moyenne du cycle (jours)",
+"Durchschnittliche Zykluslänge (Tage)"
+],
+"Usata finché non hai almeno 3 cicli registrati; poi contano i tuoi dati.": [
+"Used until you have at least 3 logged cycles; after that your own data counts.",
+"Se usa hasta que tengas al menos 3 ciclos registrados; después cuentan tus datos.",
+"Utilisée jusqu’à ce que vous ayez au moins 3 cycles enregistrés ; ensuite ce sont vos données qui comptent.",
+"Wird verwendet, bis mindestens 3 Zyklen eingetragen sind; danach zählen deine eigenen Daten."
+],
+"Giorni tra ovulazione e mestruazioni successive": [
+"Days between ovulation and the next period",
+"Días entre la ovulación y la menstruación siguiente",
+"Jours entre l’ovulation et les règles suivantes",
+"Tage zwischen Eisprung und nächster Periode"
+],
+"Di solito 12–14 giorni. Cambialo solo se te lo ha consigliato un medico.": [
+"Usually 12–14 days. Change it only if a doctor advised you to.",
+"Normalmente 12–14 días. Cámbialo solo si te lo ha aconsejado un médico.",
+"En général 12 à 14 jours. Ne le modifiez que sur conseil d’un médecin.",
+"Meist 12–14 Tage. Ändere den Wert nur auf ärztlichen Rat."
+],
+"Promemoria": [
+"Reminders",
+"Recordatorios",
+"Rappels",
+"Erinnerungen"
+],
+"Sono notifiche locali, calcolate sul tuo dispositivo: nessun server le invia. Compaiono quando apri l’app e, se il browser lo permette, anche in background. Non sono garantite: per scadenze importanti usa anche un’altra sveglia.": [
+"These are local notifications, calculated on your device: no server sends them. They appear when you open the app and, if the browser allows it, in the background too. They are not guaranteed: for important dates use another alarm as well.",
+"Son notificaciones locales, calculadas en tu dispositivo: ningún servidor las envía. Aparecen cuando abres la app y, si el navegador lo permite, también en segundo plano. No están garantizadas: para fechas importantes usa también otra alarma.",
+"Ce sont des notifications locales, calculées sur votre appareil : aucun serveur ne les envoie. Elles apparaissent à l’ouverture de l’app et, si le navigateur le permet, aussi en arrière-plan. Elles ne sont pas garanties : pour les échéances importantes, utilisez aussi un autre réveil.",
+"Das sind lokale Benachrichtigungen, auf deinem Gerät berechnet: Kein Server sendet sie. Sie erscheinen, wenn du die App öffnest, und, falls der Browser es erlaubt, auch im Hintergrund. Sie sind nicht garantiert: Nutze bei wichtigen Terminen zusätzlich einen anderen Wecker."
+],
+"Promemoria attivi": [
+"Reminders on",
+"Recordatorios activos",
+"Rappels activés",
+"Erinnerungen aktiv"
+],
+"Avvisami prima delle mestruazioni (giorni, 0 = solo il giorno)": [
+"Notify me before my period (days, 0 = on the day only)",
+"Avísame antes de la menstruación (días, 0 = solo el día)",
+"Me prévenir avant les règles (jours, 0 = le jour même)",
+"Vor der Periode benachrichtigen (Tage, 0 = nur am Tag selbst)"
+],
+"Avvisami all’inizio della finestra fertile (stima)": [
+"Notify me at the start of the fertile window (estimate)",
+"Avísame al inicio de la ventana fértil (estimación)",
+"Me prévenir au début de la fenêtre fertile (estimation)",
+"Zu Beginn des fruchtbaren Fensters benachrichtigen (Schätzung)"
+],
+"Testo discreto nelle notifiche": [
+"Discreet text in notifications",
+"Texto discreto en las notificaciones",
+"Texte discret dans les notifications",
+"Dezenter Text in Benachrichtigungen"
+],
+"Notifiche non ancora consentite.": [
+"Notifications not allowed yet.",
+"Notificaciones aún no permitidas.",
+"Notifications pas encore autorisées.",
+"Benachrichtigungen noch nicht erlaubt."
+],
+"Notifiche attive su questo dispositivo.": [
+"Notifications are on for this device.",
+"Notificaciones activas en este dispositivo.",
+"Notifications activées sur cet appareil.",
+"Benachrichtigungen auf diesem Gerät aktiv."
+],
+"Questo browser non supporta le notifiche: i promemoria compaiono nella schermata Oggi.": [
+"This browser does not support notifications: reminders appear on the Today screen.",
+"Este navegador no admite notificaciones: los recordatorios aparecen en la pantalla Hoy.",
+"Ce navigateur ne prend pas en charge les notifications : les rappels apparaissent sur l’écran Aujourd’hui.",
+"Dieser Browser unterstützt keine Benachrichtigungen: Die Erinnerungen erscheinen im Bildschirm „Heute“."
+],
+"Notifiche bloccate nelle impostazioni del browser: i promemoria compaiono nella schermata Oggi.": [
+"Notifications are blocked in the browser settings: reminders appear on the Today screen.",
+"Notificaciones bloqueadas en los ajustes del navegador: los recordatorios aparecen en la pantalla Hoy.",
+"Notifications bloquées dans les réglages du navigateur : les rappels apparaissent sur l’écran Aujourd’hui.",
+"Benachrichtigungen sind in den Browsereinstellungen blockiert: Die Erinnerungen erscheinen im Bildschirm „Heute“."
+],
+"Invia una notifica di prova": [
+"Send a test notification",
+"Enviar una notificación de prueba",
+"Envoyer une notification de test",
+"Testbenachrichtigung senden"
+],
+"PIN di blocco": [
+"Lock PIN",
+"PIN de bloqueo",
+"Code PIN de verrouillage",
+"Sperr-PIN"
+],
+"Il PIN chiude l’app quando la lasci per più di un minuto. È una protezione contro sguardi curiosi: non cifra i dati nel browser. Per una protezione forte usa il blocco schermo del telefono. Se dimentichi il PIN, l’unica via è cancellare i dati (o ripristinare un backup).": [
+"The PIN locks the app when you leave it for more than a minute. It protects against prying eyes: it does not encrypt the data in the browser. For strong protection use your phone’s screen lock. If you forget the PIN, the only way out is to delete the data (or restore a backup).",
+"El PIN bloquea la app cuando la dejas más de un minuto. Es una protección contra miradas curiosas: no cifra los datos en el navegador. Para una protección fuerte usa el bloqueo de pantalla del teléfono. Si olvidas el PIN, la única salida es borrar los datos (o restaurar una copia).",
+"Le PIN verrouille l’app quand vous la quittez plus d’une minute. C’est une protection contre les regards indiscrets : il ne chiffre pas les données dans le navigateur. Pour une protection solide, utilisez le verrouillage d’écran du téléphone. Si vous oubliez le PIN, la seule solution est d’effacer les données (ou de restaurer une sauvegarde).",
+"Die PIN sperrt die App, wenn du sie länger als eine Minute verlässt. Sie schützt vor neugierigen Blicken: Sie verschlüsselt die Daten im Browser nicht. Für starken Schutz nutze die Displaysperre deines Telefons. Wenn du die PIN vergisst, bleibt nur, die Daten zu löschen (oder ein Backup einzuspielen)."
+],
+"Nuovo PIN (4–6 cifre)": [
+"New PIN (4–6 digits)",
+"Nuevo PIN (4–6 cifras)",
+"Nouveau PIN (4 à 6 chiffres)",
+"Neue PIN (4–6 Ziffern)"
+],
+"PIN": [
+"PIN",
+"PIN",
+"PIN",
+"PIN"
+],
+"Ripeti il PIN": [
+"Repeat the PIN",
+"Repite el PIN",
+"Répétez le PIN",
+"PIN wiederholen"
+],
+"Attiva il PIN": [
+"Turn on the PIN",
+"Activar el PIN",
+"Activer le PIN",
+"PIN aktivieren"
+],
+"PIN attuale (per toglierlo)": [
+"Current PIN (to remove it)",
+"PIN actual (para quitarlo)",
+"PIN actuel (pour le retirer)",
+"Aktuelle PIN (zum Entfernen)"
+],
+"Togli il PIN": [
+"Remove the PIN",
+"Quitar el PIN",
+"Retirer le PIN",
+"PIN entfernen"
+],
+"Backup cifrato": [
+"Encrypted backup",
+"Copia de seguridad cifrada",
+"Sauvegarde chiffrée",
+"Verschlüsseltes Backup"
+],
+"Crea un file cifrato (AES-256-GCM, chiave derivata dalla tua passphrase) da conservare dove vuoi. Senza la passphrase nessuno, noi compresi, può leggerlo, e non possiamo recuperarla.": [
+"Create an encrypted file (AES-256-GCM, key derived from your passphrase) to keep wherever you like. Without the passphrase nobody, us included, can read it, and we cannot recover it.",
+"Crea un archivo cifrado (AES-256-GCM, clave derivada de tu frase de paso) para guardarlo donde quieras. Sin la frase de paso nadie, nosotros incluidos, puede leerlo, y no podemos recuperarla.",
+"Créez un fichier chiffré (AES-256-GCM, clé dérivée de votre phrase secrète) à conserver où vous voulez. Sans la phrase secrète, personne, nous compris, ne peut le lire, et nous ne pouvons pas la récupérer.",
+"Erstelle eine verschlüsselte Datei (AES-256-GCM, Schlüssel aus deiner Passphrase abgeleitet), die du aufbewahren kannst, wo du willst. Ohne die Passphrase kann sie niemand lesen, auch wir nicht, und wir können sie nicht wiederherstellen."
+],
+"Passphrase (almeno 8 caratteri)": [
+"Passphrase (at least 8 characters)",
+"Frase de paso (al menos 8 caracteres)",
+"Phrase secrète (au moins 8 caractères)",
+"Passphrase (mindestens 8 Zeichen)"
+],
+"Passphrase": [
+"Passphrase",
+"Frase de paso",
+"Phrase secrète",
+"Passphrase"
+],
+"Ripeti la passphrase": [
+"Repeat the passphrase",
+"Repite la frase de paso",
+"Répétez la phrase secrète",
+"Passphrase wiederholen"
+],
+"Scarica il backup": [
+"Download the backup",
+"Descargar la copia",
+"Télécharger la sauvegarde",
+"Backup herunterladen"
+],
+"Ripristina da backup": [
+"Restore from backup",
+"Restaurar desde copia",
+"Restaurer depuis une sauvegarde",
+"Aus Backup wiederherstellen"
+],
+"Il file viene letto e decifrato solo qui, sul dispositivo. I dati attuali verranno sostituiti.": [
+"The file is read and decrypted only here, on the device. Current data will be replaced.",
+"El archivo se lee y descifra solo aquí, en el dispositivo. Los datos actuales se sustituirán.",
+"Le fichier est lu et déchiffré uniquement ici, sur l’appareil. Les données actuelles seront remplacées.",
+"Die Datei wird nur hier auf dem Gerät gelesen und entschlüsselt. Die aktuellen Daten werden ersetzt."
+],
+"File .vciclo": [
+"File .vciclo",
+"Archivo .vciclo",
+"Fichier .vciclo",
+"Datei .vciclo"
+],
+"File di backup": [
+"Backup file",
+"Archivo de copia",
+"Fichier de sauvegarde",
+"Backup-Datei"
+],
+"Passphrase del backup": [
+"Backup passphrase",
+"Frase de paso de la copia",
+"Phrase secrète de la sauvegarde",
+"Passphrase des Backups"
+],
+"Ripristina": [
+"Restore",
+"Restaurar",
+"Restaurer",
+"Wiederherstellen"
+],
+"Cancella tutti i dati": [
+"Delete all data",
+"Borrar todos los datos",
+"Effacer toutes les données",
+"Alle Daten löschen"
+],
+"Elimina da questo dispositivo calendario, note, impostazioni e PIN. Non si può annullare (se non da un backup).": [
+"Removes the calendar, notes, settings and PIN from this device. It cannot be undone (except from a backup).",
+"Elimina de este dispositivo calendario, notas, ajustes y PIN. No se puede deshacer (salvo desde una copia).",
+"Supprime de cet appareil le calendrier, les notes, les réglages et le PIN. Impossible d’annuler (sauf depuis une sauvegarde).",
+"Entfernt Kalender, Notizen, Einstellungen und PIN von diesem Gerät. Nicht rückgängig zu machen (außer über ein Backup)."
+],
+"Scrivi CANCELLA per confermare": [
+"Type CANCELLA (Italian for “delete”) to confirm",
+"Escribe CANCELLA (“borrar” en italiano) para confirmar",
+"Saisissez CANCELLA (« effacer » en italien) pour confirmer",
+"Gib CANCELLA (italienisch für „löschen“) zur Bestätigung ein"
+],
+"Scrivi CANCELLA per confermare.": [
+"Type CANCELLA (Italian for “delete”) to confirm.",
+"Escribe CANCELLA (“borrar” en italiano) para confirmar.",
+"Saisissez CANCELLA (« effacer » en italien) pour confirmer.",
+"Gib CANCELLA (italienisch für „löschen“) zur Bestätigung ein."
+],
+"CANCELLA": [
+"CANCELLA",
+"CANCELLA",
+"CANCELLA",
+"CANCELLA"
+],
+"Cancella tutto": [
+"Delete everything",
+"Borrar todo",
+"Tout effacer",
+"Alles löschen"
+],
+"In breve": [
+"In short",
+"En resumen",
+"En bref",
+"Kurz gesagt"
+],
+"Tutto quello che registri (date, flusso, sintomi, umore, note, impostazioni) è salvato solo in questo browser, nel database locale del dispositivo (IndexedDB).": [
+"Everything you log (dates, flow, symptoms, mood, notes, settings) is saved only in this browser, in the device’s local database (IndexedDB).",
+"Todo lo que registras (fechas, flujo, síntomas, estado de ánimo, notas, ajustes) se guarda solo en este navegador, en la base de datos local del dispositivo (IndexedDB).",
+"Tout ce que vous enregistrez (dates, flux, symptômes, humeur, notes, réglages) est stocké uniquement dans ce navigateur, dans la base de données locale de l’appareil (IndexedDB).",
+"Alles, was du einträgst (Daten, Blutung, Symptome, Stimmung, Notizen, Einstellungen), wird nur in diesem Browser gespeichert, in der lokalen Datenbank des Geräts (IndexedDB)."
+],
+"Non c’è nessun account, nessuna registrazione e nessun server che riceva i tuoi dati. L’app, dopo il primo caricamento, funziona anche offline.": [
+"There is no account, no sign-up and no server that receives your data. After the first load, the app also works offline.",
+"No hay cuenta, ni registro, ni servidor que reciba tus datos. Tras la primera carga, la app funciona también sin conexión.",
+"Il n’y a ni compte, ni inscription, ni serveur qui reçoive vos données. Après le premier chargement, l’app fonctionne aussi hors ligne.",
+"Es gibt kein Konto, keine Registrierung und keinen Server, der deine Daten empfängt. Nach dem ersten Laden funktioniert die App auch offline."
+],
+"Nessuna analitica, nessun pixel, nessun cookie, nessun font o script di altri siti. Il sito è configurato per impedire alla pagina di inviare dati in rete.": [
+"No analytics, no pixels, no cookies, no fonts or scripts from other sites. The site is configured to prevent the page from sending data over the network.",
+"Sin analítica, sin píxeles, sin cookies, sin fuentes ni scripts de otros sitios. El sitio está configurado para impedir que la página envíe datos por la red.",
+"Aucune analyse, aucun pixel, aucun cookie, aucune police ni script d’autres sites. Le site est configuré pour empêcher la page d’envoyer des données sur le réseau.",
+"Keine Analyse, keine Pixel, keine Cookies, keine Schriften oder Skripte anderer Seiten. Die Seite ist so konfiguriert, dass sie keine Daten ins Netz senden kann."
+],
+"I dati di salute non sono mai collegati a wallet, premi o programmi di terze parti.": [
+"Health data is never linked to wallets, rewards or third-party programs.",
+"Los datos de salud nunca se vinculan a wallets, premios ni programas de terceros.",
+"Les données de santé ne sont jamais liées à des wallets, des récompenses ou des programmes tiers.",
+"Gesundheitsdaten werden nie mit Wallets, Prämien oder Programmen Dritter verknüpft."
+],
+"Il server che ospita questa pagina registra, come ogni sito web, i normali accessi tecnici ai file (indirizzo IP e orario), senza alcun dato del ciclo.": [
+"The server hosting this page records, like any website, the normal technical file requests (IP address and time), with no cycle data.",
+"El servidor que aloja esta página registra, como cualquier sitio web, los accesos técnicos normales a los archivos (dirección IP y hora), sin ningún dato del ciclo.",
+"Le serveur qui héberge cette page enregistre, comme tout site web, les accès techniques normaux aux fichiers (adresse IP et heure), sans aucune donnée du cycle.",
+"Der Server, der diese Seite bereitstellt, protokolliert wie jede Website die üblichen technischen Dateizugriffe (IP-Adresse und Uhrzeit), ohne Zyklusdaten."
+],
+"Cosa significa per te": [
+"What this means for you",
+"Qué significa para ti",
+"Ce que cela signifie pour vous",
+"Was das für dich bedeutet"
+],
+"Se cancelli i dati del sito dal browser, o in alcuni browser dopo molto tempo senza usarlo, i dati possono sparire: fai ogni tanto un backup cifrato.": [
+"If you clear the site data from the browser, or in some browsers after a long time without use, the data may disappear: make an encrypted backup from time to time.",
+"Si borras los datos del sitio en el navegador, o en algunos navegadores tras mucho tiempo sin usarlo, los datos pueden desaparecer: haz de vez en cuando una copia cifrada.",
+"Si vous effacez les données du site dans le navigateur, ou, sur certains navigateurs, après longtemps sans l’utiliser, les données peuvent disparaître : faites de temps en temps une sauvegarde chiffrée.",
+"Wenn du die Websitedaten im Browser löschst, oder bei manchen Browsern nach langer Nichtnutzung, können die Daten verschwinden: Mach ab und zu ein verschlüsseltes Backup."
+],
+"Chi può usare il tuo telefono sbloccato può aprire l’app. Il PIN opzionale aiuta, ma non sostituisce il blocco schermo.": [
+"Anyone who can use your unlocked phone can open the app. The optional PIN helps, but does not replace the screen lock.",
+"Quien pueda usar tu teléfono desbloqueado puede abrir la app. El PIN opcional ayuda, pero no sustituye al bloqueo de pantalla.",
+"Quiconque peut utiliser votre téléphone déverrouillé peut ouvrir l’app. Le PIN facultatif aide, mais ne remplace pas le verrouillage d’écran.",
+"Wer dein entsperrtes Telefon benutzen kann, kann die App öffnen. Die optionale PIN hilft, ersetzt aber nicht die Displaysperre."
+],
+"I link verso altri siti (salute, programmi di terze parti) li apri tu: quei siti vedono la tua visita, non i dati dell’app.": [
+"You open the links to other sites (health, third-party programs) yourself: those sites see your visit, not the app’s data.",
+"Los enlaces a otros sitios (salud, programas de terceros) los abres tú: esos sitios ven tu visita, no los datos de la app.",
+"Les liens vers d’autres sites (santé, programmes tiers) sont ouverts par vous : ces sites voient votre visite, pas les données de l’app.",
+"Links zu anderen Seiten (Gesundheit, Programme Dritter) öffnest du selbst: Diese Seiten sehen deinen Besuch, nicht die Daten der App."
+],
+"Se esporti un backup, la sicurezza del file dipende dalla tua passphrase: scegline una lunga e non perderla.": [
+"If you export a backup, the file’s security depends on your passphrase: choose a long one and do not lose it.",
+"Si exportas una copia, la seguridad del archivo depende de tu frase de paso: elige una larga y no la pierdas.",
+"Si vous exportez une sauvegarde, la sécurité du fichier dépend de votre phrase secrète : choisissez-en une longue et ne la perdez pas.",
+"Wenn du ein Backup exportierst, hängt die Sicherheit der Datei von deiner Passphrase ab: Wähle eine lange und verliere sie nicht."
+],
+"Titolare del progetto: ZDOS1.3. Dal momento che i dati non arrivano a noi, non possiamo leggerli, recuperarli o cancellarli al posto tuo: lo fai tu da Sicurezza e backup.": [
+"Project owner: ZDOS1.3. Since the data never reaches us, we cannot read, recover or delete it for you: you do that yourself under Security and backup.",
+"Titular del proyecto: ZDOS1.3. Como los datos no nos llegan, no podemos leerlos, recuperarlos ni borrarlos por ti: lo haces tú desde Seguridad y copia.",
+"Titulaire du projet : ZDOS1.3. Comme les données ne nous parviennent pas, nous ne pouvons ni les lire, ni les récupérer, ni les effacer à votre place : vous le faites vous-même dans Sécurité et sauvegarde.",
+"Verantwortlich für das Projekt: ZDOS1.3. Da die Daten nicht zu uns gelangen, können wir sie weder lesen noch wiederherstellen noch für dich löschen: Das machst du selbst unter Sicherheit und Backup."
+],
+"Avvertenze": [
+"Warnings",
+"Advertencias",
+"Avertissements",
+"Hinweise"
+],
+"<0>Velvet Ciclo non è un dispositivo medico</0> e non fornisce diagnosi, cure o consigli medici.": [
+"<0>Velvet Ciclo is not a medical device</0> and does not provide diagnoses, treatment or medical advice.",
+"<0>Velvet Ciclo no es un producto sanitario</0> y no ofrece diagnósticos, tratamientos ni consejos médicos.",
+"<0>Velvet Ciclo n’est pas un dispositif médical</0> et ne fournit ni diagnostic, ni traitement, ni conseil médical.",
+"<0>Velvet Ciclo ist kein Medizinprodukt</0> und liefert keine Diagnosen, Behandlungen oder ärztlichen Ratschläge."
+],
+"<0>Non è un metodo contraccettivo</0>: le stime di ovulazione e finestra fertile non proteggono da una gravidanza né dalle infezioni sessualmente trasmissibili.": [
+"<0>It is not a contraceptive method</0>: ovulation and fertile-window estimates do not protect against pregnancy or sexually transmitted infections.",
+"<0>No es un método anticonceptivo</0>: las estimaciones de ovulación y ventana fértil no protegen de un embarazo ni de las infecciones de transmisión sexual.",
+"<0>Ce n’est pas une méthode contraceptive</0> : les estimations d’ovulation et de fenêtre fertile ne protègent ni d’une grossesse ni des infections sexuellement transmissibles.",
+"<0>Keine Verhütungsmethode</0>: Die Schätzungen zu Eisprung und fruchtbarem Fenster schützen weder vor einer Schwangerschaft noch vor sexuell übertragbaren Infektionen."
+],
+"Le previsioni sono stime col metodo del calendario e possono essere sbagliate, soprattutto con cicli irregolari.": [
+"Predictions are estimates using the calendar method and can be wrong, especially with irregular cycles.",
+"Las previsiones son estimaciones con el método del calendario y pueden ser erróneas, sobre todo con ciclos irregulares.",
+"Les prévisions sont des estimations par la méthode du calendrier et peuvent être fausses, surtout avec des cycles irréguliers.",
+"Die Vorhersagen sind Schätzungen nach der Kalendermethode und können falsch sein, besonders bei unregelmäßigen Zyklen."
+],
+"Per dolori forti, sanguinamenti molto abbondanti o insoliti, ritardi che ti preoccupano, o per qualsiasi dubbio, parla con un medico, un ginecologo o un consultorio. In emergenza chiama il 112.": [
+"For strong pain, very heavy or unusual bleeding, a delay that worries you, or any doubt, talk to a doctor, a gynaecologist or a family-planning clinic. In an emergency call 112.",
+"Ante dolores fuertes, sangrados muy abundantes o inusuales, retrasos que te preocupen o cualquier duda, habla con un médico, un ginecólogo o un centro de salud sexual. En una emergencia llama al 112.",
+"En cas de fortes douleurs, de saignements très abondants ou inhabituels, d’un retard qui vous inquiète, ou au moindre doute, parlez à un médecin, un gynécologue ou un centre de planification. En cas d’urgence, appelez le 112.",
+"Bei starken Schmerzen, sehr starken oder ungewöhnlichen Blutungen, einer Verspätung, die dich beunruhigt, oder bei jeglichen Zweifeln sprich mit einer Ärztin, einem Arzt, einer Frauenärztin, einem Frauenarzt oder einer Beratungsstelle. Im Notfall rufe die 112 an."
+],
+"Informazioni ufficiali": [
+"Official information",
+"Información oficial",
+"Informations officielles",
+"Offizielle Informationen"
+],
+"Ministero della Salute · Salute della donna": [
+"Ministry of Health (Italy) · Women’s health",
+"Ministerio de Salud (Italia) · Salud de la mujer",
+"Ministère de la Santé (Italie) · Santé de la femme",
+"Gesundheitsministerium (Italien) · Frauengesundheit"
+],
+"Pagine informative del Ministero della Salute.": [
+"Information pages of the Italian Ministry of Health.",
+"Páginas informativas del Ministerio de Salud italiano.",
+"Pages d’information du ministère italien de la Santé.",
+"Informationsseiten des italienischen Gesundheitsministeriums."
+],
+"EpiCentro · Istituto Superiore di Sanità": [
+"EpiCentro · Italian National Institute of Health",
+"EpiCentro · Instituto Superior de Sanidad (Italia)",
+"EpiCentro · Institut supérieur de la santé (Italie)",
+"EpiCentro · Italienisches Nationales Gesundheitsinstitut"
+],
+"Portale di epidemiologia per la sanità pubblica.": [
+"Epidemiology portal for public health.",
+"Portal de epidemiología para la salud pública.",
+"Portail d’épidémiologie pour la santé publique.",
+"Epidemiologie-Portal für öffentliche Gesundheit."
+],
+"Si aprono in una nuova scheda. Il contenuto dei siti esterni non dipende da noi.": [
+"They open in a new tab. We are not responsible for the content of external sites.",
+"Se abren en una pestaña nueva. El contenido de los sitios externos no depende de nosotros.",
+"Ils s’ouvrent dans un nouvel onglet. Le contenu des sites externes ne dépend pas de nous.",
+"Sie öffnen sich in einem neuen Tab. Für den Inhalt externer Seiten sind wir nicht verantwortlich."
+],
+"Se ti interessa imparare qualcosa sul mondo cripto, questi sono programmi di altri, attivi e ufficiali. Sono completamente separati da Velvet Ciclo.": [
+"If you are interested in learning about the crypto world, these are other parties’ programs, active and official. They are completely separate from Velvet Ciclo.",
+"Si te interesa aprender algo sobre el mundo cripto, estos son programas de terceros, activos y oficiales. Están completamente separados de Velvet Ciclo.",
+"Si vous souhaitez en apprendre davantage sur le monde crypto, voici des programmes tiers, actifs et officiels. Ils sont totalement séparés de Velvet Ciclo.",
+"Wenn du etwas über die Kryptowelt lernen möchtest: Das sind Programme anderer Anbieter, aktiv und offiziell. Sie sind vollständig von Velvet Ciclo getrennt."
+],
+"ZDOS1.3 non assegna premi, non paga e non garantisce nulla. Compensi, requisiti, Paesi ammessi e rischi sono decisi dai singoli programmi, secondo le loro condizioni. Nessun premio dipende dai tuoi dati del ciclo, dall’uso di questa app o da un wallet. Valuta con attenzione prima di partecipare.": [
+"ZDOS1.3 does not award prizes, does not pay and guarantees nothing. Compensation, requirements, eligible countries and risks are set by each program under its own terms. No reward depends on your cycle data, on using this app or on a wallet. Evaluate carefully before taking part.",
+"ZDOS1.3 no concede premios, no paga y no garantiza nada. Las retribuciones, los requisitos, los países admitidos y los riesgos los decide cada programa según sus condiciones. Ningún premio depende de tus datos del ciclo, del uso de esta app ni de un wallet. Valora con atención antes de participar.",
+"ZDOS1.3 n’attribue pas de récompenses, ne paie pas et ne garantit rien. Les rémunérations, conditions, pays admis et risques sont fixés par chaque programme selon ses propres conditions. Aucune récompense ne dépend de vos données de cycle, de l’usage de cette app ou d’un wallet. Évaluez avec soin avant de participer.",
+"ZDOS1.3 vergibt keine Preise, zahlt nichts und garantiert nichts. Vergütung, Voraussetzungen, zugelassene Länder und Risiken legt jedes Programm nach eigenen Bedingungen fest. Keine Prämie hängt von deinen Zyklusdaten, der Nutzung dieser App oder einer Wallet ab. Prüfe sorgfältig, bevor du teilnimmst."
+],
+"Superteam Earn": [
+"Superteam Earn",
+"Superteam Earn",
+"Superteam Earn",
+"Superteam Earn"
+],
+"Solana · bounty e grant": [
+"Solana · bounties and grants",
+"Solana · bounties y grants",
+"Solana · bounties et grants",
+"Solana · Bounties und Grants"
+],
+"Compiti retribuiti e grant per costruire nell’ecosistema Solana. Si lavora a un incarico e, se scelti, si viene pagati.": [
+"Paid tasks and grants for building in the Solana ecosystem. You work on a task and, if selected, you get paid.",
+"Tareas remuneradas y grants para construir en el ecosistema de Solana. Se trabaja en un encargo y, si te eligen, te pagan.",
+"Missions rémunérées et grants pour construire dans l’écosystème Solana. On travaille sur une mission et, si l’on est retenu, on est payé.",
+"Bezahlte Aufgaben und Grants zum Bauen im Solana-Ökosystem. Du arbeitest an einem Auftrag und wirst, wenn du ausgewählt wirst, bezahlt."
+],
+"Apri il sito ufficiale ↗": [
+"Open the official site ↗",
+"Abrir el sitio oficial ↗",
+"Ouvrir le site officiel ↗",
+"Offizielle Seite öffnen ↗"
+],
+"KuCoin Learn & Earn": [
+"KuCoin Learn & Earn",
+"KuCoin Learn & Earn",
+"KuCoin Learn & Earn",
+"KuCoin Learn & Earn"
+],
+"Exchange · corsi con quiz": [
+"Exchange · courses with quizzes",
+"Exchange · cursos con cuestionarios",
+"Exchange · cours avec quiz",
+"Exchange · Kurse mit Quiz"
+],
+"Corsi brevi con quiz su progetti e prodotti; campagne e requisiti sono indicati nella pagina e variano per Paese.": [
+"Short courses with quizzes on projects and products; campaigns and requirements are shown on the page and vary by country.",
+"Cursos breves con cuestionarios sobre proyectos y productos; las campañas y los requisitos se indican en la página y varían según el país.",
+"Cours courts avec quiz sur des projets et produits ; les campagnes et conditions sont indiquées sur la page et varient selon les pays.",
+"Kurze Kurse mit Quiz zu Projekten und Produkten; Kampagnen und Voraussetzungen stehen auf der Seite und unterscheiden sich je nach Land."
+],
+"Zealy": [
+"Zealy",
+"Zealy",
+"Zealy",
+"Zealy"
+],
+"Quest di community": [
+"Community quests",
+"Quests de comunidad",
+"Quêtes de communautés",
+"Community-Quests"
+],
+"Piattaforma dove le community pubblicano quest; alcune hanno ricompense in cripto definite dalla community stessa.": [
+"A platform where communities publish quests; some have crypto rewards set by the community itself.",
+"Plataforma donde las comunidades publican quests; algunas tienen recompensas en cripto definidas por la propia comunidad.",
+"Plateforme où les communautés publient des quêtes ; certaines offrent des récompenses en crypto définies par la communauté elle-même.",
+"Plattform, auf der Communities Quests veröffentlichen; einige haben Krypto-Belohnungen, die die Community selbst festlegt."
+],
+"Galxe Quest": [
+"Galxe Quest",
+"Galxe Quest",
+"Galxe Quest",
+"Galxe Quest"
+],
+"Quest e credenziali web3": [
+"Web3 quests and credentials",
+"Quests y credenciales web3",
+"Quêtes et identifiants web3",
+"Web3-Quests und Zertifikate"
+],
+"Elenco di quest di progetti web3, con ricompense decise da ciascun progetto.": [
+"A list of quests from web3 projects, with rewards set by each project.",
+"Lista de quests de proyectos web3, con recompensas decididas por cada proyecto.",
+"Liste de quêtes de projets web3, avec des récompenses fixées par chaque projet.",
+"Liste von Quests aus Web3-Projekten, mit Belohnungen, die jedes Projekt selbst festlegt."
+],
+"Aprendo un link lasci l’app: il sito di terzi vede la tua visita, mai i dati che hai registrato qui. Controlla sempre che l’indirizzo sia quello giusto.": [
+"By opening a link you leave the app: the third-party site sees your visit, never the data you logged here. Always check that the address is the right one.",
+"Al abrir un enlace sales de la app: el sitio de terceros ve tu visita, nunca los datos que registraste aquí. Comprueba siempre que la dirección sea la correcta.",
+"En ouvrant un lien, vous quittez l’app : le site tiers voit votre visite, jamais les données saisies ici. Vérifiez toujours que l’adresse est la bonne.",
+"Wenn du einen Link öffnest, verlässt du die App: Die Seite des Dritten sieht deinen Besuch, nie die hier eingetragenen Daten. Prüfe immer, ob die Adresse stimmt."
+],
+"Velvet Ciclo è un progetto di ZDOS1.3: un calendario del ciclo semplice, privato e gratuito. Grafica, testi e codice sono originali.": [
+"Velvet Ciclo is a ZDOS1.3 project: a simple, private, free cycle calendar. Graphics, texts and code are original.",
+"Velvet Ciclo es un proyecto de ZDOS1.3: un calendario del ciclo sencillo, privado y gratuito. Gráficos, textos y código son originales.",
+"Velvet Ciclo est un projet de ZDOS1.3 : un calendrier du cycle simple, privé et gratuit. Graphismes, textes et code sont originaux.",
+"Velvet Ciclo ist ein Projekt von ZDOS1.3: ein einfacher, privater und kostenloser Zykluskalender. Grafik, Texte und Code sind original."
+],
+"Versione 1.0 · codice sotto licenza MIT · funziona offline · nessun tracciamento.": [
+"Version 1.0 · code under MIT licence · works offline · no tracking.",
+"Versión 1.0 · código con licencia MIT · funciona sin conexión · sin rastreo.",
+"Version 1.0 · code sous licence MIT · fonctionne hors ligne · sans suivi.",
+"Version 1.0 · Code unter MIT-Lizenz · funktioniert offline · kein Tracking."
+],
+"Contenuti per tutte le persone che hanno il ciclo, senza distinzioni. Nessun contenuto per adulti in questo strumento.": [
+"Content for everyone who has a cycle, without distinctions. No adult content in this tool.",
+"Contenidos para todas las personas que tienen ciclo, sin distinciones. Ningún contenido para adultos en esta herramienta.",
+"Contenus pour toutes les personnes qui ont un cycle, sans distinction. Aucun contenu pour adultes dans cet outil.",
+"Inhalte für alle Menschen mit Zyklus, ohne Unterschiede. Keine Inhalte für Erwachsene in diesem Tool."
+],
+"Informativa generale ZDOS1.3 ↗": [
+"ZDOS1.3 general notice ↗",
+"Aviso general de ZDOS1.3 ↗",
+"Notice générale ZDOS1.3 ↗",
+"Allgemeine Hinweise ZDOS1.3 ↗"
+],
+"Mestruazioni · giorno 1": [
+"Period · day 1",
+"Menstruación · día 1",
+"Règles · jour 1",
+"Periode · Tag 1"
+],
+"Giorno 1 del ciclo": [
+"Day 1 of the cycle",
+"Día 1 del ciclo",
+"Jour 1 du cycle",
+"Tag 1 des Zyklus"
+],
+"Oggi segnato come giorno di mestruazioni · tocca per togliere": [
+"Today is marked as a period day · tap to remove",
+"Hoy está marcado como día de menstruación · toca para quitarlo",
+"Aujourd’hui est marqué comme jour de règles · touchez pour retirer",
+"Heute ist als Periodentag markiert · tippen zum Entfernen"
+],
+"Mestruazioni": [
+"Period",
+"Menstruación",
+"Règles",
+"Periode"
+],
+"Oltre la data stimata": [
+"Past the estimated date",
+"Pasada la fecha estimada",
+"Au-delà de la date estimée",
+"Über dem geschätzten Datum"
+],
+"Finestra fertile (stima)": [
+"Fertile window (estimate)",
+"Ventana fértil (estimación)",
+"Fenêtre fertile (estimation)",
+"Fruchtbares Fenster (Schätzung)"
+],
+"Ovulazione stimata oggi": [
+"Estimated ovulation today",
+"Ovulación estimada hoy",
+"Ovulation estimée aujourd’hui",
+"Geschätzter Eisprung heute"
+],
+"Prima dell’ovulazione (stima)": [
+"Before ovulation (estimate)",
+"Antes de la ovulación (estimación)",
+"Avant l’ovulation (estimation)",
+"Vor dem Eisprung (Schätzung)"
+],
+"Dopo l’ovulazione (stima)": [
+"After ovulation (estimate)",
+"Después de la ovulación (estimación)",
+"Après l’ovulation (estimation)",
+"Nach dem Eisprung (Schätzung)"
+],
+"Dati da aggiornare": [
+"Data to update",
+"Datos por actualizar",
+"Données à mettre à jour",
+"Daten zu aktualisieren"
+],
+"I cicli possono variare di qualche giorno per molte ragioni. Se il ritardo ti preoccupa o hai dubbi, parlane con un medico o un consultorio.": [
+"Cycles can vary by a few days for many reasons. If the delay worries you or you have doubts, talk to a doctor or a family-planning clinic.",
+"Los ciclos pueden variar unos días por muchos motivos. Si el retraso te preocupa o tienes dudas, habla con un médico o un centro de salud sexual.",
+"Les cycles peuvent varier de quelques jours pour de nombreuses raisons. Si le retard vous inquiète ou si vous avez un doute, parlez-en à un médecin ou à un centre de planification.",
+"Zyklen können aus vielen Gründen um einige Tage schwanken. Wenn dich die Verspätung beunruhigt oder du Zweifel hast, sprich mit einer Ärztin, einem Arzt oder einer Beratungsstelle."
+],
+"Mestruazioni · ": [
+"Period · ",
+"Menstruación · ",
+"Règles · ",
+"Periode · "
+],
+"stima": [
+"estimate",
+"estimación",
+"estimation",
+"Schätzung"
+],
+"giorno": [
+"day",
+"día",
+"jour",
+"Tag"
+],
+"in corso": [
+"ongoing",
+"en curso",
+"en cours",
+"laufend"
+],
+"ciclo aperto": [
+"open cycle",
+"ciclo abierto",
+"cycle ouvert",
+"offener Zyklus"
+],
+"Notifica inviata.": [
+"Notification sent.",
+"Notificación enviada.",
+"Notification envoyée.",
+"Benachrichtigung gesendet."
+],
+"Salvato.": [
+"Saved.",
+"Guardado.",
+"Enregistré.",
+"Gespeichert."
+],
+"Backup ripristinato.": [
+"Backup restored.",
+"Copia restaurada.",
+"Sauvegarde restaurée.",
+"Backup wiederhergestellt."
+],
+"Consenti le notifiche per questo sito.": [
+"Allow notifications for this site.",
+"Permite las notificaciones de este sitio.",
+"Autorisez les notifications pour ce site.",
+"Erlaube Benachrichtigungen für diese Seite."
+],
+"Durata del ciclo: tra 20 e 45 giorni.": [
+"Cycle length: between 20 and 45 days.",
+"Duración del ciclo: entre 20 y 45 días.",
+"Durée du cycle : entre 20 et 45 jours.",
+"Zykluslänge: zwischen 20 und 45 Tagen."
+],
+"Durata delle mestruazioni: tra 1 e 12 giorni.": [
+"Period length: between 1 and 12 days.",
+"Duración de la menstruación: entre 1 y 12 días.",
+"Durée des règles : entre 1 et 12 jours.",
+"Periodendauer: zwischen 1 und 12 Tagen."
+],
+"File troppo grande.": [
+"File too large.",
+"Archivo demasiado grande.",
+"Fichier trop volumineux.",
+"Datei zu groß."
+],
+"I due PIN non coincidono.": [
+"The two PINs do not match.",
+"Los dos PIN no coinciden.",
+"Les deux PIN ne correspondent pas.",
+"Die beiden PINs stimmen nicht überein."
+],
+"Il PIN deve avere da 4 a 6 cifre.": [
+"The PIN must have 4 to 6 digits.",
+"El PIN debe tener de 4 a 6 cifras.",
+"Le PIN doit comporter 4 à 6 chiffres.",
+"Die PIN muss 4 bis 6 Ziffern haben."
+],
+"Inserisci la data o spunta “non lo ricordo”.": [
+"Enter the date or tick “I don’t remember”.",
+"Introduce la fecha o marca «no lo recuerdo».",
+"Saisissez la date ou cochez « je ne m’en souviens pas ».",
+"Gib das Datum ein oder wähle „Ich weiß es nicht mehr“."
+],
+"La data non può essere nel futuro.": [
+"The date cannot be in the future.",
+"La fecha no puede estar en el futuro.",
+"La date ne peut pas être dans le futur.",
+"Das Datum darf nicht in der Zukunft liegen."
+],
+"La data è troppo vecchia: inserisci l’ultima che ricordi.": [
+"The date is too old: enter the most recent one you remember.",
+"La fecha es demasiado antigua: introduce la última que recuerdes.",
+"La date est trop ancienne : saisissez la dernière dont vous vous souvenez.",
+"Das Datum ist zu alt: Gib das letzte an, an das du dich erinnerst."
+],
+"La passphrase deve avere almeno 8 caratteri.": [
+"The passphrase must have at least 8 characters.",
+"La frase de paso debe tener al menos 8 caracteres.",
+"La phrase secrète doit comporter au moins 8 caractères.",
+"Die Passphrase muss mindestens 8 Zeichen haben."
+],
+"Le due passphrase non coincidono.": [
+"The two passphrases do not match.",
+"Las dos frases de paso no coinciden.",
+"Les deux phrases secrètes ne correspondent pas.",
+"Die beiden Passphrasen stimmen nicht überein."
+],
+"Notifiche non supportate.": [
+"Notifications not supported.",
+"Notificaciones no compatibles.",
+"Notifications non prises en charge.",
+"Benachrichtigungen werden nicht unterstützt."
+],
+"PIN attivato.": [
+"PIN turned on.",
+"PIN activado.",
+"PIN activé.",
+"PIN aktiviert."
+],
+"PIN errato.": [
+"Wrong PIN.",
+"PIN incorrecto.",
+"PIN incorrect.",
+"Falsche PIN."
+],
+"PIN rimosso.": [
+"PIN removed.",
+"PIN retirado.",
+"PIN retiré.",
+"PIN entfernt."
+],
+"Scegli un file.": [
+"Choose a file.",
+"Elige un archivo.",
+"Choisissez un fichier.",
+"Wähle eine Datei."
+],
+"Passphrase errata o file danneggiato.": [
+"Wrong passphrase or damaged file.",
+"Frase de paso incorrecta o archivo dañado.",
+"Phrase secrète incorrecte ou fichier endommagé.",
+"Falsche Passphrase oder beschädigte Datei."
+],
+"File non valido.": [
+"Invalid file.",
+"Archivo no válido.",
+"Fichier non valide.",
+"Ungültige Datei."
+],
+"Questa è una notifica di prova. Tutto funziona.": [
+"This is a test notification. Everything works.",
+"Esta es una notificación de prueba. Todo funciona.",
+"Ceci est une notification de test. Tout fonctionne.",
+"Das ist eine Testbenachrichtigung. Alles funktioniert."
+],
+"Hai un promemoria. Apri l’app per vederlo.": [
+"You have a reminder. Open the app to see it.",
+"Tienes un recordatorio. Abre la app para verlo.",
+"Vous avez un rappel. Ouvrez l’app pour le voir.",
+"Du hast eine Erinnerung. Öffne die App, um sie zu sehen."
+],
+"Inserisci il PIN per aprire.": [
+"Enter the PIN to open.",
+"Introduce el PIN para abrir.",
+"Saisissez le PIN pour ouvrir.",
+"Gib die PIN zum Öffnen ein."
+],
+"Apri": [
+"Open",
+"Abrir",
+"Ouvrir",
+"Öffnen"
+],
+"Questo browser non permette di salvare i dati sul dispositivo (modalità privata?). Prova a uscire dalla navigazione in incognito.": [
+"This browser does not allow saving data on the device (private mode?). Try leaving private browsing.",
+"Este navegador no permite guardar datos en el dispositivo (¿modo privado?). Prueba a salir de la navegación privada.",
+"Ce navigateur ne permet pas d’enregistrer les données sur l’appareil (navigation privée ?). Essayez de quitter la navigation privée.",
+"Dieser Browser erlaubt es nicht, Daten auf dem Gerät zu speichern (privater Modus?). Versuche, den privaten Modus zu verlassen."
+],
+"Oggi è la data stimata per l’inizio delle mestruazioni.": [
+"Today is the estimated date for the start of your period.",
+"Hoy es la fecha estimada para el inicio de la menstruación.",
+"Aujourd’hui est la date estimée du début des règles.",
+"Heute ist das geschätzte Datum für den Beginn deiner Periode."
+],
+"Oggi inizia la finestra fertile stimata. È solo una stima.": [
+"The estimated fertile window starts today. It is only an estimate.",
+"Hoy empieza la ventana fértil estimada. Es solo una estimación.",
+"La fenêtre fertile estimée commence aujourd’hui. Ce n’est qu’une estimation.",
+"Heute beginnt das geschätzte fruchtbare Fenster. Es ist nur eine Schätzung."
+],
+"Troppi tentativi. Riprova tra": [
+"Too many attempts. Try again in",
+"Demasiados intentos. Inténtalo de nuevo en",
+"Trop de tentatives. Réessayez dans",
+"Zu viele Versuche. Versuche es erneut in"
+],
+"__rx__": [
+[
+"^1 giorno$",
+[
+"1 day",
+"1 día",
+"1 jour",
+"1 Tag"
+]
+],
+[
+"^(\\d+) giorni$",
+[
+"$1 days",
+"$1 días",
+"$1 jours",
+"$1 Tage"
+]
+],
+[
+"^1 giorno oltre la data stimata$",
+[
+"1 day past the estimated date",
+"1 día después de la fecha estimada",
+"1 jour après la date estimée",
+"1 Tag nach dem geschätzten Datum"
+]
+],
+[
+"^(\\d+) giorni oltre la data stimata$",
+[
+"$1 days past the estimated date",
+"$1 días después de la fecha estimada",
+"$1 jours après la date estimée",
+"$1 Tage nach dem geschätzten Datum"
+]
+],
+[
+"^Mestruazioni · giorno (\\d+)$",
+[
+"Period · day $1",
+"Menstruación · día $1",
+"Règles · jour $1",
+"Periode · Tag $1"
+]
+],
+[
+"^Giorno (\\d+) del ciclo$",
+[
+"Day $1 of the cycle",
+"Día $1 del ciclo",
+"Jour $1 du cycle",
+"Tag $1 des Zyklus"
+]
+],
+[
+"^(.+), oggi$",
+[
+"$1, today",
+"$1, hoy",
+"$1, aujourd’hui",
+"$1, heute"
+]
+],
+[
+"^Segna 1 giorno di mestruazioni da qui$",
+[
+"Mark 1 period day from here",
+"Marcar 1 día de menstruación desde aquí",
+"Marquer 1 jour de règles à partir d’ici",
+"1 Periodentag ab hier markieren"
+]
+],
+[
+"^Segna (\\d+) giorni di mestruazioni da qui$",
+[
+"Mark $1 period days from here",
+"Marcar $1 días de menstruación desde aquí",
+"Marquer $1 jours de règles à partir d’ici",
+"$1 Periodentage ab hier markieren"
+]
+],
+[
+"^Segnati 1 giorno dal (.+)\\.$",
+[
+"Logged 1 day from $1.",
+"Anotado 1 día desde el $1.",
+"1 jour noté à partir du $1.",
+"1 Tag ab dem $1 eingetragen."
+]
+],
+[
+"^Segnati (\\d+) giorni dal (.+)\\.$",
+[
+"Logged $1 days from $2.",
+"Anotados $1 días desde el $2.",
+"$1 jours notés à partir du $2.",
+"$1 Tage ab dem $2 eingetragen."
+]
+],
+[
+"^Prossimo ciclo stimato dal (.+) · (\\d+) giorni di media\\.$",
+[
+"Next cycle estimated from $1 · $2 days on average.",
+"Próximo ciclo estimado desde el $1 · $2 días de media.",
+"Prochain cycle estimé à partir du $1 · $2 jours en moyenne.",
+"Nächster Zyklus voraussichtlich ab dem $1 · durchschnittlich $2 Tage."
+]
+],
+[
+"^Prossime mestruazioni: ?(.*)$",
+[
+"Next period: $1",
+"Próxima menstruación: $1",
+"Prochaines règles : $1",
+"Nächste Periode: $1"
+]
+],
+[
+"^oggi \\(stima\\)$",
+[
+"today (estimate)",
+"hoy (estimación)",
+"aujourd’hui (estimation)",
+"heute (Schätzung)"
+]
+],
+[
+"^tra 1 giorno$",
+[
+"in 1 day",
+"en 1 día",
+"dans 1 jour",
+"in 1 Tag"
+]
+],
+[
+"^tra (\\d+) giorni$",
+[
+"in $1 days",
+"en $1 días",
+"dans $1 jours",
+"in $1 Tagen"
+]
+],
+[
+"^Intorno al (.+) \\(tra il (.+) e il (.+)\\)$",
+[
+"Around $1 (between $2 and $3)",
+"Alrededor del $1 (entre el $2 y el $3)",
+"Vers le $1 (entre le $2 et le $3)",
+"Um den $1 (zwischen dem $2 und dem $3)"
+]
+],
+[
+"^Intorno al (.+)$",
+[
+"Around $1",
+"Alrededor del $1",
+"Vers le $1",
+"Um den $1"
+]
+],
+[
+"^L’ultimo inizio registrato è del (.+)\\. Segna le ultime mestruazioni per avere stime aggiornate\\.$",
+[
+"The last logged start is on $1. Log your latest period to get updated estimates.",
+"El último inicio registrado es del $1. Anota la última menstruación para tener estimaciones actualizadas.",
+"Le dernier début enregistré date du $1. Notez vos dernières règles pour obtenir des estimations à jour.",
+"Der zuletzt eingetragene Beginn war am $1. Trage deine letzte Periode ein, um aktuelle Schätzungen zu erhalten."
+]
+],
+[
+"^Promemoria: (.+)$",
+[
+"Reminder: $1",
+"Recordatorio: $1",
+"Rappel : $1",
+"Erinnerung: $1"
+]
+],
+[
+"^Le mestruazioni sono attese tra 1 giorno \\(stima\\)\\.$",
+[
+"Your period is expected in 1 day (estimate).",
+"La menstruación se espera en 1 día (estimación).",
+"Les règles sont attendues dans 1 jour (estimation).",
+"Deine Periode wird in 1 Tag erwartet (Schätzung)."
+]
+],
+[
+"^Le mestruazioni sono attese tra (\\d+) giorni \\(stima\\)\\.$",
+[
+"Your period is expected in $1 days (estimate).",
+"La menstruación se espera en $1 días (estimación).",
+"Les règles sont attendues dans $1 jours (estimation).",
+"Deine Periode wird in $1 Tagen erwartet (Schätzung)."
+]
+],
+[
+"^La media considera gli ultimi 6 cicli tra (\\d+) e (\\d+) giorni\\. Cicli registrati: (\\d+)\\.$",
+[
+"The average covers the last 6 cycles, between $1 and $2 days. Logged cycles: $3.",
+"La media considera los últimos 6 ciclos, entre $1 y $2 días. Ciclos registrados: $3.",
+"La moyenne porte sur les 6 derniers cycles, entre $1 et $2 jours. Cycles enregistrés : $3.",
+"Der Durchschnitt berücksichtigt die letzten 6 Zyklen zwischen $1 und $2 Tagen. Eingetragene Zyklen: $3."
+]
+],
+[
+"^La media considera gli ultimi (\\d+) cicli tra (\\d+) e (\\d+) giorni\\. Cicli registrati: (\\d+)\\.$",
+[
+"The average covers the last $1 cycles, between $2 and $3 days. Logged cycles: $4.",
+"La media considera los últimos $1 ciclos, entre $2 y $3 días. Ciclos registrados: $4.",
+"La moyenne porte sur les $1 derniers cycles, entre $2 et $3 jours. Cycles enregistrés : $4.",
+"Der Durchschnitt berücksichtigt die letzten $1 Zyklen zwischen $2 und $3 Tagen. Eingetragene Zyklen: $4."
+]
+],
+[
+"^mestruazioni: (.+)$",
+[
+"period: $1",
+"menstruación: $1",
+"règles : $1",
+"Periode: $1"
+]
+],
+[
+"^(.+) \\(fuori media\\)$",
+[
+"$1 (outside average)",
+"$1 (fuera de la media)",
+"$1 (hors moyenne)",
+"$1 (außerhalb des Durchschnitts)"
+]
+],
+[
+"^media (\\d+(?:[.,]\\d)?)$",
+[
+"avg $1",
+"media $1",
+"moy. $1",
+"Ø $1"
+]
+],
+[
+"^Valore tra (\\d+) e (\\d+)\\.$",
+[
+"Value between $1 and $2.",
+"Valor entre $1 y $2.",
+"Valeur entre $1 et $2.",
+"Wert zwischen $1 und $2."
+]
+],
+[
+"^Backup scaricato \\((\\d+) giorni\\)\\.$",
+[
+"Backup downloaded ($1 days).",
+"Copia descargada ($1 días).",
+"Sauvegarde téléchargée ($1 jours).",
+"Backup heruntergeladen ($1 Tage)."
+]
+],
+[
+"^Sostituire i dati di questo dispositivo con il backup \\((\\d+) giorni\\)\\?$",
+[
+"Replace the data on this device with the backup ($1 days)?",
+"¿Sustituir los datos de este dispositivo por la copia ($1 días)?",
+"Remplacer les données de cet appareil par la sauvegarde ($1 jours) ?",
+"Die Daten dieses Geräts durch das Backup ersetzen ($1 Tage)?"
+]
+],
+[
+"^Troppi tentativi\\. Riprova tra (\\d+) secondi\\.$",
+[
+"Too many attempts. Try again in $1 seconds.",
+"Demasiados intentos. Inténtalo de nuevo en $1 segundos.",
+"Trop de tentatives. Réessayez dans $1 secondes.",
+"Zu viele Versuche. Versuche es in $1 Sekunden erneut."
+]
+]
+],
+"__keep__": [
+"Velvet Ciclo",
+"IndexedDB",
+"MIT",
+"AES-256-GCM",
+"112"
+]
+}

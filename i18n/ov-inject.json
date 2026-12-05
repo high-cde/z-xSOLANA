@@ -1,0 +1,86 @@
+[
+ {
+  "file": "/var/www/ourvelvet/index.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-home\" data-menu=\"#menuDrawer\" data-menu-pos=\"append\"></script>"
+ },
+ {
+  "file": "/var/www/ourvelvet/404.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-home\" data-menu=\"footer\"></script>"
+ },
+ {
+  "file": "/var/www/ourvelvet/shop/index.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-shop\" data-menu=\".vs-foot\"></script>"
+ },
+ {
+  "file": "/var/www/ourvelvet/shop/libreria/index.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-shop\" data-menu=\".vs-foot\"></script>"
+ },
+ {
+  "file": "/var/www/ourvelvet/shop/vendi/index.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-shop\" data-menu=\".vs-foot\"></script>"
+ },
+ {
+  "file": "/var/www/ourvelvet/shop/creator.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-shop\" data-menu=\".vs-foot\"></script>"
+ },
+ {
+  "file": "/var/www/ourvelvet/shop/prodotto.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-shop\" data-menu=\".vs-foot\"></script>"
+ },
+ {
+  "file": "/var/www/ourvelvet/shop/termini/index.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-legal\" data-menu=\"footer\" data-legal></script>"
+ },
+ {
+  "file": "/var/www/ourvelvet/termini/index.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-legal\" data-menu=\"footer\" data-legal></script>"
+ },
+ {
+  "file": "/var/www/ourvelvet/privacy/index.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-legal\" data-menu=\"footer\" data-legal></script>"
+ },
+ {
+  "file": "/var/www/ourvelvet/ciclo/index.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-ciclo\" data-menu=\"#top\"></script>"
+ },
+ {
+  "file": "/var/www/ourvelvet/creator/index.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-creator\" data-menu=\"header.studio-top\"></script>"
+ },
+ {
+  "file": "/var/www/ourvelvet/creator/atelier/index.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-creator\" data-menu=\"header.studio-top\"></script>"
+ },
+ {
+  "file": "/var/www/ourvelvet/creator-hub/index.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-creator\" data-menu=\".foot\"></script>"
+ },
+ {
+  "file": "/var/www/ourvelvet/z-sound/index.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-zsound\" data-menu=\"footer.vz-foot\"></script>"
+ },
+ {
+  "file": "/var/www/rivista/index.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-aria\" data-menu=\"footer.foot\"></script>"
+ },
+ {
+  "file": "/var/www/ov-radar18/index.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-radar\" data-menu=\".g-foot\"></script>"
+ },
+ {
+  "file": "/var/www/ov-radar18/regole/index.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-radar\" data-menu=\".g-foot\" data-legal></script>"
+ },
+ {
+  "file": "/var/www/ov-invita/index.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-radar\" data-menu=\".g-foot\"></script>"
+ },
+ {
+  "file": "/var/www/ov-agents/gioco/index.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-radar\" data-menu=\".g-foot\"></script>"
+ },
+ {
+  "file": "/var/www/ourvelvet/premi/index.html",
+  "tag": "<script src=\"/assets/i18n/zi18n.js?v=20261205d\" data-dict=\"ov-premi\" data-menu=\".pm-foot\"></script>"
+ }
+]

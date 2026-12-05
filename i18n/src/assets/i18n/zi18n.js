@@ -36,6 +36,27 @@
   H.setAttribute('lang', lang);
   H.setAttribute('data-lang', lang);
 
+  // Date, ore e numeri: dove la pagina chiede "it-IT" esplicitamente, usa la lingua scelta (solo se non italiano)
+  if (lang !== 'it') (function () {
+    var LOC = { en: 'en-GB', es: 'es-ES', fr: 'fr-FR', de: 'de-DE' }[lang], IT = /^it(-|$)/i;
+    function fix(l) {
+      if (typeof l === 'string' && IT.test(l)) return LOC;
+      if (Array.isArray(l) && l.length && typeof l[0] === 'string' && IT.test(l[0])) return [LOC].concat(l.slice(1));
+      return l;
+    }
+    try {
+      ['DateTimeFormat', 'NumberFormat', 'RelativeTimeFormat', 'ListFormat', 'PluralRules'].forEach(function (n) {
+        var O = Intl[n]; if (!O) return;
+        var W = function (l, o) { return new O(fix(l), o); };
+        W.prototype = O.prototype; W.supportedLocalesOf = O.supportedLocalesOf ? O.supportedLocalesOf.bind(O) : undefined;
+        Intl[n] = W;
+      });
+      [[Date.prototype, ['toLocaleString', 'toLocaleDateString', 'toLocaleTimeString']], [Number.prototype, ['toLocaleString']]].forEach(function (p) {
+        p[1].forEach(function (m) { var f = p[0][m]; p[0][m] = function (l, o) { return f.call(this, fix(l), o); }; });
+      });
+    } catch (e) {}
+  })();
+
   var MAP = Object.create(null), KEYS = Object.create(null), RX = [], misses = collect ? {} : null;
   var Z = window.ZI18N = {
     v: 1, lang: lang, langs: LANGS, misses: misses,
@@ -151,11 +172,13 @@
     if (li < 0 || !root) return;
     if (root.nodeType === 3) { if (root.parentNode && !skipEl(root.parentNode)) doText(root); return; }
     if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
+    if (root.nodeType === 1 && root.nodeName === 'TEXTAREA') { doAttrs(root); return; }
     if (root.nodeType === 1 && skipEl(root)) return;
     var stack = [root];
     while (stack.length) {
       var el = stack.pop();
       if (el.nodeType === 1) {
+        if (el.nodeName === 'TEXTAREA') { doAttrs(el); continue; }
         if (SKIP[el.nodeName] || el.hasAttribute('data-i18n-skip') || el.getAttribute('translate') === 'no' || (el.classList && el.classList.contains('notranslate'))) continue;
         doAttrs(el);
         var dk = el.getAttribute('data-i18n');
@@ -286,7 +309,7 @@
         } else if (m.type === 'characterData') {
           var p = m.target.parentNode; if (p && !skipEl(p)) doText(m.target);
         } else if (m.type === 'attributes') {
-          if (!skipEl(m.target)) doAttrs(m.target);
+          if (m.target.nodeName === 'TEXTAREA' || !skipEl(m.target)) doAttrs(m.target);
         }
       }
       if (D.title && !/^\s*$/.test(D.title)) { var r = tr(D.title); if (r != null && r !== D.title) D.title = r; }
@@ -299,4 +322,19 @@
     maybeStart();
   }
   if (domReady) onReady(); else D.addEventListener('DOMContentLoaded', onReady);
+
+  // Finestre native (alert/confirm/prompt) e notifiche di sistema: stesso dizionario
+  try {
+    ['alert', 'confirm', 'prompt'].forEach(function (n) {
+      var f = window[n]; if (typeof f !== 'function') return;
+      window[n] = function (m) { var a = Array.prototype.slice.call(arguments); if (typeof a[0] === 'string') a[0] = Z.t(a[0]); return f.apply(window, a); };
+    });
+    if (window.ServiceWorkerRegistration && ServiceWorkerRegistration.prototype.showNotification) {
+      var sn = ServiceWorkerRegistration.prototype.showNotification;
+      ServiceWorkerRegistration.prototype.showNotification = function (t, o) {
+        if (o && typeof o.body === 'string') { o = Object.assign({}, o); o.body = Z.t(o.body); }
+        return sn.call(this, t, o);
+      };
+    }
+  } catch (e) {}
 })();
