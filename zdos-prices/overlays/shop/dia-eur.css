@@ -1,0 +1,5 @@
+/* Velvet Shop · equivalente in euro indicativo (prezzi DIA, cambio BCE) · solo visualizzazione · © 2026 ZDOS1.3 */
+.vs-dia{margin:8px 0 2px;font-size:12.5px;line-height:1.45;opacity:.85}
+.vs-dia b{font-weight:700}
+.vs-dia-amt{display:block;margin-top:4px;font-size:13px}
+.vs-dia-amt em{font-style:normal;opacity:.75;font-size:12px}

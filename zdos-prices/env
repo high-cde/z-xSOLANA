@@ -1,0 +1,5 @@
+# zdos-prices · configurazione. Migrazione DIA: cambiare DIA_BASE_URL (e DIA_API_KEY se richiesta) poi systemctl restart zdos-prices
+DIA_PROVIDER=v1
+DIA_BASE_URL=https://api.diadata.org/v1
+CACHE_SEC=90
+DIVERGENCE_PCT=3

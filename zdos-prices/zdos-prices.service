@@ -1,0 +1,27 @@
+[Unit]
+Description=ZDOS1.3 prezzi DIA + DexScreener, sola lettura, cache (127.0.0.1:8935)
+After=network-online.target
+
+[Service]
+Type=simple
+User=zdosprices
+Group=zdosprices
+WorkingDirectory=/opt/zdos-prices
+EnvironmentFile=-/etc/zdos-prices/env
+Environment=PORT=8935
+ExecStart=/opt/node22/bin/node /opt/zdos-prices/server.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryMax=200M
+CPUQuota=20%
+
+[Install]
+WantedBy=multi-user.target

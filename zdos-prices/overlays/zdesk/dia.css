@@ -1,0 +1,10 @@
+/* ZDESK · Fonte 2: DIA (overlay, sola lettura) · © 2026 ZDOS1.3 */
+.dia-box{margin:10px 0;padding:8px 10px;border:1px solid rgba(148,163,184,.28);border-radius:8px;font-size:12.5px;line-height:1.5;background:rgba(148,163,184,.05)}
+.dia-box .dia-row{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.dia-box b{font-weight:700}
+.dia-box .dia-px{font-variant-numeric:tabular-nums}
+.dia-box .dia-nd{color:#94a3b8}
+.dia-box .dia-sub{margin:4px 0 0;color:#94a3b8;font-size:11.5px}
+.dia-box.dia-div{border-color:rgba(245,196,81,.55)}
+.dia-box.dia-div .dia-flag{color:#f5c451;font-weight:700}
+.kira-list li.dia-note .kira-st{color:#94a3b8}
