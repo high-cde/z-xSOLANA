@@ -9,6 +9,7 @@ import crypto from "node:crypto";
 import Database from "better-sqlite3";
 import { check as textCheck, normalize } from "./filter.mjs";
 import { cleanBiz, initBiz, BIZ_ORIGINS, BIZ_PRIVACY_V, BIZ_STATI } from "./biz.mjs";
+import { notifyNewRequest } from "./mail.mjs";
 import { TERMS_V, RULES, MODULES, ROUTE, PACKAGE_IDS, EXTRAS, REFUND, MERIT, LEGAL } from "./catalog.mjs";
 
 const E = process.env;
@@ -208,7 +209,9 @@ const server = http.createServer(async (req, res) => {
         if (limited("bz:" + ip, 6, 3600)) return fail(res, 429, "troppe richieste da questa rete, riprova più tardi");
         const o = cleanBiz(await readJson(req, 12288));
         if (limited("bze:" + o.email, 3, 86400)) return fail(res, 429, "hai già inviato diverse richieste oggi: ti rispondiamo su quelle");
-        const id = BIZ.create(o); return send(res, 201, { ok: true, id, stato: "nuova", pagamenti: false });
+        const id = BIZ.create(o);
+        notifyNewRequest(id, o.kind).then((r) => { if (!r.sent) console.log("[gateway] avviso richiesta non inviato:", r.motivo); }).catch((e) => console.error("[gateway] avviso richiesta:", String(e && e.message || e).slice(0, 80)));
+        return send(res, 201, { ok: true, id, stato: "nuova", pagamenti: false });
       }
       if (p === "/api/gateway/biz/cancella") {
         if (limited("bzd:" + ip, 10, 3600)) return fail(res, 429, "troppi tentativi");

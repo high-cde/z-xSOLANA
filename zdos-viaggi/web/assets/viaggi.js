@@ -42,3 +42,11 @@
     }).catch(function () { out.className = "out err"; out.textContent = "Rete non raggiungibile."; });
   });
 })();
+
+  (function () {
+    var a = ["Highkali", 13, "@", "proton", ".", "me"].join("");
+    var el = document.getElementById("viaggiMail");
+    if (!el) return;
+    el.textContent = "";
+    var x = document.createElement("a"); x.href = "mailto:" + a; x.textContent = a; el.appendChild(x);
+  })();
