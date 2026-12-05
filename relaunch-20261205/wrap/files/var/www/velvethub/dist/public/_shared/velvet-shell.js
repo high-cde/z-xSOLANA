@@ -10,7 +10,7 @@
     ["Identità",[["👑 Super Badge","/badge","ID, ruolo, livello, verifica"],["🔑 Invito & ID OurVelvet","/invite-gate.html",""],["🃏 Lodge Card","/lodge-card.html",""]]],
     ["ZDOS",[["🖥️ ZDOS · ISO ufficiale","/#zdos-sezione",""],["🧬 Zlang by ZDOS","/#zlang-by-zdos","Collaborazioni"],["🔁 ZSwap (VELVET)","https://swap.x-zdos.it/",""],["🎯 ZQuest","https://quest.x-zdos.it/",""]]],
     ["Info",[["⚖️ Termini","/legal/#termini",""],["🔒 Privacy","/legal/#privacy",""],["©️ DMCA / rimozione","/legal/#dmca",""],["📋 Dichiarazione 18 U.S.C. 2257","/legal/#c2257",""],["✉️ Contatti","/legal/#contatti",""],["🗺️ Mappa del sito","/map/",""]]],
-    ["Staff",[["🛰️ Nexus Console","/dashboard.html","Area staff"],["🎛️ Command Deck","/command-deck/","Area staff"]]]
+    ["Staff",[["🛰️ Nexus Console","/dashboard.html","Area staff"]]]
   ];
   var BASE=(window.OV_BASE||"");
   function u(h){return (/^https?:/.test(h)||/^\/(hub|assets|api|ai-directory\/preview)\//.test(h))?h:BASE+h;}
