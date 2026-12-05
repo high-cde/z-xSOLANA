@@ -1,0 +1,45 @@
+import asyncio, json, urllib.request
+from playwright.async_api import async_playwright
+B="https://ourvelvet.online"; OUT="/workspace/radar-restore-20261205/screens"
+async def run(p, w, h, tag):
+    b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+    ctx = await b.new_context(viewport={"width":w,"height":h})
+    pg = await ctx.new_page(); errs=[]
+    pg.on("pageerror", lambda x: errs.append("JS:"+str(x)[:160]))
+    pg.on("response", lambda r: errs.append(f"{r.status} {r.url[:120]}") if r.status>=400 and "favicon" not in r.url else None)
+    # home -> menu link
+    await pg.goto(B+"/", wait_until="domcontentloaded"); await pg.wait_for_timeout(1500)
+    href = await pg.evaluate("[...document.querySelectorAll('a')].filter(a=>/Radar della Carne/.test(a.textContent)).map(a=>a.href)")
+    print(tag, "home links Radar della Carne:", href)
+    await pg.goto(B+"/radar/", wait_until="domcontentloaded"); await pg.wait_for_timeout(2500)
+    await pg.screenshot(path=f"{OUT}/{tag}-01-agegate.png")
+    await pg.evaluate("localStorage.setItem('ov_age18_v1','1')")
+    await pg.reload(wait_until="domcontentloaded"); await pg.wait_for_timeout(2500)
+    await pg.screenshot(path=f"{OUT}/{tag}-02-ruoli.png")
+    await pg.click("#tabs button[data-t=reg]"); await pg.wait_for_timeout(500)
+    if await pg.is_visible("#l-new"): await pg.click("#l-new")
+    await pg.fill("#r-nick", "DxScreen"+tag); await pg.select_option("#r-role","mistress")
+    await pg.fill("#r-tg", "@dxscreen"+tag)
+    for i in ("#r-18","#r-co","#r-sw"): await pg.check(i)
+    await pg.screenshot(path=f"{OUT}/{tag}-03-registrazione.png", full_page=True)
+    await pg.click("#r-go"); await pg.wait_for_timeout(2500)
+    rec = (await pg.inner_text("#d-rec")).strip(); oid=(await pg.inner_text("#d-id")).strip()
+    print(tag, "ID creato:", oid)
+    await pg.screenshot(path=f"{OUT}/{tag}-04-id-creato.png", full_page=True)
+    tok = await pg.evaluate("localStorage.getItem('ov_radar_token_v1')")
+    await pg.click("#tabs button[data-t=invito]"); await pg.wait_for_timeout(1500)
+    await pg.screenshot(path=f"{OUT}/{tag}-05-invito.png", full_page=True)
+    await pg.click("#tabs button[data-t=palco]"); await pg.wait_for_timeout(1500)
+    await pg.screenshot(path=f"{OUT}/{tag}-06-palco.png", full_page=True)
+    await pg.goto(B+"/creator-radar/", wait_until="domcontentloaded"); await pg.wait_for_timeout(2000)
+    href2 = await pg.evaluate("[...document.querySelectorAll('a')].filter(a=>/Radar della Carne/.test(a.textContent)).map(a=>a.href)")
+    print(tag, "creator hub -> game link:", href2)
+    await pg.screenshot(path=f"{OUT}/{tag}-07-creator-hub.png")
+    rq = urllib.request.Request(B+"/radar-api/account/delete", data=json.dumps({"recovery":rec}).encode(), headers={"Content-Type":"application/json","X-Radar-Token":tok}, method="POST")
+    print(tag, "cancellazione:", urllib.request.urlopen(rq).status)
+    print(tag, "errori:", errs)
+    await b.close()
+async def main():
+    async with async_playwright() as p:
+        await run(p,360,800,"360"); await run(p,1280,900,"1280")
+asyncio.run(main())

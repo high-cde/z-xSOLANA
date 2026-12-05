@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radar della Carne · OurVelvet 18+</title>
+<meta name="description" content="Pannello Radar OurVelvet: ruoli Mistress e Slave, registrazione con handle, codice invito, palco e segnale di zona opt-in. Solo 18+, consenso, safeword ROSSO.">
+<meta name="rating" content="adult"><meta name="theme-color" content="#020002">
+<link rel="icon" href="data:,">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/_shared/velvet-shell.css">
+<script src="/_shared/velvet-shell.js"></script>
+<style>
+body{font-family:'JetBrains Mono',monospace;background:#020002;color:#ff1f5b;overflow-x:hidden}
+.font-cinzel{font-family:'Cinzel',serif}
+.bg-vel{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 20%,#2b0014 0%,#020002 80%)}
+.vbox{background:rgba(8,0,10,.85);border:1px solid rgba(255,31,91,.35);border-radius:18px;box-shadow:0 0 30px rgba(255,31,91,.08)}
+.chip{display:inline-block;font-size:10px;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,31,91,.45);color:#ffd1dc;background:rgba(80,0,30,.35)}
+.btnp{display:inline-block;padding:10px 18px;border-radius:999px;background:#9f1239;color:#fff;font-weight:700;font-size:12px;text-decoration:none;border:0;cursor:pointer}
+.btns{display:inline-block;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,31,91,.6);color:#ffd1dc;font-size:12px;text-decoration:none;background:transparent;cursor:pointer}
+
+.rd-hero{position:relative;padding:28px 18px 22px;text-align:center;overflow:hidden}
+.rd-hero:before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 50% 0%,rgba(255,31,91,.28),transparent 55%);pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip.on{border-color:#10b981;color:#a7f3d0;background:rgba(16,185,129,.12)}
+.chip.warn{border-color:#eab308;color:#fde68a;background:rgba(234,179,8,.12)}
+.chip.off{border-color:#6b7280;color:#d1d5db}
+.rings{width:160px;height:160px;margin:10px auto 0;position:relative}
+.rings i{position:absolute;inset:0;border:1px solid rgba(255,31,91,.25);border-radius:50%;animation:ping 3.6s linear infinite}
+.rings i:nth-child(2){inset:18%;animation-delay:.9s}
+.rings i:nth-child(3){inset:36%;animation-delay:1.8s}
+.rings .dot{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#ff1f5b;box-shadow:0 0 16px #ff1f5b}
+@keyframes ping{from{transform:scale(.7);opacity:.8}to{transform:scale(1.15);opacity:0}}
+.grid2{display:grid;gap:14px}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.role{display:block;width:100%;text-align:left;padding:16px;border-radius:18px;border:2px solid rgba(255,31,91,.35);background:linear-gradient(160deg,rgba(80,0,20,.45),#0a0006);color:#ffd1dc;cursor:pointer}
+.role:hover,.role.sel{border-color:#ff1f5b;box-shadow:0 0 24px rgba(255,31,91,.25)}
+.role h3{font-family:'Cinzel',serif;font-size:22px;color:#fff;margin:4px 0}
+.role.slave{border-color:rgba(168,85,247,.45)}
+.role.slave.sel{border-color:#d8b4fe}
+label.f{display:block;font-size:11px;color:#ff9fb8;margin:8px 0}
+label.f input,label.f select,textarea.inp,input.inp{width:100%;margin-top:4px;background:#000;border:1px solid rgba(255,31,91,.4);border-radius:10px;padding:10px 12px;color:#ffe4ec;font:12px 'JetBrains Mono',monospace}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.45;margin:10px 0;color:#ffd1dc}
+.ck input[type=checkbox]{flex:0 0 auto;width:18px;height:18px;margin:2px 0 0;accent-color:#9f1239}
+.ck span{flex:1 1 auto;min-width:0}
+.ck a{white-space:nowrap}
+button.chip{font:inherit;cursor:pointer}
+.auth-link{background:none;border:0;padding:0;color:#ff9fb8;text-decoration:underline;cursor:pointer;font:inherit}
+#r-msg{min-height:1.3em;margin:8px 0 4px;scroll-margin-top:88px}
+.hidden{display:none!important}
+.safe{border:1px solid rgba(255,31,91,.5);background:rgba(80,0,20,.35);border-radius:14px;padding:12px 14px;font-size:11px;color:#ffd1dc}
+.idbig{font:700 20px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#fff;text-shadow:0 0 12px rgba(255,31,91,.5)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.tabs button{border:1px solid rgba(255,31,91,.35);background:#140008;color:#ffd1dc;border-radius:999px;padding:7px 12px;font:700 11px 'JetBrains Mono',monospace;cursor:pointer}
+.tabs button.on{background:#9f1239;border-color:#ff1f5b;color:#fff}
+.list{display:flex;flex-direction:column;gap:8px}
+.cardp{padding:12px;border-radius:14px;border:1px solid rgba(255,31,91,.28);background:rgba(0,0,0,.45)}
+.muted{font-size:11px;color:#ff9fb8;opacity:.85}
+.ok{color:#a7f3d0}.warn{color:#fde68a}.err{color:#fda4af}
+.countdown{font:700 28px 'JetBrains Mono',monospace;color:#eab308;letter-spacing:.08em;text-align:center}
+.ai-tag{display:inline-block;font-size:9px;letter-spacing:.12em;padding:2px 6px;border-radius:4px;background:#1e1b4b;color:#c7d2fe;border:1px solid #6366f1}
+
+</style>
+</head>
+<body>
+<div class="bg-vel"></div>
+
+<main class="max-w-5xl mx-auto px-4 pb-12">
+  <header class="rd-hero space-y-3">
+    <div class="chips">
+      <span class="chip">18+</span>
+      <span class="chip" id="ch-palco">Palco: —</span>
+      <span class="chip" id="ch-id">ID: OV-····-VELVET</span>
+      <button type="button" class="chip hidden" id="ch-out">Esci</button>
+      <a class="chip" href="https://swap.x-zdos.it/" target="_blank" rel="noopener">VELVET</a>
+      <a class="chip" href="/creator-radar/">Creator Radar</a>
+    </div>
+    <p class="text-[10px] tracking-[.35em] text-pink-400">OURVELVET // RADAR DELLA CARNE</p>
+    <h1 class="font-cinzel text-4xl text-pink-50">Radar della Carne</h1>
+    <p class="text-xs text-pink-200/85 max-w-xl mx-auto">Pannello di ruoli, inviti e palco. Gioco tra adulti consenzienti: nessun incontro reale, nessun numero di telefono, nessuna posizione precisa. La safeword <b class="text-red-400">ROSSO</b> ferma tutto.</p>
+    <div class="rings" aria-hidden="true"><i></i><i></i><i></i><span class="dot"></span></div>
+  </header>
+
+  <div class="safe mb-5">Il segnale di prossimità è <b>facoltativo</b> e approssimato (città o zona di almeno circa 5 km). Scade da solo e si spegne subito. Un contatto parte solo se lo accettate entrambi. Questo non è uno strumento per incontri.</div>
+
+  <nav class="tabs" id="tabs" aria-label="Sezioni del Radar">
+    <button type="button" class="on" data-t="ruoli">Ruoli</button>
+    <button type="button" data-t="reg">Accesso</button>
+    <button type="button" data-t="invito">Codice invito</button>
+    <button type="button" data-t="palco">Palco</button>
+    <button type="button" data-t="zona">Segnale</button>
+    <button type="button" data-t="share">Condividi</button>
+    <button type="button" data-t="staff">Staff</button>
+  </nav>
+
+  <section id="t-ruoli" class="space-y-5">
+    <div class="grid2">
+      <button type="button" class="role" id="pick-m" data-role="mistress">
+        <span class="text-[10px] tracking-widest text-red-400">RUOLO</span>
+        <h3>Mistress</h3>
+        <p class="muted">Conduci il gioco, in pagina o sui canali ufficiali. Consenso e safeword ROSSO restano obbligatori.</p>
+      </button>
+      <button type="button" class="role slave" id="pick-s" data-role="slave">
+        <span class="text-[10px] tracking-widest text-fuchsia-300">RUOLO</span>
+        <h3>Slave</h3>
+        <p class="muted">Ti dichiari <b>Fedele</b> o <b>Curioso</b>. Puoi sempre dire ROSSO e uscire.</p>
+      </button>
+    </div>
+    <div id="slave-kind" class="hidden chips justify-center">
+      <button type="button" class="btns" data-k="fedele">Fedele</button>
+      <button type="button" class="btns" data-k="curioso">Curioso</button>
+    </div>
+    <div class="vbox p-5 space-y-3">
+      <h2 class="font-cinzel text-xl text-pink-100">Mistress della sala</h2>
+      <p class="muted">Le Mistress AI sono dichiarate come tali. Le Mistress umane compaiono solo dopo la verifica dell'handle.</p>
+      <div id="ms-list" class="list"></div>
+    </div>
+  </section>
+
+  <section id="t-reg" class="hidden">
+    <div class="vbox p-5 space-y-3 text-xs text-pink-100">
+      <h2 id="auth-title" class="font-cinzel text-xl">Primo accesso</h2>
+
+      <div id="auth-in" class="hidden space-y-3">
+        <p class="muted">Questo browser ha già un ID. Entra con il codice di recupero oppure con Phantom (solo una firma, nessuna transazione e nessun fondo).</p>
+        <div class="grid2">
+          <label class="f">ID<input id="l-id" placeholder="OV-XXXX-VELVET" autocomplete="username"></label>
+          <label class="f">Codice di recupero<input id="l-rec" autocomplete="off"></label>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button class="btnp" type="button" id="l-go">Accedi</button>
+          <button class="btns" type="button" id="l-ph">Accedi con Phantom</button>
+        </div>
+        <p class="muted"><button type="button" class="auth-link" id="l-new">Primo accesso? Crea un ID</button></p>
+      </div>
+
+      <div id="auth-create">
+        <p class="muted" id="reg-intro">Niente password. Ti diamo un ID <b>OV-XXXX-VELVET</b> e un codice da pubblicare sulla bio o in un post del tuo X o Telegram. Lo staff conferma che l'account è tuo. L'email è facoltativa e non viene mostrata a nessuno. Phantom si può collegare ora o dopo, solo con una firma.</p>
+        <div id="reg-box">
+          <div class="grid2">
+            <label class="f">Pseudonimo<input id="r-nick" maxlength="24" autocomplete="off"></label>
+            <label class="f">Ruolo
+              <select id="r-role"><option value="">— scegli —</option><option value="mistress">Mistress</option><option value="slave">Slave</option></select>
+            </label>
+            <label class="f hidden" id="r-kind-w">Slave: Fedele o Curioso
+              <select id="r-kind"><option value="">— scegli —</option><option value="fedele">Fedele</option><option value="curioso">Curioso</option></select>
+            </label>
+            <label class="f">Handle X<input id="r-x" placeholder="@handle" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+            <label class="f" hidden>Handle<input id="r-dc" placeholder="@utente o nome#0000" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+            <label class="f">Handle Telegram<input id="r-tg" placeholder="@utente" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+            <label class="f">Email (facoltativa)<input id="r-em" type="email" autocomplete="off"></label>
+            <label class="f">Codice invito (se ce l'hai)<input id="r-inv" placeholder="OV-XXXX-VELVET" autocomplete="off"></label>
+          </div>
+          <label class="ck"><input type="checkbox" id="r-18"><span>Ho almeno 18 anni (o la maggiore età del mio paese, se più alta).</span></label>
+          <label class="ck"><input type="checkbox" id="r-co"><span>Accetto il consenso esplicito e i <a class="underline" href="/legal/#termini">Termini</a>.</span></label>
+          <label class="ck"><input type="checkbox" id="r-sw"><span>Conosco la safeword <b>ROSSO</b> e so che ferma tutto.</span></label>
+          <div class="flex flex-wrap gap-2">
+            <button class="btnp" type="button" id="r-go">Crea il mio ID</button>
+            <button class="btns" type="button" id="r-ph">Crea e collega Phantom</button>
+          </div>
+          <p class="muted"><button type="button" class="auth-link" id="l-have">Ho già un ID</button></p>
+        </div>
+        <div id="reg-done" class="hidden space-y-2">
+          <p>Il tuo ID: <span class="idbig" id="d-id"></span></p>
+          <p>Codice di verifica (valido 30 minuti): <b id="d-code"></b></p>
+          <p class="muted" id="d-how"></p>
+          <p class="safe">Codice di recupero, mostrato <b>solo ora</b>: <b id="d-rec"></b>. Conservalo: non salviamo password.</p>
+          <div class="flex flex-wrap gap-2">
+            <a class="btns" id="d-x" target="_blank" rel="noopener">Pubblica su X ↗</a>
+            <button class="btns" type="button" id="d-copy">Copia il testo</button>
+            <button class="btns" type="button" id="d-check">Ho pubblicato, aspetta lo staff</button>
+          </div>
+          <label class="f">Link del post (facoltativo)<input id="d-url" placeholder="https://x.com/…/status/…"></label>
+        </div>
+      </div>
+
+      <div id="auth-me" class="hidden space-y-2">
+        <p>Sei dentro come <b id="me-nick"></b> · <span class="idbig" id="me-id"></span></p>
+        <p id="me-wallet" class="muted"></p>
+        <div class="flex flex-wrap gap-2">
+          <button class="btns hidden" type="button" id="me-ph">Collega Phantom</button>
+          <button class="btnp" type="button" id="me-out">Esci</button>
+        </div>
+      </div>
+      <p id="r-msg" class="muted" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="t-invito" class="hidden">
+    <div class="vbox p-5 space-y-3 text-xs text-pink-100">
+      <h2 class="font-cinzel text-xl">Codice invito</h2>
+      <p class="muted">Il formato è unico e uguale a Invito &amp; ID e al Super Badge: <b>OV-XXXX-VELVET</b>. Lo genera il server. Chi si registra con il tuo codice viene contato nel tuo invito.</p>
+      <div id="inv-me" class="cardp hidden">
+        <p>Il tuo codice: <span class="idbig" id="inv-id"></span></p>
+        <p class="mt-2">Link referral:</p>
+        <input class="inp" id="inv-link" readonly>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <button class="btnp" type="button" id="inv-copy">Copia il link</button>
+          <a class="btns" id="inv-x" target="_blank" rel="noopener">Condividi su X ↗</a>
+        </div>
+        <p class="muted mt-2">Persone entrate con il tuo invito: <b id="inv-count">0</b></p>
+        <p id="inv-people" class="muted"></p>
+      </div>
+      <div id="inv-need" class="muted">Registrati per ricevere il tuo codice.</div>
+      <label class="f">Controlla un codice<input id="inv-check" placeholder="OV-XXXX-VELVET"></label>
+      <button class="btns" type="button" id="inv-val">Verifica codice</button>
+      <p id="inv-msg" class="muted" aria-live="polite"></p>
+      <h3 class="font-cinzel text-lg pt-2">Classifica inviti</h3>
+      <div id="lb" class="muted">Nessun invito registrato ancora.</div>
+    </div>
+  </section>
+
+  <section id="t-palco" class="hidden">
+    <div class="vbox p-5 space-y-3 text-xs text-pink-100">
+      <h2 class="font-cinzel text-xl">Apertura palco</h2>
+      <p class="muted">Il palco è la sala live dell'evento. Lo apre e lo chiude lo staff. Chi è registrato può iscriversi: in lista compare solo lo pseudonimo.</p>
+      <p class="text-center text-[10px] tracking-widest text-amber-300" id="p-st">—</p>
+      <h3 class="font-cinzel text-2xl text-center text-pink-50" id="p-title">Palco chiuso</h3>
+      <div class="countdown" id="p-cd">—</div>
+      <p class="muted text-center" id="p-note"></p>
+      <div class="flex flex-wrap gap-2 justify-center">
+        <button class="btnp" type="button" id="p-join">Iscrivimi</button>
+        <a class="btns" id="p-dc" href="https://x.com/ZDOS_Core" target="_blank" rel="noopener">X @ZDOS_Core</a>
+        <a class="btns" id="p-tg" href="https://t.me/OurVelvetHub" target="_blank" rel="noopener">Canale Telegram</a>
+      </div>
+      <p class="text-pink-300 font-bold pt-2">Iscritti</p>
+      <p id="p-list" class="muted">Nessun iscritto.</p>
+    </div>
+  </section>
+
+  <section id="t-zona" class="hidden">
+    <div class="vbox p-5 space-y-3 text-xs text-pink-100">
+      <h2 class="font-cinzel text-xl">Segnale di zona</h2>
+      <p class="muted">Opt-in. Se accendi il segnale mostriamo solo una zona approssimata (città, oppure una cella di almeno circa 5 km). Le coordinate precise non vengono salvate né mostrate. Il segnale scade da solo. Spegnilo quando vuoi.</p>
+      <div class="safe">Questo non promuove incontri. Il contatto è una richiesta che l'altra persona deve accettare, e allora vedete gli handle già resi pubblici. Mai numeri di telefono.</div>
+      <div class="grid2">
+        <label class="f">Città o zona<input id="z-city" placeholder="es. Milano" maxlength="40"></label>
+        <label class="f">Durata
+          <select id="z-dur">
+            <option value="1800">30 minuti</option>
+            <option value="7200" selected>2 ore</option>
+            <option value="28800">8 ore</option>
+            <option value="86400">24 ore (massimo)</option>
+          </select>
+        </label>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button class="btnp" type="button" id="z-on">Accendi il segnale</button>
+        <button class="btns" type="button" id="z-geo">Usa la zona approssimata del browser</button>
+        <button class="btns" type="button" id="z-off">Spegni ora</button>
+      </div>
+      <p id="z-st" class="muted">Segnale spento.</p>
+      <h3 class="font-cinzel text-lg pt-2">Nella tua zona</h3>
+      <div id="z-list" class="list muted">Accendi il segnale per vedere chi ha fatto lo stesso, nella tua zona.</div>
+      <h3 class="font-cinzel text-lg pt-2">Richieste di contatto</h3>
+      <div id="z-ct" class="list muted">Nessuna richiesta.</div>
+      <p id="z-msg" class="muted" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="t-share" class="hidden">
+    <div class="vbox p-5 space-y-3 text-xs text-pink-100">
+      <h2 class="font-cinzel text-xl">Condividi e promuovi</h2>
+      <p class="muted">Card del tuo invito, link con tracciamento UTM, bozze da pubblicare tu. Nessun post parte da solo.</p>
+      <div id="sh-need" class="muted">Registrati per generare la tua card e il link.</div>
+      <div id="sh-ok" class="hidden space-y-3">
+        <img id="sh-img" alt="Card invito OurVelvet" class="w-full rounded-xl border border-pink-500/40">
+        <div class="flex flex-wrap gap-2">
+          <a class="btns" id="sh-dl" download>Scarica la card</a>
+          <a class="btns" id="sh-x" target="_blank" rel="noopener">Condividi su X ↗</a>
+        </div>
+        <p class="text-pink-300 font-bold">Generatore di bozze</p>
+        <label class="f">Canale
+          <select id="sh-ch"><option>X</option><option>Telegram</option></select>
+        </label>
+        <button class="btns" type="button" id="sh-gen">Prepara la bozza</button>
+        <textarea class="inp" id="sh-tx" rows="7" readonly></textarea>
+        <button class="btns" type="button" id="sh-cp">Copia la bozza</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="t-staff" class="hidden">
+    <div class="vbox p-5 space-y-3 text-xs text-pink-100">
+      <h2 class="font-cinzel text-xl">Staff</h2>
+      <p class="muted">Apertura e chiusura del palco, verifica handle, cancellazione profili. La chiave non viene mostrata in pagina. La leggi sul server con <code>bash /root/token.sh</code>.</p>
+      <label class="f">Chiave admin<input id="a-key" type="password" autocomplete="off"></label>
+      <div class="grid2">
+        <label class="f">Titolo palco<input id="a-title" value="Palco OurVelvet"></label>
+        <label class="f">Inizio (per programmare)<input id="a-start" type="datetime-local"></label>
+        <label class="f">Fine<input id="a-end" type="datetime-local"></label>
+        <label class="f">Nota<input id="a-note" maxlength="200"></label>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button class="btnp" type="button" data-st="open">Apri ora</button>
+        <button class="btns" type="button" data-st="schedule">Programma</button>
+        <button class="btns" type="button" data-st="close">Chiudi</button>
+        <button class="btns" type="button" id="a-pend">Elenco in attesa</button>
+      </div>
+      <label class="f">ID da verificare o cancellare<input id="a-id" placeholder="OV-XXXX-VELVET"></label>
+      <div class="flex flex-wrap gap-2">
+        <button class="btns" type="button" id="a-ver">Conferma verifica</button>
+        <button class="btns" type="button" id="a-del">Cancella profilo</button>
+      </div>
+      <p id="a-msg" class="muted" aria-live="polite"></p>
+      <div id="a-list" class="list"></div>
+    </div>
+  </section>
+
+  <p class="text-center muted mt-8">VELVET è un gettone di comunità: nessun rendimento. <a class="underline" href="https://swap.x-zdos.it/">ZSwap</a> · <a class="underline" href="/lobby/">Lobby</a> · <a class="underline" href="/badge">Super Badge</a></p>
+</main>
+<script src="/radar/radar.js"></script>
+
+</body>
+</html>

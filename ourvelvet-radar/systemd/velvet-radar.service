@@ -1,0 +1,26 @@
+[Unit]
+Description=OurVelvet Radar della Carne · registrazione, inviti, palco, contatti (127.0.0.1:8763, nessun pagamento)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/velvet-radar
+ExecStart=/usr/bin/python3 /opt/velvet-radar/server.py
+Restart=on-failure
+RestartSec=3
+Environment=RADAR_HOST=127.0.0.1
+Environment=RADAR_PORT=8763
+Environment=RADAR_DATA=/var/lib/velvet-radar
+Environment=RADAR_SECRETS=/etc/velvet-radar
+Environment=RADAR_SERVICE=velvet-radar
+Environment=RADAR_PUBLIC_BASE=https://ourvelvet.online
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/velvet-radar /etc/velvet-radar
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
