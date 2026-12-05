@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELVET CITY // SUPER COMMAND DECK (Telegram · Discord · WhatsApp)</title>
+  <style>
+    :root {
+      --bg: #060408; --panel: #120912; --crimson: #b91c1c;
+      --velvet: #e11d48; --gold: #f59e0b; --cyan: #22d3ee;
+      --wa: #22c55e; --tg: #38bdf8; --dc: #818cf8;
+      --text: #f8fafc; --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Inter, system-ui, sans-serif; }
+    body { background: radial-gradient(circle at top, #280a1c 0%, var(--bg) 70%); color: var(--text); min-height: 100vh; padding: 16px; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .pill { background: var(--crimson); padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.8px; }
+    h1 { font-size: 24px; margin-bottom: 4px; }
+    .sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .box { background: var(--panel); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 16px; }
+    .box h2 { font-size: 15px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .keys { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .key { border: 1px solid rgba(255,255,255,0.16); background: #1c0f1d; color: var(--text); padding: 11px 10px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .key:hover { border-color: var(--cyan); }
+    .key.dc { border-color: rgba(129,140,248,0.45); color: #c7d2fe; }
+    .key.tg { border-color: rgba(56,189,248,0.45); color: #bae6fd; }
+    .key.wa { border-color: rgba(34,197,94,0.45); color: #bbf7d0; }
+    .key.ov { background: linear-gradient(135deg, var(--crimson), var(--velvet)); border: none; color: #fff; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    input, textarea { width: 100%; background: #09050a; color: var(--text); border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; padding: 10px; font-size: 13px; }
+    code.log { display: block; margin-top: 12px; background: #050307; border: 1px solid rgba(34,211,238,0.3); padding: 12px; border-radius: 10px; color: var(--cyan); font-size: 12px; white-space: pre-wrap; word-break: break-word; }
+  </style>
+<link rel="stylesheet" href="/_shared/velvet-shell.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">18+ · CONSENSO ESPLICITO · SAFEWORD: ROSSO · AUTO-PILOT ON</span>
+      <span id="statusBadge" class="pill" style="background:#0f766e;">Nodi: Verifica...</span>
+    </div>
+    <h1>🎛️ VELVET CITY // SUPER COMMAND DECK</h1>
+    <p class="sub">Tastiera unificata per <strong>Discord</strong>, <strong>Telegram</strong>, <strong>WhatsApp</strong> e <strong>$OV Rewards</strong>. Se manca un parametro, l'Auto-Pilot completa ed esegue in automatico.</p>
+
+    <div class="grid">
+      <div class="box">
+        <h2 style="color:var(--dc);">👾 Tastiera Discord (Zara Lsd)</h2>
+        <div class="keys">
+          <button class="key dc" onclick="runAction('discord_promo')">👑 !zpromo (Rubina×Zara)</button>
+          <button class="key dc" onclick="copyCmd('!zdeck')">🎛️ Copia !zdeck</button>
+          <button class="key dc" onclick="copyCmd('!zai-dir')">🥀 Copia !zai-dir</button>
+          <button class="key dc" onclick="copyCmd('!zclaims')">📊 Copia !zclaims</button>
+          <button class="key ov" style="grid-column: span 2;" onclick="copyCmd('!ovclaim gen-img-01 6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD')">🏆 Copia !ovclaim Auto-Filled</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2 style="color:var(--tg);">✈️ Tastiera Telegram (@zdesk_bot)</h2>
+        <div class="keys">
+          <button class="key tg" onclick="runAction('tg_promo')">🚀 Lancia /promo Bus</button>
+          <a class="key tg" href="https://t.me/zdesk_bot?start=deck" target="_blank" rel="noopener">🤖 Apri @zdesk_bot</a>
+          <a class="key tg" href="https://t.me/OurVelvetHub" target="_blank" rel="noopener">🥀 @OurVelvetHub</a>
+          <button class="key tg" onclick="copyCmd('/deck')">⌨️ Copia /deck</button>
+          <button class="key ov" style="grid-column: span 2;" onclick="copyCmd('/ovclaim gen-img-01 6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD')">🏆 Copia /ovclaim Auto-Filled</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2 style="color:var(--wa);">💬 Tastiera WhatsApp & Social</h2>
+        <div class="keys">
+          <a class="key wa" href="https://whatsapp.com/channel/0029Vb9Rbee89inrYLhdem1n" target="_blank" rel="noopener">📢 Canale WhatsApp</a>
+          <button class="key wa" onclick="shareWhatsApp()">📲 Invia Promo WA 1-Click</button>
+          <a class="key" href="/ai-directory/preview/" target="_blank" rel="noopener">🥀 AI Directory 18+</a>
+          <a class="key" href="https://swap.x-zdos.it/?ref=6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD" target="_blank" rel="noopener">🔄 ZSwap ($OV)</a>
+          <a class="key" style="grid-column: span 2;" href="https://x.com/ZDOS_Core" target="_blank" rel="noopener">𝕏 @ZDOS_Core Official</a>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="box" style="margin-bottom:18px;">
+      <h2 style="color:var(--gold);">🗺️ Tutti i Sotto-Reindirizzamenti Velvet & Ecosistema x-zdos.it</h2>
+      <div class="keys" style="grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));">
+        <a class="key ov" href="/map/" target="_blank" rel="noopener">🗺️ Mappa Completa</a>
+        <a class="key" href="/" target="_blank" rel="noopener">🏠 Velvet Home (/)</a>
+        <a class="key" href="/lobby/">🕯️ Lobby Velvet Club</a>
+        <a class="key" href="/badge" target="_blank" rel="noopener">🪪 Badge (/badge)</a>
+        <a class="key" href="/dashboard.html" target="_blank" rel="noopener">📊 Dashboard</a>
+        <a class="key" href="/shop.html" target="_blank" rel="noopener">🛍️ Shop</a>
+        <a class="key" href="/lodge-card.html" target="_blank" rel="noopener">🃏 Lodge Card</a>
+        <a class="key" href="/invite-gate.html" target="_blank" rel="noopener">🚪 Invite Gate 18+</a>
+        <a class="key" href="https://x-zdos.it/" target="_blank" rel="noopener">⚡ x-zdos.it</a>
+        <a class="key" href="https://quest.x-zdos.it/" target="_blank" rel="noopener">🎯 quest.x-zdos.it</a>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>⚡ Auto-Pilot Claim & Broadcast Rapido (Completa i campi vuoti in automatico)</h2>
+      <div class="row">
+        <input id="walletIn" type="text" placeholder="Wallet Solana (lascia vuoto = usa wallet default OurVelvet)" />
+        <input id="itemIn" type="text" placeholder="ID Modulo (lascia vuoto = gen-img-01)" />
+        <button class="key ov" style="flex:0 0 auto; padding:10px 18px;" onclick="autoClaim()">Esegui Auto-Claim $OV</button>
+      </div>
+      <code id="outBox" class="log">Pronto. Ogni comando qui sotto auto-compila eventuali campi mancanti.</code>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_WALLET = "6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD";
+    const WA_MSG = encodeURIComponent(
+      "🥀 *VELVET CITY // OURVELVET AI DIRECTORY & $OV REWARDS (18+)*\n\n" +
+      "Esplora Generatori AI, V-Girl/V-Boy, BDSM & Mistress, Homemade Creator Vault e sblocca premi reali in *$OV*.\n" +
+      "🔒 Solo 18+ · Consenso esplicito · Safeword: *ROSSO*.\n\n" +
+      "🌐 AI Directory: /ai-directory/\n" +
+      "🔄 ZSwap ($OV): https://swap.x-zdos.it/?ref=" + DEFAULT_WALLET + "\n" +
+      "📢 Canale WhatsApp: https://whatsapp.com/channel/0029Vb9Rbee89inrYLhdem1n"
+    );
+
+    function shareWhatsApp() {
+      window.open("https://api.whatsapp.com/send?text=" + WA_MSG, "_blank", "noopener");
+      document.getElementById("outBox").textContent = "✅ Apertura WhatsApp con messaggio promo precompilato.";
+    }
+
+    function copyCmd(txt) {
+      navigator.clipboard?.writeText(txt);
+      document.getElementById("outBox").textContent = "📋 Copiato negli appunti: " + txt;
+    }
+
+    async function runAction(action) {
+      const res = await fetch("/ai-directory/api/autopilot", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action })
+      });
+      const data = await res.json();
+      document.getElementById("outBox").textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function autoClaim() {
+      const wallet = document.getElementById("walletIn").value.trim() || DEFAULT_WALLET;
+      const itemId = document.getElementById("itemIn").value.trim() || "gen-img-01";
+      const res = await fetch("/ai-directory/api/claim", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          itemId,
+          itemName: itemId + " (Auto-Pilot)",
+          rewardOv: 40,
+          wallet,
+          handle: "command-deck",
+          source: "super-deck",
+          adultConfirmed: true
+        })
+      });
+      const data = await res.json();
+      document.getElementById("outBox").textContent = JSON.stringify(data, null, 2);
+    }
+
+    fetch("/ai-directory/api/catalog")
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById("statusBadge").textContent = `ONLINE · Moduli: ${(d.items || []).length} · Claims: ${d.totalClaims || 0}`;
+      })
+      .catch(() => {
+        document.getElementById("statusBadge").textContent = "API Riconnessione...";
+      });
+  </script>
+<script src="/_shared/velvet-shell.js" defer></script>
+</body>
+</html>

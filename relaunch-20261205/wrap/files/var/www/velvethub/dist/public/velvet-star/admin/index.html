@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velvet Star · Moderazione staff · OurVelvet</title>
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#020002">
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/velvet-star/vs.css?v=2">
+</head>
+<body>
+<main class="wrap">
+  <header class="hero" style="padding-bottom:10px">
+    <div class="eyebrow">OurVelvet · Staff</div>
+    <h1 style="font-size:30px">MODERAZIONE VELVET STAR</h1>
+    <p class="muted">Candidature creator, recensioni e segnalazioni della AI Directory. Nessuna approvazione automatica: ogni decisione è tua.</p>
+  </header>
+
+  <section class="panel" id="login">
+    <label class="f"><span>Chiave admin Velvet Star</span><input id="k" type="password" autocomplete="off" spellcheck="false" placeholder="dal file /etc/velvet-stars/admin.key (password.sh)"></label>
+    <div class="row"><button class="btn" id="go">Entra</button><label class="ck" style="margin:0"><input type="checkbox" id="remember"> Ricorda per questa sessione</label></div>
+    <div class="err-box" id="lerr"></div>
+  </section>
+
+  <section id="app" style="display:none">
+    <div class="row" style="justify-content:space-between;margin-top:16px">
+      <div class="tabs" id="tabs">
+        <button data-t="pending" class="on">In attesa <span id="n-pending"></span></button>
+        <button data-t="approved">Approvate <span id="n-approved"></span></button>
+        <button data-t="rejected">Rifiutate <span id="n-rejected"></span></button>
+        <button data-t="reviews">Recensioni <span id="n-reviews"></span></button>
+        <button data-t="suggestions">Segnalazioni <span id="n-suggestions"></span></button>
+      </div>
+      <div class="row"><button class="btn sm ghost" id="reload">↻ Aggiorna</button><button class="btn sm ghost" id="logout">Esci</button></div>
+    </div>
+    <div class="note v" style="margin-bottom:12px">Come verificare: apri ogni canale e cerca il codice OV-XXXXXX nella bio. "Controlla link" legge le pagine pubbliche (X e Instagram richiedono il controllo a mano). Approva solo se il codice è visibile su un canale della candidata. Le conferme 18+/consenso/ROSSO sono state date dalla candidata al momento dell'invio.</div>
+    <div id="list"></div>
+  </section>
+</main>
+<div class="toast" id="vs-toast">OK</div>
+<script>
+(function(){
+"use strict";
+var API="/ai-directory/api/vs-admin", K="", DATA=null, TAB="pending";
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+function toast(t){var e=$("vs-toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},1600)}
+function call(p,b){return fetch(API+p,{method:b?"POST":"GET",headers:{"Content-Type":"application/json","x-velvet-stars-key":K},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json()}).catch(function(){return{ok:false,error:"Server non raggiungibile."}})}
+var IT={pending:"in attesa",approved:"approvata",rejected:"rifiutata"};
+function dt(t){try{return new Date(t).toLocaleString("it-IT",{timeZone:"Europe/Rome",dateStyle:"short",timeStyle:"short"})+" (Roma)"}catch(e){return t}}
+function lbl(l){if(/^discord:/.test(l))return"Discord · "+l.slice(8);try{var u=new URL(l);return u.hostname.replace(/^www\./,"")+u.pathname.replace(/\/+$/,"")}catch(e){return l}}
+function link(l){return /^discord:/.test(l)?'<span>'+esc(lbl(l))+'</span>':'<a href="'+esc(l)+'" target="_blank" rel="noopener noreferrer nofollow">'+esc(lbl(l))+' ↗</a>'}
+var RES={trovato:"ok","non trovato":"err","non leggibile":"warn",manuale:"off"};
+function dupes(s){return DATA.stars.filter(function(o){return o.id!==s.id&&o.status!=="rejected"&&o.links.some(function(a){return s.links.indexOf(a)>=0})}).map(function(o){return o.verify_code})}
+function starCard(s){
+  var d=dupes(s), chk=s.last_check;
+  var btn=function(a,t,c){return '<button class="btn sm '+(c||"")+'" data-act="'+a+'" data-id="'+esc(s.id)+'">'+t+'</button>'};
+  var acts=s.status==="pending"?btn("approve_verify","✓ Approva e verifica","ok")+btn("approve","Approva senza segno","ghost")+btn("reject","✕ Rifiuta","bad")
+    :s.status==="approved"?(s.verified?btn("unverify","Togli VERIFICATA","ghost"):btn("verify","Segna VERIFICATA","ok"))+btn("reject","Rimuovi dalla classifica","bad")
+    :btn("reopen","Riporta in attesa","ghost");
+  return '<div class="adm-card'+(d.length?" dupe":"")+'"><div class="row" style="justify-content:space-between"><div><span class="nm cz" style="font-size:17px;color:#fff">'+esc(s.stage_name)+'</span> <span class="chip '+(s.status==="approved"?"ok":s.status==="rejected"?"err":"warn")+'">'+esc(IT[s.status]||s.status)+'</span>'+(s.verified?' <span class="chip ok">VERIFICATA</span>':"")+'</div><code style="font-size:18px;color:#fff;letter-spacing:.1em">'+esc(s.verify_code)+'</code></div>'+
+  (d.length?'<p class="note" style="margin:8px 0">Possibile doppione: stessi canali di '+d.map(esc).join(", ")+'. Approvane una sola e rifiuta le altre.</p>':"")+
+  '<dl class="kv"><dt>Inviata</dt><dd>'+esc(dt(s.created_at))+'</dd><dt>Canali</dt><dd>'+s.links.map(link).join("<br>")+'</dd>'+
+  (s.fan_link?'<dt>OnlyFans/Fansly</dt><dd>'+link(s.fan_link)+'</dd>':"")+
+  '<dt>Categorie</dt><dd>'+esc((s.categories||[]).join(" · ")||"—")+'</dd><dt>Risposte</dt><dd>'+esc(s.reply_mode)+(s.persona?" · tono: "+esc(s.persona):"")+'</dd>'+
+  '<dt>Bio</dt><dd>'+esc(s.bio||"—")+'</dd><dt>Contatto staff</dt><dd>'+esc(s.contact||"—")+'</dd><dt>Wallet</dt><dd>'+(s.wallet?'<code>'+esc(s.wallet)+'</code>':"—")+'</dd>'+
+  (s.staff_note?'<dt>Nota staff</dt><dd>'+esc(s.staff_note)+'</dd>':"")+'</dl>'+
+  '<div id="chk-'+esc(s.id)+'">'+(chk?chkHTML(chk):"")+'</div>'+
+  '<div class="row" style="margin-top:8px">'+btn("check","🔎 Controlla link","ghost")+acts+btn("note","Nota","ghost")+'</div></div>';
+}
+function chkHTML(c){return '<div class="muted small" style="margin:6px 0 2px">Ultimo controllo: '+esc(dt(c.at))+'</div>'+c.results.map(function(r){return '<div class="row small" style="margin:3px 0"><span class="chip '+(RES[r.result]||"off")+'">'+esc(r.result)+'</span><span>'+esc(lbl(r.link))+'</span><span class="muted">'+esc(r.note||"")+'</span></div>'}).join("")}
+function simpleCard(kind,x,title,body){return '<div class="adm-card"><div class="nm cz" style="color:#fff">'+title+'</div><p class="small">'+body+'</p><div class="row"><button class="btn sm ok" data-kind="'+kind+'" data-act="approve" data-id="'+esc(x.id)+'">Pubblica</button><button class="btn sm bad" data-kind="'+kind+'" data-act="reject" data-id="'+esc(x.id)+'">Scarta</button></div></div>'}
+function render(){
+  var st=DATA.stars, by=function(s){return st.filter(function(x){return x.status===s})};
+  ["pending","approved","rejected"].forEach(function(s){$("n-"+s).textContent="("+by(s).length+")"});
+  $("n-reviews").textContent="("+DATA.reviews.length+")";$("n-suggestions").textContent="("+DATA.suggestions.length+")";
+  var h="";
+  if(TAB==="reviews")h=DATA.reviews.map(function(x){return simpleCard("review",x,esc(x.item)+" · ★"+x.score,"PRO: "+esc(x.pro||"—")+"<br>CONTRO: "+esc(x.con||"—"))}).join("");
+  else if(TAB==="suggestions")h=DATA.suggestions.map(function(x){return simpleCard("suggestion",x,esc(x.name||x.url),link(x.url)+"<br>"+esc(x.category)+" · "+esc(x.note))}).join("");
+  else h=by(TAB).sort(function(a,b){return String(b.created_at).localeCompare(a.created_at)}).map(starCard).join("");
+  $("list").innerHTML=h||'<div class="empty">Niente qui.</div>';
+}
+function load(){return call("/pending").then(function(r){if(!r.ok){logout(r.error);return}DATA=r;$("login").style.display="none";$("app").style.display="";render()})}
+function logout(msg){K="";try{sessionStorage.removeItem("vs_admin_k")}catch(e){}$("app").style.display="none";$("login").style.display="";if(msg){$("lerr").textContent=msg;$("lerr").style.display="block"}}
+$("go").onclick=function(){K=$("k").value.trim();$("lerr").style.display="none";if($("remember").checked)try{sessionStorage.setItem("vs_admin_k",K)}catch(e){}load()};
+$("k").addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()});
+$("reload").onclick=function(){load().then(function(){toast("Aggiornato")})};
+$("logout").onclick=function(){logout()};
+$("tabs").onclick=function(e){var b=e.target.closest("[data-t]");if(!b)return;TAB=b.getAttribute("data-t");[].forEach.call(this.children,function(c){c.classList.toggle("on",c===b)});render()};
+var CONF={approve_verify:"Approvare e segnare VERIFICATA? Il profilo diventa pubblico.",approve:"Approvare? Il profilo diventa pubblico senza segno VERIFICATA.",reject:"Rifiutare / rimuovere dalla classifica?",unverify:"Togliere il segno VERIFICATA?",reopen:"Riportare in attesa?"};
+$("list").onclick=function(e){
+  var b=e.target.closest("[data-act]");if(!b)return;var a=b.getAttribute("data-act"),id=b.getAttribute("data-id"),kind=b.getAttribute("data-kind")||"star";
+  if(a==="check"){b.disabled=true;b.textContent="Controllo…";call("/check",{id:id}).then(function(r){b.disabled=false;b.textContent="🔎 Controlla link";if(!r.ok)return toast(r.error);$("chk-"+id).innerHTML=chkHTML({at:new Date().toISOString(),results:r.results})});return}
+  var body={kind:kind,id:id,action:a};
+  if(a==="note"){var n=prompt("Nota per lo staff (non pubblica):");if(n==null)return;body.note=n}
+  else if(CONF[a]&&!confirm(CONF[a]))return;
+  call("/moderate",body).then(function(r){if(!r.ok)return toast(r.error);toast("Fatto");load()});
+};
+try{var s=sessionStorage.getItem("vs_admin_k");if(s){K=s;load()}}catch(e){}
+})();
+</script>
+</body>
+</html>

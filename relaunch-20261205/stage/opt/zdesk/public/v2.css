@@ -16,3 +16,10 @@
 @media (max-width: 520px) { .kira-list li { grid-template-columns: 52px 1fr; } }
 /* desk privato: badge nascosti nella versione pubblica */
 #ninja-badge, #sniff-badge, #wallet-chip, #desk-live, #sniff-home { display: none !important; }
+/* toast: uno alla volta, piccoli, in basso, chiusura automatica */
+.toasts { pointer-events: none; }
+.toast { pointer-events: auto; cursor: pointer; }
+@media (max-width: 760px) {
+  .toasts { left: 8px !important; right: 8px !important; top: auto !important; bottom: 8px !important; width: auto !important; max-width: none !important; align-items: stretch; }
+  .toast { font-size: 11.5px !important; padding: 6px 10px !important; line-height: 1.35; opacity: .94; }
+}

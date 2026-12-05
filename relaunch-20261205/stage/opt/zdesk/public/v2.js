@@ -79,3 +79,18 @@
   var mq = new URLSearchParams(location.search).get('k');
   if (start === 'kira' && mq && kf) { $('#kira-mint').value = mq; setTimeout(function () { kf.requestSubmit ? kf.requestSubmit() : kf.dispatchEvent(new Event('submit')); }, 50); }
 })();
+
+/* toast v2: max 1 visibile, chiusura dopo 4 s, tocco per chiudere */
+(function () {
+  var box = document.getElementById('toasts');
+  if (!box || !window.MutationObserver) return;
+  new MutationObserver(function () {
+    while (box.children.length > 1) box.removeChild(box.firstElementChild);
+    var el = box.lastElementChild;
+    if (el && !el.dataset.v2) {
+      el.dataset.v2 = '1';
+      el.addEventListener('click', function () { el.remove(); });
+      setTimeout(function () { el.remove(); }, 4000);
+    }
+  }).observe(box, { childList: true });
+})();

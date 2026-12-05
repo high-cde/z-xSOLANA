@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#0a0118"/>
+  <meta name="color-scheme" content="dark"/>
+  <meta name="robots" content="index, follow"/>
+  <meta name="description" content="ZDESK v2: radar Solana, K.I.R.A. anti-rug, Dom-Coin L$D e brief IA con dati reali. Sola lettura, nessun trade."/>
+  <meta property="og:title" content="ZDESK · ZDOS"/>
+  <meta property="og:description" content="Radar Solana, K.I.R.A., Dom-Coin L$D, brief IA. Sola lettura, nessun trade."/>
+  <meta property="og:url" content="https://zdesk.x-zdos.it/"/>
+  <meta property="og:image" content="https://x-zdos.it/og.png"/>
+  <link rel="canonical" href="https://zdesk.x-zdos.it/"/>
+  <title>ZDESK · ZDOS</title>
+  <link rel="icon" type="image/svg+xml" href="assets/zdos-pixel.svg"/>
+  <link rel="mask-icon" href="assets/zdos-pixel.svg" color="#9945FF"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="app.css"/>
+  <link rel="stylesheet" href="aibrief.css"/>
+  <link rel="stylesheet" href="pro.css"/>
+  <link rel="stylesheet" href="/firma/firma.css"/>
+  <link rel="stylesheet" href="v2.css"/>
+</head>
+<body>
+  <div class="fx" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div><div class="grid-fx"></div></div>
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <div class="shell">
+  <aside class="side" id="side" aria-label="Menu ZDESK">
+    <a class="brand" href="?tab=admin" aria-label="ZDESK, pannello">
+      <span class="logo-glow"><img class="px" src="assets/zdos-pixel.svg" alt="" width="36" height="36"/></span>
+      <span class="brand-text"><span class="brand-name">ZDOS · ZDESK</span><span class="brand-sub">v2 · sola lettura</span></span>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="Sezioni">
+      <p class="nav-h">ZDESK</p>
+      <button type="button" data-tab="admin"><span class="ico" aria-hidden="true">◆</span>Panoramica</button>
+      <button type="button" data-tab="aibrief"><span class="ico" aria-hidden="true">✦</span>Brief IA</button>
+      <p class="nav-h">Mercato</p>
+      <button type="button" data-tab="trending"><span class="ico" aria-hidden="true">↗</span>In tendenza</button>
+      <button type="button" data-tab="new"><span class="ico" aria-hidden="true">+</span>Nuove pair</button>
+      <button type="button" data-tab="watchlist"><span class="ico" aria-hidden="true">★</span>Watchlist</button>
+      <button type="button" data-tab="xstocks"><span class="ico" aria-hidden="true">≡</span>Titoli tokenizzati</button>
+      <p class="nav-h">Sicurezza</p>
+      <button type="button" data-tab="kira"><span class="ico" aria-hidden="true">⛨</span>K.I.R.A.</button>
+      <button type="button" data-tab="radar"><span class="ico" aria-hidden="true">◉</span>Radar</button>
+      <p class="nav-h">ZDOS</p>
+      <button type="button" data-tab="domcoin"><span class="ico" aria-hidden="true">◎</span>Dom-Coin L$D</button>
+      <button type="button" data-tab="copytrader"><span class="ico" aria-hidden="true">⇄</span>Copy (simulazione)</button>
+      <button type="button" data-tab="pro"><span class="ico" aria-hidden="true">✧</span>Pro · Accedi</button>
+    </nav>
+    <div class="side-foot">
+      <p>Ecosistema</p>
+      <div class="side-links">
+        <a href="https://x-zdos.it/" target="_blank" rel="noopener noreferrer">x-zdos.it ↗</a>
+        <a href="https://swap.x-zdos.it/" target="_blank" rel="noopener noreferrer">ZSwap ↗</a>
+        <a href="https://x-zdos.it/launcher/znote/" target="_blank" rel="noopener noreferrer">ZNOTE testnet ↗</a>
+        <a href="https://x-zdos.it/legale/" target="_blank" rel="noopener noreferrer">Legale ↗</a>
+        <a href="https://x.com/ZDOS_Core" target="_blank" rel="noopener noreferrer">@ZDOS_Core ↗</a>
+      </div>
+    </div>
+  </aside>
+  <button type="button" class="scrim" id="scrim" aria-label="Chiudi menu" tabindex="-1"></button>
+
+  <div class="main-col">
+  <header class="topbar">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="side" aria-expanded="false" aria-label="Apri menu">☰</button>
+    <div class="page-head">
+      <h1 class="page-title" id="page-title">Panoramica</h1>
+      <div id="clock" class="clock">—</div>
+    </div>
+    <div class="top-meta">
+      <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Live · sola lettura · nessun trade</p>
+      <div class="top-badges">
+        <div id="ninja-badge" class="ninja-badge na" title="Ninja" hidden>NINJA · —</div>
+        <button type="button" id="sniff-badge" class="sniff-badge na" title="Sniffer anti-fake" aria-label="Apri sniffer anti-fake" hidden>SNIFF · —</button>
+        <button type="button" id="wallet-chip" class="wallet-chip na" title="Wallet agente" aria-label="Apri wallet agente" hidden>SALDO · —</button>
+      </div>
+      <div id="src-health" class="chips"></div>
+    </div>
+  </header>
+
+  <section class="toolbar" id="table-toolbar">
+    <input id="q" type="search" placeholder="Cerca token, mint o pair…" autocomplete="off" aria-label="Cerca token, mint o pair"/>
+    <label>Liq min
+      <select id="minliq">
+        <option value="0">tutte</option>
+        <option value="5000">$5k</option>
+        <option value="30000" selected>$30k</option>
+        <option value="80000">$80k</option>
+      </select>
+    </label>
+    <label>Sfera min
+      <select id="minscore">
+        <option value="0" selected>tutte</option>
+        <option value="0.55">≥ 0.55</option>
+        <option value="0.75">≥ 0.75</option>
+        <option value="0.85">≥ 0.85</option>
+      </select>
+    </label>
+    <span class="hint" id="updated">—</span>
+    <span class="hint live-hint"><span class="signal"></span> auto <span id="countdown">45s</span></span>
+  </section>
+
+  <main id="main">
+    <section class="view" data-view="admin">
+      <div class="admin">
+        <div class="admin-hero">
+          <p class="eyebrow"><span class="signal" aria-hidden="true"></span> ZDOS1.3 · ZDESK v2</p>
+          <h1>Mercato Solana,<br/>controlli veri.</h1>
+          <p class="lead">Pair in tendenza e nuove da DexScreener e GeckoTerminal, controlli anti-rug K.I.R.A. su qualsiasi mint, Dom-Coin L$D letto on-chain e un brief IA del giorno. Sola lettura: nessuna chiave e nessun trade da qui. Se un dato manca lo vedi come «n/d».</p>
+          <div class="admin-actions">
+            <button type="button" class="btn primary" data-goto="kira">Controlla un token</button>
+            <button type="button" class="btn" data-goto="domcoin">Dom-Coin L$D</button>
+            <button type="button" class="btn" data-goto="pro">Pro · Accedi con wallet</button>
+          </div>
+        </div>
+        <div id="admin-aibrief" class="glass" data-ready="0"></div>
+        <div id="admin-kpis" class="kpis" data-ready="0"></div>
+        <div class="section-head">
+          <p class="tag">Ecosistema</p>
+          <h2>Siti ZDOS</h2>
+          <p>Controllati dal server ogni 60 secondi: codice HTTP, tempo di risposta e scadenza del certificato. OurVelvet è riservato ai maggiori di 18 anni: qui solo link e stato.</p>
+        </div>
+        <div id="eco-sites" class="eco-grid" data-ready="0"></div>
+        <p id="eco-status" class="hint" role="status" aria-live="polite"></p>
+        <div class="section-head">
+          <p class="tag">On-chain</p>
+          <h2>Token ufficiali</h2>
+          <p>Solo indirizzi e link di consultazione. Non è un invito all'acquisto e non c'è un rendimento atteso.</p>
+        </div>
+        <div class="tok-grid">
+          <article class="glass tokc t-dsn">
+            <span class="chain solana">Solana</span>
+            <h3>L$D</h3>
+            <p class="token-name">Dom-Coin · 6 decimali · 200M supply</p>
+            <p class="addr-row"><span class="chain solana">Solana</span><code>FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP</code><button type="button" class="btn ghost" data-copy="FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP">Copia</button></p>
+            <p class="links"><a href="?tab=domcoin">Scheda Dom-Coin</a> <a href="https://solscan.io/token/FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP" target="_blank" rel="noopener noreferrer">Solscan ↗</a> <a href="https://app.meteora.ag/dlmm/383iZ9nNfnnMtpM6oY7Gu4Nn87EtjwdPikkwctExjkze" target="_blank" rel="noopener noreferrer">Pool Meteora ↗</a></p>
+          </article>
+          <article class="glass tokc t-dsn">
+            <span class="chain polygon">Polygon</span> <span class="chain solana">Solana</span>
+            <h3>$DSN</h3>
+            <p class="token-name">NETkali · token ufficiale ZDOS</p>
+            <p class="addr-row"><span class="chain polygon">Polygon</span><code>0xfc90516a1f736FaC557e09D8853dB80dA192c296</code><button type="button" class="btn ghost" data-copy="0xfc90516a1f736FaC557e09D8853dB80dA192c296">Copia</button></p>
+            <p class="addr-row"><span class="chain solana">Solana</span><code>35w74RT77BPSYNpmzpvxmR9wu2ihpgzubKy4bkGHR3F4</code><button type="button" class="btn ghost" data-copy="35w74RT77BPSYNpmzpvxmR9wu2ihpgzubKy4bkGHR3F4">Copia</button></p>
+            <p class="hint">Solana: xZDOS, Token-2022, 6 decimali. EnxZ…pump è legacy, non è il $DSN ufficiale.</p>
+            <p class="links"><a href="https://polygonscan.com/token/0xfc90516a1f736FaC557e09D8853dB80dA192c296" target="_blank" rel="noopener noreferrer">Polygonscan ↗</a> <a href="https://solscan.io/token/35w74RT77BPSYNpmzpvxmR9wu2ihpgzubKy4bkGHR3F4" target="_blank" rel="noopener noreferrer">Solscan ↗</a></p>
+          </article>
+        </div>
+        <div class="section-head"><p class="tag">Sezioni</p><h2>Vai a</h2></div>
+        <div class="quick">
+          <button type="button" class="glass" data-goto="trending">In tendenza<span>pair Solana e Sfera</span></button>
+          <button type="button" class="glass" data-goto="new">Nuove pair<span>appena create</span></button>
+          <button type="button" class="glass" data-goto="kira">K.I.R.A.<span>anti-rug su un mint</span></button>
+          <button type="button" class="glass" data-goto="radar">Radar<span>token seguiti e K.I.R.A.</span></button>
+          <button type="button" class="glass" data-goto="domcoin">Dom-Coin<span>L$D on-chain e pool</span></button>
+          <button type="button" class="glass" data-goto="copytrader">Copy<span>solo simulazione</span></button>
+          <button type="button" class="glass" data-goto="aibrief">Brief IA<span>riassunto del giorno</span></button>
+          <button type="button" class="glass" data-goto="pro">Pro<span>4 € · 9 € · 79 €</span></button>
+        </div>
+        <div class="section-head"><p class="tag">Blog</p><h2>Ultimi articoli su dev.to</h2></div>
+        <div id="eco-devto" class="glass" data-ready="0"><p class="hint">caricamento…</p></div>
+        <ul class="glass disc-list">
+          <li>Sola lettura: nessuna chiave privata, nessuna transazione, nessun trade da questa pagina. Il copy trader è solo una simulazione.</li>
+          <li>Nessuna promessa di profitto, rendimento o valore dei token. I dati di mercato sono di terzi e informativi.</li>
+          <li>© 2026 ZDOS1.3 · P.IVA 11040550961 · <a href="https://x-zdos.it/legale/termini/">Termini</a> · <a href="https://x-zdos.it/legale/privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="view" data-view="aibrief">
+      <div id="aibrief-board" data-ready="0"></div>
+    </section>
+    <section class="view" data-view="kira">
+      <p class="banner info"><strong>K.I.R.A. Guard.</strong> Incolla un mint Solana: controlliamo mint e freeze authority, quota dei primi 10 holder (esclusa la pool), liquidità e rischio LP (RugCheck), insider, età e volume. Le soglie sono quelle originali del Radar. Dati mancanti = n/d.</p>
+      <form id="kira-form" class="wallet-form">
+        <input id="kira-mint" type="text" spellcheck="false" placeholder="Mint del token (base58)" autocomplete="off" aria-label="Mint del token"/>
+        <button type="submit" class="primary">Controlla</button>
+      </form>
+      <div id="kira-out" role="status" aria-live="polite"></div>
+    </section>
+    <section class="view" data-view="domcoin">
+      <p class="banner info"><strong>Dom-Coin L$D.</strong> Mint <code>FSwCz9qg…MxDgP</code>, pool Meteora DLMM <code>383iZ9…kze</code>. Tutto letto da RPC Solana, Meteora e DexScreener. Con liquidità bassa prezzo e FDV non sono significativi.</p>
+      <p id="lsd-status" class="hint" role="status"></p>
+      <div id="lsd-root"></div>
+      <div class="section-head"><p class="tag">Servizi</p><h2>Salute dell'ecosistema</h2></div>
+      <div id="eco-health"></div>
+    </section>
+    <section class="view" data-view="pro">
+      <div id="v2-login" class="glass v2-login">
+        <h2>Accedi con il wallet</h2>
+        <p class="hint">Una firma di accesso (Sign-In With Solana), non una transazione: non muove fondi. Il piano Pro si lega al wallet che firma.</p>
+        <div class="fm-box"><button type="button" class="btn primary" data-zdos-firma>Accedi</button><div data-firma-wallets></div><p data-firma-status class="fm-status"></p></div>
+        <p id="v2-pro-state" class="hint" role="status"></p>
+      </div>
+      <div class="glass v2-feats"><h3>Cosa include il Pro</h3><ul id="v2-pro-feats"></ul></div>
+      <div id="pro-board" data-ready="0"></div>
+    </section>
+    <section class="view" data-view="trending">
+      <div id="desk-live" class="desk-live" data-ready="0"></div>
+      <div id="sniff-home" class="sniff-home" data-ready="0"></div>
+      <div class="table-wrap terminal-panel"><table id="tbl-trending" class="pairs"></table></div>
+    </section>
+    <section class="view" data-view="new">
+      <div class="table-wrap terminal-panel"><table id="tbl-new" class="pairs"></table></div>
+    </section>
+    <section class="view" data-view="watchlist">
+      <p class="banner info">Watchlist: <strong>Dom-Coin L$D</strong>, <strong>$DSN</strong> ufficiale (Solana Token-2022, 6 decimali; anche su Polygon). I mint dichiarati morti (vecchio VELVET 2EN6…pump) e xZDOS legacy restano in fondo, etichettati. Nessun ingresso automatico.</p>
+      <div id="watch-cards" class="cards"></div>
+    </section>
+    <section class="view" data-view="xstocks">
+      <p class="banner warn"><strong>Acquisto bloccato</strong> (georestriction Phantom). Solo osservazione, nessuna elusione e nessun trade da questa dashboard.</p>
+      <div id="xstock-cards" class="cards"></div>
+    </section>
+    <section class="view" data-view="copytrader">
+      <p class="banner info"><strong>Copy trader · solo simulazione.</strong> Lettura dei wallet seguiti e simulazione «paper»: ZDESK non esegue operazioni, non ha chiavi e non firma nulla. Il trading resta spento. Nessun segnale è un consiglio d'investimento.</p>
+      <div id="copy-live" class="copy-live" data-ready="0"></div>
+      <div id="copy-feed" class="copy-feed" data-ready="0"></div>
+      <div id="copy-book" class="copy-book" data-ready="0"></div>
+      <div id="copy-refusals" class="copy-refusals" data-ready="0"></div>
+      <div id="copy-routines" class="copy-routines" data-ready="0"></div>
+      <div id="copy-sniff" class="sniff-panel" data-ready="0"></div>
+      <div id="copy-top" class="copytop" data-ready="0"></div>
+      <div id="copy-status" class="hint"></div>
+      <div id="copy-gainers" class="mini-row"></div>
+      <div id="copy-wallets" class="cards"></div>
+    </section>
+    
+    
+    
+    
+    <section class="view" data-view="radar">
+      <p class="banner info"><strong>ZDOS Radar · sola lettura.</strong> Account X da seguire o da evitare, controlli K.I.R.A. sui token, notizie in anticipo. Nessun pannello di trading, nessuna chiave, nessun post. Nessun segnale garantisce un profitto: l'anticipo è di minuti, non una certezza.</p>
+      <nav class="radar-sub" id="radar-sub" aria-label="Viste Radar">
+        <button type="button" data-rsub="x" class="on">X Trust</button>
+        <button type="button" data-rsub="kira">Token K.I.R.A.</button>
+        <button type="button" data-rsub="news">News anticipo</button>
+        <button type="button" data-rsub="watch">Watchlist</button>
+        <button type="button" data-rsub="staking">Staking</button>
+      </nav>
+      <div id="radar-status" class="hint" role="status"></div>
+      <div id="radar-x" class="radar-pane on" data-rpane="x"></div>
+      <div id="radar-kira" class="radar-pane" data-rpane="kira"></div>
+      <div id="radar-news" class="radar-pane" data-rpane="news"></div>
+      <div id="radar-watch" class="radar-pane" data-rpane="watch"></div>
+      <div id="radar-staking" class="radar-pane" data-rpane="staking"></div>
+      <div id="radar-connect" class="radar-pane" data-rpane="connect"></div>
+    </section>
+    <div hidden aria-hidden="true"><!-- ZDESK v2: elementi del desk privato richiesti da app.js, non mostrati -->
+      <form id="wallet-form"><input id="wallet-addr" type="text"/></form><div id="wallet-box"></div><div id="wallet-live"></div>
+      <div id="ninja-status"></div><div id="ninja-cards"></div><div id="desk-panels"></div><div id="xd-status"></div><div id="xd-list"></div>
+    </div>
+  </main>
+
+  <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
+    <div class="drawer-inner">
+      <header>
+        <div>
+          <p class="eyebrow"><span class="signal"></span> DETTAGLIO TOKEN</p>
+          <h2 id="d-title">Token</h2>
+        </div>
+        <button type="button" id="d-close" class="icon-btn" aria-label="Chiudi">×</button>
+      </header>
+      <div class="chart-box">
+        <div class="chart-toolbar">
+          <span class="micro">OHLCV GeckoTerminal</span>
+          <div class="tf-btns" id="tf-btns">
+            <button type="button" data-tf="minute" data-agg="5" class="on">5m</button>
+            <button type="button" data-tf="minute" data-agg="15">15m</button>
+            <button type="button" data-tf="hour" data-agg="1">1h</button>
+          </div>
+        </div>
+        <div id="d-chart" class="chart"></div>
+        <p id="d-chart-note" class="hint"></p>
+      </div>
+      <div id="d-body"></div>
+    </div>
+  </aside>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <footer class="foot">
+    <p>© 2026 ZDOS1.3 — P.IVA 11040550961 · tutti i diritti riservati · <a href="https://x-zdos.it/" target="_blank" rel="noopener noreferrer">x-zdos.it</a> · <a href="https://x.com/ZDOS_Core" target="_blank" rel="noopener noreferrer">@ZDOS_Core</a> · <a href="https://github.com/high-cde" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://dev.to/asapkali" target="_blank" rel="noopener noreferrer">dev.to</a></p>
+    <p>Fonti pubbliche: DexScreener, GeckoTerminal, RugCheck, Solana RPC, dev.to. GMGN non usato. Formula in <a href="FORMULA.md" target="_blank">FORMULA.md</a>.</p>
+    <div id="promo-evidenza" data-promo="zdesk"></div>
+    <p><a href="https://x-zdos.it/launcher/promo/">Lancio e promo</a> · spazi a pagamento 24 ore, etichettati «Sponsorizzato». I clic sono reali.</p>
+  </footer>
+  </div>
+  </div>
+  <script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+  <script>window.ZPRO_START = new URLSearchParams(location.search).get("tab");</script>
+  <script src="app.js"></script>
+  <script src="lsd.js"></script>
+  <script src="aibrief.js"></script>
+  <script src="pro.js"></script>
+  <script src="/firma/firma.js"></script>
+  <script src="v2.js"></script>
+<script src="overlays/promo-widget.js" defer></script>
+</body>
+</html>

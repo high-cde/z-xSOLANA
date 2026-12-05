@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velvet Star · Creator 18+ verificate · OurVelvet</title>
+<meta name="description" content="Velvet Star: profili di creator adulti su adesione volontaria, verificati dallo staff OurVelvet con un codice pubblicato nella propria bio. Solo 18+, consenso, safeword ROSSO.">
+<meta name="robots" content="noindex, nofollow"><meta name="rating" content="adult"><meta name="theme-color" content="#020002">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/_shared/velvet-shell.css">
+<link rel="stylesheet" href="/velvet-star/vs.css?v=2">
+<script src="/_shared/velvet-shell.js"></script>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">OurVelvet · Community</div>
+    <h1>VELVET STAR</h1>
+    <p>Profili di creator maggiorenni che hanno scelto di esserci. Ogni profilo nasce da una candidatura della creator, viene verificato dallo staff con un codice pubblicato sui suoi canali e si cancella quando vuole lei.</p>
+    <div class="chips">
+      <span class="chip">Solo 18+</span><span class="chip">Consenso esplicito</span><span class="chip">Safeword ROSSO</span><span class="chip">Solo su adesione</span><span class="chip">Nessun profilo di esempio</span>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#candidati">Candidati come Velvet Star</a>
+      <a class="btn ghost" href="#stato">Stato della mia richiesta</a>
+      <a class="btn ghost" href="#classifica">Classifica</a>
+    </div>
+  </header>
+
+  <section class="sec" aria-labelledby="h-come">
+    <div class="sec-h"><h2 id="h-come">Come funziona la verifica</h2></div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>Candidati</h3><p>Compili il profilo e indichi almeno un tuo canale pubblico: X, Telegram o un sito. Ricevi subito un <b>codice di verifica</b> (es. OV-1A2B3C).</p></div>
+      <div class="step"><span class="n">2</span><h3>Pubblica il codice</h3><p>Metti il codice nella <b>bio</b> di uno dei canali indicati. Così lo staff sa che il profilo è davvero tuo. Dopo l'approvazione puoi toglierlo.</p></div>
+      <div class="step"><span class="n">3</span><h3>Approvazione</h3><p>Lo staff controlla a mano e approva. Il profilo compare in classifica con il segno <b>VERIFICATA</b>. Puoi cancellarlo quando vuoi con il tuo token.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="classifica" aria-labelledby="h-rank">
+    <div class="sec-h"><h2 id="h-rank">Classifica</h2><span class="chip" id="vs-total">Star approvate: …</span></div>
+    <p class="muted" style="margin:-4px 0 12px">Ordine per like reali delle persone (uno per visitatore). Nessun voto della redazione, nessun dato inventato.</p>
+    <div id="vs-emerg-wrap" style="display:none;margin-bottom:16px"><h3 style="margin-bottom:8px">Emergenti · ultimi 30 giorni</h3><div class="grid" id="vs-emerg"></div></div>
+    <div class="grid" id="vs-rank"><div class="empty">Caricamento…</div></div>
+  </section>
+
+  <section class="sec" id="candidati" aria-labelledby="h-cand">
+    <div class="sec-h"><h2 id="h-cand">Candidatura</h2><span class="muted small">3 passaggi · circa 2 minuti</span></div>
+    <div class="panel">
+      <form id="vs-form" novalidate>
+        <div class="stepper" aria-hidden="true"><span data-s="0" class="on">1 · Profilo</span><span data-s="1">2 · Canali</span><span data-s="2">3 · Conferme</span></div>
+
+        <fieldset class="fs on" data-step="0" style="border:0;padding:0;margin:0">
+          <label class="f" id="f-name"><span>Nome d'arte <em>*</em></span><input id="vs-name" maxlength="40" autocomplete="off" placeholder="Come vuoi apparire"><small class="msg"></small></label>
+          <label class="f"><span>Bio pubblica <span class="muted" id="vs-bio-n">0/400</span></span><textarea id="vs-bio" maxlength="400" placeholder="Chi sei, cosa proponi, in che lingue. Niente contenuti espliciti né dati personali."></textarea></label>
+          <div class="f"><span>Categorie (fino a 4)</span><div class="cats" id="vs-cats"></div></div>
+          <label class="f"><span>Chi risponde ai messaggi</span>
+            <select id="vs-mode"><option value="umano">Rispondo io</option><option value="ai">Persona AI dichiarata</option><option value="ibrido">Ibrido: AI dichiarata e io quando voglio</option></select>
+            <small class="hint">Se usi un'AI, il profilo lo dichiara sempre in modo visibile.</small></label>
+          <label class="f" id="f-persona" style="display:none"><span>Tono della persona AI</span><input id="vs-persona" maxlength="200" placeholder="es. ironica, diretta, elegante"></label>
+          <div class="nav"><span></span><button type="button" class="btn" data-next>Avanti →</button></div>
+        </fieldset>
+
+        <fieldset class="fs" data-step="1" style="border:0;padding:0;margin:0">
+          <p class="muted" style="margin-top:0">Indica almeno <b>un canale tuo</b>: è lì che pubblicherai il codice di verifica. Basta l'handle, il link lo creiamo noi.</p>
+          <label class="f" data-ch="x"><span>X (Twitter)</span><div class="pre"><i>x.com/</i><input id="vs-x" maxlength="40" autocomplete="off" placeholder="nome (senza @)"></div><small class="msg"></small></label>
+          <label class="f" data-ch="tg"><span>Telegram</span><div class="pre"><i>t.me/</i><input id="vs-tg" maxlength="40" autocomplete="off" placeholder="nome"></div><small class="msg"></small></label>
+          <label class="f" data-ch="dc" hidden><span>Nome utente</span><input id="vs-dc" maxlength="40" autocomplete="off" placeholder="nomeutente"><small class="hint">Lo staff controlla il codice nella sezione "Info su di me" del tuo profilo.</small><small class="msg"></small></label>
+          <label class="f" data-ch="web"><span>Altro profilo o sito (facoltativo)</span><input id="vs-web" maxlength="300" autocomplete="off" inputmode="url" placeholder="https://instagram.com/… · https://tuosito.it"><small class="msg"></small></label>
+          <label class="f" data-ch="fan"><span>OnlyFans o Fansly (facoltativo)</span><input id="vs-fan" maxlength="300" autocomplete="off" inputmode="url" placeholder="https://onlyfans.com/nome"><small class="hint">Solo un link in uscita: OurVelvet non ospita né rivende i tuoi contenuti.</small><small class="msg"></small></label>
+          <label class="f"><span>Contatto per lo staff (non pubblico, facoltativo)</span><input id="vs-contact" maxlength="80" autocomplete="off" placeholder="Telegram o email, solo per comunicazioni sulla verifica"></label>
+          <div class="err-box" id="vs-ch-err"></div>
+          <div class="nav"><button type="button" class="btn ghost" data-prev>← Indietro</button><button type="button" class="btn" data-next>Avanti →</button></div>
+        </fieldset>
+
+        <fieldset class="fs" data-step="2" style="border:0;padding:0;margin:0">
+          <label class="f" id="f-wallet"><span>Wallet Solana per ricevere supporto in VELVET (facoltativo)</span><input id="vs-wallet" maxlength="50" autocomplete="off" spellcheck="false" placeholder="Indirizzo pubblico, es. da Phantom">
+            <small class="hint">Serve solo se vuoi che i fan possano inviarti VELVET ($OV) di loro volontà. VELVET è un gettone di comunità: <b>nessun rendimento</b>, nessun obbligo. Non chiederemo mai la tua frase segreta o chiave privata.</small><small class="msg"></small></label>
+          <div class="rules" style="margin-bottom:10px">Confermi tutto quanto segue. Ogni casella è obbligatoria.</div>
+          <label class="ck"><input type="checkbox" class="vs-ck" data-k="adult"><span>Ho almeno 18 anni (o la maggiore età del mio paese, se più alta).</span></label>
+          <label class="ck"><input type="checkbox" class="vs-ck" data-k="own_content"><span>I canali indicati sono miei e i contenuti sono miei o ne ho i diritti.</span></label>
+          <label class="ck"><input type="checkbox" class="vs-ck" data-k="no_minors"><span>Nessun minore e nessun aspetto minorile nei miei contenuti, neanche disegnati o generati.</span></label>
+          <label class="ck"><input type="checkbox" class="vs-ck" data-k="consent"><span>Tutte le persone nei miei contenuti sono adulte e consenzienti.</span></label>
+          <label class="ck"><input type="checkbox" class="vs-ck" data-k="rosso"><span>Accetto la safeword <b style="color:var(--pink)">ROSSO</b>: chi la dice ferma tutto, sempre.</span></label>
+          <label class="ck"><input type="checkbox" class="vs-ck" data-k="publish_ok"><span>Autorizzo OurVelvet a pubblicare questo profilo dopo la verifica. Posso cancellarlo quando voglio.</span></label>
+          <div class="err-box" id="vs-err"></div>
+          <div class="nav"><button type="button" class="btn ghost" data-prev>← Indietro</button><button type="submit" class="btn" id="vs-send">Invia candidatura</button></div>
+        </fieldset>
+      </form>
+
+      <div class="result" id="vs-result" aria-live="polite">
+        <div class="eyebrow">Candidatura ricevuta</div>
+        <h3 style="margin-top:6px">Il tuo codice di verifica</h3>
+        <div class="code-big" id="vs-code">OV-······</div>
+        <div class="row" style="justify-content:center"><button type="button" class="btn sm" data-copy="vs-code">Copia codice</button></div>
+        <div class="sec" style="margin-top:16px">
+          <h3>Cosa fare adesso</h3>
+          <ol class="how">
+            <li>Copia il codice e mettilo nella <b>bio</b> di uno di questi canali: <span id="vs-where"></span></li>
+            <li>Lo staff controlla a mano e approva. Puoi seguire lo stato più sotto, in <a href="#stato">Stato della richiesta</a>.</li>
+            <li>Dopo l'approvazione puoi togliere il codice dalla bio.</li>
+          </ol>
+        </div>
+        <div class="sec" style="margin-top:16px">
+          <h3>Token di cancellazione</h3>
+          <p class="note" style="margin:8px 0">Lo vedi <b>solo adesso</b>. Serve per cancellare il profilo quando vuoi. Salvalo in un posto sicuro e non darlo a nessuno: chi lo ha può cancellare il tuo profilo.</p>
+          <div class="tok"><code id="vs-tok">—</code></div>
+          <div class="row" style="margin-top:8px"><button type="button" class="btn sm" data-copy="vs-tok">Copia token</button><button type="button" class="btn sm ghost" id="vs-dl">Scarica ricevuta .txt</button></div>
+        </div>
+        <div class="nav"><span></span><button type="button" class="btn ghost sm" id="vs-again">Nuova candidatura</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="stato" aria-labelledby="h-stato">
+    <div class="sec-h"><h2 id="h-stato">Stato della richiesta</h2></div>
+    <div class="panel">
+      <form id="vs-status-form" class="row" style="flex-wrap:nowrap">
+        <input class="inp" id="vs-status-code" maxlength="9" autocomplete="off" spellcheck="false" placeholder="OV-1A2B3C" style="text-transform:uppercase">
+        <button class="btn" type="submit">Controlla</button>
+      </form>
+      <div class="status-out" id="vs-status-out"><span class="muted">Inserisci il codice che hai ricevuto con la candidatura.</span></div>
+      <details class="del" style="margin-top:16px">
+        <summary>Cancella il mio profilo o la mia richiesta</summary>
+        <p class="muted">Inserisci il token di cancellazione ricevuto con la candidatura. Profilo e like vengono eliminati subito e in modo definitivo.</p>
+        <form id="vs-del-form" class="row" style="flex-wrap:nowrap">
+          <input class="inp" id="vs-del-tok" maxlength="64" autocomplete="off" spellcheck="false" placeholder="token di cancellazione">
+          <button class="btn bad" type="submit">Cancella</button>
+        </form>
+        <div class="status-out" id="vs-del-out"></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-regole">
+    <div class="sec-h"><h2 id="h-regole">Regole e dati</h2></div>
+    <div class="rules">
+      <p style="margin:0 0 6px"><b>Regole:</b> solo maggiorenni, solo contenuti propri e consensuali, vietati minori e personaggi dall'aspetto minorile (anche disegnati o generati), safeword <b style="color:var(--pink)">ROSSO</b> sempre valida. OurVelvet non genera contenuti espliciti: i contenuti restano sui canali delle creator. Nessun profilo viene creato copiando persone da altri siti.</p>
+      <p style="margin:0 0 6px"><b>Dati:</b> pubblichiamo solo nome d'arte, bio, categorie, canali e (se lo indichi) wallet e link OnlyFans/Fansly. Il contatto per lo staff non è mai pubblico. Gli indirizzi IP sono conservati solo come impronta anonima per limitare gli abusi.</p>
+      <p style="margin:0"><b>VELVET ($OV):</b> gettone di comunità. Nessun rendimento promesso, nessun obbligo di acquisto. Dettagli in <a href="/legal/#termini">Termini</a> e <a href="/legal/#privacy">Privacy</a>. Segnalazioni e rimozioni: <a href="/legal/#dmca">DMCA</a>.</p>
+    </div>
+    <div class="cta" style="justify-content:flex-start">
+      <a class="btn ghost sm" href="https://x.com/ZDOS_Core" target="_blank" rel="noopener">X @ZDOS_Core</a>
+      <a class="btn ghost sm" href="https://t.me/OurVelvetHub" target="_blank" rel="noopener">Telegram @OurVelvetHub</a>
+      <a class="btn ghost sm" href="https://x.com/Rubinvonblut" target="_blank" rel="noopener">X @Rubinvonblut</a>
+      <a class="btn ghost sm" href="/ai-directory/preview/">AI Directory & Recensioni</a>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="vs-modal" role="dialog" aria-modal="true"><div class="box" id="vs-mbox"></div></div>
+<div class="toast" id="vs-toast">Copiato</div>
+<script src="/velvet-star/vs.js?v=2"></script>
+</body>
+</html>

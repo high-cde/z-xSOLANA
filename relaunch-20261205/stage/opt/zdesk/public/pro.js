@@ -29,7 +29,7 @@
   function isHomeOrAdult(href) {
     var h = (href || "").trim();
     if (/^https?:\/\/(www\.)?x-zdos\.it\/?$/i.test(h)) return true;
-    if (/ourvelvet\.online|velvethub|velvet\.x-zdos\.it/i.test(h)) return true;
+    if (/ourvelvet\.online|velvet\.x-zdos\.it/i.test(h)) return true;
     return false;
   }
   var mo = null;

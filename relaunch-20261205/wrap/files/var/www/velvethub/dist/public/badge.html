@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Badge · OurVelvet 18+</title>
+<meta name="description" content="La tua card del club OurVelvet: ID, ruolo, livello e stato di verifica. Solo 18+.">
+<meta name="rating" content="adult"><meta name="theme-color" content="#020002">
+<link rel="icon" href="data:,">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/_shared/velvet-shell.css">
+<script src="/_shared/velvet-shell.js"></script>
+<style>
+body{font-family:'JetBrains Mono',monospace;background:#020002;color:#ff1f5b;overflow-x:hidden}
+.font-cinzel{font-family:'Cinzel',serif}
+.bg-vel{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 20%,#2b0014 0%,#020002 80%)}
+.vbox{background:rgba(8,0,10,.85);border:1px solid rgba(255,31,91,.35);border-radius:18px;box-shadow:0 0 30px rgba(255,31,91,.08)}
+.chip{display:inline-block;font-size:10px;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,31,91,.45);color:#ffd1dc;background:rgba(80,0,30,.35)}
+.btnp{display:inline-block;padding:10px 18px;border-radius:999px;background:#9f1239;color:#fff;font-weight:700;font-size:12px;text-decoration:none;border:0;cursor:pointer}
+.btns{display:inline-block;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,31,91,.6);color:#ffd1dc;font-size:12px;text-decoration:none;background:transparent;cursor:pointer}
+
+.sb-card{position:relative;max-width:380px;margin:0 auto;aspect-ratio:5/7.4;border-radius:22px;padding:22px;overflow:hidden;
+background:linear-gradient(150deg,#1a0009 0%,#3b0016 38%,#0b0006 70%,#25000f 100%);border:1px solid rgba(234,179,8,.55);
+box-shadow:0 0 0 1px rgba(255,31,91,.35) inset,0 20px 60px rgba(255,31,91,.25),0 0 90px rgba(234,179,8,.08);color:#fde7ef}
+.sb-card:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.07),transparent 30%,rgba(234,179,8,.10),transparent 60%);animation:sbspin 9s linear infinite}
+.sb-card>*{position:relative}
+@keyframes sbspin{to{transform:rotate(360deg)}}
+.sb-gold{color:#eab308}
+.sb-id{font:700 20px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#fff;text-shadow:0 0 14px rgba(255,31,91,.6)}
+.sb-row{display:flex;justify-content:space-between;font-size:11px;padding:7px 0;border-bottom:1px solid rgba(234,179,8,.18)}
+.sb-row b{color:#fff}
+.sb-seal{width:86px;height:86px;margin:6px auto 10px;display:block;filter:drop-shadow(0 0 18px rgba(255,31,91,.5))}
+.sb-stamp{display:inline-block;padding:4px 10px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.12em}
+.sb-ok{background:rgba(16,185,129,.18);border:1px solid #10b981;color:#a7f3d0}
+.sb-wait{background:rgba(234,179,8,.14);border:1px solid #eab308;color:#fde68a}
+.sb-no{background:rgba(120,120,120,.18);border:1px solid #777;color:#ddd}
+.sb-lv{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}.sb-lv>i{display:block;height:100%;background:linear-gradient(90deg,#9f1239,#eab308)}
+
+</style>
+</head>
+<body>
+<div class="bg-vel"></div>
+
+<main class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+  <header class="text-center space-y-2">
+    <p class="text-[10px] tracking-[.3em] text-pink-400">OURVELVET · IDENTITÀ</p>
+    <h1 class="font-cinzel text-3xl text-pink-100">Super Badge</h1>
+    <p class="text-xs text-pink-200/80 max-w-xl mx-auto">La tua card del club: ID, ruolo, livello e stato di verifica. Mostra solo l'ID e il ruolo, mai nome, telefono o posizione.</p>
+  </header>
+  <div class="grid md:grid-cols-2 gap-6 items-start">
+    <section class="vbox p-5 space-y-3 text-xs text-pink-100">
+      <p class="text-pink-300 font-bold">Carica il tuo badge</p>
+      <label class="block">ID OurVelvet (es. OV-ABCD-VELVET o le 4 lettere)
+        <input id="sb-ov" class="w-full mt-1 bg-black/80 border border-pink-500/40 rounded-lg px-3 py-2" placeholder="OV-XXXX-VELVET" autocomplete="off"></label>
+      <div class="flex flex-wrap gap-2"><button class="btnp" id="sb-go" type="button">Mostra il badge</button><button class="btns" id="sb-ph" type="button">👻 Collega Phantom (solo lettura)</button></div>
+      <p id="sb-msg" class="text-[11px] text-pink-300 min-h-[1.2em]" aria-live="polite"></p>
+      <p class="text-[10px] text-pink-200/70">Phantom serve solo a leggere l'indirizzo pubblico per cercare il tuo pass e il possesso di VELVET ($OV). Non firmi nulla e non si muovono fondi.</p>
+      <div class="border-t border-pink-500/20 pt-3 space-y-1 text-[11px]">
+        <p class="text-pink-300 font-bold">Ruoli</p>
+        <p>Curioso · Fedele · Verificato 18+ · Creator · Mistress · Master · Holder VELVET · Holder $DSN</p>
+        <p class="text-pink-300 font-bold pt-2">Come si verifica</p>
+        <p>1) crea l'ID su <a class="underline" href="/invite-gate.html">Invito &amp; ID</a>; 2) lo staff controlla età e consenso; 3) il badge passa a «Verificato 18+». Il ruolo Holder si accende da solo se il wallet collegato possiede VELVET.</p>
+        <p class="text-amber-200/90">Nota: finché lo staff non conferma, il badge resta «In verifica» anche se l'ID esiste.</p>
+      </div>
+    </section>
+    <section>
+      <div class="sb-card" id="sb-card">
+        <div class="flex justify-between items-center text-[10px] tracking-[.2em]"><span class="sb-gold">OURVELVET ♥ ROSE</span><span class="sb-gold">SUPER BADGE</span></div>
+        <svg class="sb-seal" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="sbw" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ff4d6d"/><stop offset=".6" stop-color="#9f1239"/><stop offset="1" stop-color="#4c0519"/></radialGradient></defs><path d="M50 4 61 12 74 9 79 22 92 27 89 40 97 51 89 61 92 74 79 79 74 92 61 89 50 97 39 89 26 92 21 79 8 74 11 61 3 50 11 39 8 26 21 21 26 8 39 11Z" fill="url(#sbw)"/><circle cx="50" cy="50" r="30" fill="none" stroke="#fda4af" stroke-opacity=".5"/><text x="50" y="58" text-anchor="middle" font-family="Cinzel,serif" font-size="22" font-weight="700" fill="#fff1f2">OV♥</text></svg>
+        <p class="text-center text-[10px] text-pink-300 tracking-[.25em]">ID UTENTE</p>
+        <p class="text-center sb-id" id="sb-id">OV-····-VELVET</p>
+        <div class="mt-4">
+          <div class="sb-row"><span>Ruolo</span><b id="sb-role">Ospite</b></div>
+          <div class="sb-row"><span>Livello</span><b id="sb-level">—</b></div>
+          <div class="sb-lv mt-1"><i id="sb-lvbar" style="width:0%"></i></div>
+          <div class="sb-row"><span>Holder</span><b id="sb-holder">—</b></div>
+          <div class="sb-row"><span>Stato</span><b><span class="sb-stamp sb-no" id="sb-status">NON CARICATO</span></b></div>
+        </div>
+        <p class="text-center text-[9px] text-pink-200/70 mt-4">Solo 18+ · consenso · safeword ROSSO · nessun dato personale</p>
+      </div>
+      <div class="flex justify-center gap-2 mt-4"><a class="btnp" href="/lobby/">🕯️ Entra nella Lobby</a><a class="btns" href="https://x.com/ZDOS_Core" target="_blank" rel="noopener">X @ZDOS_Core</a></div>
+    </section>
+  </div>
+</main>
+<script>
+(function(){
+  var OVKEY="zdos_velvet_ov_id", BKEY="ov_badge_v1";
+  var $=function(i){return document.getElementById(i);};
+  function norm(v){v=String(v||"").trim().toUpperCase().replace(/[^A-Z0-9-]/g,"");if(/^[A-Z0-9]{4}$/.test(v))v="OV-"+v+"-VELVET";return v;}
+  function short(w){return w?w.slice(0,4)+"…"+w.slice(-4):"";}
+  var ROLE={PLATINUM_SUPREMO:"Mistress",SOVEREIGN_FOUNDER:"Master",VIP_LOGGIA:"Fedele",STANDARD_18PLUS:"Verificato 18+"};
+  function level(dev){dev=Number(dev||0);var L=[[0,"1 · Curioso"],[25,"2 · Fedele"],[50,"3 · Devoto"],[100,"4 · Velvet"],[250,"5 · Sovrano"]];var cur=L[0],nxt=null;for(var i=0;i<L.length;i++){if(dev>=L[i][0]){cur=L[i];nxt=L[i+1]||null;}}var pct=nxt?Math.round((dev-cur[0])/(nxt[0]-cur[0])*100):100;return{label:"Liv. "+cur[1]+" ("+dev+" pt)",pct:pct};}
+  function paint(b){
+    $("sb-id").textContent=b.id||"OV-····-VELVET";
+    $("sb-role").textContent=b.role||"Ospite";
+    var lv=level(b.devotion);$("sb-level").textContent=b.id?lv.label:"—";$("sb-lvbar").style.width=(b.id?lv.pct:0)+"%";
+    $("sb-holder").textContent=b.holder==null?"—":(b.holder?"Holder VELVET ✓":"no");
+    var s=$("sb-status");
+    if(b.verified){s.className="sb-stamp sb-ok";s.textContent="VERIFICATO 18+";}
+    else if(b.id){s.className="sb-stamp sb-wait";s.textContent="IN VERIFICA";}
+    else{s.className="sb-stamp sb-no";s.textContent="NON CARICATO";}
+    try{localStorage.setItem(BKEY,JSON.stringify(b));}catch(e){}
+  }
+  async function byOv(ov){
+    $("sb-msg").textContent="Cerco "+ov+"…";
+    try{
+      var r=await fetch("/api/verify-ov/"+encodeURIComponent(ov),{headers:{Accept:"application/json"}});var d=await r.json();
+      if(!r.ok||!d.valid){$("sb-msg").textContent="ID non trovato. Crealo su Invito & ID.";paint({});return;}
+      try{localStorage.setItem(OVKEY,d.ovId);}catch(e){}
+      var b={id:d.ovId,role:"Curioso",devotion:d.devotion,holder:null,verified:false,source:"nexus"};
+      if(d.wallet){Object.assign(b,await byWallet(d.wallet,true));b.id=d.ovId;}
+      paint(b);$("sb-msg").textContent="Badge aggiornato.";
+    }catch(e){$("sb-msg").textContent="Servizio identità non raggiungibile, riprova.";}
+  }
+  async function byWallet(w,quiet){
+    var out={id:null,role:"Curioso",holder:null,verified:false};
+    try{
+      var r=await fetch("/api/access/badge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({wallet:w})});var d=await r.json();
+      if(d&&d.found){out.id=d.id;out.role=ROLE[d.tier]||"Verificato 18+";out.verified=(d.status==="GRANTED_18PLUS")&&(d.signatureVerified||d.solanaVerified);}
+    }catch(e){}
+    try{
+      var r2=await fetch("/api/verify-ov/"+encodeURIComponent(out.id||"WALLET"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({wallet:w})});var d2=await r2.json();
+      if(d2&&typeof d2.verified==="boolean"){out.holder=d2.verified;if(d2.verified&&out.role==="Curioso")out.role="Holder VELVET";}
+    }catch(e){}
+    if(!quiet){out.id=out.id||("WALLET "+short(w));paint(out);$("sb-msg").textContent=out.verified?"Pass trovato.":"Nessun pass verificato per questo wallet: resta «In verifica».";}
+    return out;
+  }
+  $("sb-go").addEventListener("click",function(){var v=norm($("sb-ov").value);$("sb-ov").value=v;if(v)byOv(v);});
+  $("sb-ph").addEventListener("click",async function(){
+    var p=window.phantom&&window.phantom.solana||window.solana;
+    if(!p||!p.isPhantom){$("sb-msg").textContent="Phantom non trovato: apri la pagina dal browser di Phantom.";return;}
+    try{var res=await p.connect();var w=res.publicKey.toString();$("sb-msg").textContent="Wallet "+short(w)+" collegato, cerco il pass…";byWallet(w,false);}catch(e){$("sb-msg").textContent="Collegamento annullato.";}
+  });
+  var q=new URLSearchParams(location.search).get("ov");var saved=null;try{saved=localStorage.getItem(OVKEY);}catch(e){}
+  var start=norm(q||saved||"");if(start){$("sb-ov").value=start;byOv(start);}else{try{var b=JSON.parse(localStorage.getItem(BKEY)||"null");if(b)paint(b);}catch(e){}}
+})();
+</script>
+
+</body>
+</html>

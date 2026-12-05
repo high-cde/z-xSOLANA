@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<!-- Google Tag Manager (GTM-T9NHG4R3) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T9NHG4R3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOM-COIN ¥L$D · Velvet Pay & Z-Pool</title>
+  <script src="https://unpkg.com/@solana/web3.js@1.95.8/lib/index.iife.min.js"></script>
+  <style>
+    :root {
+      --bg: #18131a;
+      --velvet: #3a0d22;
+      --card: #240c18;
+      --field: #170810;
+      --ink: #0f0409;
+      --crimson: #e11d5a;
+      --pink: #ff6ba9;
+      --gold: #fbbf24;
+      --gold-lt: #fde68a;
+      --violet: #a855f7;
+      --orange: #fb923c;
+      --cyan: #22d3ee;
+      --cream: #fff5f8;
+      --muted: #e2b8c9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
+    body {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(225,29,90,0.34), transparent 45%),
+        radial-gradient(circle at 85% 82%, rgba(251,191,36,0.22), transparent 45%),
+        repeating-radial-gradient(circle at 0 0, rgba(255,255,255,0.015) 0, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 7px),
+        var(--bg);
+      color: var(--cream);
+      min-height: 100vh;
+      padding: 20px 12px 46px;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+    .wrap { width: 100%; max-width: 465px; position: relative; }
+
+    /* STELLINE FLUTTUANTI STILE PENNARELLO */
+    .sparkle {
+      position: fixed; pointer-events: none; z-index: 0;
+      animation: twinkle 3.2s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%,100% { transform: scale(0.85) rotate(0deg); opacity: 0.55; }
+      50% { transform: scale(1.2) rotate(12deg); opacity: 1; }
+    }
+
+    .card {
+      position: relative; z-index: 2;
+      background: linear-gradient(165deg, #2e0d1e 0%, #1d0914 65%, #260b19 100%);
+      border: 3px solid var(--gold);
+      border-radius: 26px;
+      padding: 22px 17px 20px;
+      box-shadow: 0 0 0 4px var(--ink), 8px 8px 0 var(--ink), 0 22px 50px rgba(0,0,0,0.65);
+    }
+
+    .hold-pill {
+      position: absolute; top: -15px; right: 14px;
+      background: linear-gradient(135deg, var(--crimson), #ff4d8d);
+      color: #fff; font-weight: 900; font-size: 0.8rem; letter-spacing: 0.08em;
+      padding: 6px 15px; border-radius: 999px;
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink), 0 0 18px rgba(255,107,169,0.55);
+      animation: wiggleBadge 2.6s ease-in-out infinite;
+    }
+    @keyframes wiggleBadge {
+      0%,100% { transform: rotate(-2deg) scale(1); }
+      50% { transform: rotate(2.5deg) scale(1.06); }
+    }
+
+    /* TESTATA MONETA */
+    .head { display: flex; align-items: center; gap: 13px; margin-bottom: 12px; }
+    .coin-frame {
+      width: 72px; height: 72px; border-radius: 50%; flex-shrink: 0;
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 0 2.5px var(--ink), 4px 4px 0 var(--ink);
+      background: radial-gradient(circle, #7a143a, #2c0716);
+      overflow: hidden; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      animation: floatCoin 3.8s ease-in-out infinite;
+    }
+    @keyframes floatCoin {
+      0%,100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-4px) rotate(2deg); }
+    }
+    .coin-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .coin-fallback {
+      font-weight: 900; text-align: center; line-height: 1.05;
+      color: var(--pink); text-shadow: 2px 2px 0 var(--ink); font-size: 1rem;
+    }
+    .coin-fallback small { display: block; color: var(--gold-lt); font-size: 0.68rem; }
+
+    .title h1 {
+      font-size: 1.4rem; font-weight: 900; letter-spacing: 0.03em; line-height: 1.1;
+      text-shadow: 2.5px 2.5px 0 var(--ink);
+    }
+    .title h1 span { color: var(--gold); }
+    .badge-nc {
+      display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 999px;
+      border: 2px solid var(--ink); background: var(--gold);
+      color: var(--ink); font-size: 0.68rem; font-weight: 900; letter-spacing: 0.05em;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* PALCO PERSONAGGI SEX-TOY ANIMATI */
+    .toys-stage {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      margin: 14px 0 14px; padding: 10px 8px;
+      background: rgba(15,4,9,0.58);
+      border: 2.5px dashed rgba(251,191,36,0.55);
+      border-radius: 18px;
+    }
+    .toy-card {
+      background: linear-gradient(180deg, rgba(225,29,90,0.22), rgba(23,8,16,0.85));
+      border: 2px solid var(--ink);
+      border-radius: 14px; padding: 6px 4px; text-align: center; cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.15s;
+      user-select: none;
+    }
+    .toy-card:active { transform: scale(0.92); }
+    .toy-card svg { width: 46px; height: 46px; overflow: visible; display: block; margin: 0 auto; }
+    .toy-name { font-size: 0.62rem; font-weight: 800; color: var(--gold-lt); margin-top: 2px; letter-spacing: 0.02em; }
+
+    /* ANIMAZIONI DEDICATE AI 4 PERSONAGGI */
+    .anim-paddle { transform-origin: 50% 85%; animation: paddleSwing 1.8s ease-in-out infinite; }
+    @keyframes paddleSwing { 0%,100%{transform:rotate(-12deg)} 50%{transform:rotate(14deg)} }
+
+    .anim-wand { transform-origin: 50% 80%; animation: wandBuzz 0.35s ease-in-out infinite; }
+    @keyframes wandBuzz { 0%,100%{transform:translate(0,0) rotate(-3deg)} 50%{transform:translate(1.5px,-1.5px) rotate(3deg)} }
+
+    .anim-whip { transform-origin: 30% 75%; animation: whipWag 2.1s ease-in-out infinite; }
+    @keyframes whipWag { 0%,100%{transform:rotate(-8deg) scale(1)} 50%{transform:rotate(10deg) scale(1.05)} }
+
+    .anim-cuffs { transform-origin: 50% 50%; animation: cuffsBounce 1.9s ease-in-out infinite; }
+    @keyframes cuffsBounce { 0%,100%{transform:translateY(0) rotate(-4deg)} 50%{transform:translateY(-4px) rotate(4deg)} }
+
+    .sub { color: var(--muted); font-size: 0.85rem; line-height: 1.42; margin-bottom: 14px; }
+    .sub b { color: var(--pink); }
+
+    /* PROMO HOLD */
+    .hold-box {
+      background: linear-gradient(135deg, rgba(225,29,90,0.34), rgba(251,191,36,0.16));
+      border: 2.5px solid var(--pink); border-radius: 18px; padding: 13px 14px;
+      margin-bottom: 15px;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .hold-box strong { color: var(--gold-lt); font-size: 0.9rem; display: block; margin-bottom: 4px; text-shadow: 1.5px 1.5px 0 var(--ink); }
+    .hold-box p { font-size: 0.78rem; color: #ffe4ef; line-height: 1.4; }
+    .hold-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+    /* INPUT & PULSANTI PENNARELLO */
+    label { display: block; font-size: 0.78rem; color: var(--gold-lt); margin: 11px 0 5px; font-weight: 800; letter-spacing: 0.02em; }
+    input, select {
+      width: 100%; background: var(--field); border: 2.5px solid #4a1c34; border-radius: 13px;
+      color: var(--cream); padding: 11px 13px; font-size: 0.88rem; outline: none;
+      box-shadow: inset 2px 2px 0 rgba(0,0,0,0.45);
+    }
+    input:focus, select:focus { border-color: var(--gold); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .btn {
+      width: 100%; border: 2.5px solid var(--ink); border-radius: 15px; padding: 12px 13px;
+      font-size: 0.9rem; font-weight: 900; cursor: pointer; margin-top: 10px;
+      box-shadow: 4px 4px 0 var(--ink); transition: transform 0.1s, box-shadow 0.1s;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    }
+    .btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+    .btn-cyan { background: linear-gradient(135deg, #22d3ee, #06b6d4); color: var(--ink); }
+    .btn-magenta { background: linear-gradient(135deg, #f43f5e, #be123c); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, #fde047, #f59e0b); color: var(--ink); }
+    .btn-dark { background: #311224; color: var(--cream); border-color: var(--ink); }
+    .btn-sm { padding: 8px 11px; font-size: 0.75rem; border-radius: 11px; width: auto; margin-top: 0; }
+
+    /* WALLET CREATO */
+    .wallet-secret {
+      display: none; margin-top: 10px; padding: 12px; border-radius: 14px;
+      background: rgba(34,211,238,0.1); border: 2px dashed var(--cyan); font-size: 0.75rem;
+    }
+    .wallet-secret code {
+      display: block; word-break: break-all; background: var(--ink); padding: 8px;
+      border-radius: 9px; color: var(--gold-lt); margin: 6px 0; font-size: 0.71rem;
+    }
+
+    /* MICRO CONTROLLER ZAIPOOL */
+    .zpool-box {
+      margin-top: 16px; padding: 14px; border-radius: 18px;
+      background: #170811; border: 2.5px solid var(--violet);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .zpool-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .zpool-head strong { font-size: 0.85rem; color: var(--gold); letter-spacing: 0.04em; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; display: inline-block; border: 1.5px solid var(--ink); box-shadow: 0 0 8px #4ade80; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .stat { background: #260d1b; border: 2px solid var(--ink); border-radius: 12px; padding: 8px 6px; text-align: center; }
+    .stat span { display: block; font-size: 0.65rem; color: var(--muted); font-weight: 700; }
+    .stat b { display: block; font-size: 0.84rem; color: var(--cream); margin-top: 2px; }
+
+    .log-box {
+      margin-top: 12px; padding: 11px 12px; border-radius: 14px; background: var(--field);
+      border: 2px solid #4a1c34; font-size: 0.76rem; color: #ffe4ef; word-break: break-word; line-height: 1.4;
+    }
+    .foot {
+      margin-top: 15px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.76rem; color: var(--muted); font-weight: 700;
+    }
+    .foot a { color: var(--gold); text-decoration: none; font-weight: 900; }
+  
+    /* WEB_AGI_MINER_DECK */
+    .miner-deck {
+      margin-top: 14px; padding: 14px; border-radius: 18px;
+      background: linear-gradient(160deg, #1b0712 0%, #11050c 100%);
+      border: 2.5px solid var(--gold);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .deck-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .deck-head strong { color: var(--gold-lt); font-size: 0.86rem; letter-spacing: 0.03em; }
+    .plug-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #280d1d; border: 2px solid var(--ink); border-radius: 12px;
+      padding: 8px 10px; margin-bottom: 10px; font-size: 0.74rem; font-weight: 800;
+    }
+    .switch-btn {
+      padding: 5px 10px; border-radius: 999px; border: 2px solid var(--ink);
+      font-size: 0.7rem; font-weight: 900; cursor: pointer;
+      background: #3f182d; color: var(--muted);
+    }
+    .switch-btn.on { background: #4ade80; color: var(--ink); box-shadow: 0 0 10px rgba(74,222,128,0.5); }
+    .social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .soc-chip {
+      background: #260c1a; border: 2px solid var(--ink); border-radius: 10px;
+      padding: 6px 4px; text-align: center; font-size: 0.67rem; font-weight: 800;
+      color: var(--muted); cursor: pointer; user-select: none;
+    }
+    .soc-chip.active {
+      background: linear-gradient(135deg, var(--crimson), #9d174d);
+      color: #fff; border-color: var(--gold);
+    }
+    .pair-bar {
+      display: flex; justify-content: space-between; gap: 6px; margin-bottom: 10px;
+      background: #220a17; border: 2px dashed rgba(251,191,36,0.5); border-radius: 12px;
+      padding: 8px 10px; font-size: 0.7rem; color: var(--gold-lt); font-weight: 800;
+    }
+    .mon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
+    .mon-box {
+      background: var(--field); border: 2px solid var(--ink); border-radius: 11px;
+      padding: 7px 5px; text-align: center;
+    }
+    .mon-box span { display: block; font-size: 0.62rem; color: var(--muted); font-weight: 700; }
+    .mon-box b { display: block; font-size: 0.82rem; color: var(--cyan); margin-top: 2px; }
+    .mon-term {
+      background: #0a0307; border: 2px solid #4a1c34; border-radius: 11px;
+      padding: 8px 10px; font-family: monospace; font-size: 0.68rem;
+      color: #86efac; max-height: 96px; overflow-y: auto; line-height: 1.35;
+      margin-top: 8px;
+    }
+
+  </style>
+
+<style id="zdos-master-align-css">
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #zdosStarCanvas {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+  #zdosMainStage {
+    position: relative !important;
+    z-index: 2 !important;
+    max-width: 640px !important;
+    width: calc(100% - 24px) !important;
+    margin: 62px auto 48px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+  #zdosMainStage > * {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    float: none !important;
+    box-sizing: border-box !important;
+  }
+  #zdosTopBar {
+    position: fixed !important;
+    top: 10px !important;
+    right: 12px !important;
+    z-index: 90 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 7px 11px !important;
+    border-radius: 13px !important;
+    background: rgba(18, 9, 28, 0.9) !important;
+    border: 1px solid rgba(250, 204, 21, 0.42) !important;
+    backdrop-filter: blur(12px) !important;
+  }
+  #zdosOpenMenuBtn {
+    padding: 7px 13px !important;
+    border-radius: 9px !important;
+    border: 1px solid rgba(34, 211, 238, 0.5) !important;
+    background: linear-gradient(135deg, rgba(34,211,238,0.22), rgba(236,72,153,0.24)) !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    cursor: pointer !important;
+  }
+  #zdosSideBackdrop {
+    display: none;
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(3, 2, 8, 0.75) !important;
+    backdrop-filter: blur(5px) !important;
+    z-index: 100 !important;
+  }
+  #zdosSideMenu {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    width: min(92vw, 390px) !important;
+    height: 100vh !important;
+    overflow-y: auto !important;
+    background: rgba(16, 8, 26, 0.97) !important;
+    border-left: 1px solid rgba(250, 204, 21, 0.45) !important;
+    padding: 18px 15px 60px !important;
+    z-index: 110 !important;
+    color: #fdf2f8 !important;
+    font-family: system-ui, -apple-system, sans-serif !important;
+  }
+  .zdos-box {
+    margin-bottom: 12px !important;
+    padding: 12px !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(244, 63, 94, 0.25) !important;
+  }
+  .zdos-box-title {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    color: #facc15 !important;
+    margin-bottom: 8px !important;
+  }
+  .zdos-grid2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+  }
+  .zdos-a {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 8px 10px !important;
+    border-radius: 9px !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(244, 63, 94, 0.25) !important;
+    color: #fff !important;
+    text-decoration: none !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+  }
+  .zdos-act {
+    width: 100% !important;
+    padding: 9px 11px !important;
+    margin-bottom: 7px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(34, 211, 238, 0.45) !important;
+    background: rgba(34, 211, 238, 0.15) !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    font-size: 11.5px !important;
+    cursor: pointer !important;
+  }
+  code, pre, [class*="hash"], [class*="addr"], [class*="mint"], [class*="sig"] {
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+</style>
+
+<link rel="stylesheet" href="/pay/pay-life.css?v=2">
+</head>
+<body>
+  <!-- STELLINE PENNARELLO DI SFONDO -->
+  <svg class="sparkle" style="top:18px;left:14px;width:28px;" viewBox="0 0 32 32"><path d="M16 1 L19.5 12.5 L31 16 L19.5 19.5 L16 31 L12.5 19.5 L1 16 L12.5 12.5 Z" fill="#fde047" stroke="#0f0409" stroke-width="2"/></svg>
+  <svg class="sparkle" style="top:90px;right:12px;width:22px;animation-delay:0.9s;" viewBox="0 0 32 32"><path d="M16 1 L19.5 12.5 L31 16 L19.5 19.5 L16 31 L12.5 19.5 L1 16 L12.5 12.5 Z" fill="#ff6ba9" stroke="#0f0409" stroke-width="2"/></svg>
+
+  <div class="wrap">
+    <div class="card">
+
+      <div class="head">
+        <div class="coin-frame">
+          <img src="/assets/dom-coin.jpg?v=2" alt="DOM-COIN ¥L$D"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <div class="coin-fallback" style="display:none;">OV♥<small>¥L$D</small></div>
+        </div>
+        <div class="title">
+          <h1>DOM-COIN <span>¥L$D</span></h1>
+          <div class="badge-nc">★ NON-CUSTODIAL · VELVET PAY ★</div>
+        </div>
+      </div>
+
+      <!-- I 4 PERSONAGGI SEX-TOY ANIMATI STILE PENNARELLO -->
+      <div class="toys-stage">
+        <!-- 1. MR. PADDLE -->
+        <div class="toy-card" onclick="toySpeak('Mr. Paddle', 'Benvenuto: qui firmi tu, le chiavi restano tue.')">
+          <svg class="anim-paddle" viewBox="0 0 64 64">
+            <rect x="27" y="40" width="10" height="19" rx="4" fill="#be123c" stroke="#0f0409" stroke-width="3"/>
+            <rect x="17" y="8" width="30" height="35" rx="9" fill="#e11d5a" stroke="#0f0409" stroke-width="3"/>
+            <circle cx="27" cy="23" r="2.3" fill="#0f0409"/><circle cx="37" cy="23" r="2.3" fill="#0f0409"/>
+            <path d="M27 29 Q32 34 37 29" fill="none" stroke="#0f0409" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="23" cy="27" r="2.2" fill="#ff9cc2"/><circle cx="41" cy="27" r="2.2" fill="#ff9cc2"/>
+          </svg>
+          <div class="toy-name">Mr. Paddle</div>
+        </div>
+
+        <!-- 2. MISS WAND -->
+        <div class="toy-card" onclick="toySpeak('Miss Wand', 'Buone vibrazioni on-chain! Tieni stretto il tuo wallet Solana!')">
+          <svg class="anim-wand" viewBox="0 0 64 64">
+            <rect x="27" y="29" width="10" height="28" rx="5" fill="#f472b6" stroke="#0f0409" stroke-width="3"/>
+            <circle cx="32" cy="20" r="14" fill="#ff9cc2" stroke="#0f0409" stroke-width="3"/>
+            <circle cx="27" cy="18" r="2.2" fill="#0f0409"/><circle cx="37" cy="18" r="2.2" fill="#0f0409"/>
+            <path d="M28 24 Q32 28 36 24" fill="none" stroke="#0f0409" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M12 14 L8 11 M52 14 L56 11" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div class="toy-name">Miss Wand</div>
+        </div>
+
+        <!-- 3. LADY WHIP -->
+        <div class="toy-card" onclick="toySpeak('Lady Whip', 'In riga! Connetti Phantom o crea il wallet e accumula ¥L$D!')">
+          <svg class="anim-whip" viewBox="0 0 64 64">
+            <rect x="13" y="42" width="10" height="16" rx="4" transform="rotate(-25 18 50)" fill="#a855f7" stroke="#0f0409" stroke-width="3"/>
+            <path d="M21 43 C28 18, 48 10, 54 22 C58 31, 44 38, 36 31" fill="none" stroke="#e11d5a" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="44" cy="21" r="9" fill="#fde047" stroke="#0f0409" stroke-width="2.6"/>
+            <circle cx="41" cy="20" r="1.8" fill="#0f0409"/><circle cx="47" cy="20" r="1.8" fill="#0f0409"/>
+            <path d="M41 24 Q44 27 47 24" fill="none" stroke="#0f0409" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="toy-name">Lady Whip</div>
+        </div>
+
+        <!-- 4. TWIN CUFFS -->
+        <div class="toy-card" onclick="toySpeak('Twin Cuffs', 'Prima di firmare controlla sempre il mint.')">
+          <svg class="anim-cuffs" viewBox="0 0 64 64">
+            <path d="M26 36 L38 30" stroke="#fde047" stroke-width="3.5" stroke-dasharray="3 2"/>
+            <circle cx="20" cy="39" r="12" fill="#fb923c" stroke="#0f0409" stroke-width="3"/>
+            <circle cx="20" cy="39" r="5" fill="#240c18" stroke="#0f0409" stroke-width="2.5"/>
+            <circle cx="44" cy="26" r="12" fill="#a855f7" stroke="#0f0409" stroke-width="3"/>
+            <circle cx="44" cy="26" r="5" fill="#240c18" stroke="#0f0409" stroke-width="2.5"/>
+            <circle cx="17" cy="32" r="1.5" fill="#0f0409"/><circle cx="23" cy="32" r="1.5" fill="#0f0409"/>
+            <circle cx="41" cy="19" r="1.5" fill="#0f0409"/><circle cx="47" cy="19" r="1.5" fill="#0f0409"/>
+          </svg>
+          <div class="toy-name">Twin Cuffs</div>
+        </div>
+      </div>
+
+      <p class="sub">
+        Invia, crea il tuo wallet sovrano e ricevi <b>VELVET</b>, <b>$DSN</b>, <b>¥L$D</b> o <b>SOL</b> su Solana. Le chiavi restano sempre sul tuo dispositivo.
+      </p>
+
+      <!-- WALLET PHANTOM + CREAZIONE REALE -->
+      <label>Wallet Solana (Phantom o Nuovo Wallet Reale)</label>
+      <input id="walletAddr" type="text" readonly value="Non connesso" />
+
+      <div class="row" style="margin-top:4px;">
+        <button class="btn btn-cyan" onclick="connectPhantom()">Connetti Phantom</button>
+        <button class="btn btn-dark" onclick="createRealWallet()">+ Crea Wallet Reale</button>
+      </div>
+
+      <div class="wallet-secret" id="secretBox">
+        <strong style="color:var(--cyan);">✅ Nuovo Wallet Solana Ed25519 Creato (Salva subito!):</strong>
+        <code id="secretKeyOut"></code>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-dark btn-sm" onclick="copySecret()">📋 Copia Chiave</button>
+          <button class="btn btn-cyan btn-sm" onclick="downloadWallet()">⬇ Scarica Backup JSON</button>
+        </div>
+      </div>
+
+      <!-- INVIO / TREASURY -->
+      <label>Destinatario / Treasury (Base58)</label>
+      <input id="toAddr" type="text" value="6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD" />
+
+      <div class="row">
+        <div>
+          <label>Importo</label>
+          <input id="amount" type="number" step="any" placeholder="Es. 100" />
+        </div>
+        <div>
+          <label>Asset</label>
+          <select id="asset">
+            <option value="OV">VELVET</option>
+            <option value="DSN">$DSN</option>
+            <option value="LSD">¥L$D (Dom-Coin)</option>
+            <option value="SOL">SOL</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-magenta" onclick="sendWithPhantom()">♥ Firma e invia con Phantom</button>
+
+      <!-- VERIFICA SIGNATURE -->
+      <label>Firma transazione (Signature Base58)</label>
+      <input id="txSig" type="text" placeholder="Incolla o genera una signature" />
+      <button class="btn btn-dark" onclick="verifyTx()">Verifica su /api/velvet-pay/verify</button>
+
+      <!-- MICRO CONTROLLER Z-POOL (ZAIPOOL) -->
+      <div class="zpool-box">
+        <div class="zpool-head">
+          <strong>⚡ MICRO-CONTROLLER · ZAIPOOL</strong>
+          <span style="font-size:0.74rem; color:#86efac; font-weight:800;"><span class="dot" id="poolDot"></span> <span id="poolState">Check RPC...</span></span>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>RPC Slot</span><b id="rpcSlot">--</b></div>
+          <div class="stat"><span>Pool Mode</span><b>Non-custodial</b></div>
+          <div class="stat"><span>Fee Ref</span><b>6C61...bsD</b></div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-dark btn-sm" onclick="pingZPool()">↻ Ping RPC</button>
+          
+        </div>
+      </div>
+
+      
+
+      <div class="log-box" id="statusLog">
+        Pronto! Tocca i personaggi qui sopra o crea il tuo wallet Solana reale in 1 click. <b>VELVET · $DSN · ¥L$D</b>.
+      </div>
+
+      <div class="foot">
+        <span>Non-Custodial · Zero KYC</span>
+        <a href="https://ourvelvet.online/">← Torna a OurVelvet</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TREASURY = "6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD";
+    let generatedKeypair = null;
+
+    function log(msg) { document.getElementById("statusLog").innerHTML = msg; }
+    function toySpeak(name, line) { log("✨ <b>" + name + " dice:</b> " + line); }
+
+    function copyCA() {
+      navigator.clipboard.writeText(TREASURY);
+      log("📋 Indirizzo Treasury copiato: <b>" + TREASURY + "</b>");
+    }
+
+    async function connectPhantom() {
+      try {
+        const provider = window.solana;
+        if (!provider || !provider.isPhantom) {
+          log("⚠️ Phantom non rilevato su questo browser. Apri il sito dentro l'app Phantom oppure usa <b>+ Crea Wallet Reale</b>.");
+          return;
+        }
+        const resp = await provider.connect();
+        const pk = resp.publicKey.toString();
+        document.getElementById("walletAddr").value = pk;
+        log("✅ Phantom connesso: <b>" + pk + "</b>");
+      } catch (e) {
+        log("❌ Connessione Phantom annullata: " + e.message);
+      }
+    }
+
+    function createRealWallet() {
+      if (!window.solanaWeb3) { log("❌ Libreria Solana Web3 non caricata. Ricarica la pagina."); return; }
+      const kp = window.solanaWeb3.Keypair.generate();
+      generatedKeypair = kp;
+      const pub = kp.publicKey.toBase58();
+      document.getElementById("walletAddr").value = pub;
+      document.getElementById("secretKeyOut").textContent = JSON.stringify(Array.from(kp.secretKey));
+      document.getElementById("secretBox").style.display = "block";
+      log("🔐 Wallet Solana reale generato offline nel browser! Indirizzo: <b>" + pub + "</b>. Scarica il backup JSON prima di uscire.");
+    }
+
+    function copySecret() {
+      navigator.clipboard.writeText(document.getElementById("secretKeyOut").textContent);
+      log("📋 Chiave privata copiata negli appunti. Conservala offline!");
+    }
+
+    function downloadWallet() {
+      if (!generatedKeypair) return;
+      const data = {
+        network: "solana-mainnet",
+        publicKey: generatedKeypair.publicKey.toBase58(),
+        secretKey: Array.from(generatedKeypair.secretKey),
+        ecosystem: "OurVelvet DOM-COIN ¥L$D / ZDOS"
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "dom-coin-wallet-" + data.publicKey.slice(0, 6) + ".json";
+      a.click();
+    }
+
+    async function sendWithPhantom() {
+      const amt = parseFloat(document.getElementById("amount").value);
+      const asset = document.getElementById("asset").value;
+      const to = document.getElementById("toAddr").value.trim();
+      if (!amt || amt <= 0) { log("⚠️ Inserisci un importo valido."); return; }
+      if (!window.solana || !window.solana.isConnected) {
+        log("⚠️ Connetti prima Phantom oppure usa ZSwap per scambiare ");
+        return;
+      }
+      if (asset !== "SOL") {
+        log("⚡ Per invii/swap rapidi di <b>$" + asset + "</b> usa ZSwap (aperto con referral Treasury).");
+        window.open("https://swap.x-zdos.it/?ref=" + TREASURY, "_blank");
+        return;
+      }
+      try {
+        const conn = new window.solanaWeb3.Connection("https://x-zdos.it/rpc", "confirmed");
+        const tx = new window.solanaWeb3.Transaction().add(
+          window.solanaWeb3.SystemProgram.transfer({
+            fromPubkey: window.solana.publicKey,
+            toPubkey: new window.solanaWeb3.PublicKey(to),
+            lamports: Math.round(amt * window.solanaWeb3.LAMPORTS_PER_SOL)
+          })
+        );
+        tx.feePayer = window.solana.publicKey;
+        tx.recentBlockhash = (await conn.getLatestBlockhash()).blockhash;
+        const signed = await window.solana.signAndSendTransaction(tx);
+        document.getElementById("txSig").value = signed.signature;
+        log("✅ Transazione inviata! Signature: <b>" + signed.signature + "</b>");
+      } catch (e) {
+        log("❌ Invio non completato: " + e.message);
+      }
+    }
+
+    async function verifyTx() {
+      const sig = document.getElementById("txSig").value.trim();
+      if (!sig) { log("⚠️ Incolla una signature Base58 da verificare."); return; }
+      log("⏳ Verifica su /api/velvet-pay/verify...");
+      try {
+        const r = await fetch("/api/velvet-pay/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ signature: sig })
+        });
+        const ct = r.headers.get("content-type") || "";
+        if (!ct.includes("application/json")) {
+          log("ℹ️ Backend Velvet Pay pronto su nodo locale (risposta non-JSON intercettata in sicurezza).");
+          return;
+        }
+        const j = await r.json();
+        log("✅ Risposta verifica: " + JSON.stringify(j));
+      } catch (e) {
+        log("⚠️ Verifica non raggiungibile ora: " + e.message);
+      }
+    }
+
+    async function pingZPool() {
+      const st = document.getElementById("poolState");
+      const slotEl = document.getElementById("rpcSlot");
+      st.textContent = "Sync...";
+      try {
+        const r = await fetch("https://x-zdos.it/rpc", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getSlot" })
+        });
+        const j = await r.json();
+        if (j && j.result) {
+          slotEl.textContent = j.result;
+          st.textContent = "Online";
+        } else {
+          slotEl.textContent = "Active";
+          st.textContent = "Pronto";
+        }
+      } catch {
+        slotEl.textContent = "Standby";
+        st.textContent = "Locale";
+      }
+    }
+
+    
+    pingZPool();
+  </script>
+<!-- ZDOS-UNIFIED-COINS-V1 -->
+<div id="zdos-coin-registry" data-coins="BONK,OV,DSN,LSD,L$D,XZSOL,CAKE,WBNB,SOL" data-lsd-peg="0.0064" data-zx-pay="https://zx.x-zdos.it/" style="display:none;">
+  ZDOS Assets: BONK · $OV · $DSN · Dom-Coin L$D (€0.0064) · $xzSOL · CAKE · WBNB · SOL · ZX Pay https://zx.x-zdos.it/
+</div>
+
+
+<script src="https://ourvelvet.online/mint-lsd/lsd-live-widget.js?v=1" defer></script>
+
+<!-- ZDOS VCHAIN ANCHOR RECEIPT WIDGET -->
+<section id="zdos-vchain-anchor-box" style="margin:18px 0;padding:14px 16px;border-radius:12px;background:rgba(12,18,28,0.72);backdrop-filter:blur(10px);border:1px solid rgba(120,220,255,0.22);font-family:monospace;color:#e6f4ff;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+    <strong style="color:#6ce5ff;letter-spacing:0.04em;">ZLANG / SOLANA ANCHOR RECEIPT</strong>
+    <span id="vchain-anchor-badge" style="font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(108,229,255,0.14);color:#8ef0ff;">SYNCING...</span>
+  </div>
+  <div id="vchain-anchor-meta" style="font-size:12px;line-height:1.55;word-break:break-all;color:#cde4f7;">
+    Caricamento ultima ricevuta da /api/vchain/anchors...
+  </div>
+</section>
+<script>
+(async function loadZdosAnchorReceipt() {
+  const metaEl = document.getElementById("vchain-anchor-meta");
+  const badgeEl = document.getElementById("vchain-anchor-badge");
+  if (!metaEl || !badgeEl) return;
+  try {
+    const r = await fetch("/api/vchain/anchors", { cache: "no-store" });
+    const data = await r.json();
+    const item = data && data.latest ? data.latest : null;
+    if (!data || !data.ok || !item) {
+      badgeEl.textContent = "NO RECEIPT";
+      metaEl.textContent = "Nessuna ricevuta disponibile su /api/vchain/anchors.";
+      return;
+    }
+    const h = item.height ?? 0;
+    const head = item.headHash || "";
+    const rec = item.receiptHash || "";
+    const ts = item.ts || "";
+    const sol = item.solanaSig || "LOCAL_ZLANG_ONLY";
+    badgeEl.textContent = "HEIGHT #" + h;
+    metaEl.innerHTML =
+      "<div><b>HEAD:</b> " + head + "</div>" +
+      "<div><b>RECEIPT:</b> " + rec + "</div>" +
+      "<div><b>SOLANA:</b> " + sol + " &nbsp;|&nbsp; <b>TS:</b> " + ts + "</div>";
+  } catch (e) {
+    badgeEl.textContent = "OFFLINE";
+    metaEl.textContent = "Errore lettura /api/vchain/anchors: " + e.message;
+  }
+})();
+</script>
+
+
+<canvas id="zdosStarCanvas"></canvas>
+<div id="zdosTopBar">
+  <span style="font-size:11px;font-weight:700;color:#facc15;">VELVET · ZDOS</span>
+  <button type="button" id="zdosOpenMenuBtn">☰ Menu</button>
+</div>
+<div id="zdosSideBackdrop"></div>
+<aside id="zdosSideMenu">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+    <strong style="font-size:13.5px;color:#facc15;">Menu ZDOS &amp; Velvet</strong>
+    <button type="button" id="zdosCloseMenuBtn" style="padding:6px 10px;border-radius:8px;border:1px solid rgba(244,63,94,0.45);background:rgba(244,63,94,0.2);color:#fff;font-weight:700;cursor:pointer;">✕</button>
+  </div>
+
+  <div class="zdos-box">
+    <div class="zdos-box-title">Account &amp; Firma Validatrice</div>
+    <button type="button" class="zdos-act" id="mCreateAcct" style="background:linear-gradient(135deg,#d97706,#b45309);border-color:rgba(250,204,21,0.5);">+ Crea Account Solana</button>
+    <button type="button" class="zdos-act" id="mOpenSign" style="background:linear-gradient(135deg,#0891b2,#7c3aed);border-color:rgba(34,211,238,0.5);">Firma Validatrice (stile Phantom)</button>
+    <div id="mOutput" style="background:#06040d;border:1px solid rgba(250,204,21,0.25);border-radius:9px;padding:9px;font-family:monospace;font-size:10.5px;color:#e2e8f0;overflow-wrap:anywhere;">
+      Tesoreria: 6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD<br/>
+      Mint L$D: FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP
+    </div>
+  </div>
+
+  <div class="zdos-box">
+    <div class="zdos-box-title">DEX &amp; Tool Solana</div>
+    <div class="zdos-grid2">
+      <a class="zdos-a" href="https://swap.x-zdos.it/" target="_blank" rel="noopener"><span>zSWAP DEX</span><span>↗</span></a>
+      <a class="zdos-a" href="https://jup.ag/swap/SOL-FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP" target="_blank" rel="noopener"><span>Jupiter</span><span>↗</span></a>
+      <a class="zdos-a" href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP" target="_blank" rel="noopener"><span>Raydium</span><span>↗</span></a>
+      <a class="zdos-a" href="https://www.orca.so/" target="_blank" rel="noopener"><span>Orca &amp; Meteora</span><span>↗</span></a>
+      <a class="zdos-a" href="https://solscan.io/token/2EN6Y1zM4yyt41gE2muzdJSAgRCAZiXqnmkgpbrspump" target="_blank" rel="noopener"><span>Solscan VELVET ($OV)</span><span>↗</span></a>
+      <a class="zdos-a" href="/pay/dom-coin/"><span>Dom-Coin vDeFi</span><span>→</span></a>
+      <a class="zdos-a" href="https://solscan.io/token/FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP" target="_blank" rel="noopener"><span>Solscan L$D</span><span>↗</span></a>
+    </div>
+  </div>
+
+  <div class="zdos-box">
+    <div class="zdos-box-title">Social &amp; Portali</div>
+    <div class="zdos-grid2">
+      <a class="zdos-a" href="https://x.com/ZDOS_Core" target="_blank" rel="noopener" style="color:#67e8f9;border-color:rgba(34,211,238,0.35);"><span>X (@ZDOS_Core)</span><span>↗</span></a>
+      <a class="zdos-a" href="https://ourvelvet.online/mint-lsd/" target="_blank" rel="noopener"><span>Mint L$D</span><span>↗</span></a>
+    </div>
+  </div>
+</aside>
+
+<script src="/pay/zdos-sovereign-kit.js?v=2"></script>
+<script id="zdos-master-align-js">
+(function () {
+  // Stelle animate
+  const cv = document.getElementById("zdosStarCanvas");
+  if (cv) {
+    const cx = cv.getContext("2d");
+    let w = 0, h = 0, pts = [];
+    function sz() {
+      w = cv.width = window.innerWidth;
+      h = cv.height = window.innerHeight;
+      pts = Array.from({ length: Math.min(95, Math.floor((w * h) / 15000)) }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.6 + 0.5,
+        a: Math.random(),
+        da: (Math.random() * 0.016 + 0.004) * (Math.random() < 0.5 ? 1 : -1)
+      }));
+    }
+    function loop() {
+      cx.clearRect(0, 0, w, h);
+      for (const p of pts) {
+        p.a += p.da;
+        if (p.a <= 0.1 || p.a >= 1) p.da *= -1;
+        cx.beginPath();
+        cx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        cx.fillStyle = `rgba(255,255,255,${p.a.toFixed(2)})`;
+        cx.fill();
+      }
+      requestAnimationFrame(loop);
+    }
+    window.addEventListener("resize", sz);
+    sz();
+    loop();
+  }
+
+  // Avvolge i contenuti principali in un unico contenitore verticale pulito
+  function mountStage() {
+    if (document.getElementById("zdosMainStage")) return;
+    const stage = document.createElement("main");
+    stage.id = "zdosMainStage";
+    const skipIds = new Set(["zdosStarCanvas", "zdosTopBar", "zdosSideBackdrop", "zdosSideMenu", "zdosValidatorModal", "zdos-master-align-js"]);
+    const kids = Array.from(document.body.children).filter(el => {
+      if (["SCRIPT", "STYLE"].includes(el.tagName)) return false;
+      if (skipIds.has(el.id)) return false;
+      return true;
+    });
+    kids.forEach(el => stage.appendChild(el));
+    const anchor = document.getElementById("zdos-master-align-js");
+    document.body.insertBefore(stage, anchor);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountStage);
+  } else {
+    mountStage();
+  }
+
+  const menu = document.getElementById("zdosSideMenu");
+  const bg = document.getElementById("zdosSideBackdrop");
+  function toggleMenu(open) {
+    menu.style.display = open ? "block" : "none";
+    bg.style.display = open ? "block" : "none";
+  }
+  document.getElementById("zdosOpenMenuBtn").onclick = () => toggleMenu(true);
+  document.getElementById("zdosCloseMenuBtn").onclick = () => toggleMenu(false);
+  bg.onclick = () => toggleMenu(false);
+
+  const out = document.getElementById("mOutput");
+  document.getElementById("mCreateAcct").onclick = async () => {
+    if (!window.ZDOS_KIT) return;
+    let ac;
+    try { ac = await ZDOS_KIT.generateSolanaAccount("Velvet-Member"); } catch (e) { out.textContent = "Account non creato: " + e.message; return; }
+    out.innerHTML = `<div><b style="color:#facc15;">ACCOUNT:</b> ${ac.pubkey}</div><div><b style="color:#22d3ee;">CHIAVE B58:</b> ${ac.secretB58}</div>`;
+  };
+  document.getElementById("mOpenSign").onclick = () => {
+    if (!window.ZDOS_KIT) return;
+    ZDOS_KIT.openValidatorModal("FIRMA VALIDATRICE VELVET PAY & ZDOS", {
+      treasury: ZDOS_KIT.MINTS.TREASURY,
+      lsdMint: ZDOS_KIT.MINTS.LSD,
+      ovMint: ZDOS_KIT.MINTS.OV,
+      dsnMint: ZDOS_KIT.MINTS.DSN
+    }, (rc) => {
+      out.innerHTML = `<div><b style="color:#22d3ee;">FIRMATO:</b> ${rc.signature}</div><div><b>SIGNER:</b> ${rc.signer}</div><div><b>HASH:</b> ${rc.receiptHash}</div>`;
+    });
+  };
+})();
+</script>
+
+<script src="https://ourvelvet.online/assets/ov-blockchain-menu.js?v=2" defer></script>
+<script src="/pay/pay-life.js?v=1" defer></script>
+</body>
+</html>

@@ -1584,7 +1584,7 @@
       stats.push('<span class="st ' + cls + '" title="Scadenza certificato TLS ' + esc(romeDate(s.tlsValidTo)) + '">TLS ' + esc(s.tlsDaysLeft + ' gg') + '</span>');
     }
     if (s.sha) stats.push('<span class="st" title="sha256 della pagina (primi 12 caratteri): cambia quando cambia il sito">sha ' + esc(s.sha) + '</span>');
-    const label = s.adult ? 'Apri VelvetHub (18+) ↗' : 'Apri ' + s.name + ' ↗';
+    const label = s.adult ? 'Apri OurVelvet (18+) ↗' : 'Apri ' + s.name + ' ↗';
     return '<article class="glass eco ' + tone + '">' +
       (s.adult ? '<span class="age-badge" title="Riservato ai maggiori di 18 anni">18+</span>' : '') +
       '<p class="tag">' + esc(s.tag || '') + '</p>' +
@@ -1695,7 +1695,7 @@
     catch (e) { st.textContent = 'Bozze non disponibili: ' + e.message; box.innerHTML = ''; return; }
     const tg = j.status && j.status.telegram;
     st.textContent = (j.drafts || []).length + ' bozze · Telegram ' + (tg ? (tg.admin && tg.can_post ? 'attivo su ' + tg.channel : (tg.checked_at ? 'non attivo (bot non admin del canale)' : 'in attesa del primo controllo')) : 'n/d') + ' · ' + (j.note || '');
-    box.innerHTML = (j.drafts || []).map((d) => `<article class="card"><div class="tok"><b>${esc(d.title)}</b><span>${esc(d.kind)} · #${esc(d.id)} · ${esc(romeDate(new Date(d.created_at * 1000).toISOString(), true))}</span></div><pre style="white-space:pre-wrap;font-size:12px">${esc(d.x_text)}</pre><a class="button" href="${esc(d.x_intent)}" target="_blank" rel="noopener noreferrer">Apri su X ↗</a></article>`).join('') || '<p class="hint">Nessun evento ancora. Gli eventi si inseriscono con l\'endpoint admin di VelvetHub o arrivano dal Radar della Carne.</p>';
+    box.innerHTML = (j.drafts || []).map((d) => `<article class="card"><div class="tok"><b>${esc(d.title)}</b><span>${esc(d.kind)} · #${esc(d.id)} · ${esc(romeDate(new Date(d.created_at * 1000).toISOString(), true))}</span></div><pre style="white-space:pre-wrap;font-size:12px">${esc(d.x_text)}</pre><a class="button" href="${esc(d.x_intent)}" target="_blank" rel="noopener noreferrer">Apri su X ↗</a></article>`).join('') || '<p class="hint">Nessun evento ancora. Gli eventi si inseriscono con l\'endpoint admin di OurVelvet o arrivano dal Radar della Carne.</p>';
   }
 
   function showTab(tab) {

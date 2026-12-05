@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lobby · Velvet Club · OurVelvet 18+</title>
+<meta name="description" content="L'ingresso del Velvet Club: ID e ruolo alla reception, porte delle sale. Solo 18+, consenso, safeword ROSSO.">
+<meta name="rating" content="adult"><meta name="theme-color" content="#020002">
+<link rel="icon" href="data:,">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/_shared/velvet-shell.css">
+<script src="/_shared/velvet-shell.js"></script>
+<style>
+body{font-family:'JetBrains Mono',monospace;background:#020002;color:#ff1f5b;overflow-x:hidden}
+.font-cinzel{font-family:'Cinzel',serif}
+.bg-vel{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 20%,#2b0014 0%,#020002 80%)}
+.vbox{background:rgba(8,0,10,.85);border:1px solid rgba(255,31,91,.35);border-radius:18px;box-shadow:0 0 30px rgba(255,31,91,.08)}
+.chip{display:inline-block;font-size:10px;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,31,91,.45);color:#ffd1dc;background:rgba(80,0,30,.35)}
+.btnp{display:inline-block;padding:10px 18px;border-radius:999px;background:#9f1239;color:#fff;font-weight:700;font-size:12px;text-decoration:none;border:0;cursor:pointer}
+.btns{display:inline-block;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,31,91,.6);color:#ffd1dc;font-size:12px;text-decoration:none;background:transparent;cursor:pointer}
+
+.lb-hero{position:relative;min-height:62vh;border-radius:0 0 28px 28px;overflow:hidden;background:#000}
+.lb-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:saturate(1.1) contrast(1.05)}
+.lb-hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(255,31,91,.18),transparent 55%),linear-gradient(180deg,rgba(2,0,2,.2),#020002 92%)}
+.lb-hero>.in{position:relative;z-index:2}
+.curtain{position:absolute;top:0;bottom:0;width:18%;z-index:1;background:repeating-linear-gradient(90deg,#4c0519 0 14px,#7f1d1d 14px 22px,#3f0713 22px 34px);box-shadow:inset 0 0 40px #000}
+.curtain.l{left:0;border-right:2px solid rgba(234,179,8,.4)}.curtain.r{right:0;border-left:2px solid rgba(234,179,8,.4)}
+.flame{display:inline-block;width:10px;height:16px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#fff7cc,#fbbf24 45%,#f97316 70%,transparent 72%);animation:fl 1.4s ease-in-out infinite alternate;filter:drop-shadow(0 0 8px #f59e0b)}
+@keyframes fl{to{transform:scaleY(1.15) translateY(-1px);opacity:.85}}
+.desk{background:linear-gradient(160deg,rgba(20,0,8,.92),rgba(5,0,3,.95));border:1px solid rgba(234,179,8,.5);border-radius:18px;box-shadow:0 0 50px rgba(255,31,91,.2)}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:720px){.doors{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.door{position:relative;display:block;text-decoration:none;aspect-ratio:3/4.4;border-radius:90px 90px 10px 10px;padding:16px 12px;
+background:linear-gradient(180deg,#3b0016,#16000a 70%);border:2px solid rgba(234,179,8,.45);box-shadow:inset 0 0 30px rgba(0,0,0,.8),0 10px 30px rgba(0,0,0,.6);color:#fde7ef;text-align:center;transition:.25s}
+.door:hover{transform:translateY(-3px);box-shadow:inset 0 0 30px rgba(0,0,0,.8),0 0 30px rgba(255,31,91,.45)}
+.door .ic{font-size:30px;margin-top:22%}
+.door .nm{font-family:'Cinzel',serif;font-weight:700;font-size:14px;margin-top:8px}
+.door .ds{font-size:10px;opacity:.75;margin-top:6px}
+.door .kn{position:absolute;right:14px;top:56%;width:8px;height:8px;border-radius:50%;background:#eab308;box-shadow:0 0 8px #eab308}
+.door.locked{filter:grayscale(.6) brightness(.6);cursor:not-allowed}
+.door.locked:after{content:"🔒 Solo verificati";position:absolute;left:0;right:0;bottom:12px;font-size:10px;color:#fde68a}
+
+</style>
+</head>
+<body>
+<div class="bg-vel"></div>
+
+<section class="lb-hero">
+  
+  <div class="curtain l"></div><div class="curtain r"></div>
+  <div class="in max-w-3xl mx-auto px-6 pt-16 pb-10 text-center space-y-3">
+    <p class="text-[10px] tracking-[.4em] text-amber-300/90"><span class="flame"></span> &nbsp;VELVET CLUB · LOBBY&nbsp; <span class="flame"></span></p>
+    <h1 class="font-cinzel text-4xl sm:text-5xl text-pink-50" style="text-shadow:0 0 24px rgba(255,31,91,.6)">Benvenuto nel Club</h1>
+    <p class="text-xs text-pink-100/85 max-w-lg mx-auto">Velluto, luci basse e porte chiuse. All'ingresso mostri il tuo ID e il tuo ruolo; dietro ogni porta c'è una sala. Qui valgono tre regole: solo adulti, solo consenso, e basta dire <b class="text-red-400">ROSSO</b> per fermare tutto.</p>
+  </div>
+</section>
+<main class="max-w-5xl mx-auto px-4 -mt-6 pb-10 space-y-8 relative z-10">
+  <section class="desk p-5 grid sm:grid-cols-3 gap-4 items-center text-xs text-pink-100">
+    <div class="sm:col-span-2 space-y-1">
+      <p class="text-[10px] tracking-[.3em] text-amber-300">RECEPTION</p>
+      <p class="text-pink-300">ID: <b class="text-white text-base" id="lb-id">—</b></p>
+      <p class="text-pink-300">Ruolo: <b class="text-white" id="lb-role">Ospite</b> · Stato: <b id="lb-st" class="text-amber-200">non verificato</b></p>
+      <p class="text-[10px] text-pink-200/70" id="lb-note">Carica il tuo Super Badge per entrare con ID e ruolo.</p>
+    </div>
+    <div class="flex sm:justify-end gap-2 flex-wrap"><a class="btnp" href="/badge">👑 Super Badge</a><a class="btns" href="/invite-gate.html">Crea ID</a></div>
+  </section>
+  <section class="space-y-3">
+    <h2 class="font-cinzel text-xl text-pink-100 text-center">Le sale</h2>
+    <div class="doors" id="lb-doors"></div>
+    <p class="text-center text-[10px] text-pink-300/80">Le porte con il lucchetto si aprono con il badge «Verificato 18+». Le altre sono aperte a tutti gli adulti entrati dalla porta principale.</p>
+  </section>
+  <section class="vbox p-5 grid sm:grid-cols-3 gap-4 text-[11px] text-pink-100">
+    <div><p class="text-pink-300 font-bold mb-1">Il galateo del club</p><p>Consenso esplicito prima di tutto, sempre revocabile. Niente nomi veri, numeri o posizioni di altri senza il loro sì.</p></div>
+    <div><p class="text-pink-300 font-bold mb-1">Safeword ROSSO</p><p>Scritta in chat o in sala ferma la scena. Lo staff interviene se qualcuno la ignora.</p></div>
+    <div><p class="text-pink-300 font-bold mb-1">Tolleranza zero</p><p>Minori e personaggi dall'aspetto minorile sono vietati, anche disegnati o generati. Si segnala in <a class="underline" href="/legal/#dmca">Rimozione</a>.</p></div>
+  </section>
+</main>
+<script>
+(function(){
+  var b=null;try{b=JSON.parse(localStorage.getItem("ov_badge_v1")||"null");}catch(e){}
+  var ver=!!(b&&b.verified);
+  if(b&&b.id){document.getElementById("lb-id").textContent=b.id;document.getElementById("lb-role").textContent=b.role||"Curioso";}
+  var st=document.getElementById("lb-st");st.textContent=ver?"Verificato 18+":(b&&b.id?"in verifica":"non verificato");st.style.color=ver?"#6ee7b7":"#fde68a";
+  if(b&&b.id)document.getElementById("lb-note").textContent=ver?"Bentornato. Le porte riservate sono aperte.":"ID trovato: le sale riservate si aprono quando lo staff conferma la verifica.";
+  var D=[["🎨","Studio 18+","Foto-manifesto e fumetti","/#ourvelvet-generator",0],["⛓️","Sala M/s · Radar","Pannello ruoli, inviti e palco","/radar/",0],["📼","Videoteca","Solo player ufficiali","/#real-videoteca",0],["🏆","Contest","Carne e Lattice","/#contest-18",0],["⭐","Velvet Star","Creator e classifica","/ai-directory/preview/stars.html",0],["🛍️","Smartshop","Negozi 18+ reali","/#ecommerce-shop",0],["𝕏","X","@ZDOS_Core","https://x.com/ZDOS_Core",0]];
+  var B=window.OV_BASE||"";
+  document.getElementById("lb-doors").innerHTML=D.map(function(d){var ext=/^https?:/.test(d[3]);var lock=d[4]&&!ver;var href=lock?(B+"/badge"):(ext||d[3].indexOf("/hub/")===0||d[3].indexOf("/ai-directory/preview/")===0?d[3]:B+d[3]);return '<a class="door'+(lock?' locked':'')+'" href="'+href+'"'+(ext&&!lock?' target="_blank" rel="noopener"':'')+'><div class="ic">'+d[0]+'</div><div class="nm">'+d[1]+'</div><div class="ds">'+d[2]+'</div><span class="kn"></span></a>';}).join("");
+})();
+</script>
+
+</body>
+</html>

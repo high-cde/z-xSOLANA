@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELVET // MEAT RADAR 30KM</title>
+  <style>
+    :root {
+      --bg: #070409;
+      --panel: rgba(18, 10, 24, 0.9);
+      --border: rgba(225, 29, 72, 0.36);
+      --crimson: #e11d48;
+      --emerald: #10b981;
+      --gold: #eab308;
+      --cyan: #06b6d4;
+      --purple: #a855f7;
+      --text: #f8f5fa;
+      --muted: #a392ad;
+      --mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: 'Manrope', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 5%, rgba(225, 29, 72, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 90%, rgba(16, 185, 129, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      padding: 0.65rem;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .wrap { max-width: 1260px; margin: 0 auto; }
+
+    /* COMPACT TOPBAR */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem 0.75rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.55rem 0.8rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .brand { display: flex; align-items: center; gap: 0.45rem; }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--crimson); box-shadow: 0 0 10px var(--crimson);
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 0.92rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+    .brand sub { font-family: var(--mono); font-size: 0.65rem; color: #fda4af; }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+    }
+    .stat {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 7px;
+      padding: 0.22rem 0.48rem;
+      white-space: nowrap;
+    }
+
+    .nav-strip { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .pill {
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      padding: 0.25rem 0.52rem;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text);
+    }
+    .pill:hover { border-color: var(--crimson); background: rgba(225,29,72,0.18); }
+
+    /* DENSE GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .box {
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 13px;
+      padding: 0.72rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+    .box.hot { border-color: var(--border); }
+    .box.wide { grid-column: 1 / -1; }
+
+    .box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding-bottom: 0.38rem;
+    }
+    .box-head h2 { font-size: 0.84rem; font-weight: 800; letter-spacing: 0.02em; }
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      padding: 0.14rem 0.42rem;
+      border-radius: 5px;
+      background: rgba(225,29,72,0.16);
+      color: #fda4af;
+      border: 1px solid rgba(225,29,72,0.28);
+      white-space: nowrap;
+    }
+
+    .hint { font-size: 0.73rem; color: var(--muted); }
+
+    .r2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+    .r3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+    @media (max-width: 640px) { .r3 { grid-template-columns: 1fr; } }
+
+    input, select {
+      width: 100%;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 8px;
+      padding: 0.45rem 0.6rem;
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--crimson); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.32rem;
+      width: 100%;
+      padding: 0.46rem 0.65rem;
+      border-radius: 8px;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: filter 0.12s ease, transform 0.12s ease;
+    }
+    .btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .b-red { background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; }
+    .b-wa { background: linear-gradient(135deg, #10b981, #059669); color: #03150e; }
+    .b-gold { background: rgba(234,179,8,0.14); border-color: rgba(234,179,8,0.4); color: #fde047; }
+    .b-cyan { background: rgba(6,182,212,0.14); border-color: rgba(6,182,212,0.4); color: #67e8f9; }
+    .b-purp { background: rgba(168,85,247,0.15); border-color: rgba(168,85,247,0.4); color: #d8b4fe; }
+    .b-dim { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.12); color: var(--text); }
+
+    .out {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      background: #050307;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 8px;
+      padding: 0.48rem 0.62rem;
+      color: #d6cce0;
+      min-height: 2.2rem;
+      word-break: break-word;
+    }
+    .out.ok { border-color: rgba(16,185,129,0.45); color: #a7f3d0; }
+    .out.err { border-color: rgba(225,29,72,0.45); color: #fecdd3; }
+
+    .addr-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px dashed rgba(255,255,255,0.16);
+      border-radius: 7px;
+      padding: 0.36rem 0.55rem;
+    }
+    .addr-line span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .radar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+    .r-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(225,29,72,0.24);
+      border-radius: 8px;
+      padding: 0.45rem 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+    }
+    .r-item strong { color: #fda4af; }
+
+    .foot {
+      margin-top: 0.65rem;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+    }
+  </style>
+<link rel="stylesheet" href="/_shared/velvet-shell.css">
+</head>
+<body>
+  <div class="wrap">
+    <!-- TOPBAR COMPATTA -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <div>
+          <h1>VELVET // MEAT RADAR 30KM</h1>
+          <sub>18+ CONSENSUAL · REALITY · NEXUS</sub>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <span class="stat">30km: <b id="telNodes">--</b></span>
+        <span class="stat">Live: <b id="telLive">--</b></span>
+        <span class="stat">ID $OV: <b id="telIds">--</b></span>
+        <span class="stat">RPC: <b id="rpcState">OK</b></span>
+      </div>
+
+      <nav class="nav-strip">
+        <a class="pill" href="/shop.html" target="_blank">🖤 Shop 18+</a>
+        <a class="pill" href="/" target="_blank">Portale</a>
+        <a class="pill" href="/lodge-card.html" target="_blank">Lodge Card</a>
+        <a class="pill" href="https://swap.x-zdos.it/" target="_blank">ZSwap</a>
+        <a class="pill" href="https://x-zdos.it/" target="_blank">ZDOS</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <!-- 1. MEAT RADAR 30 KM LIVE -->
+      <section class="box hot wide">
+        <div class="box-head">
+          <h2>🩸 1. Meat Radar 30 km (Pulse · Scan · Lock WA)</h2>
+          <span class="badge">RAGGIO 30 KM · API LIVE</span>
+        </div>
+        <p class="hint">Attiva impulso arrotondato (<code>/api/meat-radar/pulse</code>), scansiona segnali entro 30 km (<code>/api/meat-radar/scan/:ovId</code>) e aggancia su WhatsApp (<code>!lock</code>).</p>
+
+        <div class="r3">
+          <input type="text" id="radarOvInput" placeholder="OV-XXXX-VELVET" maxlength="24" />
+          <select id="radarRoleSelect">
+            <option value="Sottomesso / Sub">Ruolo: Sottomesso / Sub</option>
+            <option value="Sovereign / Dominant">Ruolo: Sovereign / Dominant</option>
+            <option value="Mistress / Domme">Ruolo: Mistress / Domme</option>
+            <option value="Switch 18+">Ruolo: Switch 18+</option>
+          </select>
+          <select id="radarModeSelect">
+            <option value="WA-LIVE + IRL-30KM">WA Live + Incontro 30km</option>
+            <option value="WA-SUBMISSION-ONLY">Sottomissione Online WA</option>
+            <option value="IRL-30KM-DIRECT">Diretto Entro 30km</option>
+          </select>
+        </div>
+
+        <div class="r3">
+          <input type="text" id="latInput" placeholder="Lat (es. 45.03)" />
+          <input type="text" id="lonInput" placeholder="Lon (es. 9.28)" />
+          <button class="btn b-dim" type="button" onclick="detectBrowserGPS()">📍 GPS Browser</button>
+        </div>
+
+        <div class="r2">
+          <button class="btn b-red" type="button" onclick="sendMeatPulseLive()">🩸 Attiva Segnale (Pulse)</button>
+          <button class="btn b-wa" type="button" onclick="scanMeatRadarLive()">📡 Scansiona 30 km</button>
+        </div>
+
+        <div class="out" id="radarConsole">Radar 30 km pronto. Imposta ID $OV e coordinate o premi Scansiona.</div>
+        <div class="radar-list" id="radarResultsList"></div>
+      </section>
+
+      <!-- 2. IDENTITÀ GLOBALE REALE $OV & LODGE -->
+      <section class="box hot">
+        <div class="box-head">
+          <h2>🗝️ 2. ID Globale Reale $OV &amp; Loggia</h2>
+          <span class="badge">SOLANA + NEXUS</span>
+        </div>
+
+        <input type="text" id="ovInput" placeholder="OV-XXXX-VELVET (o 4 char)" maxlength="24" />
+        <div class="r2">
+          <button class="btn b-red" onclick="verifyOv()">Verifica ID</button>
+          <a class="btn b-gold" id="lodgeBtn" href="/lodge-card.html" target="_blank">Lodge Card ↗</a>
+        </div>
+
+        <input type="text" id="mintWalletInput" placeholder="Wallet Solana (per ID Reale)" />
+        <div class="r2">
+          <input type="text" id="mintWaInput" placeholder="WA (+44... / +39...)" />
+          <input type="text" id="mintXInput" placeholder="Handle X (@...)" />
+        </div>
+
+        <div class="r3">
+          <button class="btn b-wa" type="button" onclick="issueRealGlobalId()">⚡ Emetti ID</button>
+          <button class="btn b-dim" type="button" onclick="copyCmd('!forge')">!forge</button>
+          <button class="btn b-dim" type="button" onclick="copyCmd('!portal')">!portal</button>
+        </div>
+
+        <div class="out" id="ovConsole">Pronto per verifica o emissione ID Globale Reale.</div>
+      </section>
+
+      <!-- 3. WHATSAPP 18+ & AGGANCIO -->
+      <section class="box">
+        <div class="box-head">
+          <h2>🖤 3. WhatsApp 18+ &amp; Lock</h2>
+          <span class="badge">+44 7742 507902</span>
+        </div>
+
+        <div class="r2">
+          <a class="btn b-wa" href="https://whatsapp.com/channel/0029Vb9Rbee89inrYLhdem1n" target="_blank">Canale WA 18+ ↗</a>
+          <a class="btn b-dim" href="https://wa.me/447742507902?text=!radar" target="_blank">Ponte !radar ↗</a>
+        </div>
+
+        <div class="r2">
+          <input type="text" id="lockTargetInput" placeholder="Target OV-XXXX-VELVET" />
+          <input type="text" id="lockProtoInput" placeholder="Protocollo WA" />
+        </div>
+
+        <div class="r2">
+          <button class="btn b-red" onclick="launchWaLock()">Invia !lock WA ↗</button>
+          <button class="btn b-dim" onclick="copyCmd('!optoutloc')">!optoutloc</button>
+        </div>
+
+        <div class="out" id="waConsole">Comandi: !pulse · !radar · !lock · !confirm · !abort</div>
+      </section>
+
+      <!-- 4. ZSWAP HUB ($OV / $DSN) -->
+      <section class="box">
+        <div class="box-head">
+          <h2>⚡ 4. ZSwap Hub ($OV / $DSN)</h2>
+          <span class="badge">MAINNET</span>
+        </div>
+
+        <div class="r2">
+          <select id="swapFrom">
+            <option value="SOL">Da: SOL</option>
+            <option value="OV">Da: $OV</option>
+            <option value="DSN">Da: $DSN</option>
+          </select>
+          <select id="swapTo">
+            <option value="OV">A: $OV</option>
+            <option value="DSN">A: $DSN</option>
+            <option value="SOL">A: SOL</option>
+          </select>
+        </div>
+
+        <input type="number" id="swapAmount" placeholder="Importo (es. 0.25)" step="0.01" min="0" />
+
+        <div class="r3">
+          <button class="btn b-cyan" onclick="openZSwap()">ZSwap ↗</button>
+          <button class="btn b-dim" onclick="copyText('2EN6Y1zM4yyt41gE2muzdJSAgRCAZiXqnmkgpbrspump', 'CA $OV', 'swapConsole')">CA $OV</button>
+          <button class="btn b-dim" onclick="copyText('35w74RT77BPSYNpmzpvxmR9wu2ihpgzubKy4bkGHR3F4', 'CA $DSN', 'swapConsole')">CA $DSN</button>
+        </div>
+
+        <div class="out" id="swapConsole">$OV: 2EN6Y1zM...spump · $DSN: 35w74RT7...HR3F4</div>
+      </section>
+
+      <!-- 5. SEND SOLANA & VARCHI -->
+      <section class="box">
+        <div class="box-head">
+          <h2>💸 5. Send &amp; Portali</h2>
+          <span class="badge">NON-CUSTODIAL</span>
+        </div>
+
+        <div class="addr-line">
+          <span>6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD</span>
+          <button class="btn b-dim" style="width:auto;padding:0.22rem 0.45rem;font-size:0.66rem;" onclick="copyText('6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD', 'Tesoreria', 'sendConsole')">Copia</button>
+        </div>
+
+        <input type="text" id="userWalletInput" placeholder="Tuo indirizzo wallet Solana..." />
+
+        <div class="r2">
+          <button class="btn b-purp" onclick="sendSolanaDeepLink()">Phantom Send ↗</button>
+          <button class="btn b-dim" onclick="copyWalletCmd()">Copia !wallet</button>
+        </div>
+
+        <div class="r3">
+          <a class="btn b-dim" href="https://x.com/ZDOS_Core" target="_blank">X @ZDOS_Core ↗</a>
+          <a class="btn b-dim" href="https://t.me/RedVelvetOfficial_bot" target="_blank">TG Bot ↗</a>
+          <a class="btn b-dim" href="https://x-zdos.it/ide/" target="_blank">IDE ↗</a>
+        </div>
+
+        <div class="out" id="sendConsole">Tesoreria e varchi attivi.</div>
+      </section>
+
+      <!-- 6. OMNI HANDLE BRIDGE (X + WA + TG) -->
+      <section class="box hot wide" id="omniBridgeModule">
+        <div class="box-head">
+          <h2>🌉 6. Omni Handle Bridge (X · WhatsApp · Telegram)</h2>
+          <span class="badge" id="bridgeBadge">LINKED: -- | X: --</span>
+        </div>
+
+        <div class="r3">
+          <input type="text" id="brgOvInput" placeholder="OV-XXXX-VELVET" maxlength="24" />
+          <input type="text" id="brgXInput" placeholder="Handle X (@...)" />
+          <input type="text" id="brgTgInput" placeholder="Telegram (@...)" />
+        </div>
+
+        <div class="r2">
+          <input type="text" id="brgWaInput" placeholder="WhatsApp (+44...)" />
+          <button class="btn b-red" type="button" onclick="linkOmniHandle()">🔗 Collega X + WA + TG</button>
+        </div>
+
+        <div class="r3">
+          <input type="text" id="brgToInput" placeholder="Target (OV-ID / @handle / vuoto)" />
+          <input type="text" id="brgMsgInput" placeholder="Messaggio unificato..." />
+          <select id="brgTargetsSelect">
+            <option value="whatsapp,telegram,x">WA + TG + X</option>
+            <option value="whatsapp,telegram">WA + TG</option>
+            <option value="whatsapp">Solo WA</option>
+            <option value="telegram">Solo TG</option>
+            <option value="x">Solo Coda X</option>
+          </select>
+        </div>
+
+        <div class="r2">
+          <button class="btn b-wa" type="button" onclick="dispatchOmniMessage()">⚡ Dispatch Unificato</button>
+          <button class="btn b-dim" type="button" onclick="loadBridgeStatus()">🔄 Stato Bridge</button>
+        </div>
+
+        <div class="out" id="bridgeConsole">Bridge X · WhatsApp · Telegram pronto.</div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      VELVET CITY · MEAT RADAR 30KM · 18+ CONSENSUAL · BUILD WHAT YOU CAN PROVE ⚡
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_OV = "zdos_velvet_ov_id";
+    const RPC_ENDPOINTS = [
+      "/api/solana-rpc",
+      "https://api.mainnet-beta.solana.com",
+      "https://solana-rpc.publicnode.com"
+    ];
+
+    function normalizeOv(raw) {
+      let v = String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
+      if (/^[A-Z0-9]{4}$/.test(v)) v = "OV-" + v + "-VELVET";
+      return v;
+    }
+
+    function syncOvInputs(ovId) {
+      if (!ovId) return;
+      ["ovInput", "radarOvInput", "brgOvInput"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = ovId;
+      });
+      const lBtn = document.getElementById("lodgeBtn");
+      if (lBtn) lBtn.href = "/lodge-card.html?ov=" + encodeURIComponent(ovId);
+      localStorage.setItem(STORAGE_OV, ovId);
+    }
+
+    async function resilientSolanaRpc(method, params = []) {
+      for (const ep of RPC_ENDPOINTS) {
+        try {
+          const r = await fetch(ep, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
+          });
+          if (!r.ok) continue;
+          const j = await r.json();
+          if (j && !j.error) {
+            document.getElementById("rpcState").textContent = "LIVE";
+            return j.result;
+          }
+        } catch (e) {}
+      }
+      document.getElementById("rpcState").textContent = "FALLBACK";
+      return null;
+    }
+
+    async function loadTelemetry() {
+      try {
+        const res = await fetch("/api/meat-radar/telemetry");
+        const d = await res.json();
+        if (d && d.ok) {
+          document.getElementById("telNodes").textContent = d.activeRadarNodes ?? 0;
+          document.getElementById("telLive").textContent = d.liveLockedConnections ?? 0;
+          document.getElementById("telIds").textContent = d.totalIdentities ?? 0;
+        }
+      } catch (e) {}
+    }
+
+    async function loadBridgeStatus() {
+      try {
+        const res = await fetch("/api/bridge/status");
+        const data = await res.json();
+        if (data && data.ok) {
+          const badge = document.getElementById("bridgeBadge");
+          if (badge) badge.textContent = "LINKED: " + (data.linkedCount ?? 0) + " | X: " + (data.xOutboxCount ?? 0);
+        }
+      } catch (e) {}
+    }
+
+    function detectBrowserGPS() {
+      const out = document.getElementById("radarConsole");
+      if (!navigator.geolocation) {
+        out.className = "out err";
+        out.textContent = "❌ GPS non supportato. Inserisci Lat e Lon.";
+        return;
+      }
+      out.className = "out";
+      out.textContent = "📍 Rilevamento coordinate...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          document.getElementById("latInput").value = pos.coords.latitude.toFixed(2);
+          document.getElementById("lonInput").value = pos.coords.longitude.toFixed(2);
+          out.className = "out ok";
+          out.textContent = "✅ Pronte: " + pos.coords.latitude.toFixed(2) + ", " + pos.coords.longitude.toFixed(2);
+        },
+        (err) => {
+          out.className = "out err";
+          out.textContent = "⚠️ GPS non disponibile (" + err.message + ").";
+        },
+        { enableHighAccuracy: false, timeout: 8000 }
+      );
+    }
+
+    async function sendMeatPulseLive() {
+      const ovId = normalizeOv(document.getElementById("radarOvInput").value || document.getElementById("ovInput").value);
+      const lat = document.getElementById("latInput").value.trim();
+      const lon = document.getElementById("lonInput").value.trim();
+      const role = document.getElementById("radarRoleSelect").value;
+      const mode = document.getElementById("radarModeSelect").value;
+      const out = document.getElementById("radarConsole");
+
+      if (!ovId || !lat || !lon) {
+        out.className = "out err";
+        out.textContent = "❌ Servono ID $OV, Latitudine e Longitudine.";
+        return;
+      }
+      syncOvInputs(ovId);
+      out.className = "out";
+      out.textContent = "🩸 Invio segnale per " + ovId + "...";
+
+      try {
+        const res = await fetch("/api/meat-radar/pulse", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ovId, lat, lon, role, mode })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          out.className = "out ok";
+          out.innerHTML = "✅ <strong>ATTIVO:</strong> " + data.ovId + " (" + data.role + ") · " + data.location.lat + ", " + data.location.lon;
+          loadTelemetry();
+          scanMeatRadarLive();
+        } else {
+          out.className = "out err";
+          out.textContent = "❌ " + (data.error || "Errore pulse.");
+        }
+      } catch (e) {
+        out.className = "out err";
+        out.textContent = "⚠️ Errore rete /api/meat-radar/pulse.";
+      }
+    }
+
+    async function scanMeatRadarLive() {
+      const ovId = normalizeOv(document.getElementById("radarOvInput").value || document.getElementById("ovInput").value);
+      const out = document.getElementById("radarConsole");
+      const list = document.getElementById("radarResultsList");
+      if (!ovId) {
+        out.className = "out err";
+        out.textContent = "❌ Inserisci ID $OV per scansionare 30 km.";
+        return;
+      }
+      syncOvInputs(ovId);
+      out.className = "out";
+      out.textContent = "📡 Scansione 30 km da " + ovId + "...";
+      list.innerHTML = "";
+
+      try {
+        const res = await fetch("/api/meat-radar/scan/" + encodeURIComponent(ovId));
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          out.className = "out err";
+          out.textContent = "❌ " + (data.error || "Scansione fallita.");
+          return;
+        }
+        out.className = "out ok";
+        out.innerHTML = "🩸 <strong>" + data.count + "</strong> segnali entro 30 km da " + ovId + ".";
+
+        if (!data.targets || !data.targets.length) {
+          list.innerHTML = '<div class="r-item"><span>Nessun altro segnale attivo entro 30 km.</span></div>';
+          return;
+        }
+        data.targets.forEach((t) => {
+          const row = document.createElement("div");
+          row.className = "r-item";
+          const waUrl = "https://wa.me/447742507902?text=" + encodeURIComponent("!lock " + t.ovId + " Sottomissione Diretta WA");
+          row.innerHTML =
+            '<div><strong>' + t.ovId + '</strong> · ' + t.distanceKm + ' km · ' + t.role + ' · Dev:' + t.devotion + '</div>' +
+            '<div style="display:flex;gap:0.35rem;">' +
+              '<a class="btn b-wa" style="width:auto;padding:0.28rem 0.52rem;font-size:0.68rem;" href="' + waUrl + '" target="_blank">!lock ↗</a>' +
+              '<a class="btn b-gold" style="width:auto;padding:0.28rem 0.52rem;font-size:0.68rem;" href="/lodge-card.html?ov=' + encodeURIComponent(t.ovId) + '" target="_blank">Card</a>' +
+            '</div>';
+          list.appendChild(row);
+        });
+      } catch (e) {
+        out.className = "out err";
+        out.textContent = "⚠️ Errore rete /api/meat-radar/scan.";
+      }
+    }
+
+    async function verifyOv() {
+      const ovId = normalizeOv(document.getElementById("ovInput").value);
+      const out = document.getElementById("ovConsole");
+      if (!ovId) { out.className = "out err"; out.textContent = "❌ ID non valido."; return; }
+      syncOvInputs(ovId);
+      out.className = "out";
+      out.textContent = "⏳ Verifica " + ovId + "...";
+      try {
+        const res = await fetch("/api/verify-ov/" + encodeURIComponent(ovId));
+        const data = await res.json();
+        if (res.ok && data && data.valid) {
+          out.className = "out ok";
+          out.innerHTML = "✅ <strong>" + (data.ovId || ovId) + "</strong> · " + (data.status || "VERIFIED") + " · Dev:" + (data.devotion ?? 0);
+        } else {
+          out.className = "out err";
+          out.textContent = "❌ " + ((data && data.error) || "Non trovato. Usa !forge.");
+        }
+      } catch (e) {
+        out.className = "out err";
+        out.textContent = "⚠️ Nexus non raggiungibile.";
+      }
+    }
+
+    async function issueRealGlobalId() {
+      const wallet = document.getElementById("mintWalletInput").value.trim();
+      const waPhone = document.getElementById("mintWaInput").value.trim();
+      const xHandle = document.getElementById("mintXInput").value.trim();
+      const role = document.getElementById("radarRoleSelect")?.value || "Citizen 18+";
+      const out = document.getElementById("ovConsole");
+      out.className = "out";
+      out.textContent = "⚡ Emissione ID Globale Reale...";
+
+      try {
+        const res = await fetch("/api/global-id/issue", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ wallet, waPhone, xHandle, role, consent18Plus: true })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          syncOvInputs(data.ovId);
+          out.className = "out ok";
+          out.innerHTML = "✅ <strong>" + data.ovId + "</strong> (" + data.status + ") · Hash: <code>" + data.passportHash.slice(0, 12) + "...</code>";
+          loadTelemetry();
+          loadBridgeStatus();
+        } else {
+          out.className = "out err";
+          out.textContent = "❌ " + (data.error || "Errore emissione.");
+        }
+      } catch (e) {
+        out.className = "out err";
+        out.textContent = "⚠️ Errore /api/global-id/issue.";
+      }
+    }
+
+    async function linkOmniHandle() {
+      const ovId = normalizeOv(document.getElementById("brgOvInput").value || document.getElementById("ovInput").value);
+      const xHandle = document.getElementById("brgXInput").value.trim();
+      const tgUser = document.getElementById("brgTgInput").value.trim();
+      const waPhone = document.getElementById("brgWaInput").value.trim();
+      const out = document.getElementById("bridgeConsole");
+      if (!ovId && !xHandle && !tgUser && !waPhone) {
+        out.className = "out err";
+        out.textContent = "❌ Inserisci ID $OV, Handle X, Telegram o WhatsApp.";
+        return;
+      }
+      out.className = "out";
+      out.textContent = "🔗 Collegamento canali...";
+      try {
+        const res = await fetch("/api/bridge/link", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ovId, xHandle, tgUser, waPhone })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok && data.user) {
+          if (data.user.ovId) syncOvInputs(data.user.ovId);
+          const ch = data.user.channels || {};
+          out.className = "out ok";
+          out.innerHTML = "✅ <strong>" + data.user.ovId + "</strong> · X:" + (ch.xHandle || "-") + " · WA:" + (ch.waPhone || "-") + " · TG:" + (ch.tgUser || "-");
+          loadBridgeStatus();
+        } else {
+          out.className = "out err";
+          out.textContent = "❌ " + (data.error || "Errore bridge.");
+        }
+      } catch (e) {
+        out.className = "out err";
+        out.textContent = "⚠️ Errore /api/bridge/link.";
+      }
+    }
+
+    async function dispatchOmniMessage() {
+      const fromId = normalizeOv(document.getElementById("brgOvInput").value || document.getElementById("ovInput").value) || document.getElementById("brgXInput").value.trim();
+      const toId = document.getElementById("brgToInput").value.trim();
+      const message = document.getElementById("brgMsgInput").value.trim();
+      const targets = document.getElementById("brgTargetsSelect").value.split(",").filter(Boolean);
+      const out = document.getElementById("bridgeConsole");
+      if (!message) { out.className = "out err"; out.textContent = "❌ Messaggio vuoto."; return; }
+      out.className = "out";
+      out.textContent = "⚡ Dispatch in corso...";
+      try {
+        const res = await fetch("/api/bridge/dispatch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fromId, toId: toId || null, targets, message })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok && data.delivery) {
+          const r = data.delivery.results || {};
+          out.className = "out ok";
+          out.innerHTML = "🚀 <strong>" + data.delivery.id + "</strong> WA=" + (r.whatsapp || "-") + " · TG=" + (r.telegram || "-") + " · X=" + (r.x || "-");
+          document.getElementById("brgMsgInput").value = "";
+          loadBridgeStatus();
+        } else {
+          out.className = "out err";
+          out.textContent = "❌ " + (data.error || "Errore dispatch.");
+        }
+      } catch (e) {
+        out.className = "out err";
+        out.textContent = "⚠️ Errore /api/bridge/dispatch.";
+      }
+    }
+
+    function launchWaLock() {
+      const target = normalizeOv(document.getElementById("lockTargetInput").value);
+      const proto = document.getElementById("lockProtoInput").value.trim() || "Sottomissione Diretta WA";
+      const out = document.getElementById("waConsole");
+      if (!target) { out.className = "out err"; out.textContent = "❌ Inserisci ID OV target."; return; }
+      const cmd = "!lock " + target + " " + proto;
+      copyText(cmd, "!lock", "waConsole");
+      window.open("https://wa.me/447742507902?text=" + encodeURIComponent(cmd), "_blank", "noopener");
+    }
+
+    function openZSwap() {
+      const from = document.getElementById("swapFrom").value;
+      const to = document.getElementById("swapTo").value;
+      const amt = document.getElementById("swapAmount").value || "";
+      window.open("https://swap.x-zdos.it/?from=" + encodeURIComponent(from) + "&to=" + encodeURIComponent(to) + (amt ? "&amount=" + encodeURIComponent(amt) : ""), "_blank", "noopener");
+    }
+
+    function sendSolanaDeepLink() {
+      const dest = "6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD";
+      const amt = document.getElementById("swapAmount").value || "0.02";
+      window.location.href = "solana:" + dest + "?amount=" + encodeURIComponent(amt) + "&label=Velvet%20Meat%20Radar";
+    }
+
+    function copyWalletCmd() {
+      const w = document.getElementById("userWalletInput").value.trim();
+      if (!w) {
+        document.getElementById("sendConsole").className = "out err";
+        document.getElementById("sendConsole").textContent = "❌ Inserisci indirizzo wallet.";
+        return;
+      }
+      copyText("!wallet " + w, "!wallet", "sendConsole");
+    }
+
+    function copyCmd(cmd) { copyText(cmd, cmd, "ovConsole"); }
+
+    function copyText(text, label, consoleId) {
+      navigator.clipboard.writeText(text).then(() => {
+        const el = document.getElementById(consoleId);
+        if (el) {
+          el.className = "out ok";
+          el.textContent = "📋 " + label + " copiato: " + text;
+        }
+      }).catch(() => {});
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadTelemetry();
+      loadBridgeStatus();
+      resilientSolanaRpc("getHealth");
+      const saved = localStorage.getItem(STORAGE_OV);
+      if (saved) {
+        syncOvInputs(saved);
+        verifyOv();
+      }
+    });
+  </script>
+<script src="/_shared/velvet-shell.js" defer></script>
+</body>
+</html>
