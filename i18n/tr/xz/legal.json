@@ -1,0 +1,536 @@
+{
+"Legale · ZDOS1.3": [
+"Legal · ZDOS1.3",
+"Legal · ZDOS1.3",
+"Mentions légales · ZDOS1.3",
+"Rechtliches · ZDOS1.3"
+],
+"Documenti di ZDOS1.3 · P.IVA 11040550961": [
+"ZDOS1.3 documents · VAT IT11040550961",
+"Documentos de ZDOS1.3 · NIF-IVA IT11040550961",
+"Documents de ZDOS1.3 · TVA IT11040550961",
+"Dokumente von ZDOS1.3 · USt-IdNr. IT11040550961"
+],
+"Cosa vendiamo, ordini e pagamenti con Stripe, abbonamenti e disdetta, limiti di responsabilità.": [
+"What we sell, orders and payments via Stripe, subscriptions and cancellation, limits of liability.",
+"Qué vendemos, pedidos y pagos con Stripe, suscripciones y cancelación, límites de responsabilidad.",
+"Ce que nous vendons, commandes et paiements via Stripe, abonnements et résiliation, limites de responsabilité.",
+"Was wir verkaufen, Bestellungen und Zahlungen über Stripe, Abonnements und Kündigung, Haftungsgrenzen."
+],
+"Quali dati trattiamo, perché, per quanto tempo e come esercitare i tuoi diritti.": [
+"What data we process, why, for how long and how to exercise your rights.",
+"Qué datos tratamos, por qué, durante cuánto tiempo y cómo ejercer tus derechos.",
+"Quelles données nous traitons, pourquoi, pendant combien de temps et comment exercer vos droits.",
+"Welche Daten wir verarbeiten, warum, wie lange und wie du deine Rechte ausübst."
+],
+"Diritto di recesso, rimborsi e come chiederli.": [
+"Right of withdrawal, refunds and how to request them.",
+"Derecho de desistimiento, reembolsos y cómo solicitarlos.",
+"Droit de rétractation, remboursements et comment les demander.",
+"Widerrufsrecht, Erstattungen und wie man sie beantragt."
+],
+"Privacy dell’app Dom-Coin L$D": [
+"Dom-Coin L$D app privacy",
+"Privacidad de la app Dom-Coin L$D",
+"Confidentialité de l'app Dom-Coin L$D",
+"Datenschutz der Dom-Coin-L$D-App"
+],
+"Informativa specifica dell’app Android/PWA.": [
+"Specific notice for the Android/PWA app.",
+"Aviso específico de la app Android/PWA.",
+"Notice spécifique de l'app Android/PWA.",
+"Spezifische Hinweise zur Android/PWA-App."
+],
+"Privacy · ZDOS1.3": [
+"Privacy · ZDOS1.3",
+"Privacidad · ZDOS1.3",
+"Confidentialité · ZDOS1.3",
+"Datenschutz · ZDOS1.3"
+],
+"Informativa sulla privacy": [
+"Privacy notice",
+"Aviso de privacidad",
+"Politique de confidentialité",
+"Datenschutzerklärung"
+],
+"Versione 1.2 · 5 dicembre 2026": [
+"Version 1.2 · 5 December 2026",
+"Versión 1.2 · 5 de diciembre de 2026",
+"Version 1.2 · 5 décembre 2026",
+"Version 1.2 · 5. Dezember 2026"
+],
+"Titolare del trattamento": [
+"Data controller",
+"Responsable del tratamiento",
+"Responsable du traitement",
+"Verantwortlicher"
+],
+"<0>ZDOS1.3</0>, P.IVA 11040550961. Contatto per la privacy: <1>indirizzo email in arrivo</1>.": [
+"<0>ZDOS1.3</0>, VAT IT11040550961. Privacy contact: <1>email address coming soon</1>.",
+"<0>ZDOS1.3</0>, NIF-IVA IT11040550961. Contacto de privacidad: <1>dirección de email próximamente</1>.",
+"<0>ZDOS1.3</0>, TVA IT11040550961. Contact confidentialité : <1>adresse e-mail bientôt disponible</1>.",
+"<0>ZDOS1.3</0>, USt-IdNr. IT11040550961. Datenschutzkontakt: <1>E-Mail-Adresse folgt</1>."
+],
+"Quali dati trattiamo e perché": [
+"What data we process and why",
+"Qué datos tratamos y por qué",
+"Quelles données nous traitons et pourquoi",
+"Welche Daten wir verarbeiten und warum"
+],
+"<0>Ordini e pagamenti.</0> Il pagamento avviene su Stripe, che tratta i dati di pagamento come titolare autonomo. A noi arrivano lo stato dell’ordine, l’identificativo del cliente Stripe e i dati necessari alla fatturazione (denominazione, indirizzo, partita IVA, email). Base giuridica: esecuzione del contratto e obblighi fiscali.": [
+"<0>Orders and payments.</0> Payment takes place on Stripe, which processes payment data as an independent controller. We receive the order status, the Stripe customer ID and the data needed for invoicing (name, address, VAT number, email). Legal basis: performance of the contract and tax obligations.",
+"<0>Pedidos y pagos.</0> El pago se realiza en Stripe, que trata los datos de pago como responsable autónomo. Nosotros recibimos el estado del pedido, el identificador de cliente de Stripe y los datos necesarios para la facturación (denominación, dirección, número de IVA, email). Base jurídica: ejecución del contrato y obligaciones fiscales.",
+"<0>Commandes et paiements.</0> Le paiement s'effectue sur Stripe, qui traite les données de paiement en tant que responsable autonome. Nous recevons l'état de la commande, l'identifiant client Stripe et les données nécessaires à la facturation (dénomination, adresse, numéro de TVA, e-mail). Base juridique : exécution du contrat et obligations fiscales.",
+"<0>Bestellungen und Zahlungen.</0> Die Zahlung erfolgt bei Stripe, das Zahlungsdaten als eigenständiger Verantwortlicher verarbeitet. Wir erhalten den Bestellstatus, die Stripe-Kunden-ID und die für die Rechnung nötigen Daten (Firmenname, Adresse, USt-IdNr., E-Mail). Rechtsgrundlage: Vertragserfüllung und steuerliche Pflichten."
+],
+"<0>Servizi social.</0> Dati e accessi ai canali forniti dal cliente, usati solo per svolgere il servizio e cancellati o restituiti a fine incarico.": [
+"<0>Social media services.</0> Data and channel access provided by the client, used only to perform the service and deleted or returned at the end of the engagement.",
+"<0>Servicios de redes sociales.</0> Datos y accesos a los canales facilitados por el cliente, usados solo para prestar el servicio y borrados o devueltos al finalizar el encargo.",
+"<0>Services réseaux sociaux.</0> Données et accès aux canaux fournis par le client, utilisés uniquement pour réaliser le service et supprimés ou restitués en fin de mission.",
+"<0>Social-Media-Dienste.</0> Vom Kunden bereitgestellte Daten und Kanalzugänge, nur zur Leistungserbringung genutzt und am Ende des Auftrags gelöscht oder zurückgegeben."
+],
+"<0>xCLOUD.</0> Oggi i dati inseriti restano nel browser del cliente e non vengono inviati a ZDOS1.3. Quando saranno disponibili account e sincronizzazione, questa informativa sarà aggiornata prima dell’attivazione.": [
+"<0>xCLOUD.</0> Today, the data entered stays in the client's browser and is not sent to ZDOS1.3. When accounts and sync become available, this notice will be updated before activation.",
+"<0>xCLOUD.</0> Hoy los datos introducidos se quedan en el navegador del cliente y no se envían a ZDOS1.3. Cuando estén disponibles las cuentas y la sincronización, este aviso se actualizará antes de la activación.",
+"<0>xCLOUD.</0> Aujourd'hui, les données saisies restent dans le navigateur du client et ne sont pas envoyées à ZDOS1.3. Lorsque les comptes et la synchronisation seront disponibles, cette notice sera mise à jour avant l'activation.",
+"<0>xCLOUD.</0> Derzeit bleiben die eingegebenen Daten im Browser des Kunden und werden nicht an ZDOS1.3 gesendet. Sobald Konten und Synchronisierung verfügbar sind, wird diese Erklärung vor der Aktivierung aktualisiert."
+],
+"<0>Verifica del metodo di pagamento (merito).</0> Chi sceglie di verificare carta o IBAN lo fa su pagina Stripe, senza addebito. Conserviamo solo l’identificativo del cliente Stripe, lo stato «verificato», la data e l’indirizzo wallet collegato. Non conserviamo numeri di carta né IBAN.": [
+"<0>Payment method check (merit).</0> Anyone who chooses to verify a card or IBAN does so on a Stripe page, with no charge. We only store the Stripe customer ID, the “verified” status, the date and the linked wallet address. We do not store card numbers or IBANs.",
+"<0>Verificación del método de pago (mérito).</0> Quien decide verificar tarjeta o IBAN lo hace en una página de Stripe, sin cargo. Solo guardamos el identificador de cliente de Stripe, el estado «verificado», la fecha y la dirección del wallet vinculado. No guardamos números de tarjeta ni IBAN.",
+"<0>Vérification du moyen de paiement (mérite).</0> Qui choisit de vérifier une carte ou un IBAN le fait sur une page Stripe, sans débit. Nous conservons uniquement l'identifiant client Stripe, le statut « vérifié », la date et l'adresse du wallet lié. Nous ne conservons ni numéros de carte ni IBAN.",
+"<0>Prüfung der Zahlungsmethode (Merit).</0> Wer Karte oder IBAN prüfen lässt, tut dies auf einer Stripe-Seite ohne Belastung. Wir speichern nur die Stripe-Kunden-ID, den Status „verifiziert“, das Datum und die verknüpfte Wallet-Adresse. Kartennummern und IBANs speichern wir nicht."
+],
+"<0>Richieste di viaggio</0> (pagina <1>Viaggi</1>). Chi invia una richiesta di preventivo (lavoro o tempo libero) ci fornisce nome, email, eventuale telefono, itinerario, date, servizi richiesti e, per le trasferte aziendali, ragione sociale, partita IVA e dati di fatturazione (codice SDI, PEC, indirizzo, centro di costo). Li usiamo solo per rispondere e, quando un partner è attivo, inoltrare la richiesta. Conservazione: 12 mesi, poi cancellazione automatica. Puoi cancellare prima una richiesta con il codice ricevuto e la stessa email, dalla pagina Viaggi. Base giuridica: misure precontrattuali su tua richiesta e, per i dati aziendali, obblighi fiscali se nasce un incarico.": [
+"<0>Travel requests</0> (<1>Travel</1> page). Anyone sending a quote request (business or leisure) provides name, email, optional phone, itinerary, dates, requested services and, for business trips, company name, VAT number and billing details (SDI code, PEC certified email, address, cost centre). We use them only to reply and, when a partner is active, to forward the request. Retention: 12 months, then automatic deletion. You can delete a request earlier from the Travel page using the code you received and the same email. Legal basis: pre-contractual measures at your request and, for company data, tax obligations if an engagement results.",
+"<0>Solicitudes de viaje</0> (página <1>Viajes</1>). Quien envía una solicitud de presupuesto (trabajo u ocio) nos facilita nombre, email, teléfono opcional, itinerario, fechas, servicios solicitados y, para los viajes de empresa, razón social, número de IVA y datos de facturación (código SDI, PEC, dirección, centro de coste). Los usamos solo para responder y, cuando haya un socio activo, para reenviar la solicitud. Conservación: 12 meses y después borrado automático. Puedes borrar antes una solicitud desde la página Viajes con el código recibido y el mismo email. Base jurídica: medidas precontractuales a petición tuya y, para los datos de empresa, obligaciones fiscales si surge un encargo.",
+"<0>Demandes de voyage</0> (page <1>Voyages</1>). Qui envoie une demande de devis (professionnelle ou loisirs) nous fournit nom, e-mail, téléphone éventuel, itinéraire, dates, services demandés et, pour les déplacements professionnels, raison sociale, numéro de TVA et données de facturation (code SDI, PEC, adresse, centre de coûts). Nous les utilisons uniquement pour répondre et, lorsqu'un partenaire est actif, pour transmettre la demande. Conservation : 12 mois, puis suppression automatique. Vous pouvez supprimer une demande plus tôt depuis la page Voyages avec le code reçu et le même e-mail. Base juridique : mesures précontractuelles à votre demande et, pour les données d'entreprise, obligations fiscales si une mission en découle.",
+"<0>Reiseanfragen</0> (Seite <1>Reisen</1>). Wer eine Angebotsanfrage (geschäftlich oder privat) sendet, gibt Name, E-Mail, optional Telefon, Reiseroute, Daten, gewünschte Leistungen und bei Geschäftsreisen Firmenname, USt-IdNr. und Rechnungsdaten (SDI-Code, PEC, Adresse, Kostenstelle) an. Wir nutzen sie nur, um zu antworten und, wenn ein Partner aktiv ist, die Anfrage weiterzuleiten. Speicherdauer: 12 Monate, danach automatische Löschung. Du kannst eine Anfrage vorher auf der Seite Reisen mit dem erhaltenen Code und derselben E-Mail löschen. Rechtsgrundlage: vorvertragliche Maßnahmen auf deine Anfrage und, für Unternehmensdaten, steuerliche Pflichten, falls ein Auftrag entsteht."
+],
+"<0>Accesso con X</0> (pagina <1>Accedi con X</1>, facoltativo). Se scegli di accedere con il tuo account X, X ci comunica con il tuo consenso solo identificativo, username, nome e foto profilo (permessi di sola lettura <2>users.read</2> e <3>tweet.read</3>). Non pubblichiamo nulla a tuo nome e non accediamo ai messaggi. Il token di accesso viene usato una volta, poi revocato e non conservato. Conserviamo identificativo, username, nome, foto, data dell’ultimo accesso e, solo se lo richiedi, l’indirizzo del wallet che hai collegato firmando. Base giuridica: il tuo consenso e l’esecuzione del servizio richiesto. Puoi uscire e scollegare il wallet dalla pagina, chiedere la cancellazione dei dati al contatto indicato sopra e revocare l’app dalle impostazioni di X. ZDOS1.3 non è affiliata a X Corp.": [
+"<0>Sign in with X</0> (<1>Sign in with X</1> page, optional). If you choose to sign in with your X account, X shares with us, with your consent, only your ID, username, name and profile picture (read-only permissions <2>users.read</2> and <3>tweet.read</3>). We post nothing on your behalf and do not access your messages. The access token is used once, then revoked and not stored. We store ID, username, name, picture, date of last sign-in and, only if you ask, the wallet address you linked by signing. Legal basis: your consent and performance of the requested service. You can sign out and unlink the wallet from the page, request deletion of your data via the contact above and revoke the app in your X settings. ZDOS1.3 is not affiliated with X Corp.",
+"<0>Acceso con X</0> (página <1>Iniciar sesión con X</1>, opcional). Si decides acceder con tu cuenta de X, X nos comunica con tu consentimiento solo el identificador, el nombre de usuario, el nombre y la foto de perfil (permisos de solo lectura <2>users.read</2> y <3>tweet.read</3>). No publicamos nada en tu nombre ni accedemos a los mensajes. El token de acceso se usa una vez, después se revoca y no se conserva. Guardamos identificador, nombre de usuario, nombre, foto, fecha del último acceso y, solo si lo pides, la dirección del wallet que vinculaste firmando. Base jurídica: tu consentimiento y la ejecución del servicio solicitado. Puedes salir y desvincular el wallet desde la página, pedir el borrado de los datos al contacto indicado arriba y revocar la app desde los ajustes de X. ZDOS1.3 no está afiliada a X Corp.",
+"<0>Connexion avec X</0> (page <1>Se connecter avec X</1>, facultatif). Si vous choisissez de vous connecter avec votre compte X, X nous transmet avec votre consentement uniquement l'identifiant, le nom d'utilisateur, le nom et la photo de profil (autorisations en lecture seule <2>users.read</2> et <3>tweet.read</3>). Nous ne publions rien en votre nom et n'accédons pas aux messages. Le jeton d'accès est utilisé une fois, puis révoqué et non conservé. Nous conservons identifiant, nom d'utilisateur, nom, photo, date de dernière connexion et, seulement si vous le demandez, l'adresse du wallet que vous avez lié en signant. Base juridique : votre consentement et l'exécution du service demandé. Vous pouvez vous déconnecter et délier le wallet depuis la page, demander la suppression des données au contact indiqué ci-dessus et révoquer l'app dans les paramètres de X. ZDOS1.3 n'est pas affiliée à X Corp.",
+"<0>Anmeldung mit X</0> (Seite <1>Mit X anmelden</1>, freiwillig). Wenn du dich mit deinem X-Konto anmeldest, übermittelt X uns mit deiner Einwilligung nur ID, Benutzername, Name und Profilbild (Nur-Lese-Berechtigungen <2>users.read</2> und <3>tweet.read</3>). Wir veröffentlichen nichts in deinem Namen und greifen nicht auf Nachrichten zu. Das Zugriffstoken wird einmal verwendet, dann widerrufen und nicht gespeichert. Wir speichern ID, Benutzername, Name, Bild, Datum der letzten Anmeldung und, nur auf deinen Wunsch, die Wallet-Adresse, die du per Signatur verknüpft hast. Rechtsgrundlage: deine Einwilligung und die Erbringung des angefragten Dienstes. Du kannst dich auf der Seite abmelden und die Wallet trennen, über den oben genannten Kontakt die Löschung deiner Daten verlangen und die App in den X-Einstellungen widerrufen. ZDOS1.3 ist nicht mit X Corp. verbunden."
+],
+"<0>Dati tecnici.</0> Registri del server (indirizzo IP, data, pagina) per sicurezza e prevenzione degli abusi, conservati per un tempo limitato.": [
+"<0>Technical data.</0> Server logs (IP address, date, page) for security and abuse prevention, kept for a limited time.",
+"<0>Datos técnicos.</0> Registros del servidor (dirección IP, fecha, página) para seguridad y prevención de abusos, conservados durante un tiempo limitado.",
+"<0>Données techniques.</0> Journaux du serveur (adresse IP, date, page) pour la sécurité et la prévention des abus, conservés pendant une durée limitée.",
+"<0>Technische Daten.</0> Serverprotokolle (IP-Adresse, Datum, Seite) für Sicherheit und Missbrauchsprävention, für begrenzte Zeit gespeichert."
+],
+"Cookie": [
+"Cookies",
+"Cookies",
+"Cookies",
+"Cookies"
+],
+"Usiamo solo strumenti tecnici necessari al funzionamento. Non usiamo cookie di profilazione su queste pagine. Chi accede con X riceve un cookie di sessione tecnico (<0>zdos_x</0>, valido 7 giorni sui siti x-zdos.it e sottodomini) e, durante l’accesso, un cookie temporaneo di 10 minuti; chi accede con il wallet riceve il cookie <1>zdos_firma</1> (24 ore).": [
+"We only use technical tools needed for the site to work. We do not use profiling cookies on these pages. Anyone signing in with X receives a technical session cookie (<0>zdos_x</0>, valid 7 days on x-zdos.it and its subdomains) and, during sign-in, a temporary 10-minute cookie; anyone signing in with a wallet receives the <1>zdos_firma</1> cookie (24 hours).",
+"Solo usamos herramientas técnicas necesarias para el funcionamiento. No usamos cookies de perfilado en estas páginas. Quien accede con X recibe una cookie técnica de sesión (<0>zdos_x</0>, válida 7 días en x-zdos.it y sus subdominios) y, durante el acceso, una cookie temporal de 10 minutos; quien accede con el wallet recibe la cookie <1>zdos_firma</1> (24 horas).",
+"Nous utilisons uniquement des outils techniques nécessaires au fonctionnement. Nous n'utilisons pas de cookies de profilage sur ces pages. Qui se connecte avec X reçoit un cookie de session technique (<0>zdos_x</0>, valable 7 jours sur x-zdos.it et ses sous-domaines) et, pendant la connexion, un cookie temporaire de 10 minutes ; qui se connecte avec le wallet reçoit le cookie <1>zdos_firma</1> (24 heures).",
+"Wir verwenden nur technisch notwendige Werkzeuge. Auf diesen Seiten setzen wir keine Profiling-Cookies ein. Wer sich mit X anmeldet, erhält ein technisches Sitzungscookie (<0>zdos_x</0>, 7 Tage gültig auf x-zdos.it und Subdomains) und während der Anmeldung ein temporäres 10-Minuten-Cookie; wer sich mit der Wallet anmeldet, erhält das Cookie <1>zdos_firma</1> (24 Stunden)."
+],
+"Destinatari": [
+"Recipients",
+"Destinatarios",
+"Destinataires",
+"Empfänger"
+],
+"Stripe (pagamenti), il fornitore del server, il nostro consulente fiscale per gli adempimenti e, per le richieste di viaggio, i partner abilitati a cui la richiesta viene inoltrata (quando un partner è attivo). Non vendiamo dati personali.": [
+"Stripe (payments), the server provider, our tax adviser for compliance and, for travel requests, the licensed partners to whom the request is forwarded (when a partner is active). We do not sell personal data.",
+"Stripe (pagos), el proveedor del servidor, nuestro asesor fiscal para los trámites y, para las solicitudes de viaje, los socios habilitados a los que se reenvía la solicitud (cuando haya un socio activo). No vendemos datos personales.",
+"Stripe (paiements), l'hébergeur du serveur, notre conseiller fiscal pour les obligations et, pour les demandes de voyage, les partenaires habilités auxquels la demande est transmise (lorsqu'un partenaire est actif). Nous ne vendons pas de données personnelles.",
+"Stripe (Zahlungen), der Serveranbieter, unser Steuerberater für gesetzliche Pflichten und bei Reiseanfragen die zugelassenen Partner, an die die Anfrage weitergeleitet wird (wenn ein Partner aktiv ist). Wir verkaufen keine personenbezogenen Daten."
+],
+"Conservazione": [
+"Retention",
+"Conservación",
+"Conservation",
+"Speicherdauer"
+],
+"I dati fiscali per i tempi previsti dalla legge; le richieste di viaggio per 12 mesi (cancellazione automatica, o immediata su richiesta dalla pagina Viaggi); gli altri dati per il tempo necessario al servizio e poi cancellati.": [
+"Tax data for the periods required by law; travel requests for 12 months (automatic deletion, or immediate on request from the Travel page); other data for as long as the service requires, then deleted.",
+"Los datos fiscales durante los plazos previstos por la ley; las solicitudes de viaje durante 12 meses (borrado automático, o inmediato a petición desde la página Viajes); los demás datos durante el tiempo necesario para el servicio y después se borran.",
+"Les données fiscales pendant les durées prévues par la loi ; les demandes de voyage pendant 12 mois (suppression automatique, ou immédiate sur demande depuis la page Voyages) ; les autres données le temps nécessaire au service, puis supprimées.",
+"Steuerdaten für die gesetzlich vorgeschriebenen Fristen; Reiseanfragen 12 Monate (automatische Löschung oder sofort auf Wunsch über die Seite Reisen); andere Daten so lange, wie der Dienst es erfordert, danach gelöscht."
+],
+"I tuoi diritti": [
+"Your rights",
+"Tus derechos",
+"Vos droits",
+"Deine Rechte"
+],
+"Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al trattamento scrivendo al contatto indicato sopra. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.": [
+"You can request access, rectification, erasure, restriction and portability, and object to processing, by writing to the contact above. You can also lodge a complaint with the Italian Data Protection Authority (Garante per la protezione dei dati personali).",
+"Puedes solicitar acceso, rectificación, supresión, limitación y portabilidad, y oponerte al tratamiento, escribiendo al contacto indicado arriba. También puedes presentar una reclamación ante la autoridad italiana de protección de datos (Garante per la protezione dei dati personali).",
+"Vous pouvez demander l'accès, la rectification, l'effacement, la limitation, la portabilité et vous opposer au traitement en écrivant au contact indiqué ci-dessus. Vous pouvez aussi déposer une réclamation auprès de l'autorité italienne de protection des données (Garante per la protezione dei dati personali).",
+"Du kannst Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit verlangen und der Verarbeitung widersprechen, indem du an den oben genannten Kontakt schreibst. Du kannst auch Beschwerde bei der italienischen Datenschutzbehörde (Garante per la protezione dei dati personali) einlegen."
+],
+"Termini di servizio · ZDOS1.3": [
+"Terms of service · ZDOS1.3",
+"Términos del servicio · ZDOS1.3",
+"Conditions d'utilisation · ZDOS1.3",
+"Nutzungsbedingungen · ZDOS1.3"
+],
+"Versione 1.0 · 28 novembre 2026": [
+"Version 1.0 · 28 November 2026",
+"Versión 1.0 · 28 de noviembre de 2026",
+"Version 1.0 · 28 novembre 2026",
+"Version 1.0 · 28. November 2026"
+],
+"1. Chi siamo": [
+"1. Who we are",
+"1. Quiénes somos",
+"1. Qui sommes-nous",
+"1. Wer wir sind"
+],
+"I servizi descritti su questo sito sono offerti da <0>ZDOS1.3</0>, P.IVA 11040550961 (di seguito «ZDOS1.3»). Contatto: <1>indirizzo email in arrivo</1>.": [
+"The services described on this site are offered by <0>ZDOS1.3</0>, VAT IT11040550961 (hereinafter “ZDOS1.3”). Contact: <1>email address coming soon</1>.",
+"Los servicios descritos en este sitio los ofrece <0>ZDOS1.3</0>, NIF-IVA IT11040550961 (en adelante «ZDOS1.3»). Contacto: <1>dirección de email próximamente</1>.",
+"Les services décrits sur ce site sont proposés par <0>ZDOS1.3</0>, TVA IT11040550961 (ci-après « ZDOS1.3 »). Contact : <1>adresse e-mail bientôt disponible</1>.",
+"Die auf dieser Website beschriebenen Dienste werden von <0>ZDOS1.3</0>, USt-IdNr. IT11040550961 (im Folgenden „ZDOS1.3“) angeboten. Kontakt: <1>E-Mail-Adresse folgt</1>."
+],
+"2. Cosa vendiamo": [
+"2. What we sell",
+"2. Qué vendemos",
+"2. Ce que nous vendons",
+"2. Was wir verkaufen"
+],
+"Servizi di gestione dei profili social, contenuti, grafiche e report (pagina <0>Servizi</0>) e abbonamenti al software xCLOUD (pagina <1>xCLOUD</1>). Ogni offerta riporta prezzo, contenuto e limiti. Le funzioni indicate come «in arrivo» non fanno parte di ciò che si acquista oggi.": [
+"Social profile management, content, graphics and reports (<0>Services</0> page) and subscriptions to the xCLOUD software (<1>xCLOUD</1> page). Each offer states price, content and limits. Features marked “coming soon” are not part of what you buy today.",
+"Servicios de gestión de perfiles sociales, contenidos, gráficos e informes (página <0>Servicios</0>) y suscripciones al software xCLOUD (página <1>xCLOUD</1>). Cada oferta indica precio, contenido y límites. Las funciones marcadas como «próximamente» no forman parte de lo que se compra hoy.",
+"Services de gestion des profils sociaux, contenus, visuels et rapports (page <0>Services</0>) et abonnements au logiciel xCLOUD (page <1>xCLOUD</1>). Chaque offre indique prix, contenu et limites. Les fonctions marquées « bientôt » ne font pas partie de ce que l'on achète aujourd'hui.",
+"Verwaltung von Social-Media-Profilen, Inhalte, Grafiken und Berichte (Seite <0>Dienste</0>) sowie Abonnements der Software xCLOUD (Seite <1>xCLOUD</1>). Jedes Angebot nennt Preis, Inhalt und Grenzen. Als „demnächst“ gekennzeichnete Funktionen sind nicht Teil dessen, was heute gekauft wird."
+],
+"3. Ordini e pagamenti": [
+"3. Orders and payments",
+"3. Pedidos y pagos",
+"3. Commandes et paiements",
+"3. Bestellungen und Zahlungen"
+],
+"I pagamenti avvengono su pagine ospitate da Stripe. ZDOS1.3 non vede né conserva i dati della carta. I prezzi per le aziende sono <0>IVA esclusa</0>; l’IVA si aggiunge dove dovuta. La fattura è intestata a ZDOS1.3 e inviata ai dati fiscali forniti dal cliente.": [
+"Payments take place on pages hosted by Stripe. ZDOS1.3 neither sees nor stores card details. Business prices are <0>excluding VAT</0>; VAT is added where due. The invoice is issued by ZDOS1.3 to the tax details provided by the client.",
+"Los pagos se realizan en páginas alojadas por Stripe. ZDOS1.3 no ve ni conserva los datos de la tarjeta. Los precios para empresas son <0>IVA no incluido</0>; el IVA se añade cuando corresponda. La factura la emite ZDOS1.3 con los datos fiscales facilitados por el cliente.",
+"Les paiements s'effectuent sur des pages hébergées par Stripe. ZDOS1.3 ne voit ni ne conserve les données de carte. Les prix pour les entreprises sont <0>hors TVA</0> ; la TVA s'ajoute lorsqu'elle est due. La facture est émise par ZDOS1.3 aux données fiscales fournies par le client.",
+"Zahlungen erfolgen auf von Stripe gehosteten Seiten. ZDOS1.3 sieht und speichert keine Kartendaten. Preise für Unternehmen verstehen sich <0>zzgl. MwSt.</0>; die MwSt. wird, wo fällig, hinzugerechnet. Die Rechnung stellt ZDOS1.3 auf die vom Kunden angegebenen Steuerdaten aus."
+],
+"4. Abbonamenti": [
+"4. Subscriptions",
+"4. Suscripciones",
+"4. Abonnements",
+"4. Abonnements"
+],
+"Gli abbonamenti si rinnovano a ogni periodo (mese o anno) fino a disdetta. La disdetta si comunica prima della data di rinnovo e ha effetto dal periodo successivo. Il prezzo di accesso anticipato di xCLOUD vale per i primi 6 mesi; poi si applica il listino pieno con avviso scritto almeno 30 giorni prima.": [
+"Subscriptions renew each period (month or year) until cancelled. Cancellation must be given before the renewal date and takes effect from the next period. The xCLOUD early-access price applies for the first 6 months; then the full price applies, with written notice at least 30 days in advance.",
+"Las suscripciones se renuevan en cada periodo (mes o año) hasta su cancelación. La cancelación se comunica antes de la fecha de renovación y tiene efecto desde el periodo siguiente. El precio de acceso anticipado de xCLOUD vale durante los primeros 6 meses; después se aplica la tarifa completa con aviso por escrito al menos 30 días antes.",
+"Les abonnements se renouvellent à chaque période (mois ou année) jusqu'à résiliation. La résiliation se notifie avant la date de renouvellement et prend effet à la période suivante. Le prix d'accès anticipé de xCLOUD s'applique les 6 premiers mois ; ensuite le tarif plein s'applique avec un préavis écrit d'au moins 30 jours.",
+"Abonnements verlängern sich mit jedem Zeitraum (Monat oder Jahr) bis zur Kündigung. Die Kündigung ist vor dem Verlängerungsdatum mitzuteilen und wirkt ab dem nächsten Zeitraum. Der Frühzugangspreis von xCLOUD gilt für die ersten 6 Monate; danach gilt der volle Listenpreis mit schriftlicher Ankündigung mindestens 30 Tage vorher."
+],
+"5. Servizi social: ruoli e limiti": [
+"5. Social media services: roles and limits",
+"5. Servicios de redes sociales: funciones y límites",
+"5. Services réseaux sociaux : rôles et limites",
+"5. Social-Media-Dienste: Rollen und Grenzen"
+],
+"Lavoriamo sugli account del cliente, con accessi che il cliente può revocare. I contenuti sono approvati da una persona di ZDOS1.3 e dal cliente prima della pubblicazione. Non vendiamo né procuriamo follower, like, visualizzazioni o commenti falsi o acquistati, e non usiamo raccolta automatica di profili né messaggi non richiesti. Non garantiamo risultati: dipendono da settore, contenuti, budget e piattaforma. Il budget pubblicitario è pagato dal cliente alla piattaforma, dal suo account.": [
+"We work on the client's accounts, with access the client can revoke. Content is approved by a ZDOS1.3 staff member and by the client before publication. We neither sell nor obtain fake or bought followers, likes, views or comments, and we do not use automated profile harvesting or unsolicited messages. We do not guarantee results: they depend on sector, content, budget and platform. The ad budget is paid by the client to the platform, from the client's own account.",
+"Trabajamos en las cuentas del cliente, con accesos que el cliente puede revocar. Los contenidos los aprueban una persona de ZDOS1.3 y el cliente antes de publicarse. No vendemos ni conseguimos seguidores, likes, visualizaciones o comentarios falsos o comprados, ni usamos recopilación automática de perfiles ni mensajes no solicitados. No garantizamos resultados: dependen del sector, los contenidos, el presupuesto y la plataforma. El presupuesto publicitario lo paga el cliente a la plataforma, desde su cuenta.",
+"Nous travaillons sur les comptes du client, avec des accès que le client peut révoquer. Les contenus sont validés par une personne de ZDOS1.3 et par le client avant publication. Nous ne vendons ni ne procurons d'abonnés, likes, vues ou commentaires faux ou achetés, et n'utilisons ni collecte automatique de profils ni messages non sollicités. Nous ne garantissons pas de résultats : ils dépendent du secteur, des contenus, du budget et de la plateforme. Le budget publicitaire est payé par le client à la plateforme, depuis son compte.",
+"Wir arbeiten auf den Konten des Kunden, mit Zugängen, die der Kunde widerrufen kann. Inhalte werden vor der Veröffentlichung von einer Person bei ZDOS1.3 und vom Kunden freigegeben. Wir verkaufen oder beschaffen keine falschen oder gekauften Follower, Likes, Aufrufe oder Kommentare und nutzen weder automatisches Profil-Sammeln noch unerwünschte Nachrichten. Wir garantieren keine Ergebnisse: Sie hängen von Branche, Inhalten, Budget und Plattform ab. Das Werbebudget zahlt der Kunde über sein Konto an die Plattform."
+],
+"6. Uso corretto": [
+"6. Proper use",
+"6. Uso correcto",
+"6. Usage correct",
+"6. Ordnungsgemäße Nutzung"
+],
+"Il cliente fornisce solo contenuti e accessi di cui ha diritto di disporre e rispetta le regole delle piattaforme. ZDOS1.3 può sospendere un servizio in caso di uso illecito o contrario ai regolamenti delle piattaforme.": [
+"The client provides only content and access they are entitled to use and complies with platform rules. ZDOS1.3 may suspend a service in case of unlawful use or use contrary to platform rules.",
+"El cliente facilita solo contenidos y accesos de los que tiene derecho a disponer y respeta las normas de las plataformas. ZDOS1.3 puede suspender un servicio en caso de uso ilícito o contrario a las normas de las plataformas.",
+"Le client fournit uniquement des contenus et accès dont il a le droit de disposer et respecte les règles des plateformes. ZDOS1.3 peut suspendre un service en cas d'usage illicite ou contraire aux règlements des plateformes.",
+"Der Kunde stellt nur Inhalte und Zugänge bereit, über die er verfügen darf, und hält die Regeln der Plattformen ein. ZDOS1.3 kann einen Dienst bei rechtswidriger oder regelwidriger Nutzung aussetzen."
+],
+"7. Informazioni su cripto-attività": [
+"7. Information on crypto-assets",
+"7. Información sobre criptoactivos",
+"7. Informations sur les crypto-actifs",
+"7. Informationen zu Kryptowerten"
+],
+"Le informazioni sui servizi legati a Solana e alle cripto-attività sono solo informative. Non costituiscono consulenza finanziaria o di investimento né promessa di rendimento. Questo sito non vende token.": [
+"Information on services related to Solana and crypto-assets is for information only. It does not constitute financial or investment advice or a promise of returns. This site does not sell tokens.",
+"La información sobre los servicios relacionados con Solana y los criptoactivos es solo informativa. No constituye asesoramiento financiero ni de inversión ni promesa de rendimiento. Este sitio no vende tokens.",
+"Les informations sur les services liés à Solana et aux crypto-actifs sont purement informatives. Elles ne constituent ni un conseil financier ou d'investissement ni une promesse de rendement. Ce site ne vend pas de tokens.",
+"Informationen zu Diensten rund um Solana und Kryptowerte dienen nur der Information. Sie stellen weder Finanz- oder Anlageberatung noch ein Renditeversprechen dar. Diese Website verkauft keine Token."
+],
+"8. Responsabilità": [
+"8. Liability",
+"8. Responsabilidad",
+"8. Responsabilité",
+"8. Haftung"
+],
+"Per quanto consentito dalla legge, la responsabilità di ZDOS1.3 è limitata all’importo pagato per il servizio nel periodo in cui si è verificato il problema, salvo dolo o colpa grave. Restano ferme le tutele inderogabili dei consumatori.": [
+"To the extent permitted by law, ZDOS1.3's liability is limited to the amount paid for the service in the period in which the problem occurred, except in cases of wilful misconduct or gross negligence. Mandatory consumer protections remain unaffected.",
+"En la medida permitida por la ley, la responsabilidad de ZDOS1.3 se limita al importe pagado por el servicio en el periodo en que se produjo el problema, salvo dolo o culpa grave. Se mantienen las protecciones irrenunciables de los consumidores.",
+"Dans la mesure permise par la loi, la responsabilité de ZDOS1.3 est limitée au montant payé pour le service pendant la période où le problème est survenu, sauf dol ou faute grave. Les protections impératives des consommateurs restent applicables.",
+"Soweit gesetzlich zulässig, ist die Haftung von ZDOS1.3 auf den Betrag begrenzt, der im Zeitraum des Problems für den Dienst gezahlt wurde, außer bei Vorsatz oder grober Fahrlässigkeit. Zwingende Verbraucherschutzrechte bleiben unberührt."
+],
+"9. Legge e foro": [
+"9. Governing law and jurisdiction",
+"9. Ley y jurisdicción",
+"9. Droit applicable et juridiction",
+"9. Recht und Gerichtsstand"
+],
+"Si applica la legge italiana. Per i consumatori resta competente il foro del luogo di residenza o domicilio.": [
+"Italian law applies. For consumers, the courts of their place of residence or domicile remain competent.",
+"Se aplica la ley italiana. Para los consumidores sigue siendo competente el tribunal de su lugar de residencia o domicilio.",
+"Le droit italien s'applique. Pour les consommateurs, le tribunal du lieu de résidence ou de domicile reste compétent.",
+"Es gilt italienisches Recht. Für Verbraucher bleibt das Gericht ihres Wohnsitzes oder gewöhnlichen Aufenthalts zuständig."
+],
+"10. Modifiche": [
+"10. Changes",
+"10. Modificaciones",
+"10. Modifications",
+"10. Änderungen"
+],
+"Eventuali modifiche ai termini sono pubblicate in questa pagina con la nuova data. Per gli abbonamenti attivi, le modifiche sfavorevoli sono comunicate con almeno 30 giorni di anticipo.": [
+"Any changes to the terms are published on this page with the new date. For active subscriptions, unfavourable changes are notified at least 30 days in advance.",
+"Las posibles modificaciones de los términos se publican en esta página con la nueva fecha. Para las suscripciones activas, los cambios desfavorables se comunican con al menos 30 días de antelación.",
+"Toute modification des conditions est publiée sur cette page avec la nouvelle date. Pour les abonnements actifs, les modifications défavorables sont notifiées au moins 30 jours à l'avance.",
+"Änderungen der Bedingungen werden auf dieser Seite mit neuem Datum veröffentlicht. Bei aktiven Abonnements werden nachteilige Änderungen mindestens 30 Tage im Voraus mitgeteilt."
+],
+"Rimborsi, recesso e disdetta · ZDOS1.3": [
+"Refunds, withdrawal and cancellation · ZDOS1.3",
+"Reembolsos, desistimiento y cancelación · ZDOS1.3",
+"Remboursements, rétractation et résiliation · ZDOS1.3",
+"Erstattungen, Widerruf und Kündigung · ZDOS1.3"
+],
+"Rimborsi, recesso e disdetta": [
+"Refunds, withdrawal and cancellation",
+"Reembolsos, desistimiento y cancelación",
+"Remboursements, rétractation et résiliation",
+"Erstattungen, Widerruf und Kündigung"
+],
+"Abbonamenti (xCLOUD, gestione social mensile)": [
+"Subscriptions (xCLOUD, monthly social management)",
+"Suscripciones (xCLOUD, gestión social mensual)",
+"Abonnements (xCLOUD, gestion sociale mensuelle)",
+"Abonnements (xCLOUD, monatliche Social-Media-Betreuung)"
+],
+"<0>Disdetta.</0> Puoi disdire in qualsiasi momento; ha effetto dal rinnovo successivo e non si pagano periodi futuri. Scrivi al contatto del sito prima della data di rinnovo.": [
+"<0>Cancellation.</0> You can cancel at any time; it takes effect from the next renewal and no future periods are charged. Write to the site contact before the renewal date.",
+"<0>Cancelación.</0> Puedes cancelar en cualquier momento; tiene efecto desde la siguiente renovación y no se pagan periodos futuros. Escribe al contacto del sitio antes de la fecha de renovación.",
+"<0>Résiliation.</0> Vous pouvez résilier à tout moment ; elle prend effet au renouvellement suivant et aucune période future n'est due. Écrivez au contact du site avant la date de renouvellement.",
+"<0>Kündigung.</0> Du kannst jederzeit kündigen; sie wirkt ab der nächsten Verlängerung, künftige Zeiträume werden nicht berechnet. Schreibe vor dem Verlängerungsdatum an den Kontakt der Website."
+],
+"<0>Prova gratuita xCLOUD di 14 giorni.</0> Se disdici entro i 14 giorni non paghi nulla. Dopo la prova si addebita il primo mese.": [
+"<0>14-day free xCLOUD trial.</0> If you cancel within the 14 days, you pay nothing. After the trial, the first month is charged.",
+"<0>Prueba gratuita de xCLOUD de 14 días.</0> Si cancelas dentro de los 14 días no pagas nada. Tras la prueba se cobra el primer mes.",
+"<0>Essai gratuit xCLOUD de 14 jours.</0> Si vous résiliez dans les 14 jours, vous ne payez rien. Après l'essai, le premier mois est débité.",
+"<0>14 Tage xCLOUD kostenlos testen.</0> Wenn du innerhalb der 14 Tage kündigst, zahlst du nichts. Nach dem Test wird der erste Monat berechnet."
+],
+"<0>Mese già iniziato.</0> Non è previsto il rimborso della parte non usata, salvo errori nostri o malfunzionamenti non risolti.": [
+"<0>Month already started.</0> The unused part is not refunded, except in case of our errors or unresolved malfunctions.",
+"<0>Mes ya iniciado.</0> No se reembolsa la parte no usada, salvo errores nuestros o fallos no resueltos.",
+"<0>Mois déjà commencé.</0> La partie non utilisée n'est pas remboursée, sauf erreur de notre part ou dysfonctionnement non résolu.",
+"<0>Bereits begonnener Monat.</0> Der ungenutzte Teil wird nicht erstattet, außer bei unseren Fehlern oder ungelösten Störungen."
+],
+"Servizi una tantum (audit, pacchetto grafiche)": [
+"One-off services (audit, graphics pack)",
+"Servicios puntuales (auditoría, paquete de gráficos)",
+"Services ponctuels (audit, pack de visuels)",
+"Einmalige Leistungen (Audit, Grafikpaket)"
+],
+"Rimborso totale se il servizio non è iniziato.": [
+"Full refund if the service has not started.",
+"Reembolso total si el servicio no ha empezado.",
+"Remboursement intégral si le service n'a pas commencé.",
+"Volle Erstattung, wenn die Leistung noch nicht begonnen hat."
+],
+"Se è iniziato, rimborso proporzionale al lavoro non ancora svolto, escluse le parti già consegnate.": [
+"If it has started, a refund proportional to the work not yet done, excluding parts already delivered.",
+"Si ha empezado, reembolso proporcional al trabajo aún no realizado, excluidas las partes ya entregadas.",
+"S'il a commencé, remboursement proportionnel au travail non encore effectué, hors parties déjà livrées.",
+"Hat sie begonnen, anteilige Erstattung für noch nicht erbrachte Arbeit, ausgenommen bereits gelieferte Teile."
+],
+"Se la consegna è in ritardo rispetto ai tempi indicati e non concordi una nuova data, puoi chiedere il rimborso.": [
+"If delivery is late compared with the stated times and you do not agree to a new date, you can request a refund.",
+"Si la entrega se retrasa respecto a los plazos indicados y no aceptas una nueva fecha, puedes pedir el reembolso.",
+"Si la livraison est en retard par rapport aux délais indiqués et que vous n'acceptez pas une nouvelle date, vous pouvez demander le remboursement.",
+"Verzögert sich die Lieferung gegenüber den angegebenen Fristen und stimmst du keinem neuen Termin zu, kannst du eine Erstattung verlangen."
+],
+"Consumatori: diritto di recesso": [
+"Consumers: right of withdrawal",
+"Consumidores: derecho de desistimiento",
+"Consommateurs : droit de rétractation",
+"Verbraucher: Widerrufsrecht"
+],
+"Se acquisti come consumatore hai, in generale, 14 giorni per recedere da un contratto a distanza. Per i servizi che iniziano subito su tua richiesta, il rimborso è proporzionale a quanto già fornito. Per i contenuti digitali forniti subito, il recesso si perde solo se hai dato un consenso esplicito e preso atto di questa perdita. I servizi per le aziende (indicati «IVA esclusa») sono destinati a professionisti e imprese.": [
+"If you buy as a consumer you generally have 14 days to withdraw from a distance contract. For services that start immediately at your request, the refund is proportional to what has already been provided. For digital content supplied immediately, the right of withdrawal is lost only if you gave explicit consent and acknowledged this loss. Business services (marked “excluding VAT”) are intended for professionals and companies.",
+"Si compras como consumidor tienes, en general, 14 días para desistir de un contrato a distancia. Para los servicios que empiezan de inmediato a petición tuya, el reembolso es proporcional a lo ya prestado. Para los contenidos digitales suministrados de inmediato, el desistimiento solo se pierde si diste tu consentimiento expreso y reconociste esta pérdida. Los servicios para empresas (indicados «IVA no incluido») están destinados a profesionales y empresas.",
+"Si vous achetez en tant que consommateur, vous disposez en général de 14 jours pour vous rétracter d'un contrat à distance. Pour les services qui commencent immédiatement à votre demande, le remboursement est proportionnel à ce qui a déjà été fourni. Pour les contenus numériques fournis immédiatement, le droit de rétractation n'est perdu que si vous avez donné un consentement exprès et pris acte de cette perte. Les services aux entreprises (indiqués « hors TVA ») sont destinés aux professionnels et aux entreprises.",
+"Wenn du als Verbraucher kaufst, hast du in der Regel 14 Tage Zeit, einen Fernabsatzvertrag zu widerrufen. Bei Leistungen, die auf deinen Wunsch sofort beginnen, wird anteilig zum bereits Erbrachten erstattet. Bei sofort bereitgestellten digitalen Inhalten erlischt das Widerrufsrecht nur, wenn du ausdrücklich zugestimmt und diesen Verlust zur Kenntnis genommen hast. Dienste für Unternehmen (gekennzeichnet „zzgl. MwSt.“) richten sich an Gewerbetreibende und Unternehmen."
+],
+"Come chiedere un rimborso": [
+"How to request a refund",
+"Cómo pedir un reembolso",
+"Comment demander un remboursement",
+"So beantragst du eine Erstattung"
+],
+"Scrivi a <0>indirizzo email in arrivo</0> indicando l’ordine. Rispondiamo entro 3 giorni lavorativi e, se dovuto, il rimborso torna sul metodo di pagamento originale entro 14 giorni.": [
+"Write to <0>email address coming soon</0> stating the order. We reply within 3 working days and, if due, the refund goes back to the original payment method within 14 days.",
+"Escribe a <0>dirección de email próximamente</0> indicando el pedido. Respondemos en 3 días laborables y, si corresponde, el reembolso vuelve al método de pago original en 14 días.",
+"Écrivez à <0>adresse e-mail bientôt disponible</0> en indiquant la commande. Nous répondons sous 3 jours ouvrés et, si dû, le remboursement revient sur le moyen de paiement d'origine sous 14 jours.",
+"Schreibe an <0>E-Mail-Adresse folgt</0> und nenne die Bestellung. Wir antworten innerhalb von 3 Werktagen; falls geschuldet, geht die Erstattung binnen 14 Tagen auf die ursprüngliche Zahlungsmethode zurück."
+],
+"Verifica del metodo di pagamento (merito)": [
+"Payment method check (merit)",
+"Verificación del método de pago (mérito)",
+"Vérification du moyen de paiement (mérite)",
+"Prüfung der Zahlungsmethode (Merit)"
+],
+"Non comporta alcun addebito, quindi non c’è nulla da rimborsare.": [
+"It involves no charge, so there is nothing to refund.",
+"No conlleva ningún cargo, así que no hay nada que reembolsar.",
+"Elle n'entraîne aucun débit, il n'y a donc rien à rembourser.",
+"Sie ist mit keiner Belastung verbunden, daher gibt es nichts zu erstatten."
+],
+"Regole promo · ZLang by ZDOS": [
+"Promo rules · ZLang by ZDOS",
+"Reglas de la promo · ZLang by ZDOS",
+"Règles promo · ZLang by ZDOS",
+"Promo-Regeln · ZLang by ZDOS"
+],
+"Torna alla promo": [
+"Back to promo",
+"Volver a la promo",
+"Retour à la promo",
+"Zurück zur Promo"
+],
+"REGOLE": [
+"RULES",
+"REGLAS",
+"RÈGLES",
+"REGELN"
+],
+"Regole dello spazio promo": [
+"Promo slot rules",
+"Reglas del espacio promocional",
+"Règles de l'espace promo",
+"Regeln für den Promo-Platz"
+],
+"ZDOS1.3 (P.IVA 11040550961) offre sui propri siti uno spazio in evidenza della durata di 24 ore, contrassegnato «Sponsorizzato», a un prezzo fisso in SOL indicato nella pagina di prenotazione. Il pagamento oggi è solo in SOL; L$D è in arrivo e non è ancora accettato.": [
+"ZDOS1.3 (VAT IT11040550961) offers on its own sites a featured slot lasting 24 hours, labelled “Sponsored”, at a fixed price in SOL shown on the booking page. Payment is currently in SOL only; L$D is coming and is not yet accepted.",
+"ZDOS1.3 (NIF-IVA IT11040550961) ofrece en sus propios sitios un espacio destacado de 24 horas, marcado como «Patrocinado», a un precio fijo en SOL indicado en la página de reserva. Hoy el pago es solo en SOL; L$D llegará más adelante y aún no se acepta.",
+"ZDOS1.3 (TVA IT11040550961) propose sur ses propres sites un espace mis en avant pendant 24 heures, marqué « Sponsorisé », à un prix fixe en SOL indiqué sur la page de réservation. Le paiement se fait aujourd'hui uniquement en SOL ; L$D arrive et n'est pas encore accepté.",
+"ZDOS1.3 (USt-IdNr. IT11040550961) bietet auf den eigenen Websites einen hervorgehobenen Platz für 24 Stunden an, gekennzeichnet als „Gesponsert“, zu einem festen SOL-Preis, der auf der Buchungsseite steht. Bezahlt wird derzeit nur in SOL; L$D folgt und wird noch nicht akzeptiert."
+],
+"Che cosa viene mostrato": [
+"What is shown",
+"Qué se muestra",
+"Ce qui est affiché",
+"Was angezeigt wird"
+],
+"Una carta con nome, testo breve e, se lo indichi, un’immagine. Compare su <0>ZLang Launcher</0>, nella home di <1>x-zdos.it</1> e in calce a ZDESK. Il link apre la tua pagina https, passando da un conteggio dei clic sul nostro server. Non usiamo popup, interstitials, reindirizzamenti automatici della sessione, bot o visite inventate.": [
+"A card with name, short text and, if you provide one, an image. It appears on <0>ZLang Launcher</0>, on the <1>x-zdos.it</1> home page and at the bottom of ZDESK. The link opens your https page, passing through a click counter on our server. We do not use popups, interstitials, automatic session redirects, bots or fake visits.",
+"Una tarjeta con nombre, texto breve y, si la indicas, una imagen. Aparece en <0>ZLang Launcher</0>, en la portada de <1>x-zdos.it</1> y al pie de ZDESK. El enlace abre tu página https pasando por un contador de clics en nuestro servidor. No usamos popups, intersticiales, redirecciones automáticas de sesión, bots ni visitas inventadas.",
+"Une carte avec nom, texte court et, si vous l'indiquez, une image. Elle apparaît sur <0>ZLang Launcher</0>, sur l'accueil de <1>x-zdos.it</1> et en bas de ZDESK. Le lien ouvre votre page https en passant par un compteur de clics sur notre serveur. Nous n'utilisons ni popups, ni interstitiels, ni redirections automatiques de session, ni bots, ni visites inventées.",
+"Eine Karte mit Name, kurzem Text und, falls angegeben, einem Bild. Sie erscheint auf <0>ZLang Launcher</0>, auf der Startseite von <1>x-zdos.it</1> und unten in ZDESK. Der Link öffnet deine https-Seite über einen Klickzähler auf unserem Server. Wir verwenden keine Popups, Interstitials, automatischen Sitzungsweiterleitungen, Bots oder erfundenen Besuche."
+],
+"Conteggio dei clic": [
+"Click counting",
+"Recuento de clics",
+"Comptage des clics",
+"Klickzählung"
+],
+"Ogni clic viene registrato. Per ogni spazio, e per ogni giorno (fuso Europe/Rome), lo stesso visitatore conta una sola volta come clic unico. Il dato è pubblico sulla scheda dello spazio. Non è una garanzia di traffico: dipende da chi visita davvero le nostre pagine.": [
+"Every click is recorded. For each slot and each day (Europe/Rome time zone), the same visitor counts only once as a unique click. The figure is public on the slot's card. It is not a traffic guarantee: it depends on who actually visits our pages.",
+"Cada clic se registra. Para cada espacio y cada día (zona horaria Europe/Rome), el mismo visitante cuenta una sola vez como clic único. El dato es público en la ficha del espacio. No es una garantía de tráfico: depende de quién visite realmente nuestras páginas.",
+"Chaque clic est enregistré. Pour chaque espace et chaque jour (fuseau Europe/Rome), un même visiteur ne compte qu'une fois comme clic unique. Le chiffre est public sur la fiche de l'espace. Ce n'est pas une garantie de trafic : cela dépend de qui visite réellement nos pages.",
+"Jeder Klick wird erfasst. Pro Platz und pro Tag (Zeitzone Europe/Rome) zählt derselbe Besucher nur einmal als eindeutiger Klick. Der Wert ist auf der Karte des Platzes öffentlich. Er ist keine Traffic-Garantie: Er hängt davon ab, wer unsere Seiten tatsächlich besucht."
+],
+"Condizioni": [
+"Conditions",
+"Condiciones",
+"Conditions",
+"Bedingungen"
+],
+"Nessuna garanzia di risultati, visiti, conversioni o andamento del prezzo di un token.": [
+"No guarantee of results, visits, conversions or token price performance.",
+"Ninguna garantía de resultados, visitas, conversiones ni evolución del precio de un token.",
+"Aucune garantie de résultats, de visites, de conversions ni d'évolution du prix d'un token.",
+"Keine Garantie für Ergebnisse, Besuche, Conversions oder die Kursentwicklung eines Tokens."
+],
+"Nessun rimborso dopo che lo spazio è andato in onda. Se il pagamento non risulta confermato sulla chain, lo spazio non parte e non è dovuto nulla.": [
+"No refund once the slot has gone live. If the payment is not confirmed on-chain, the slot does not start and nothing is owed.",
+"Ningún reembolso una vez emitido el espacio. Si el pago no figura confirmado en la cadena, el espacio no empieza y no se debe nada.",
+"Aucun remboursement une fois l'espace diffusé. Si le paiement n'est pas confirmé on-chain, l'espace ne démarre pas et rien n'est dû.",
+"Keine Erstattung, nachdem der Platz live gegangen ist. Ist die Zahlung on-chain nicht bestätigt, startet der Platz nicht und es ist nichts geschuldet."
+],
+"ZDOS1.3 può rifiutare un annuncio, anche dopo il controllo automatico, se è ingannevole, illegale, 18+, di incontro a pagamento, o se il mint indicato non ha mint e freeze authority revocate.": [
+"ZDOS1.3 may refuse an ad, even after the automatic check, if it is misleading, illegal, 18+, for paid encounters, or if the stated mint does not have mint and freeze authority revoked.",
+"ZDOS1.3 puede rechazar un anuncio, incluso tras el control automático, si es engañoso, ilegal, +18, de encuentros de pago, o si el mint indicado no tiene revocadas la mint y freeze authority.",
+"ZDOS1.3 peut refuser une annonce, même après le contrôle automatique, si elle est trompeuse, illégale, 18+, de rencontres payantes, ou si le mint indiqué n'a pas ses mint et freeze authorities révoquées.",
+"ZDOS1.3 kann eine Anzeige auch nach der automatischen Prüfung ablehnen, wenn sie irreführend, rechtswidrig, ab 18, für bezahlte Treffen ist oder wenn beim angegebenen Mint Mint- und Freeze-Authority nicht widerrufen sind."
+],
+"Sono vietati i link a pump.fun, i contenuti per adulti, le promesse di rendimento e qualsiasi invito a rivelare chiavi o frasi di recupero.": [
+"Links to pump.fun, adult content, promises of returns and any request to reveal keys or recovery phrases are prohibited.",
+"Están prohibidos los enlaces a pump.fun, los contenidos para adultos, las promesas de rendimiento y cualquier invitación a revelar claves o frases de recuperación.",
+"Sont interdits les liens vers pump.fun, les contenus pour adultes, les promesses de rendement et toute invitation à révéler des clés ou phrases de récupération.",
+"Verboten sind Links zu pump.fun, Inhalte für Erwachsene, Renditeversprechen und jede Aufforderung, Schlüssel oder Wiederherstellungsphrasen preiszugeben."
+],
+"Al massimo tre spazi sono in onda insieme; gli altri restano in coda, già pagati, e partono quando si libera un posto. Le 24 ore decorrono dall’inizio della messa in onda.": [
+"At most three slots run at the same time; the others stay in the queue, already paid, and start when a place frees up. The 24 hours run from the start of the broadcast.",
+"Como máximo tres espacios se emiten a la vez; los demás quedan en cola, ya pagados, y empiezan cuando se libera un hueco. Las 24 horas cuentan desde el inicio de la emisión.",
+"Au maximum trois espaces sont diffusés en même temps ; les autres restent en file, déjà payés, et démarrent quand une place se libère. Les 24 heures courent à partir du début de la diffusion.",
+"Höchstens drei Plätze laufen gleichzeitig; die anderen bleiben bereits bezahlt in der Warteschlange und starten, sobald ein Platz frei wird. Die 24 Stunden laufen ab Beginn der Ausstrahlung."
+],
+"Contatti": [
+"Contacts",
+"Contacto",
+"Contacts",
+"Kontakt"
+],
+"Per segnalazioni o rifiuti: <0>zdos.system@proton.me</0>.": [
+"For reports or refusals: <0>zdos.system@proton.me</0>.",
+"Para avisos o rechazos: <0>zdos.system@proton.me</0>.",
+"Pour signalements ou refus : <0>zdos.system@proton.me</0>.",
+"Für Meldungen oder Ablehnungen: <0>zdos.system@proton.me</0>."
+],
+"Queste regole non sono un consiglio di investimento. Informazione tecnica del servizio promo di ZDOS1.3.": [
+"These rules are not investment advice. Technical information on the ZDOS1.3 promo service.",
+"Estas reglas no son un consejo de inversión. Información técnica del servicio promocional de ZDOS1.3.",
+"Ces règles ne sont pas un conseil en investissement. Information technique du service promo de ZDOS1.3.",
+"Diese Regeln sind keine Anlageberatung. Technische Information zum Promo-Dienst von ZDOS1.3."
+],
+"ZLang by ZDOS · ZDOS1.3 · P.IVA 11040550961 · <0>Promo</0>": [
+"ZLang by ZDOS · ZDOS1.3 · VAT IT11040550961 · <0>Promo</0>",
+"ZLang by ZDOS · ZDOS1.3 · NIF-IVA IT11040550961 · <0>Promo</0>",
+"ZLang by ZDOS · ZDOS1.3 · TVA IT11040550961 · <0>Promo</0>",
+"ZLang by ZDOS · ZDOS1.3 · USt-IdNr. IT11040550961 · <0>Promo</0>"
+],
+"indirizzo email in arrivo": [
+"email address coming soon",
+"dirección de email próximamente",
+"adresse e-mail bientôt disponible",
+"E-Mail-Adresse folgt"
+],
+"11. ZTag Pay": [
+"11. ZTag Pay",
+"11. ZTag Pay",
+"11. ZTag Pay",
+"11. ZTag Pay"
+],
+"ZTag Pay (<0>x-zdos.it/pay/tag</0>) è un’interfaccia non custodial: ZDOS1.3 non riceve, non detiene e non trasferisce fondi, non ha accesso alle chiavi, non offre saldi, conti in euro, carte o rendimenti e non applica commissioni. Ogni transazione è firmata dall’utente con il proprio wallet ed è definitiva: l’utente è responsabile delle proprie transazioni. È vietato l’uso per servizi sessuali, escort o attività illegali. Dettagli nei <1>termini e privacy di ZTag Pay</1>.": [
+"ZTag Pay (<0>x-zdos.it/pay/tag</0>) is a non-custodial interface: ZDOS1.3 does not receive, hold or transfer funds, has no access to keys, offers no balances, euro accounts, cards or yields and charges no fees. Every transaction is signed by the user with their own wallet and is final: users are responsible for their own transactions. Use for sexual services, escorts or illegal activities is prohibited. Details in the <1>ZTag Pay terms and privacy</1>.",
+"ZTag Pay (<0>x-zdos.it/pay/tag</0>) es una interfaz no custodial: ZDOS1.3 no recibe, no custodia ni transfiere fondos, no tiene acceso a las claves, no ofrece saldos, cuentas en euros, tarjetas ni rendimientos y no aplica comisiones. Cada transacción la firma el usuario con su propio wallet y es definitiva: el usuario es responsable de sus transacciones. Está prohibido el uso para servicios sexuales, escorts o actividades ilegales. Detalles en los <1>términos y privacidad de ZTag Pay</1>.",
+"ZTag Pay (<0>x-zdos.it/pay/tag</0>) est une interface non custodial : ZDOS1.3 ne reçoit, ne détient ni ne transfère de fonds, n'a pas accès aux clés, n'offre ni soldes, ni comptes en euros, ni cartes, ni rendements et n'applique aucuns frais. Chaque transaction est signée par l'utilisateur avec son propre wallet et est définitive : l'utilisateur est responsable de ses transactions. L'usage pour des services sexuels, d'escorte ou des activités illégales est interdit. Détails dans les <1>conditions et la politique de confidentialité de ZTag Pay</1>.",
+"ZTag Pay (<0>x-zdos.it/pay/tag</0>) ist eine nicht verwahrende Oberfläche: ZDOS1.3 empfängt, verwahrt oder überträgt keine Mittel, hat keinen Zugriff auf Schlüssel, bietet keine Guthaben, Euro-Konten, Karten oder Renditen und erhebt keine Gebühren. Jede Transaktion wird vom Nutzer mit seiner eigenen Wallet signiert und ist endgültig: Nutzer sind für ihre Transaktionen selbst verantwortlich. Die Nutzung für sexuelle Dienstleistungen, Escort oder illegale Aktivitäten ist verboten. Details in den <1>Bedingungen und Datenschutzhinweisen von ZTag Pay</1>."
+],
+"<0>ZTag Pay</0> (pagina <1>ZTag Pay</1>, facoltativo). Conserviamo il $tag scelto, l’indirizzo pubblico del wallet, il nome visibile, il messaggio firmato di collegamento e, se accedi con X, identificativo, username e foto; inoltre richieste e divisioni di pagamento (importo, nota, scadenza, codice di riferimento, stato) e le segnalazioni, con l’indirizzo IP solo come impronta cifrata. Non conserviamo chiavi, saldi o email; le note private dello storico restano nel tuo browser. Il $tag si cancella rilasciandolo; richieste e divisioni si conservano fino a 12 mesi dopo la scadenza. Base giuridica: esecuzione del servizio richiesto. Dettagli nei <2>termini e privacy di ZTag Pay</2>.": [
+"<0>ZTag Pay</0> (<1>ZTag Pay</1> page, optional). We store the chosen $tag, the wallet's public address, the display name, the signed linking message and, if you sign in with X, ID, username and photo; also payment requests and splits (amount, note, due date, reference code, status) and reports, with the IP address only as an encrypted fingerprint. We do not store keys, balances or emails; private history notes stay in your browser. The $tag is deleted by releasing it; requests and splits are kept for up to 12 months after expiry. Legal basis: performance of the requested service. Details in the <2>ZTag Pay terms and privacy</2>.",
+"<0>ZTag Pay</0> (página <1>ZTag Pay</1>, opcional). Conservamos el $tag elegido, la dirección pública del wallet, el nombre visible, el mensaje firmado de vinculación y, si accedes con X, identificador, nombre de usuario y foto; además, solicitudes y divisiones de pago (importe, nota, vencimiento, código de referencia, estado) y los reportes, con la dirección IP solo como huella cifrada. No conservamos claves, saldos ni emails; las notas privadas del historial se quedan en tu navegador. El $tag se elimina liberándolo; las solicitudes y divisiones se conservan hasta 12 meses después del vencimiento. Base jurídica: ejecución del servicio solicitado. Detalles en los <2>términos y privacidad de ZTag Pay</2>.",
+"<0>ZTag Pay</0> (page <1>ZTag Pay</1>, facultatif). Nous conservons le $tag choisi, l'adresse publique du wallet, le nom affiché, le message signé de liaison et, si vous vous connectez avec X, identifiant, nom d'utilisateur et photo ; ainsi que les demandes et partages de paiement (montant, note, échéance, code de référence, statut) et les signalements, avec l'adresse IP uniquement sous forme d'empreinte chiffrée. Nous ne conservons ni clés, ni soldes, ni e-mails ; les notes privées de l'historique restent dans votre navigateur. Le $tag est supprimé en le libérant ; demandes et partages sont conservés jusqu'à 12 mois après l'échéance. Base juridique : exécution du service demandé. Détails dans les <2>conditions et la politique de confidentialité de ZTag Pay</2>.",
+"<0>ZTag Pay</0> (Seite <1>ZTag Pay</1>, optional). Wir speichern den gewählten $tag, die öffentliche Wallet-Adresse, den Anzeigenamen, die signierte Verknüpfungsnachricht und, wenn du dich mit X anmeldest, ID, Benutzername und Foto; außerdem Zahlungsanfragen und -aufteilungen (Betrag, Notiz, Fälligkeit, Referenzcode, Status) sowie Meldungen, mit der IP-Adresse nur als verschlüsselter Fingerabdruck. Wir speichern keine Schlüssel, Guthaben oder E-Mails; private Verlaufsnotizen bleiben in deinem Browser. Der $tag wird durch Freigabe gelöscht; Anfragen und Aufteilungen werden bis zu 12 Monate nach Fälligkeit aufbewahrt. Rechtsgrundlage: Erbringung des angeforderten Dienstes. Details in den <2>Bedingungen und Datenschutzhinweisen von ZTag Pay</2>."
+]
+}

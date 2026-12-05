@@ -1,0 +1,717 @@
+{
+"ZNOTE · in sviluppo · ZLang by ZDOS": [
+"ZNOTE · in development · ZLang by ZDOS",
+"ZNOTE · en desarrollo · ZLang by ZDOS",
+"ZNOTE · en développement · ZLang by ZDOS",
+"ZNOTE · in Entwicklung · ZLang by ZDOS"
+],
+"Torna al launcher": [
+"Back to the launcher",
+"Volver al launcher",
+"Retour au launcher",
+"Zurück zum Launcher"
+],
+"IN SVILUPPO": [
+"IN DEVELOPMENT",
+"EN DESARROLLO",
+"EN DÉVELOPPEMENT",
+"IN ENTWICKLUNG"
+],
+"Logo ZNOTE: Z verde fluo su sfondo nero": [
+"ZNOTE logo: neon green Z on a black background",
+"Logo de ZNOTE: Z verde flúor sobre fondo negro",
+"Logo ZNOTE : Z vert fluo sur fond noir",
+"ZNOTE-Logo: neongrünes Z auf schwarzem Grund"
+],
+"ZNOTE, moneta minabile leggera <0>IN SVILUPPO</0>": [
+"ZNOTE, a lightweight mineable coin <0>IN DEVELOPMENT</0>",
+"ZNOTE, moneda minable ligera <0>EN DESARROLLO</0>",
+"ZNOTE, monnaie minable légère <0>EN DÉVELOPPEMENT</0>",
+"ZNOTE, leichte minebare Münze <0>IN ENTWICKLUNG</0>"
+],
+"Moneta in ZLang, ancorata a Dom-Coin (L$D), minabile su hardware vecchio o a bassa potenza come ESP32 e schede tipo NerdMiner. I saldi stanno in un registro ZDOS; un'impronta periodica viene fissata su Solana. Ledger piccolo, senza una chain da GB.": [
+"A coin in ZLang, anchored to Dom-Coin (L$D), mineable on old or low-power hardware such as ESP32 and NerdMiner-type boards. Balances live in a ZDOS ledger; a periodic fingerprint is fixed on Solana. A small ledger, no multi-GB chain.",
+"Moneda en ZLang, anclada a Dom-Coin (L$D), minable con hardware antiguo o de bajo consumo como ESP32 y placas tipo NerdMiner. Los saldos están en un registro ZDOS; una huella periódica se fija en Solana. Ledger pequeño, sin una cadena de GB.",
+"Monnaie en ZLang, ancrée à Dom-Coin (L$D), minable sur du matériel ancien ou peu puissant comme l'ESP32 et les cartes de type NerdMiner. Les soldes sont dans un registre ZDOS ; une empreinte périodique est fixée sur Solana. Petit registre, sans chaîne de plusieurs Go.",
+"Eine Münze in ZLang, verankert an Dom-Coin (L$D), minebar auf alter oder sparsamer Hardware wie ESP32 und NerdMiner-artigen Boards. Die Guthaben liegen in einem ZDOS-Register; ein periodischer Fingerabdruck wird auf Solana fixiert. Kleines Ledger, keine Chain mit vielen GB."
+],
+"Nessun conio ancora, nessun token in vendita": [
+"No mint yet, no token for sale",
+"Todavía sin emisión, ningún token a la venta",
+"Aucune frappe pour l'instant, aucun token en vente",
+"Noch keine Prägung, kein Token im Verkauf"
+],
+"Questa pagina descrive un progetto di studio. Non esiste ancora nessuna moneta ZNOTE, nessuna chain, nessuna liquidità e nessuna prevendita; i saldi del testnet sono di prova e senza valore. Nessun rendimento è promesso.": [
+"This page describes a research project. No ZNOTE coin, chain, liquidity or presale exists yet; testnet balances are test balances with no value. No returns are promised.",
+"Esta página describe un proyecto de estudio. Aún no existe ninguna moneda ZNOTE, ninguna cadena, ninguna liquidez ni preventa; los saldos de la testnet son de prueba y sin valor. No se promete ningún rendimiento.",
+"Cette page décrit un projet d'étude. Il n'existe encore aucune monnaie ZNOTE, aucune chaîne, aucune liquidité ni prévente ; les soldes du testnet sont des soldes de test sans valeur. Aucun rendement n'est promis.",
+"Diese Seite beschreibt ein Studienprojekt. Es gibt noch keine ZNOTE-Münze, keine Chain, keine Liquidität und keinen Vorverkauf; Testnet-Guthaben sind Testwerte ohne Wert. Es wird keine Rendite versprochen."
+],
+"Le scelte di questa fase": [
+"Choices made in this phase",
+"Las decisiones de esta fase",
+"Les choix de cette phase",
+"Entscheidungen dieser Phase"
+],
+"<0>Registro ZDOS</0>: i saldi stanno da noi, con difficoltà per classe di dispositivo e tetti contro le fattorie di bot. Non è una blockchain indipendente.": [
+"<0>ZDOS ledger</0>: balances are kept by us, with difficulty per device class and caps against bot farms. It is not an independent blockchain.",
+"<0>Registro ZDOS</0>: los saldos están en nuestro registro, con dificultad por clase de dispositivo y topes contra granjas de bots. No es una blockchain independiente.",
+"<0>Registre ZDOS</0> : les soldes sont chez nous, avec une difficulté par classe d'appareil et des plafonds contre les fermes de bots. Ce n'est pas une blockchain indépendante.",
+"<0>ZDOS-Register</0>: Die Guthaben liegen bei uns, mit Schwierigkeit je Geräteklasse und Obergrenzen gegen Bot-Farmen. Es ist keine unabhängige Blockchain."
+],
+"<0>Àncora su Solana</0>: ogni tanto doc firma da Phantom una transazione Memo con l'impronta dei saldi. Nessuna chiave di àncora sul server.": [
+"<0>Anchor on Solana</0>: from time to time doc signs, from Phantom, a Memo transaction with the balances fingerprint. No anchor key on the server.",
+"<0>Ancla en Solana</0>: de vez en cuando doc firma desde Phantom una transacción Memo con la huella de los saldos. Ninguna clave de anclaje en el servidor.",
+"<0>Ancre sur Solana</0> : de temps en temps, doc signe depuis Phantom une transaction Memo avec l'empreinte des soldes. Aucune clé d'ancrage sur le serveur.",
+"<0>Anker auf Solana</0>: Von Zeit zu Zeit signiert doc in Phantom eine Memo-Transaktion mit dem Fingerabdruck der Guthaben. Kein Anker-Schlüssel auf dem Server."
+],
+"<0>Indirizzi monouso, opzionali</0>: chi vuole può ricevere su un indirizzo usa-e-getta. I saldi restano visibili al registro. Niente firme ad anello in questa fase.": [
+"<0>Optional one-time addresses</0>: anyone who wants can receive on a disposable address. Balances remain visible to the ledger. No ring signatures in this phase.",
+"<0>Direcciones de un solo uso, opcionales</0>: quien quiera puede recibir en una dirección desechable. Los saldos siguen siendo visibles para el registro. Sin firmas de anillo en esta fase.",
+"<0>Adresses à usage unique, facultatives</0> : qui le souhaite peut recevoir sur une adresse jetable. Les soldes restent visibles pour le registre. Pas de signatures en anneau dans cette phase.",
+"<0>Optionale Einmaladressen</0>: Wer möchte, kann auf eine Wegwerfadresse empfangen. Die Guthaben bleiben für das Register sichtbar. Keine Ringsignaturen in dieser Phase."
+],
+"<0>Bridge verso Solana</0>: si blocca ZNOTE nel registro e si conia uno SPL wrapped (wZNOTE) 1:1. L'autorità di conio sta sul multisig di doc, che lo crea e lo firma lui. Nessuna chiave sul server.": [
+"<0>Bridge to Solana</0>: ZNOTE is locked in the ledger and a wrapped SPL (wZNOTE) is minted 1:1. The mint authority sits on doc's multisig, which he creates and signs himself. No keys on the server.",
+"<0>Puente hacia Solana</0>: se bloquea ZNOTE en el registro y se emite un SPL wrapped (wZNOTE) 1:1. La autoridad de emisión está en el multisig de doc, que él crea y firma. Ninguna clave en el servidor.",
+"<0>Bridge vers Solana</0> : on bloque des ZNOTE dans le registre et on frappe un SPL wrapped (wZNOTE) 1:1. L'autorité de frappe est sur le multisig de doc, qu'il crée et signe lui-même. Aucune clé sur le serveur.",
+"<0>Bridge zu Solana</0>: ZNOTE wird im Register gesperrt und 1:1 als Wrapped-SPL (wZNOTE) geprägt. Die Mint-Authority liegt auf doc's Multisig, das er selbst erstellt und signiert. Keine Schlüssel auf dem Server."
+],
+"<0>Scambio</0> con L$D, $DSN e VELVET in zswap, solo dopo test e un ok esplicito. Nessun prezzo promesso.": [
+"<0>Swaps</0> with L$D, $DSN and VELVET on zswap, only after testing and an explicit go-ahead. No promised price.",
+"<0>Intercambio</0> con L$D, $DSN y VELVET en zswap, solo tras pruebas y un visto bueno explícito. Ningún precio prometido.",
+"<0>Échange</0> avec L$D, $DSN et VELVET sur zswap, seulement après des tests et un accord explicite. Aucun prix promis.",
+"<0>Tausch</0> mit L$D, $DSN und VELVET in zswap, erst nach Tests und ausdrücklicher Freigabe. Kein versprochener Preis."
+],
+"Valori di partenza <0>BOZZA, MODIFICABILE DA DOC</0>": [
+"Starting values <0>DRAFT, CAN BE CHANGED BY DOC</0>",
+"Valores iniciales <0>BORRADOR, MODIFICABLE POR DOC</0>",
+"Valeurs de départ <0>BROUILLON, MODIFIABLE PAR DOC</0>",
+"Startwerte <0>ENTWURF, VON DOC ÄNDERBAR</0>"
+],
+"<0>Supply massima fissa</0>: 10.000.000 ZNOTE. Riserva ZDOS al massimo 5%, bloccata e dichiarata; importo e vesting ancora da decidere. Nessun premine nascosto.": [
+"<0>Fixed maximum supply</0>: 10,000,000 ZNOTE. ZDOS reserve at most 5%, locked and declared; amount and vesting still to be decided. No hidden premine.",
+"<0>Supply máxima fija</0>: 10.000.000 ZNOTE. Reserva ZDOS como máximo del 5 %, bloqueada y declarada; importe y vesting aún por decidir. Sin premine oculto.",
+"<0>Supply maximale fixe</0> : 10 000 000 ZNOTE. Réserve ZDOS de 5 % au maximum, bloquée et déclarée ; montant et vesting encore à décider. Aucun premine caché.",
+"<0>Feste Höchst-Supply</0>: 10.000.000 ZNOTE. ZDOS-Reserve höchstens 5 %, gesperrt und offengelegt; Betrag und Vesting noch offen. Kein versteckter Premine."
+],
+"<0>Premio</0>: 0,05 ZNOTE per share accettata, con halving ogni volta che si emette metà della supply minabile rimasta.": [
+"<0>Reward</0>: 0.05 ZNOTE per accepted share, halving every time half of the remaining mineable supply has been issued.",
+"<0>Recompensa</0>: 0,05 ZNOTE por share aceptada, con halving cada vez que se emite la mitad de la supply minable restante.",
+"<0>Récompense</0> : 0,05 ZNOTE par share acceptée, avec halving chaque fois que la moitié de la supply minable restante est émise.",
+"<0>Belohnung</0>: 0,05 ZNOTE pro akzeptiertem Share, mit Halving jedes Mal, wenn die Hälfte der verbleibenden minebaren Supply ausgegeben ist."
+],
+"<0>Anti-farm</0>: difficoltà per classe di dispositivo e tetto di 20 ZNOTE al giorno per wallet. Un tetto per wallet non ferma chi ne crea molti: in produzione serve il login con firma.": [
+"<0>Anti-farm</0>: difficulty per device class and a cap of 20 ZNOTE per day per wallet. A per-wallet cap does not stop someone creating many wallets: production needs sign-in with a signature.",
+"<0>Anti-granja</0>: dificultad por clase de dispositivo y tope de 20 ZNOTE al día por wallet. Un tope por wallet no frena a quien crea muchos: en producción hace falta el login con firma.",
+"<0>Anti-ferme</0> : difficulté par classe d'appareil et plafond de 20 ZNOTE par jour et par wallet. Un plafond par wallet n'arrête pas qui en crée beaucoup : en production, la connexion par signature est nécessaire.",
+"<0>Anti-Farm</0>: Schwierigkeit je Geräteklasse und Obergrenze von 20 ZNOTE pro Tag und Wallet. Eine Grenze pro Wallet stoppt niemanden, der viele anlegt: Im Betrieb braucht es die Anmeldung per Signatur."
+],
+"<0>Commissioni</0>: circa zero. <1>Àncora</1>: una volta al giorno, firmata da doc da Phantom.": [
+"<0>Fees</0>: about zero. <1>Anchor</1>: once a day, signed by doc from Phantom.",
+"<0>Comisiones</0>: casi cero. <1>Ancla</1>: una vez al día, firmada por doc desde Phantom.",
+"<0>Frais</0> : quasi nuls. <1>Ancre</1> : une fois par jour, signée par doc depuis Phantom.",
+"<0>Gebühren</0>: etwa null. <1>Anker</1>: einmal täglich, von doc in Phantom signiert."
+],
+"<0>L$D</0>: coppia di scambio e, se serve, anti-spam con login SIWS. Nessun rendimento, APY o resa promessi.": [
+"<0>L$D</0>: trading pair and, if needed, anti-spam with SIWS sign-in. No returns, APY or yield promised.",
+"<0>L$D</0>: par de intercambio y, si hace falta, anti-spam con login SIWS. Ningún rendimiento, APY ni rentabilidad prometidos.",
+"<0>L$D</0> : paire d'échange et, si besoin, anti-spam avec connexion SIWS. Aucun rendement, APY ou rémunération promis.",
+"<0>L$D</0>: Handelspaar und bei Bedarf Anti-Spam mit SIWS-Anmeldung. Keine Rendite, APY oder Erträge versprochen."
+],
+"Testnet pubblica attiva <0>TESTNET</0>": [
+"Public testnet live <0>TESTNET</0>",
+"Testnet pública activa <0>TESTNET</0>",
+"Testnet public actif <0>TESTNET</0>",
+"Öffentliches Testnet aktiv <0>TESTNET</0>"
+],
+"Saldi azzerabili, nessun valore. Il server verifica le share, non mina. Endpoint:": [
+"Balances can be reset, no value. The server verifies shares, it does not mine. Endpoint:",
+"Saldos reiniciables, sin valor. El servidor verifica las shares, no mina. Endpoint:",
+"Soldes réinitialisables, sans valeur. Le serveur vérifie les shares, il ne mine pas. Endpoint :",
+"Guthaben rücksetzbar, ohne Wert. Der Server prüft Shares, er mint nicht. Endpoint:"
+],
+"(https). Ci sono limiti per indirizzo IP. Nessun conio e nessun token in vendita.": [
+"(https). There are per-IP limits. No mint and no token for sale.",
+"(https). Hay límites por dirección IP. Sin emisión y sin tokens a la venta.",
+"(https). Il y a des limites par adresse IP. Aucune frappe et aucun token en vente.",
+"(https). Es gibt Limits pro IP-Adresse. Keine Prägung und kein Token im Verkauf."
+],
+"µEQ: l'algoritmo di mining di ZNOTE <0>EQUIHASH(48,3)</0>": [
+"µEQ: ZNOTE's mining algorithm <0>EQUIHASH(48,3)</0>",
+"µEQ: el algoritmo de minería de ZNOTE <0>EQUIHASH(48,3)</0>",
+"µEQ : l'algorithme de minage de ZNOTE <0>EQUIHASH(48,3)</0>",
+"µEQ: der Mining-Algorithmus von ZNOTE <0>EQUIHASH(48,3)</0>"
+],
+"Ogni share è una prova Equihash(48,3) su BLAKE2b del protocollo <0>uEQ</0> (licenza MIT). 1 share accettato = 1 µEQ, accreditato come 0,05 ZNOTE di prova. Il server assegna il lavoro (node_id, ora e tick sono del server), tu cerchi il nonce sul tuo hardware, il server verifica con 8 hash e accredita. Un job vale una volta sola e scade dopo 120 secondi misurati dal server. La difficoltà si adatta a ogni wallet, con circa 8 secondi per share, e resta il tetto di 20 ZNOTE al giorno.": [
+"Each share is an Equihash(48,3) proof over BLAKE2b from the <0>uEQ</0> protocol (MIT licence). 1 accepted share = 1 µEQ, credited as 0.05 test ZNOTE. The server assigns the work (node_id, time and tick come from the server), you search for the nonce on your own hardware, the server verifies with 8 hashes and credits it. A job is valid only once and expires after 120 seconds measured by the server. Difficulty adapts to each wallet, at about 8 seconds per share, and the cap of 20 ZNOTE per day still applies.",
+"Cada share es una prueba Equihash(48,3) sobre BLAKE2b del protocolo <0>uEQ</0> (licencia MIT). 1 share aceptada = 1 µEQ, abonada como 0,05 ZNOTE de prueba. El servidor asigna el trabajo (node_id, hora y tick son del servidor), tú buscas el nonce en tu hardware, el servidor verifica con 8 hashes y abona. Un job vale una sola vez y caduca a los 120 segundos medidos por el servidor. La dificultad se adapta a cada wallet, con unos 8 segundos por share, y se mantiene el tope de 20 ZNOTE al día.",
+"Chaque share est une preuve Equihash(48,3) sur BLAKE2b du protocole <0>uEQ</0> (licence MIT). 1 share acceptée = 1 µEQ, créditée comme 0,05 ZNOTE de test. Le serveur attribue le travail (node_id, heure et tick viennent du serveur), vous cherchez le nonce sur votre matériel, le serveur vérifie avec 8 hachages et crédite. Un job n'est valable qu'une fois et expire après 120 secondes mesurées par le serveur. La difficulté s'adapte à chaque wallet, à environ 8 secondes par share, et le plafond de 20 ZNOTE par jour demeure.",
+"Jeder Share ist ein Equihash(48,3)-Nachweis über BLAKE2b aus dem Protokoll <0>uEQ</0> (MIT-Lizenz). 1 akzeptierter Share = 1 µEQ, gutgeschrieben als 0,05 Test-ZNOTE. Der Server vergibt die Arbeit (node_id, Zeit und Tick kommen vom Server), du suchst die Nonce auf deiner Hardware, der Server prüft mit 8 Hashes und schreibt gut. Ein Job gilt nur einmal und läuft nach 120 vom Server gemessenen Sekunden ab. Die Schwierigkeit passt sich jeder Wallet an, mit etwa 8 Sekunden pro Share, und die Grenze von 20 ZNOTE pro Tag bleibt."
+],
+"1. Token miner (firma col wallet)": [
+"1. Miner token (sign with your wallet)",
+"1. Token del minero (firma con el wallet)",
+"1. Token du mineur (signature avec le wallet)",
+"1. Miner-Token (mit der Wallet signieren)"
+],
+"Il wallet si riconosce con una firma, non con una transazione: non muove fondi. Il token dura 24 ore e va solo sul tuo computer.": [
+"The wallet is recognised by a signature, not a transaction: no funds move. The token lasts 24 hours and goes only on your computer.",
+"El wallet se reconoce con una firma, no con una transacción: no mueve fondos. El token dura 24 horas y va solo en tu ordenador.",
+"Le wallet est reconnu par une signature, pas par une transaction : aucun fonds ne bouge. Le token dure 24 heures et ne va que sur votre ordinateur.",
+"Die Wallet wird per Signatur erkannt, nicht per Transaktion: Es werden keine Mittel bewegt. Das Token gilt 24 Stunden und gehört nur auf deinen Computer."
+],
+"Firma con Phantom e ottieni il token": [
+"Sign with Phantom and get the token",
+"Firma con Phantom y obtén el token",
+"Signez avec Phantom et obtenez le token",
+"Mit Phantom signieren und Token erhalten"
+],
+"2. Mina sul tuo hardware": [
+"2. Mine on your own hardware",
+"2. Mina con tu hardware",
+"2. Minez sur votre matériel",
+"2. Auf eigener Hardware minen"
+],
+"Serve Python 3.10 o più recente, senza altre dipendenze. Mai sul server ZDOS, mai nel browser o sul telefono dei visitatori.": [
+"Requires Python 3.10 or newer, with no other dependencies. Never on the ZDOS server, never in visitors' browsers or phones.",
+"Necesita Python 3.10 o posterior, sin otras dependencias. Nunca en el servidor ZDOS, nunca en el navegador ni en el teléfono de los visitantes.",
+"Nécessite Python 3.10 ou plus récent, sans autre dépendance. Jamais sur le serveur ZDOS, jamais dans le navigateur ou sur le téléphone des visiteurs.",
+"Benötigt Python 3.10 oder neuer, ohne weitere Abhängigkeiten. Nie auf dem ZDOS-Server, nie im Browser oder auf dem Telefon von Besuchern."
+],
+"Senza": [
+"Without",
+"Sin",
+"Sans",
+"Ohne"
+],
+"il miner non parte. Ogni share stampato è una riga JSON che puoi ricontrollare con": [
+"the miner does not start. Each printed share is a JSON line you can re-check with",
+"el minero no arranca. Cada share impresa es una línea JSON que puedes volver a comprobar con",
+"le mineur ne démarre pas. Chaque share affichée est une ligne JSON que vous pouvez revérifier avec",
+"startet der Miner nicht. Jeder ausgegebene Share ist eine JSON-Zeile, die du prüfen kannst mit"
+],
+"Saldo": [
+"Balance",
+"Saldo",
+"Solde",
+"Guthaben"
+],
+"Regole": [
+"Rules",
+"Reglas",
+"Règles",
+"Regeln"
+],
+"Equihash(48,3) usa poca memoria e dovrebbe entrare in un ESP32 (stima da verificare: meno di 200 KB di RAM). Il firmware non è ancora pubblicato. Il vecchio miner SHA-256 (<0>miner.mjs</0>, <1>/job</1> e <2>/submit</2>) resta solo per compatibilità e verrà spento. Sul dispositivo va solo il token, mai una chiave privata.": [
+"Equihash(48,3) uses little memory and should fit in an ESP32 (estimate to be verified: less than 200 KB of RAM). The firmware is not yet published. The old SHA-256 miner (<0>miner.mjs</0>, <1>/job</1> and <2>/submit</2>) remains only for compatibility and will be switched off. Only the token goes on the device, never a private key.",
+"Equihash(48,3) usa poca memoria y debería caber en un ESP32 (estimación por verificar: menos de 200 KB de RAM). El firmware aún no está publicado. El antiguo minero SHA-256 (<0>miner.mjs</0>, <1>/job</1> y <2>/submit</2>) se mantiene solo por compatibilidad y se apagará. En el dispositivo va solo el token, nunca una clave privada.",
+"Equihash(48,3) utilise peu de mémoire et devrait tenir dans un ESP32 (estimation à vérifier : moins de 200 Ko de RAM). Le firmware n'est pas encore publié. L'ancien mineur SHA-256 (<0>miner.mjs</0>, <1>/job</1> et <2>/submit</2>) reste uniquement pour compatibilité et sera arrêté. Sur l'appareil ne va que le token, jamais une clé privée.",
+"Equihash(48,3) braucht wenig Speicher und sollte auf einen ESP32 passen (zu prüfende Schätzung: unter 200 KB RAM). Die Firmware ist noch nicht veröffentlicht. Der alte SHA-256-Miner (<0>miner.mjs</0>, <1>/job</1> und <2>/submit</2>) bleibt nur zur Kompatibilität und wird abgeschaltet. Auf das Gerät kommt nur das Token, nie ein privater Schlüssel."
+],
+"Regole sul mining": [
+"Mining rules",
+"Reglas sobre la minería",
+"Règles de minage",
+"Regeln zum Mining"
+],
+"Si mina solo con hardware di proprietà di chi sceglie di farlo. Mai sui server di ZDOS, mai nel browser o sul telefono dei visitatori, mai nell'app.": [
+"Mining happens only on hardware owned by whoever chooses to mine. Never on ZDOS servers, never in visitors' browsers or phones, never in the app.",
+"Solo se mina con hardware propiedad de quien elige hacerlo. Nunca en los servidores de ZDOS, nunca en el navegador ni en el teléfono de los visitantes, nunca en la app.",
+"On ne mine qu'avec du matériel appartenant à qui choisit de le faire. Jamais sur les serveurs de ZDOS, jamais dans le navigateur ou sur le téléphone des visiteurs, jamais dans l'app.",
+"Gemint wird nur auf Hardware, die der Person gehört, die sich dafür entscheidet. Nie auf ZDOS-Servern, nie im Browser oder auf dem Telefon von Besuchern, nie in der App."
+],
+"Roadmap": [
+"Roadmap",
+"Hoja de ruta",
+"Feuille de route",
+"Roadmap"
+],
+"<0>Fase 0, chiusa</0>: specifica, logo, nome ZNOTE e scelte di doc. Nessun conio.": [
+"<0>Phase 0, closed</0>: specification, logo, the ZNOTE name and doc's choices. No mint.",
+"<0>Fase 0, cerrada</0>: especificación, logo, nombre ZNOTE y decisiones de doc. Sin emisión.",
+"<0>Phase 0, close</0> : spécification, logo, nom ZNOTE et choix de doc. Aucune frappe.",
+"<0>Phase 0, abgeschlossen</0>: Spezifikation, Logo, Name ZNOTE und doc's Entscheidungen. Keine Prägung."
+],
+"<0>Fase 1, testnet pubblica attiva</0>: registro di prova con endpoint https e limiti. Saldi azzerabili, nessun valore. Restano da fare gli indirizzi monouso.": [
+"<0>Phase 1, public testnet live</0>: test ledger with https endpoint and limits. Resettable balances, no value. One-time addresses still to do.",
+"<0>Fase 1, testnet pública activa</0>: registro de prueba con endpoint https y límites. Saldos reiniciables, sin valor. Faltan las direcciones de un solo uso.",
+"<0>Phase 1, testnet public actif</0> : registre de test avec endpoint https et limites. Soldes réinitialisables, sans valeur. Restent à faire les adresses à usage unique.",
+"<0>Phase 1, öffentliches Testnet aktiv</0>: Testregister mit https-Endpoint und Limits. Rücksetzbare Guthaben, ohne Wert. Einmaladressen stehen noch aus."
+],
+"<0>Fase 2, in corso</0>: µEQ come algoritmo di mining e login con firma attivi; poi àncora Memo su devnet firmata da doc da Phantom, firmware ESP32 di prova, test senza premi reali.": [
+"<0>Phase 2, in progress</0>: µEQ as mining algorithm and signature sign-in are live; next, a Memo anchor on devnet signed by doc from Phantom, test ESP32 firmware, tests with no real rewards.",
+"<0>Fase 2, en curso</0>: µEQ como algoritmo de minería y login con firma activos; después ancla Memo en devnet firmada por doc desde Phantom, firmware ESP32 de prueba, pruebas sin premios reales.",
+"<0>Phase 2, en cours</0> : µEQ comme algorithme de minage et connexion par signature actifs ; ensuite ancre Memo sur devnet signée par doc depuis Phantom, firmware ESP32 de test, tests sans récompenses réelles.",
+"<0>Phase 2, läuft</0>: µEQ als Mining-Algorithmus und Anmeldung per Signatur aktiv; danach Memo-Anker im Devnet, von doc in Phantom signiert, Test-Firmware für ESP32, Tests ohne echte Belohnungen."
+],
+"<0>Fase 3</0>: token wrapped su devnet e bridge con tetti bassi; ogni conio lo firma doc sul suo multisig.": [
+"<0>Phase 3</0>: wrapped token on devnet and a bridge with low caps; doc signs every mint on his multisig.",
+"<0>Fase 3</0>: token wrapped en devnet y puente con topes bajos; cada emisión la firma doc en su multisig.",
+"<0>Phase 3</0> : token wrapped sur devnet et bridge avec plafonds bas ; doc signe chaque frappe sur son multisig.",
+"<0>Phase 3</0>: Wrapped-Token im Devnet und Bridge mit niedrigen Obergrenzen; jede Prägung signiert doc auf seinem Multisig."
+],
+"<0>Fase 4</0>: eventuale mainnet e scambio in zswap, solo con ok esplicito, parere legale e ricerca marchio.": [
+"<0>Phase 4</0>: possible mainnet and swaps on zswap, only with explicit go-ahead, legal opinion and trademark search.",
+"<0>Fase 4</0>: posible mainnet e intercambio en zswap, solo con visto bueno explícito, dictamen legal y búsqueda de marca.",
+"<0>Phase 4</0> : éventuel mainnet et échange sur zswap, seulement avec accord explicite, avis juridique et recherche de marque.",
+"<0>Phase 4</0>: eventuell Mainnet und Tausch in zswap, nur mit ausdrücklicher Freigabe, Rechtsgutachten und Markenrecherche."
+],
+"Le date non ci sono. Doc deve ancora confermare i valori di bozza e firmare di persona àncore, multisig e mint.": [
+"There are no dates. Doc still has to confirm the draft values and personally sign anchors, multisig and mint.",
+"No hay fechas. Doc aún debe confirmar los valores del borrador y firmar personalmente anclas, multisig y mint.",
+"Il n'y a pas de dates. Doc doit encore confirmer les valeurs du brouillon et signer en personne ancres, multisig et mint.",
+"Es gibt keine Termine. Doc muss die Entwurfswerte noch bestätigen und Anker, Multisig und Mint persönlich signieren."
+],
+"Informazione tecnica di ZDOS1.3, non un consiglio di investimento. Link: <0>ZLang Launcher</0> · <1>Piano del progetto</1>.": [
+"Technical information from ZDOS1.3, not investment advice. Links: <0>ZLang Launcher</0> · <1>Project plan</1>.",
+"Información técnica de ZDOS1.3, no es un consejo de inversión. Enlaces: <0>ZLang Launcher</0> · <1>Plan del proyecto</1>.",
+"Information technique de ZDOS1.3, pas un conseil en investissement. Liens : <0>ZLang Launcher</0> · <1>Plan du projet</1>.",
+"Technische Information von ZDOS1.3, keine Anlageberatung. Links: <0>ZLang Launcher</0> · <1>Projektplan</1>."
+],
+"ZLang by ZDOS · ZDOS1.3 · P.IVA 11040550961 · Progetto in sviluppo: nessun token in vendita. ·": [
+"ZLang by ZDOS · ZDOS1.3 · VAT IT11040550961 · Project in development: no token for sale. ·",
+"ZLang by ZDOS · ZDOS1.3 · NIF-IVA IT11040550961 · Proyecto en desarrollo: ningún token a la venta. ·",
+"ZLang by ZDOS · ZDOS1.3 · TVA IT11040550961 · Projet en développement : aucun token en vente. ·",
+"ZLang by ZDOS · ZDOS1.3 · USt-IdNr. IT11040550961 · Projekt in Entwicklung: kein Token im Verkauf. ·"
+],
+"Pannello admin": [
+"Admin panel",
+"Panel de administración",
+"Panneau d'administration",
+"Admin-Bereich"
+],
+"Wallet privato ZNOTE · TESTNET · ZDOS1.3": [
+"Private ZNOTE wallet · TESTNET · ZDOS1.3",
+"Wallet privado ZNOTE · TESTNET · ZDOS1.3",
+"Wallet privé ZNOTE · TESTNET · ZDOS1.3",
+"Privates ZNOTE-Wallet · TESTNET · ZDOS1.3"
+],
+"Logo ZNOTE": [
+"ZNOTE logo",
+"Logo de ZNOTE",
+"Logo ZNOTE",
+"ZNOTE-Logo"
+],
+"Wallet privato ZNOTE <0>ZPulse</0>": [
+"Private ZNOTE wallet <0>ZPulse</0>",
+"Wallet privado ZNOTE <0>ZPulse</0>",
+"Wallet privé ZNOTE <0>ZPulse</0>",
+"Privates ZNOTE-Wallet <0>ZPulse</0>"
+],
+"Solo per wallet autorizzati, dopo la firma con Phantom. Le chiavi restano in Phantom, mai sul server.": [
+"Only for authorised wallets, after signing with Phantom. Keys stay in Phantom, never on the server.",
+"Solo para wallets autorizados, tras firmar con Phantom. Las claves se quedan en Phantom, nunca en el servidor.",
+"Réservé aux wallets autorisés, après signature avec Phantom. Les clés restent dans Phantom, jamais sur le serveur.",
+"Nur für autorisierte Wallets, nach Signatur mit Phantom. Die Schlüssel bleiben in Phantom, nie auf dem Server."
+],
+"TESTNET, saldi di prova senza valore": [
+"TESTNET, test balances with no value",
+"TESTNET, saldos de prueba sin valor",
+"TESTNET, soldes de test sans valeur",
+"TESTNET, Testguthaben ohne Wert"
+],
+"Questo è un registro di prova. I saldi si possono azzerare. Non c'è un prezzo, non si trasferisce nulla e non si mina dal browser.": [
+"This is a test ledger. Balances can be reset. There is no price, nothing is transferred and no mining happens in the browser.",
+"Este es un registro de prueba. Los saldos se pueden reiniciar. No hay precio, no se transfiere nada y no se mina desde el navegador.",
+"Ceci est un registre de test. Les soldes peuvent être réinitialisés. Il n'y a pas de prix, rien n'est transféré et on ne mine pas depuis le navigateur.",
+"Dies ist ein Testregister. Guthaben können zurückgesetzt werden. Es gibt keinen Preis, nichts wird übertragen, und im Browser wird nicht gemint."
+],
+"Entra con Phantom": [
+"Sign in with Phantom",
+"Entrar con Phantom",
+"Entrer avec Phantom",
+"Mit Phantom anmelden"
+],
+"La firma riconosce il wallet: non muove fondi. Se il tuo indirizzo non è in elenco, il server risponde 403.": [
+"The signature identifies the wallet: no funds move. If your address is not on the list, the server responds 403.",
+"La firma reconoce el wallet: no mueve fondos. Si tu dirección no está en la lista, el servidor responde 403.",
+"La signature identifie le wallet : aucun fonds ne bouge. Si votre adresse n'est pas dans la liste, le serveur répond 403.",
+"Die Signatur erkennt die Wallet: Es werden keine Mittel bewegt. Steht deine Adresse nicht auf der Liste, antwortet der Server mit 403."
+],
+"Firma e entra": [
+"Sign and enter",
+"Firmar y entrar",
+"Signer et entrer",
+"Signieren und eintreten"
+],
+"Saldo testnet": [
+"Testnet balance",
+"Saldo testnet",
+"Solde testnet",
+"Testnet-Guthaben"
+],
+"Saldo ZNOTE (testnet)": [
+"ZNOTE balance (testnet)",
+"Saldo ZNOTE (testnet)",
+"Solde ZNOTE (testnet)",
+"ZNOTE-Guthaben (Testnet)"
+],
+"Guadagnato oggi": [
+"Earned today",
+"Ganado hoy",
+"Gagné aujourd'hui",
+"Heute verdient"
+],
+"Tetto giornaliero": [
+"Daily cap",
+"Tope diario",
+"Plafond journalier",
+"Tageslimit"
+],
+"Share oggi / totali": [
+"Shares today / total",
+"Shares hoy / totales",
+"Shares aujourd'hui / total",
+"Shares heute / gesamt"
+],
+"I tuoi nodi": [
+"Your nodes",
+"Tus nodos",
+"Vos nœuds",
+"Deine Knoten"
+],
+"Etichette viste nelle share accettate (campo opzionale <0>node</0> in invio). Senza etichetta restano raggruppate insieme.": [
+"Labels seen in accepted shares (optional <0>node</0> field on submission). Without a label they are grouped together.",
+"Etiquetas vistas en las shares aceptadas (campo opcional <0>node</0> al enviar). Sin etiqueta quedan agrupadas.",
+"Étiquettes vues dans les shares acceptées (champ facultatif <0>node</0> à l'envoi). Sans étiquette, elles restent regroupées.",
+"In akzeptierten Shares gesehene Labels (optionales Feld <0>node</0> beim Senden). Ohne Label werden sie zusammengefasst."
+],
+"Ultime 50 share accettate": [
+"Last 50 accepted shares",
+"Últimas 50 shares aceptadas",
+"50 dernières shares acceptées",
+"Letzte 50 akzeptierte Shares"
+],
+"Ora (UTC)": [
+"Time (UTC)",
+"Hora (UTC)",
+"Heure (UTC)",
+"Zeit (UTC)"
+],
+"Nodo": [
+"Node",
+"Nodo",
+"Nœud",
+"Knoten"
+],
+"Premio": [
+"Reward",
+"Recompensa",
+"Récompense",
+"Belohnung"
+],
+"Token per ueq.client": [
+"Token for ueq.client",
+"Token para ueq.client",
+"Token pour ueq.client",
+"Token für ueq.client"
+],
+"Serve sui tuoi computer o nodi, nel file <0>~/.znote-token</0>. Lo mostriamo una sola volta; sul server resta solo un hash. Generarne uno nuovo disattiva i precedenti.": [
+"It goes on your computers or nodes, in the file <0>~/.znote-token</0>. We show it only once; only a hash stays on the server. Generating a new one disables the previous ones.",
+"Va en tus ordenadores o nodos, en el archivo <0>~/.znote-token</0>. Lo mostramos una sola vez; en el servidor queda solo un hash. Generar uno nuevo desactiva los anteriores.",
+"Il sert sur vos ordinateurs ou nœuds, dans le fichier <0>~/.znote-token</0>. Nous ne l'affichons qu'une fois ; seul un hash reste sur le serveur. En générer un nouveau désactive les précédents.",
+"Es gehört auf deine Computer oder Knoten, in die Datei <0>~/.znote-token</0>. Wir zeigen es nur einmal; auf dem Server bleibt nur ein Hash. Ein neues zu erzeugen, deaktiviert die vorherigen."
+],
+"Genera o ruota il token": [
+"Generate or rotate the token",
+"Generar o rotar el token",
+"Générer ou renouveler le token",
+"Token erzeugen oder rotieren"
+],
+"Copia il token": [
+"Copy the token",
+"Copiar el token",
+"Copier le token",
+"Token kopieren"
+],
+"Esci": [
+"Sign out",
+"Salir",
+"Se déconnecter",
+"Abmelden"
+],
+"Informazione tecnica di ZDOS1.3, non un consiglio di investimento. Pagina privata, non indicizzata.": [
+"Technical information from ZDOS1.3, not investment advice. Private page, not indexed.",
+"Información técnica de ZDOS1.3, no es un consejo de inversión. Página privada, no indexada.",
+"Information technique de ZDOS1.3, pas un conseil en investissement. Page privée, non indexée.",
+"Technische Information von ZDOS1.3, keine Anlageberatung. Private Seite, nicht indexiert."
+],
+"ZLang by ZDOS · ZDOS1.3 · P.IVA 11040550961 · TESTNET, saldi di prova senza valore.": [
+"ZLang by ZDOS · ZDOS1.3 · VAT IT11040550961 · TESTNET, test balances with no value.",
+"ZLang by ZDOS · ZDOS1.3 · NIF-IVA IT11040550961 · TESTNET, saldos de prueba sin valor.",
+"ZLang by ZDOS · ZDOS1.3 · TVA IT11040550961 · TESTNET, soldes de test sans valeur.",
+"ZLang by ZDOS · ZDOS1.3 · USt-IdNr. IT11040550961 · TESTNET, Testguthaben ohne Wert."
+],
+"Nessuna share ancora, quindi nessun nodo in elenco.": [
+"No shares yet, so no nodes listed.",
+"Todavía no hay shares, así que no hay nodos en la lista.",
+"Aucune share pour l'instant, donc aucun nœud listé.",
+"Noch keine Shares, daher keine Knoten gelistet."
+],
+"Etichetta": [
+"Label",
+"Etiqueta",
+"Étiquette",
+"Label"
+],
+"Ultima": [
+"Last",
+"Última",
+"Dernière",
+"Letzte"
+],
+"Nessuna share accettata per questo wallet.": [
+"No accepted shares for this wallet.",
+"Ninguna share aceptada para este wallet.",
+"Aucune share acceptée pour ce wallet.",
+"Keine akzeptierten Shares für dieses Wallet."
+],
+"Non autorizzato.": [
+"Not authorised.",
+"No autorizado.",
+"Non autorisé.",
+"Nicht autorisiert."
+],
+"Impossibile creare il token.": [
+"Unable to create the token.",
+"No se puede crear el token.",
+"Impossible de créer le token.",
+"Token konnte nicht erstellt werden."
+],
+"Token nuovo, mostrato una sola volta. Copialo ora e tienilo solo sul tuo computer.": [
+"New token, shown only once. Copy it now and keep it only on your computer.",
+"Token nuevo, mostrado una sola vez. Cópialo ahora y guárdalo solo en tu ordenador.",
+"Nouveau token, affiché une seule fois. Copiez-le maintenant et gardez-le uniquement sur votre ordinateur.",
+"Neues Token, nur einmal angezeigt. Kopiere es jetzt und bewahre es nur auf deinem Computer auf."
+],
+"Token copiato negli appunti.": [
+"Token copied to the clipboard.",
+"Token copiado al portapapeles.",
+"Token copié dans le presse-papiers.",
+"Token in die Zwischenablage kopiert."
+],
+"Copia non riuscita: seleziona il token qui sotto.": [
+"Copy failed: select the token below.",
+"No se pudo copiar: selecciona el token de abajo.",
+"Échec de la copie : sélectionnez le token ci-dessous.",
+"Kopieren fehlgeschlagen: Markiere das Token unten."
+],
+"Accedi con X · ZDOS": [
+"Sign in with X · ZDOS",
+"Iniciar sesión con X · ZDOS",
+"Se connecter avec X · ZDOS",
+"Mit X anmelden · ZDOS"
+],
+"Pagina": [
+"Page",
+"Página",
+"Page",
+"Seite"
+],
+"Usa il tuo account X per entrare nei siti ZDOS. È un accesso in sola lettura: non pubblichiamo nulla a tuo nome, non leggiamo i tuoi messaggi e non vediamo la tua password.": [
+"Use your X account to sign in to ZDOS sites. It is read-only access: we post nothing on your behalf, do not read your messages and never see your password.",
+"Usa tu cuenta de X para entrar en los sitios ZDOS. Es un acceso de solo lectura: no publicamos nada en tu nombre, no leemos tus mensajes y no vemos tu contraseña.",
+"Utilisez votre compte X pour entrer sur les sites ZDOS. C'est un accès en lecture seule : nous ne publions rien en votre nom, ne lisons pas vos messages et ne voyons pas votre mot de passe.",
+"Nutze dein X-Konto, um dich bei den ZDOS-Websites anzumelden. Der Zugriff ist nur lesend: Wir veröffentlichen nichts in deinem Namen, lesen keine Nachrichten und sehen dein Passwort nicht."
+],
+"Il tuo account X": [
+"Your X account",
+"Tu cuenta de X",
+"Votre compte X",
+"Dein X-Konto"
+],
+"Controllo la sessione…": [
+"Checking the session…",
+"Comprobando la sesión…",
+"Vérification de la session…",
+"Sitzung wird geprüft…"
+],
+"Collega un wallet (facoltativo)": [
+"Link a wallet (optional)",
+"Vincular un wallet (opcional)",
+"Lier un wallet (facultatif)",
+"Wallet verknüpfen (optional)"
+],
+"Il collegamento richiede due prove: la firma del wallet e l’accesso con X. Senza entrambe non colleghiamo nulla. La firma non è una transazione e non muove fondi.": [
+"Linking requires two proofs: the wallet signature and the X sign-in. Without both we link nothing. The signature is not a transaction and does not move funds.",
+"La vinculación requiere dos pruebas: la firma del wallet y el acceso con X. Sin ambas no vinculamos nada. La firma no es una transacción y no mueve fondos.",
+"La liaison exige deux preuves : la signature du wallet et la connexion avec X. Sans les deux, nous ne lions rien. La signature n'est pas une transaction et ne déplace aucun fonds.",
+"Die Verknüpfung erfordert zwei Nachweise: die Wallet-Signatur und die Anmeldung mit X. Ohne beide verknüpfen wir nichts. Die Signatur ist keine Transaktion und bewegt keine Mittel."
+],
+"Firma con il wallet": [
+"Sign with your wallet",
+"Firmar con el wallet",
+"Signer avec le wallet",
+"Mit Wallet signieren"
+],
+"Che cosa leggiamo": [
+"What we read",
+"Qué leemos",
+"Ce que nous lisons",
+"Was wir lesen"
+],
+"Permessi richiesti a X: <0>users.read</0> e <1>tweet.read</1>. Nessun permesso di scrittura, nessun accesso ai messaggi diretti.": [
+"Permissions requested from X: <0>users.read</0> and <1>tweet.read</1>. No write permission, no access to direct messages.",
+"Permisos solicitados a X: <0>users.read</0> y <1>tweet.read</1>. Ningún permiso de escritura, ningún acceso a los mensajes directos.",
+"Autorisations demandées à X : <0>users.read</0> et <1>tweet.read</1>. Aucune autorisation d'écriture, aucun accès aux messages directs.",
+"Bei X angefragte Berechtigungen: <0>users.read</0> und <1>tweet.read</1>. Keine Schreibberechtigung, kein Zugriff auf Direktnachrichten."
+],
+"Con il permesso leggiamo una sola volta id, username, nome e foto profilo, poi il token viene revocato e scartato. Nessun token resta sui nostri server.": [
+"With permission we read your ID, username, name and profile picture once, then the token is revoked and discarded. No token remains on our servers.",
+"Con el permiso leemos una sola vez id, nombre de usuario, nombre y foto de perfil; después el token se revoca y se descarta. Ningún token queda en nuestros servidores.",
+"Avec l'autorisation, nous lisons une seule fois l'identifiant, le nom d'utilisateur, le nom et la photo de profil, puis le jeton est révoqué et supprimé. Aucun jeton ne reste sur nos serveurs.",
+"Mit der Berechtigung lesen wir einmalig ID, Benutzername, Name und Profilbild, dann wird das Token widerrufen und verworfen. Kein Token bleibt auf unseren Servern."
+],
+"Conserviamo id, username, nome, foto, data di accesso e, solo se lo chiedi, l’indirizzo del wallet collegato. Dettagli nella <0>privacy</0>.": [
+"We store ID, username, name, picture, sign-in date and, only if you ask, the linked wallet address. Details in the <0>privacy notice</0>.",
+"Guardamos id, nombre de usuario, nombre, foto, fecha de acceso y, solo si lo pides, la dirección del wallet vinculado. Detalles en la <0>privacidad</0>.",
+"Nous conservons identifiant, nom d'utilisateur, nom, photo, date de connexion et, seulement si vous le demandez, l'adresse du wallet lié. Détails dans la <0>politique de confidentialité</0>.",
+"Wir speichern ID, Benutzername, Name, Bild, Anmeldedatum und, nur auf Wunsch, die verknüpfte Wallet-Adresse. Details in der <0>Datenschutzerklärung</0>."
+],
+"Puoi uscire e scollegare il wallet da questa pagina, e revocare l’app dalle impostazioni di X.": [
+"You can sign out and unlink the wallet from this page, and revoke the app in your X settings.",
+"Puedes salir y desvincular el wallet desde esta página, y revocar la app desde los ajustes de X.",
+"Vous pouvez vous déconnecter et délier le wallet depuis cette page, et révoquer l'app dans les paramètres de X.",
+"Du kannst dich auf dieser Seite abmelden und die Wallet trennen sowie die App in den X-Einstellungen widerrufen."
+],
+"© 2026 ZDOS1.3 · P.IVA 11040550961. «X» è un marchio di X Corp.; ZDOS1.3 non è affiliata a X Corp.": [
+"© 2026 ZDOS1.3 · VAT IT11040550961. “X” is a trademark of X Corp.; ZDOS1.3 is not affiliated with X Corp.",
+"© 2026 ZDOS1.3 · NIF-IVA IT11040550961. «X» es una marca de X Corp.; ZDOS1.3 no está afiliada a X Corp.",
+"© 2026 ZDOS1.3 · TVA IT11040550961. « X » est une marque de X Corp. ; ZDOS1.3 n'est pas affiliée à X Corp.",
+"© 2026 ZDOS1.3 · USt-IdNr. IT11040550961. „X“ ist eine Marke von X Corp.; ZDOS1.3 ist nicht mit X Corp. verbunden."
+],
+"Non hai ancora fatto l’accesso con X.": [
+"You haven't signed in with X yet.",
+"Todavía no has iniciado sesión con X.",
+"Vous ne vous êtes pas encore connecté avec X.",
+"Du hast dich noch nicht mit X angemeldet."
+],
+"La richiesta di accesso è scaduta o non è valida. Riprova dall’inizio.": [
+"The sign-in request has expired or is invalid. Start again.",
+"La solicitud de acceso ha caducado o no es válida. Vuelve a empezar.",
+"La demande de connexion a expiré ou n'est pas valide. Recommencez depuis le début.",
+"Die Anmeldeanfrage ist abgelaufen oder ungültig. Bitte von vorn beginnen."
+],
+"Hai annullato l’accesso su X. Nessun dato è stato salvato.": [
+"You cancelled the sign-in on X. No data was saved.",
+"Has cancelado el acceso en X. No se ha guardado ningún dato.",
+"Vous avez annulé la connexion sur X. Aucune donnée n'a été enregistrée.",
+"Du hast die Anmeldung bei X abgebrochen. Es wurden keine Daten gespeichert."
+],
+"X ha restituito un errore. Riprova tra poco; se persiste, controlla le impostazioni dell’app su X.": [
+"X returned an error. Try again shortly; if it persists, check the app settings on X.",
+"X ha devuelto un error. Inténtalo en un momento; si persiste, revisa los ajustes de la app en X.",
+"X a renvoyé une erreur. Réessayez bientôt ; si cela persiste, vérifiez les paramètres de l'app sur X.",
+"X hat einen Fehler gemeldet. Versuche es gleich erneut; bleibt er bestehen, prüfe die App-Einstellungen bei X."
+],
+"Risposta di X incompleta. Riprova.": [
+"Incomplete response from X. Please try again.",
+"Respuesta de X incompleta. Inténtalo de nuevo.",
+"Réponse de X incomplète. Réessayez.",
+"Unvollständige Antwort von X. Bitte erneut versuchen."
+],
+"Non siamo riusciti a completare l’accesso con X. Riprova tra poco.": [
+"We couldn't complete the sign-in with X. Please try again shortly.",
+"No hemos podido completar el acceso con X. Inténtalo en un momento.",
+"Nous n'avons pas pu terminer la connexion avec X. Réessayez bientôt.",
+"Die Anmeldung mit X konnte nicht abgeschlossen werden. Bitte gleich erneut versuchen."
+],
+"Per collegare il wallet devi prima firmare con lo stesso wallet su questo sito.": [
+"To link the wallet you must first sign with the same wallet on this site.",
+"Para vincular el wallet primero debes firmar con el mismo wallet en este sitio.",
+"Pour lier le wallet, vous devez d'abord signer avec le même wallet sur ce site.",
+"Um die Wallet zu verknüpfen, musst du zuerst mit derselben Wallet auf dieser Website signieren."
+],
+"Per collegare un wallet firma prima con il wallet qui sotto.": [
+"To link a wallet, first sign with the wallet below.",
+"Para vincular un wallet, firma primero con el wallet de abajo.",
+"Pour lier un wallet, signez d'abord avec le wallet ci-dessous.",
+"Um eine Wallet zu verknüpfen, signiere zuerst mit der Wallet unten."
+],
+"Questo wallet è già collegato a un altro account X.": [
+"This wallet is already linked to another X account.",
+"Este wallet ya está vinculado a otra cuenta de X.",
+"Ce wallet est déjà lié à un autre compte X.",
+"Diese Wallet ist bereits mit einem anderen X-Konto verknüpft."
+],
+"Questo account X è già collegato a un altro wallet. Scollegalo prima.": [
+"This X account is already linked to another wallet. Unlink it first.",
+"Esta cuenta de X ya está vinculada a otro wallet. Desvincúlalo primero.",
+"Ce compte X est déjà lié à un autre wallet. Déliez-le d'abord.",
+"Dieses X-Konto ist bereits mit einer anderen Wallet verknüpft. Trenne sie zuerst."
+],
+"Accesso non riuscito. Riprova.": [
+"Sign-in failed. Please try again.",
+"Acceso fallido. Inténtalo de nuevo.",
+"Échec de la connexion. Réessayez.",
+"Anmeldung fehlgeschlagen. Bitte erneut versuchen."
+],
+"Torna dove eri": [
+"Back to where you were",
+"Volver a donde estabas",
+"Revenir où vous étiez",
+"Zurück, wo du warst"
+],
+"Wallet collegato:": [
+"Linked wallet:",
+"Wallet vinculado:",
+"Wallet lié :",
+"Verknüpfte Wallet:"
+],
+"Scollega wallet": [
+"Unlink wallet",
+"Desvincular wallet",
+"Délier le wallet",
+"Wallet trennen"
+],
+"Wallet firmato su questo sito:": [
+"Wallet signed on this site:",
+"Wallet firmado en este sitio:",
+"Wallet signé sur ce site :",
+"Auf dieser Website signierte Wallet:"
+],
+"__rx__": [
+[
+"^Collega questo wallet a @(\\S+)$",
+[
+"Link this wallet to @$1",
+"Vincular este wallet a @$1",
+"Lier ce wallet à @$1",
+"Diese Wallet mit @$1 verknüpfen"
+]
+],
+[
+"^Errore: (.*)$",
+[
+"Error: $1",
+"Error: $1",
+"Erreur : $1",
+"Fehler: $1"
+]
+]
+],
+"__keep__": [
+"ZNOTE",
+"ZLANG // ZNOTE",
+"ZLANG // ZNOTE WALLET",
+"TESTNET",
+"ESP32",
+"Hub",
+"Wallet",
+"Share",
+"node_id"
+],
+". Regole:": [
+". Rules:",
+". Reglas:",
+". Règles :",
+". Regeln:"
+],
+". Saldo:": [
+". Balance:",
+". Saldo:",
+". Solde :",
+". Guthaben:"
+]
+}

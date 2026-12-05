@@ -1,0 +1,21 @@
+{"__keys__":{
+"dia.fonte1":["Source 1: DexScreener","Fuente 1: DexScreener","Source 1 : DexScreener","Quelle 1: DexScreener"],
+"dia.fonte2":["Source 2: DIA","Fuente 2: DIA","Source 2 : DIA","Quelle 2: DIA"],
+"dia.nd":["n/a","n/d","n/d","k. A."],
+"dia.err":["unreachable","no disponible","injoignable","nicht erreichbar"],
+"dia.scarto":["Gap between sources","Diferencia entre fuentes","Écart entre les sources","Abweichung zwischen Quellen"],
+"dia.soglia":["threshold","umbral","seuil","Schwelle"],
+"dia.minfa":["min ago","min atrás","min","Min. her"],
+"dia.dato":["data from","dato de","donnée de","Wert von"],
+"dia.obsoleto":["DIA data not recent: comparison paused","dato de DIA no reciente: comparación suspendida","donnée DIA pas récente : comparaison suspendue","DIA-Wert nicht aktuell: Vergleich ausgesetzt"],
+"dia.via":["via","vía","via","über"],
+"dia.info":["info","info","info","Info"],
+"dia.divTitolo":["Price divergence","Divergencia de precios","Divergence de prix","Preisabweichung"],
+"dia.divTesto":["DIA and DexScreener differ beyond the threshold. Informational note: the K.I.R.A. verdict does not change.","DIA y DexScreener difieren más allá del umbral. Nota informativa: el veredicto de K.I.R.A. no cambia.","DIA et DexScreener divergent au-delà du seuil. Note informative : le verdict K.I.R.A. ne change pas.","DIA und DexScreener weichen über die Schwelle hinaus ab. Hinweis: Das K.I.R.A.-Urteil ändert sich nicht."],
+"dia.nota":["Prices in USD, indicative, read-only. Not financial advice.","Precios en USD, orientativos, solo lectura. No es asesoramiento financiero.","Prix en USD, indicatifs, lecture seule. Pas un conseil financier.","Preise in USD, unverbindlich, nur Lesen. Keine Finanzberatung."],
+"shop.eurIndicativo":["indicative","orientativo","indicatif","unverbindlich"],
+"shop.eurCambio":["Indicative rate","Cambio orientativo","Taux indicatif","Unverbindlicher Kurs"],
+"shop.eurFonte":["DIA prices, ECB exchange rate","precios DIA, cambio BCE","prix DIA, taux BCE","DIA-Preise, EZB-Kurs"],
+"shop.eurAggiornato":["updated at","actualizado a las","mis à jour à","aktualisiert um"],
+"shop.eurNd":["rate not available right now","cambio no disponible ahora","taux indisponible pour le moment","Kurs gerade nicht verfügbar"]
+}}

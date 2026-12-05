@@ -1,0 +1,260 @@
+{
+ "site": "https://x-zdos.it",
+ "pages": {
+  "/": {
+   "file": "/var/www/x-zdos-portal/current/index.html",
+   "dict": "xz-home",
+   "menu": "#sideDrawer .drawer-top",
+   "pos": "after",
+   "src": [
+    "/var/www/x-zdos-portal/current/index.html"
+   ]
+  },
+  "/404.html": {
+   "file": "/var/www/x-zdos-portal/current/404.html",
+   "dict": "xz-404",
+   "menu": "footer",
+   "src": [
+    "/var/www/x-zdos-portal/current/404.html"
+   ]
+  },
+  "/pagamenti/esito/": {
+   "file": "/var/www/x-zdos-portal/current/pagamenti/esito/index.html",
+   "dict": "xz-sales",
+   "menu": "footer .wrap",
+   "src": [
+    "/var/www/x-zdos-portal/current/pagamenti/esito/index.html",
+    "/var/www/x-zdos-portal/current/pagamenti/esito/esito.js",
+    "/var/www/zdos-sales/assets/ritorno.js"
+   ]
+  },
+  "/servizi/": {
+   "file": "/var/www/zdos-sales/servizi/index.html",
+   "dict": "xz-sales",
+   "menu": "footer .wrap",
+   "src": [
+    "/var/www/zdos-sales/servizi/index.html",
+    "/var/www/zdos-sales/assets/sales.js"
+   ]
+  },
+  "/merito/verifica/": {
+   "file": "/var/www/zdos-sales/merito/verifica/index.html",
+   "dict": "xz-sales",
+   "menu": "footer .wrap",
+   "src": [
+    "/var/www/zdos-sales/merito/verifica/index.html",
+    "/var/www/zdos-sales/assets/verifica.js",
+    "/var/www/zdos-sales/assets/sales.js"
+   ]
+  },
+  "/verifica-metodo/": {
+   "file": "/var/www/zdos-sales/verifica-metodo/index.html",
+   "dict": "xz-sales",
+   "menu": "footer .wrap",
+   "src": [
+    "/var/www/zdos-sales/verifica-metodo/index.html",
+    "/var/www/zdos-sales/assets/ritorno.js",
+    "/var/www/zdos-sales/assets/sales.js"
+   ]
+  },
+  "/legale/": {
+   "file": "/var/www/zdos-sales/legale/index.html",
+   "dict": "xz-legal",
+   "menu": "footer .wrap",
+   "src": [
+    "/var/www/zdos-sales/legale/index.html"
+   ],
+   "legal": 1
+  },
+  "/legale/privacy/": {
+   "file": "/var/www/zdos-sales/legale/privacy/index.html",
+   "dict": "xz-legal",
+   "menu": "footer .wrap",
+   "src": [
+    "/var/www/zdos-sales/legale/privacy/index.html"
+   ],
+   "legal": 1
+  },
+  "/legale/termini/": {
+   "file": "/var/www/zdos-sales/legale/termini/index.html",
+   "dict": "xz-legal",
+   "menu": "footer .wrap",
+   "src": [
+    "/var/www/zdos-sales/legale/termini/index.html"
+   ],
+   "legal": 1
+  },
+  "/legale/rimborsi/": {
+   "file": "/var/www/zdos-sales/legale/rimborsi/index.html",
+   "dict": "xz-legal",
+   "menu": "footer .wrap",
+   "src": [
+    "/var/www/zdos-sales/legale/rimborsi/index.html"
+   ],
+   "legal": 1
+  },
+  "/ecosistema/": {
+   "file": "/var/www/ecosistema/current/index.html",
+   "dict": "xz-eco",
+   "menu": "#zdosMenu",
+   "src": [
+    "/var/www/ecosistema/current/index.html",
+    "/var/www/x-zdos-portal/current/assets/hub/site-nav.js"
+   ]
+  },
+  "/viaggi/": {
+   "file": "/var/www/zdos-viaggi/index.html",
+   "dict": "xz-viaggi",
+   "menu": "footer .wrap",
+   "src": [
+    "/var/www/zdos-viaggi/index.html",
+    "/var/www/zdos-viaggi/assets/viaggi.js"
+   ]
+  },
+  "/app/": {
+   "file": "/var/www/zdos-app/index.html",
+   "dict": "xz-app",
+   "menu": "#appLang|footer|main",
+   "pos": "append",
+   "src": [
+    "/var/www/zdos-app/index.html",
+    "/var/www/zdos-app/app.js",
+    "/var/www/zdos-app/app-extra.js",
+    "/var/www/zdos-app/games.js",
+    "/var/www/zdos-app/games-quiz.js"
+   ]
+  },
+  "/app/privacy/": {
+   "file": "/var/www/zdos-app/privacy/index.html",
+   "dict": "xz-app-privacy",
+   "menu": "footer|main",
+   "src": [
+    "/var/www/zdos-app/privacy/index.html"
+   ],
+   "legal": 1
+  },
+  "/launcher/": {
+   "file": "/var/www/zlang-launcher/index.html",
+   "dict": "xz-launcher",
+   "menu": "footer.zl-ft .zl-wrap",
+   "src": [
+    "/var/www/zlang-launcher/index.html",
+    "/var/www/zlang-launcher/hub.js",
+    "/var/www/zlang-launcher/launcher.js",
+    "/var/www/zlang-launcher/promo/widget.js"
+   ]
+  },
+  "/launcher/piano/": {
+   "file": "/var/www/zlang-launcher/piano/index.html",
+   "dict": "xz-piano",
+   "menu": "footer.zl-ft .zl-wrap",
+   "src": [
+    "/var/www/zlang-launcher/piano/index.html"
+   ]
+  },
+  "/launcher/promo/": {
+   "file": "/var/www/zlang-launcher/promo/index.html",
+   "dict": "xz-promo",
+   "menu": "footer.zl-ft .zl-wrap",
+   "src": [
+    "/var/www/zlang-launcher/promo/index.html",
+    "/var/www/zlang-launcher/promo/promo.js",
+    "/var/www/zlang-launcher/promo/widget.js"
+   ]
+  },
+  "/launcher/promo/regole/": {
+   "file": "/var/www/zlang-launcher/promo/regole/index.html",
+   "dict": "xz-promo,xz-legal",
+   "menu": "footer|main",
+   "src": [
+    "/var/www/zlang-launcher/promo/regole/index.html"
+   ],
+   "legal": 1
+  },
+  "/launcher/znote/": {
+   "file": "/var/www/zlang-launcher/znote/index.html",
+   "dict": "xz-znote",
+   "menu": "footer.zl-ft .zl-wrap",
+   "src": [
+    "/var/www/zlang-launcher/znote/index.html"
+   ]
+  },
+  "/launcher/znote/wallet/": {
+   "file": "/var/www/zlang-launcher/znote/wallet/index.html",
+   "dict": "xz-znote",
+   "menu": "footer.zl-ft .zl-wrap",
+   "src": [
+    "/var/www/zlang-launcher/znote/wallet/index.html"
+   ]
+  },
+  "/auth/x/": {
+   "file": "/opt/zdos-x-auth/web/index.html",
+   "dict": "xz-auth",
+   "menu": "footer.fm-foot",
+   "src": [
+    "/opt/zdos-x-auth/web/index.html",
+    "/opt/zdos-x-auth/web/account.js"
+   ]
+  },
+  "/pay/tag/": {
+   "file": "/var/www/zdos-ztag/index.html",
+   "dict": "xz-ztag",
+   "menu": "footer .wrap",
+   "src": [
+    "/var/www/zdos-ztag/index.html",
+    "/var/www/zdos-ztag/ztag-core.js",
+    "/var/www/zdos-ztag/ztag-app.js"
+   ]
+  },
+  "/pay/tag/termini/": {
+   "file": "/var/www/zdos-ztag/termini/index.html",
+   "dict": "xz-ztag",
+   "menu": "footer .wrap",
+   "legal": 1,
+   "src": [
+    "/var/www/zdos-ztag/termini/index.html",
+    "/var/www/zdos-ztag/ztag-core.js"
+   ]
+  },
+  "/pay/tag/u/esempio_zz/": {
+   "file": "/var/www/zdos-ztag/profilo.html",
+   "dict": "xz-ztag",
+   "menu": "footer .wrap",
+   "src": [
+    "/var/www/zdos-ztag/profilo.html",
+    "/var/www/zdos-ztag/ztag-core.js",
+    "/var/www/zdos-ztag/ztag-page.js"
+   ]
+  },
+  "/pay/tag/r/abcdefghij/": {
+   "file": "/var/www/zdos-ztag/richiesta.html",
+   "dict": "xz-ztag",
+   "menu": "footer .wrap",
+   "src": [
+    "/var/www/zdos-ztag/richiesta.html",
+    "/var/www/zdos-ztag/ztag-core.js",
+    "/var/www/zdos-ztag/ztag-page.js"
+   ]
+  },
+  "/pay/tag/s/abcdefghij/": {
+   "file": "/var/www/zdos-ztag/divisione.html",
+   "dict": "xz-ztag",
+   "menu": "footer .wrap",
+   "src": [
+    "/var/www/zdos-ztag/divisione.html",
+    "/var/www/zdos-ztag/ztag-core.js",
+    "/var/www/zdos-ztag/ztag-page.js"
+   ]
+  },
+  "/xcloud/prezzi/": {
+   "file": "/var/www/zdos-sales/xcloud/prezzi/index.html",
+   "dict": "xz-sales",
+   "menu": "footer .wrap",
+   "src": [
+    "/var/www/zdos-sales/xcloud/prezzi/index.html",
+    "/var/www/zdos-sales/assets/sales.js"
+   ]
+  }
+ },
+ "live": "/workspace/i18n-20261205/live"
+}

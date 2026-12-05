@@ -1,0 +1,194 @@
+{
+ "site": "https://zdesk.x-zdos.it",
+ "live": "/workspace/i18n-20261205/live",
+ "prefix": "/overlays/i18n/",
+ "pages": {
+  "/?tab=admin": {
+   "file": "/opt/zdesk/public/index.html",
+   "dict": "zd-app",
+   "menu": ".side-foot",
+   "pos": "append",
+   "src": [
+    "/opt/zdesk/public/index.html",
+    "/opt/zdesk/public/app.js",
+    "/opt/zdesk/public/lsd.js",
+    "/opt/zdesk/public/aibrief.js",
+    "/opt/zdesk/public/pro.js",
+    "/opt/zdesk/public/v2.js",
+    "/opt/zdesk/public/overlays/dia.js",
+    "/opt/zdesk/public/overlays/x-login.js",
+    "/opt/zdesk/public/overlays/promo-widget.js"
+   ]
+  },
+  "/?tab=aibrief": {
+   "file": "/opt/zdesk/public/index.html",
+   "dict": "zd-app",
+   "menu": ".side-foot",
+   "pos": "append",
+   "src": [
+    "/opt/zdesk/public/index.html",
+    "/opt/zdesk/public/app.js",
+    "/opt/zdesk/public/lsd.js",
+    "/opt/zdesk/public/aibrief.js",
+    "/opt/zdesk/public/pro.js",
+    "/opt/zdesk/public/v2.js",
+    "/opt/zdesk/public/overlays/dia.js",
+    "/opt/zdesk/public/overlays/x-login.js",
+    "/opt/zdesk/public/overlays/promo-widget.js"
+   ]
+  },
+  "/?tab=trending": {
+   "file": "/opt/zdesk/public/index.html",
+   "dict": "zd-app",
+   "menu": ".side-foot",
+   "pos": "append",
+   "src": [
+    "/opt/zdesk/public/index.html",
+    "/opt/zdesk/public/app.js",
+    "/opt/zdesk/public/lsd.js",
+    "/opt/zdesk/public/aibrief.js",
+    "/opt/zdesk/public/pro.js",
+    "/opt/zdesk/public/v2.js",
+    "/opt/zdesk/public/overlays/dia.js",
+    "/opt/zdesk/public/overlays/x-login.js",
+    "/opt/zdesk/public/overlays/promo-widget.js"
+   ]
+  },
+  "/?tab=new": {
+   "file": "/opt/zdesk/public/index.html",
+   "dict": "zd-app",
+   "menu": ".side-foot",
+   "pos": "append",
+   "src": [
+    "/opt/zdesk/public/index.html",
+    "/opt/zdesk/public/app.js",
+    "/opt/zdesk/public/lsd.js",
+    "/opt/zdesk/public/aibrief.js",
+    "/opt/zdesk/public/pro.js",
+    "/opt/zdesk/public/v2.js",
+    "/opt/zdesk/public/overlays/dia.js",
+    "/opt/zdesk/public/overlays/x-login.js",
+    "/opt/zdesk/public/overlays/promo-widget.js"
+   ]
+  },
+  "/?tab=watchlist": {
+   "file": "/opt/zdesk/public/index.html",
+   "dict": "zd-app",
+   "menu": ".side-foot",
+   "pos": "append",
+   "src": [
+    "/opt/zdesk/public/index.html",
+    "/opt/zdesk/public/app.js",
+    "/opt/zdesk/public/lsd.js",
+    "/opt/zdesk/public/aibrief.js",
+    "/opt/zdesk/public/pro.js",
+    "/opt/zdesk/public/v2.js",
+    "/opt/zdesk/public/overlays/dia.js",
+    "/opt/zdesk/public/overlays/x-login.js",
+    "/opt/zdesk/public/overlays/promo-widget.js"
+   ]
+  },
+  "/?tab=xstocks": {
+   "file": "/opt/zdesk/public/index.html",
+   "dict": "zd-app",
+   "menu": ".side-foot",
+   "pos": "append",
+   "src": [
+    "/opt/zdesk/public/index.html",
+    "/opt/zdesk/public/app.js",
+    "/opt/zdesk/public/lsd.js",
+    "/opt/zdesk/public/aibrief.js",
+    "/opt/zdesk/public/pro.js",
+    "/opt/zdesk/public/v2.js",
+    "/opt/zdesk/public/overlays/dia.js",
+    "/opt/zdesk/public/overlays/x-login.js",
+    "/opt/zdesk/public/overlays/promo-widget.js"
+   ]
+  },
+  "/?tab=kira": {
+   "file": "/opt/zdesk/public/index.html",
+   "dict": "zd-app",
+   "menu": ".side-foot",
+   "pos": "append",
+   "src": [
+    "/opt/zdesk/public/index.html",
+    "/opt/zdesk/public/app.js",
+    "/opt/zdesk/public/lsd.js",
+    "/opt/zdesk/public/aibrief.js",
+    "/opt/zdesk/public/pro.js",
+    "/opt/zdesk/public/v2.js",
+    "/opt/zdesk/public/overlays/dia.js",
+    "/opt/zdesk/public/overlays/x-login.js",
+    "/opt/zdesk/public/overlays/promo-widget.js"
+   ]
+  },
+  "/?tab=radar": {
+   "file": "/opt/zdesk/public/index.html",
+   "dict": "zd-app",
+   "menu": ".side-foot",
+   "pos": "append",
+   "src": [
+    "/opt/zdesk/public/index.html",
+    "/opt/zdesk/public/app.js",
+    "/opt/zdesk/public/lsd.js",
+    "/opt/zdesk/public/aibrief.js",
+    "/opt/zdesk/public/pro.js",
+    "/opt/zdesk/public/v2.js",
+    "/opt/zdesk/public/overlays/dia.js",
+    "/opt/zdesk/public/overlays/x-login.js",
+    "/opt/zdesk/public/overlays/promo-widget.js"
+   ]
+  },
+  "/?tab=domcoin": {
+   "file": "/opt/zdesk/public/index.html",
+   "dict": "zd-app",
+   "menu": ".side-foot",
+   "pos": "append",
+   "src": [
+    "/opt/zdesk/public/index.html",
+    "/opt/zdesk/public/app.js",
+    "/opt/zdesk/public/lsd.js",
+    "/opt/zdesk/public/aibrief.js",
+    "/opt/zdesk/public/pro.js",
+    "/opt/zdesk/public/v2.js",
+    "/opt/zdesk/public/overlays/dia.js",
+    "/opt/zdesk/public/overlays/x-login.js",
+    "/opt/zdesk/public/overlays/promo-widget.js"
+   ]
+  },
+  "/?tab=copytrader": {
+   "file": "/opt/zdesk/public/index.html",
+   "dict": "zd-app",
+   "menu": ".side-foot",
+   "pos": "append",
+   "src": [
+    "/opt/zdesk/public/index.html",
+    "/opt/zdesk/public/app.js",
+    "/opt/zdesk/public/lsd.js",
+    "/opt/zdesk/public/aibrief.js",
+    "/opt/zdesk/public/pro.js",
+    "/opt/zdesk/public/v2.js",
+    "/opt/zdesk/public/overlays/dia.js",
+    "/opt/zdesk/public/overlays/x-login.js",
+    "/opt/zdesk/public/overlays/promo-widget.js"
+   ]
+  },
+  "/?tab=pro": {
+   "file": "/opt/zdesk/public/index.html",
+   "dict": "zd-app",
+   "menu": ".side-foot",
+   "pos": "append",
+   "src": [
+    "/opt/zdesk/public/index.html",
+    "/opt/zdesk/public/app.js",
+    "/opt/zdesk/public/lsd.js",
+    "/opt/zdesk/public/aibrief.js",
+    "/opt/zdesk/public/pro.js",
+    "/opt/zdesk/public/v2.js",
+    "/opt/zdesk/public/overlays/dia.js",
+    "/opt/zdesk/public/overlays/x-login.js",
+    "/opt/zdesk/public/overlays/promo-widget.js"
+   ]
+  }
+ }
+}

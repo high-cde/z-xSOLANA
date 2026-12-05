@@ -1,0 +1,436 @@
+{
+"Lancio e promo · ZLang by ZDOS": [
+"Launch and promo · ZLang by ZDOS",
+"Lanzamiento y promo · ZLang by ZDOS",
+"Lancement et promo · ZLang by ZDOS",
+"Launch und Promo · ZLang by ZDOS"
+],
+"paga in SOL; L$D in arrivo": [
+"pay in SOL; L$D coming soon",
+"paga en SOL; L$D próximamente",
+"payez en SOL ; L$D bientôt",
+"Zahlung in SOL; L$D folgt"
+],
+"Uno spazio in evidenza per <0>24 ore</0>, sui nostri siti.": [
+"A featured slot for <0>24 hours</0>, on our sites.",
+"Un espacio destacado durante <0>24 horas</0>, en nuestros sitios.",
+"Un espace mis en avant pendant <0>24 heures</0>, sur nos sites.",
+"Ein hervorgehobener Platz für <0>24 Stunden</0> auf unseren Seiten."
+],
+"Mostriamo una carta contrassegnata «Sponsorizzato» su ZLang Launcher, in home di x-zdos.it e in calce a ZDESK. Il traffico è solo di chi visita davvero le nostre pagine. I clic si contano sul server, una volta al giorno per visitatore, e restano visibili a te. Niente popup, niente reindirizzamenti forzati, niente visiti finti.": [
+"We show a card marked “Sponsored” on ZLang Launcher, on the x-zdos.it home page and at the bottom of ZDESK. The traffic comes only from people who actually visit our pages. Clicks are counted on the server, once a day per visitor, and remain visible to you. No popups, no forced redirects, no fake visits.",
+"Mostramos una tarjeta marcada «Patrocinado» en ZLang Launcher, en la home de x-zdos.it y al pie de ZDESK. El tráfico es solo de quien visita realmente nuestras páginas. Los clics se cuentan en el servidor, una vez al día por visitante, y siguen visibles para ti. Sin popups, sin redirecciones forzadas, sin visitas falsas.",
+"Nous affichons une carte marquée « Sponsorisé » sur ZLang Launcher, sur la page d'accueil de x-zdos.it et en bas de ZDESK. Le trafic provient uniquement de personnes qui visitent réellement nos pages. Les clics sont comptés sur le serveur, une fois par jour et par visiteur, et restent visibles pour vous. Pas de popups, pas de redirections forcées, pas de fausses visites.",
+"Wir zeigen eine als „Gesponsert“ markierte Karte im ZLang Launcher, auf der Startseite von x-zdos.it und unten in ZDESK. Der Traffic stammt nur von Menschen, die unsere Seiten wirklich besuchen. Klicks werden auf dem Server gezählt, einmal pro Tag und Besucher, und bleiben für dich sichtbar. Keine Popups, keine erzwungenen Weiterleitungen, keine gefälschten Besuche."
+],
+"<0>0,05 SOL</0> per 24 ore": [
+"<0>0.05 SOL</0> for 24 hours",
+"<0>0,05 SOL</0> por 24 horas",
+"<0>0,05 SOL</0> pour 24 heures",
+"<0>0,05 SOL</0> für 24 Stunden"
+],
+"<0>Max 3</0> spazi insieme": [
+"<0>Max 3</0> slots at once",
+"<0>Máx. 3</0> espacios a la vez",
+"<0>Max 3</0> espaces à la fois",
+"<0>Max. 3</0> Plätze gleichzeitig"
+],
+"<0>Coda</0> se sono pieni": [
+"<0>Queue</0> if they are full",
+"<0>Cola</0> si están llenos",
+"<0>File d'attente</0> s'ils sont pleins",
+"<0>Warteschlange</0>, wenn alle belegt sind"
+],
+"<0>Phantom</0> per accedere": [
+"<0>Phantom</0> to sign in",
+"<0>Phantom</0> para acceder",
+"<0>Phantom</0> pour se connecter",
+"<0>Phantom</0> zum Anmelden"
+],
+"Prezzo configurabile. L$D (Dom-Coin) è in arrivo come valuta di pagamento: oggi si paga solo in SOL. <0>Regole promo</0>.": [
+"Configurable price. L$D (Dom-Coin) is coming as a payment currency: today you pay only in SOL. <0>Promo rules</0>.",
+"Precio configurable. L$D (Dom-Coin) llegará como moneda de pago: hoy solo se paga en SOL. <0>Reglas de la promo</0>.",
+"Prix configurable. L$D (Dom-Coin) arrive comme monnaie de paiement : aujourd'hui, on paie uniquement en SOL. <0>Règles de la promo</0>.",
+"Konfigurierbarer Preis. L$D (Dom-Coin) kommt als Zahlungswährung: Heute wird nur in SOL bezahlt. <0>Promo-Regeln</0>."
+],
+"Regole promo": [
+"Promo rules",
+"Reglas de la promo",
+"Règles de la promo",
+"Promo-Regeln"
+],
+"Prenota uno spazio": [
+"Book a slot",
+"Reserva un espacio",
+"Réserver un espace",
+"Platz buchen"
+],
+"Compila i campi, collega Phantom e paga in SOL. Lo spazio va in onda solo dopo la conferma sulla chain.": [
+"Fill in the fields, connect Phantom and pay in SOL. The slot goes live only after on-chain confirmation.",
+"Rellena los campos, conecta Phantom y paga en SOL. El espacio se publica solo tras la confirmación en la cadena.",
+"Remplissez les champs, connectez Phantom et payez en SOL. L'espace n'est diffusé qu'après la confirmation sur la chaîne.",
+"Fülle die Felder aus, verbinde Phantom und zahle in SOL. Der Platz geht erst nach der Bestätigung auf der Chain online."
+],
+"Rete di pagamento": [
+"Payment network",
+"Red de pago",
+"Réseau de paiement",
+"Zahlungsnetzwerk"
+],
+"Mainnet: 0,05 SOL reali, dopo la conferma dello spazio.": [
+"Mainnet: 0.05 real SOL, after the slot is confirmed.",
+"Mainnet: 0,05 SOL reales, tras la confirmación del espacio.",
+"Mainnet : 0,05 SOL réels, après la confirmation de l'espace.",
+"Mainnet: 0,05 echte SOL, nach Bestätigung des Platzes."
+],
+"Devnet: pagamento di prova, nessun fondo reale.": [
+"Devnet: test payment, no real funds.",
+"Devnet: pago de prueba, sin fondos reales.",
+"Devnet : paiement de test, aucun fonds réel.",
+"Devnet: Testzahlung, keine echten Mittel."
+],
+"Nome del progetto": [
+"Project name",
+"Nombre del proyecto",
+"Nom du projet",
+"Projektname"
+],
+"Link (solo https)": [
+"Link (https only)",
+"Enlace (solo https)",
+"Lien (https uniquement)",
+"Link (nur https)"
+],
+"Testo breve (massimo 120 caratteri)": [
+"Short text (maximum 120 characters)",
+"Texto breve (máximo 120 caracteres)",
+"Texte court (120 caractères maximum)",
+"Kurztext (höchstens 120 Zeichen)"
+],
+"Immagine (https, facoltativa)": [
+"Image (https, optional)",
+"Imagen (https, opcional)",
+"Image (https, facultative)",
+"Bild (https, optional)"
+],
+"Mint Solana (facoltativo, controllo K.I.R.A.)": [
+"Solana mint (optional, K.I.R.A. check)",
+"Mint de Solana (opcional, control K.I.R.A.)",
+"Mint Solana (facultatif, contrôle K.I.R.A.)",
+"Solana-Mint (optional, K.I.R.A.-Prüfung)"
+],
+"indirizzo del mint": [
+"mint address",
+"dirección del mint",
+"adresse du mint",
+"Mint-Adresse"
+],
+"Se indichi un mint, lo spazio è accettato solo se mint e freeze authority sono revocate.": [
+"If you enter a mint, the slot is accepted only if mint and freeze authority are revoked.",
+"Si indicas un mint, el espacio se acepta solo si la mint y la freeze authority están revocadas.",
+"Si vous indiquez un mint, l'espace n'est accepté que si la mint et la freeze authority sont révoquées.",
+"Wenn du einen Mint angibst, wird der Platz nur akzeptiert, wenn Mint- und Freeze-Authority widerrufen sind."
+],
+"Controlla": [
+"Check",
+"Comprobar",
+"Vérifier",
+"Prüfen"
+],
+"Prenota e paga": [
+"Book and pay",
+"Reservar y pagar",
+"Réserver et payer",
+"Buchen und zahlen"
+],
+"Pagamento e stato": [
+"Payment and status",
+"Pago y estado",
+"Paiement et statut",
+"Zahlung und Status"
+],
+"La transazione va al wallet indicato da ZDOS1.3. La verifica è sul server, sulla chain, con un riferimento univoco.": [
+"The transaction goes to the wallet specified by ZDOS1.3. Verification happens on the server, on the chain, with a unique reference.",
+"La transacción va al wallet indicado por ZDOS1.3. La verificación se hace en el servidor, en la cadena, con una referencia única.",
+"La transaction va au wallet indiqué par ZDOS1.3. La vérification se fait sur le serveur, sur la chaîne, avec une référence unique.",
+"Die Transaktion geht an die von ZDOS1.3 angegebene Wallet. Die Prüfung erfolgt auf dem Server, auf der Chain, mit einer eindeutigen Referenz."
+],
+"Prezzo": [
+"Price",
+"Precio",
+"Prix",
+"Preis"
+],
+"Spazi liberi": [
+"Free slots",
+"Espacios libres",
+"Espaces libres",
+"Freie Plätze"
+],
+"Stato": [
+"Status",
+"Estado",
+"Statut",
+"Status"
+],
+"In attesa di prenotazione": [
+"Awaiting booking",
+"A la espera de reserva",
+"En attente de réservation",
+"Warte auf Buchung"
+],
+"Paga con Phantom": [
+"Pay with Phantom",
+"Pagar con Phantom",
+"Payer avec Phantom",
+"Mit Phantom zahlen"
+],
+"Ho pagato, verifica": [
+"I've paid, verify",
+"He pagado, verificar",
+"J'ai payé, vérifier",
+"Ich habe bezahlt, prüfen"
+],
+"paga in SOL; L$D in arrivo. Mint L$D: <0>FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP</0>": [
+"pay in SOL; L$D coming soon. L$D mint: <0>FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP</0>",
+"paga en SOL; L$D próximamente. Mint L$D: <0>FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP</0>",
+"payez en SOL ; L$D bientôt. Mint L$D : <0>FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP</0>",
+"Zahlung in SOL; L$D folgt. L$D-Mint: <0>FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP</0>"
+],
+"I tuoi spazi": [
+"Your slots",
+"Tus espacios",
+"Vos espaces",
+"Deine Plätze"
+],
+". Nessun consiglio di investimento e nessuna garanzia di risultati.": [
+". No investment advice and no guarantee of results.",
+". No es un consejo de inversión ni hay garantía de resultados.",
+". Aucun conseil en investissement ni garantie de résultats.",
+". Keine Anlageberatung und keine Ergebnisgarantie."
+],
+"· contatto": [
+"· contact",
+"· contacto",
+"· contact",
+"· Kontakt"
+],
+"ZLang by ZDOS · ZDOS1.3 · P.IVA 11040550961 ·": [
+"ZLang by ZDOS · ZDOS1.3 · VAT IT11040550961 ·",
+"ZLang by ZDOS · ZDOS1.3 · NIF-IVA IT11040550961 ·",
+"ZLang by ZDOS · ZDOS1.3 · TVA IT11040550961 ·",
+"ZLang by ZDOS · ZDOS1.3 · USt-IdNr. IT11040550961 ·"
+],
+"0,05 SOL / 24 ore": [
+"0.05 SOL / 24 hours",
+"0,05 SOL / 24 horas",
+"0,05 SOL / 24 heures",
+"0,05 SOL / 24 Stunden"
+],
+"Nessuno spazio: collega Phantom per vederli.": [
+"No slots: connect Phantom to see them.",
+"Ningún espacio: conecta Phantom para verlos.",
+"Aucun espace : connectez Phantom pour les voir.",
+"Keine Plätze: Verbinde Phantom, um sie zu sehen."
+],
+"Pagamenti in attivazione": [
+"Payments being activated",
+"Pagos en activación",
+"Paiements en cours d'activation",
+"Zahlungen werden aktiviert"
+],
+"Configurazione non raggiungibile.": [
+"Configuration unreachable.",
+"Configuración no disponible.",
+"Configuration injoignable.",
+"Konfiguration nicht erreichbar."
+],
+"Phantom collegato": [
+"Phantom connected",
+"Phantom conectado",
+"Phantom connecté",
+"Phantom verbunden"
+],
+"Nessuna prenotazione ancora.": [
+"No bookings yet.",
+"Aún no hay reservas.",
+"Aucune réservation pour l'instant.",
+"Noch keine Buchungen."
+],
+"Elenco non disponibile.": [
+"List not available.",
+"Lista no disponible.",
+"Liste indisponible.",
+"Liste nicht verfügbar."
+],
+"Apri questa pagina nel browser di Phantom, oppure installa l'estensione.": [
+"Open this page in Phantom's browser, or install the extension.",
+"Abre esta página en el navegador de Phantom o instala la extensión.",
+"Ouvrez cette page dans le navigateur de Phantom, ou installez l'extension.",
+"Öffne diese Seite im Browser von Phantom oder installiere die Erweiterung."
+],
+"nonce non disponibile": [
+"nonce not available",
+"nonce no disponible",
+"nonce indisponible",
+"Nonce nicht verfügbar"
+],
+"firma non accettata": [
+"signature not accepted",
+"firma no aceptada",
+"signature non acceptée",
+"Signatur nicht akzeptiert"
+],
+"Mint e freeze authority sono revocate.": [
+"Mint and freeze authority are revoked.",
+"La mint y la freeze authority están revocadas.",
+"La mint et la freeze authority sont révoquées.",
+"Mint- und Freeze-Authority sind widerrufen."
+],
+"Controllo K.I.R.A. non superato": [
+"K.I.R.A. check not passed",
+"Control K.I.R.A. no superado",
+"Contrôle K.I.R.A. non réussi",
+"K.I.R.A.-Prüfung nicht bestanden"
+],
+"autorità non revocate": [
+"authorities not revoked",
+"autoridades no revocadas",
+"autorités non révoquées",
+"Authorities nicht widerrufen"
+],
+"Controllo base superato": [
+"Basic check passed",
+"Control básico superado",
+"Contrôle de base réussi",
+"Basisprüfung bestanden"
+],
+"Nessun mint indicato. Il testo e il link sono ammessi.": [
+"No mint given. The text and link are accepted.",
+"Ningún mint indicado. El texto y el enlace se admiten.",
+"Aucun mint indiqué. Le texte et le lien sont acceptés.",
+"Kein Mint angegeben. Text und Link sind zulässig."
+],
+"In attesa del pagamento": [
+"Awaiting payment",
+"A la espera del pago",
+"En attente du paiement",
+"Warte auf Zahlung"
+],
+"Prenotazione creata": [
+"Booking created",
+"Reserva creada",
+"Réservation créée",
+"Buchung erstellt"
+],
+"Paga con Phantom oppure apri la richiesta Solana Pay dal tuo wallet. Poi premi «Ho pagato, verifica».": [
+"Pay with Phantom or open the Solana Pay request from your wallet. Then press “I've paid, verify”.",
+"Paga con Phantom o abre la solicitud de Solana Pay desde tu wallet. Luego pulsa «He pagado, verificar».",
+"Payez avec Phantom ou ouvrez la demande Solana Pay depuis votre wallet. Puis appuyez sur « J'ai payé, vérifier ».",
+"Zahle mit Phantom oder öffne die Solana-Pay-Anfrage in deiner Wallet. Drücke dann „Ich habe bezahlt, prüfen“."
+],
+"Accesso non riuscito": [
+"Sign-in failed",
+"Acceso fallido",
+"Échec de la connexion",
+"Anmeldung fehlgeschlagen"
+],
+"Prenotazione non accettata": [
+"Booking not accepted",
+"Reserva no aceptada",
+"Réservation non acceptée",
+"Buchung nicht akzeptiert"
+],
+"Transazione inviata": [
+"Transaction sent",
+"Transacción enviada",
+"Transaction envoyée",
+"Transaktion gesendet"
+],
+"Attendo la finalizzazione sulla chain…": [
+"Waiting for finalisation on the chain…",
+"Esperando la finalización en la cadena…",
+"En attente de la finalisation sur la chaîne…",
+"Warte auf Finalisierung auf der Chain…"
+],
+"Pagamento non inviato": [
+"Payment not sent",
+"Pago no enviado",
+"Paiement non envoyé",
+"Zahlung nicht gesendet"
+],
+"Pagamento confermato. I tre spazi sono occupati: il tuo è in coda e partirà quando si libera un posto.": [
+"Payment confirmed. All three slots are taken: yours is queued and will start when one frees up.",
+"Pago confirmado. Los tres espacios están ocupados: el tuyo está en cola y empezará cuando se libere uno.",
+"Paiement confirmé. Les trois espaces sont occupés : le vôtre est en file d'attente et démarrera dès qu'une place se libère.",
+"Zahlung bestätigt. Alle drei Plätze sind belegt: Deiner steht in der Warteschlange und startet, sobald ein Platz frei wird."
+],
+"Pagamento confermato. Lo spazio è in evidenza per 24 ore.": [
+"Payment confirmed. The slot is featured for 24 hours.",
+"Pago confirmado. El espacio está destacado durante 24 horas.",
+"Paiement confirmé. L'espace est mis en avant pendant 24 heures.",
+"Zahlung bestätigt. Der Platz ist 24 Stunden hervorgehoben."
+],
+"Verifica in corso": [
+"Verification in progress",
+"Verificación en curso",
+"Vérification en cours",
+"Prüfung läuft"
+],
+"Pagamento non ancora finalizzato": [
+"Payment not yet finalised",
+"Pago aún no finalizado",
+"Paiement pas encore finalisé",
+"Zahlung noch nicht finalisiert"
+],
+"riprovo tra poco": [
+"retrying shortly",
+"reintento en breve",
+"nouvel essai sous peu",
+"neuer Versuch gleich"
+],
+"Verifica non riuscita": [
+"Verification failed",
+"Verificación fallida",
+"Échec de la vérification",
+"Prüfung fehlgeschlagen"
+],
+"Controllo non riuscito": [
+"Check failed",
+"Control fallido",
+"Échec du contrôle",
+"Prüfung fehlgeschlagen"
+],
+"Errore": [
+"Error",
+"Error",
+"Erreur",
+"Fehler"
+],
+"__rx__": [
+[
+"^(\\d+) su (\\d+)$",
+[
+"$1 of $2",
+"$1 de $2",
+"$1 sur $2",
+"$1 von $2"
+]
+],
+[
+"^(\\d+) clic unici$",
+[
+"$1 unique clicks",
+"$1 clics únicos",
+"$1 clics uniques",
+"$1 eindeutige Klicks"
+]
+]
+],
+"__keep__": [
+"ZLANG // PROMO 24H",
+"MAINNET",
+"https://…",
+"0,05 SOL"
+]
+}
